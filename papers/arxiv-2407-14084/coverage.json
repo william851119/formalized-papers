@@ -5,6 +5,10 @@
   "retrieved": "2026-12-06",
   "sha256": "9af94ceff38fe18fad3373b7f59ce9731f05cf081569a9335c104fff25a15e99",
   "inventory_complete": true,
+  "coverage_targets": {
+    "main_theorems": ["main"],
+    "proof_strategy": ["main", "triangle-orientation", "sampling", "resample-anchor", "conditional-copies", "joint-chain", "uniform-neighbor", "eq-2.1", "sample-membership", "encode", "color-branch", "decode", "lemma-2.1", "eq-2.2", "entropy-split", "entropy-domination", "entropy-edges", "log-bound"]
+  },
   "inventory_note": "All five pages were read, including the figures, concluding research direction and references. There are no mathematical appendices. The 25 obligations include one statement refuted as printed. The ledger records its corrected counterpart, the complete positive proof chain and separate auxiliary results.",
   "claims": [
     {

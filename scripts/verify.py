@@ -81,6 +81,17 @@ def ledger_rows(ledger, paper_id):
         for decl in row['declarations']:
             require(lean_name(decl['name']) and lean_name(decl['module']), f"Invalid declaration: {key}")
     by_id = {r['id']: r for r in ledger['claims']}
+    targets = ledger.get('coverage_targets')
+    require(isinstance(targets, dict) and set(targets) == {'main_theorems', 'proof_strategy'},
+            f"Missing main theorem or proof strategy targets for {paper_id}")
+    for category, names in targets.items():
+        require(isinstance(names, list) and names and
+                all(isinstance(name, str) and name in ids for name in names),
+                f"Invalid {category} targets for {paper_id}")
+        require(all(by_id[name]['kind'] not in OPEN for name in names),
+                f"Open question used as a coverage target for {paper_id}")
+    require(all(by_id[name]['kind'] in THEOREM_KINDS for name in targets['main_theorems']),
+            f"Expected a theorem or lemma as a main result for {paper_id}")
     for row in ledger['claims']:
         for dep in row['dependencies']:
             require(dep in ids and dep != row['id'], f"Invalid dependency {dep} for {row['id']}")
@@ -131,25 +142,15 @@ def load_portfolio(root):
     return records, ledgers
 
 
-def covered(row):
-    return row['status'] in CHECKED and not row['conditional']
+def status_text(ledger=None):
+    def formalized(category):
+        if ledger is None:
+            return 'No'
+        reviewed = {row['id'] for row in ledger['claims']
+                    if row['status'] == 'fidelity-reviewed' and not row['conditional']}
+        return 'Yes' if reviewed.issuperset(ledger['coverage_targets'][category]) else 'No'
 
-
-def obligations(ledger):
-    return [r for r in ledger['claims'] if r['kind'] not in OPEN | {'helper'}]
-
-
-def status_text(ledger):
-    rows = obligations(ledger)
-    checked = sum(covered(r) for r in rows)
-    reviewed = sum(covered(r) and r['status'] == 'fidelity-reviewed' for r in rows)
-    refuted = sum(r['status'] == 'refuted' for r in rows)
-    scope = 'full claim inventory' if ledger['inventory_complete'] else 'claim inventory in progress'
-    if refuted:
-        corrections = 'documented correction' if refuted == 1 else 'documented corrections'
-        return (f'{checked}/{len(rows)} verified as written, {reviewed} fidelity-reviewed. '
-                f'{refuted} {corrections} with checked refutation. {scope.capitalize()}')
-    return f'{checked}/{len(rows)} listed obligations checked, {reviewed} fidelity-reviewed. {scope.capitalize()}'
+    return f"Main theorem: {formalized('main_theorems')} · Proof strategy: {formalized('proof_strategy')}"
 
 
 def coverage_blocks(root, records, ledgers):
@@ -162,17 +163,12 @@ def coverage_blocks(root, records, ledgers):
         for upstream in paper.get('existing_formalizations', []):
             label = upstream['repository'].rstrip('/').split('/')[-1]
             links.append(f"[External {label} (unaudited)]({upstream['url']})")
-        if key not in ledgers:
-            table.append(f"| {source} | {' · '.join(links) or '—'} | Queued |")
-            continue
-        ledger, package = ledgers[key], paper['package']
-        summary = status_text(ledger)
-        remaining = [r['id'] for r in obligations(ledger) if not covered(r) and r['status'] != 'refuted']
-        pending = ('Outstanding listed obligations include ' + ', '.join(f'`{key}`' for key in remaining)
-                   if remaining else 'No listed obligations remain pending')
-        blocks[root / package / 'README.md'] = summary + '.\n\n' + pending + '. See [the ledger](coverage.json).'
-        links.insert(0, f'[Lean package]({package}/)')
-        table.append(f"| {source} | {' · '.join(links)} | {summary} |")
+        summary = status_text(ledgers.get(key))
+        if key in ledgers:
+            package = paper['package']
+            blocks[root / package / 'README.md'] = '**Coverage** — ' + summary
+            links.insert(0, f'[Lean package]({package}/)')
+        table.append(f"| {source} | {' · '.join(links) or '—'} | {summary} |")
     blocks[root / 'README.md'] = '\n'.join(table)
     return blocks
 

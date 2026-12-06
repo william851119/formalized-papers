@@ -6,11 +6,9 @@ The catalogue cross-checks 27 works against the author’s research page, the ar
 
 This five-page paper was chosen first because its key lemma is self-contained and the entire source, including its diagrams, is accessible at a fixed version. The Lean package proves Lemma 2.1, the injection from six labeled vertices into a green neighbor, two ordered blue neighbors and an unordered red edge. It also proves that each unordered rainbow triangle has a unique color-based ordering. [Package](papers/arxiv-2407-14084/) · [Full claim ledger](papers/arxiv-2407-14084/coverage.json)
 
-The ledger tracks one minor source typo separately from the mathematical theorems. [Location and exact correction](papers/arxiv-2407-14084/ERRATA.md)
-
 The package proves Theorem 1.1 by the paper's entropy argument. From a uniformly chosen rainbow triangle, it draws a blue neighbor of the vertex opposite red. It constructs the second triangle conditionally independently given the same unordered blue edge. The injection preserves the conditional entropy in (2.2). The green pair has at most twice as many values as there are green edges, giving the factor two in the final bound. The proof handles zero triangles before taking logarithms. Restriction to incident vertices permits arbitrarily many isolated vertices. A second proof uses finite counting. [Entropy proof](papers/arxiv-2407-14084/Rainbow/Entropy/SourceProof.lean) · [Counting proof](papers/arxiv-2407-14084/Rainbow/MainBound.lean)
 
-The source contains 25 obligations. Lean verifies 24 as written. For the remaining page-2 membership assertion, Lean proves its negation and verifies the corrected coordinate order used on page 3. Section 3 poses an open research direction. The paper has no appendix. [Claim ledger](papers/arxiv-2407-14084/coverage.json) · [Proof and fidelity audit](papers/arxiv-2407-14084/AUDIT.md)
+**Coverage** — Main theorem: Yes · Proof strategy: Yes. [Claim ledger](papers/arxiv-2407-14084/coverage.json) · [Proof and fidelity audit](papers/arxiv-2407-14084/AUDIT.md)
 
 A fresh checkout of `9ee0f60` rebuilt and kernel-replayed all 23 paper modules. The audit checked 129 ledger declarations and all transitive axiom dependencies. [Tested revision](https://github.com/william851119/formalized-papers/commit/9ee0f601b8d40de31b175e33e2456455481effec)
 

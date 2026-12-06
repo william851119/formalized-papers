@@ -29,9 +29,11 @@ def refutation_records():
                    'corrected_claim': 'corrected', 'erratum': 'ERRATA.md'})
     fixed = dict(fields, id='corrected', statement='True', status='fidelity-reviewed',
                  declarations=[{'name': 'trueClaim', 'module': 'Fixture.Good'}])
-    ledger = dict(paper_id='fixture', source_version='fixture v1', inventory_complete=True, claims=[refuted, fixed])
+    ledger = dict(paper_id='fixture', source_version='fixture v1', inventory_complete=True,
+                  coverage_targets={'main_theorems': ['corrected'], 'proof_strategy': ['corrected']},
+                  claims=[refuted, fixed])
     verify.ledger_rows(ledger, 'fixture')
-    assert verify.status_text(ledger).startswith('1/2 verified as written')
+    assert verify.status_text(ledger) == 'Main theorem: Yes · Proof strategy: Yes'
     fixed['conditional'] = True
     rejected(lambda: verify.ledger_rows(ledger, 'fixture'), 'Missing checked correction')
     fixed['conditional'] = False
@@ -87,12 +89,16 @@ def fixtures(pin):
         (package / 'scripts').mkdir()
         shutil.copyfile(verify.__file__, package / 'scripts' / 'verify.py')
         rejected(lambda: verify.run([sys.executable, 'scripts/verify.py'], package), 'No verified mathematics')
-        source = {'claims': [{'kind': 'theorem', 'conditional': True, 'status': 'fidelity-reviewed'},
-                             {'kind': 'lemma', 'conditional': False, 'status': 'unstarted'},
-                             {'kind': 'conjecture', 'conditional': False, 'status': 'unstarted'}],
-                  'inventory_complete': False}
-        assert verify.status_text(source).startswith('0/2 listed obligations checked, 0 fidelity-reviewed.')
-        print('Conditional reductions and open questions counted correctly.')
+        main = {'id': 'main', 'conditional': True, 'status': 'fidelity-reviewed'}
+        route = {'id': 'route', 'conditional': False, 'status': 'unstarted'}
+        source = {'claims': [main, route], 'coverage_targets': {
+            'main_theorems': ['main'], 'proof_strategy': ['main', 'route']}}
+        assert verify.status_text(source) == verify.status_text() == 'Main theorem: No · Proof strategy: No'
+        main['conditional'] = False
+        assert verify.status_text(source) == 'Main theorem: Yes · Proof strategy: No'
+        route['status'] = 'fidelity-reviewed'
+        assert verify.status_text(source) == 'Main theorem: Yes · Proof strategy: Yes'
+        print('Main theorem and source strategy checked independently.')
 
 
 if __name__ == '__main__':

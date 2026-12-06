@@ -4,9 +4,7 @@ Ting-Wei Chao and Hung-Hsun Hans Yu prove that a graph with $R$ red edges, $G$ g
 
 <!-- coverage:start -->
 
-24/25 verified as written, 24 fidelity-reviewed. 1 documented correction with checked refutation. Full claim inventory.
-
-No listed obligations remain pending. See [the ledger](coverage.json).
+**Coverage** — Main theorem: Yes · Proof strategy: Yes
 
 <!-- coverage:end -->
 
@@ -19,7 +17,7 @@ No listed obligations remain pending. See [the ledger](coverage.json).
 | §2.2, Lemma 2.1 and (2.2); §2.3, Figures 3–5 | `Rainbow.encode` implements the three branches of the injection from $S_x$ into $T_x$. Its two blue-neighbor slots carry their order and may coincide. The red edge carries no orientation. Applying the injective encoding at each root gives the equality of conditional entropies in (2.2). [Key injection](Rainbow.lean) · [Sample support](Rainbow/Membership.lean) · [Equation (2.2)](Rainbow/Entropy/Encode.lean) |
 | §2.2, p. 3 | Conditional subadditivity bounds the encoded tuple. The root and its encoded green neighbor have at most $2G$ possible ordered values. The unordered red and blue edges have at most $R$ and $B$ values. For $T>0$ these estimates give $\log_2(T^2)\le\log_2(2RGB)$. The case $T=0$ follows directly. [Conditional bounds](Rainbow/Entropy/Domination.lean) · [Support counts and logs](Rainbow/Entropy/Bounds.lean) · [Theorem 1.1](Rainbow/Entropy/SourceProof.lean) |
 
-The library computes entropy in nats. The source-facing formulas divide each term by $\ln 2$ to give bits. The ledger links each displayed step to its Lean declarations and records the research direction in §3 separately. The paper's coordinate-order correction and its Lean refutation are in the errata. [Base-two identities](Rainbow/Entropy/Bits.lean) · [Claim ledger](coverage.json) · [Errata](ERRATA.md)
+The library computes entropy in nats. The source-facing formulas divide each term by $\ln 2$ to give bits. The ledger links each displayed step to its Lean declarations and records the research direction in §3 separately. [Base-two identities](Rainbow/Entropy/Bits.lean) · [Claim ledger](coverage.json) · [Errata](ERRATA.md)
 
 An alternative proof in the package takes cardinalities of the injection, double-counts colored incidences and applies integer Cauchy–Schwarz. The proof by entropy and this counting proof each extend from a finite vertex type to finite color classes by restricting to the vertices incident to edges. [Counting proof](Rainbow/MainBound.lean) · [Finite support](Rainbow/FiniteSupport.lean)
 
