@@ -571,7 +571,7 @@
         "retrieved_on": "2026-12-06",
         "sha256": "cd82ec028886d1d89fec4d5a6b2a0dac4ac737774bc4b49d5181d2292dd8c9b2"
       },
-      "formalization_target": null,
+      "formalization_target": "arXiv:2612.02415v1",
       "existing_formalizations": [
         {
           "kind": "external-formalization",
@@ -580,12 +580,12 @@
           "commit": "0cd3550000630f4653fac67db43c2d264a0ca426",
           "url": "https://github.com/ShengtongZhang-alt/Nikodym/tree/0cd3550000630f4653fac67db43c2d264a0ca426",
           "license": "Apache-2.0",
-          "scope": "The three registered headline declarations concern upper and lower bounds for Nikodym sets and their sharp exponent. Reconcile with the full December paper, including the weak-set conventions and intermediate statements.",
+          "scope": "The three registered headline declarations concern upper and lower bounds for Nikodym sets and their sharp exponent. The collection provides a separate implementation of the December paper.",
           "portfolio_verification": "unaudited"
         }
       ],
-      "package": null,
-      "coverage": null
+      "package": "papers/arxiv-2612-02415",
+      "coverage": "papers/arxiv-2612-02415/coverage.json"
     },
     {
       "id": "arxiv-2501-13850",

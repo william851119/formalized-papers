@@ -1,0 +1,1608 @@
+{
+  "paper_id": "arxiv-2612-02415",
+  "source_version": "arXiv:2612.02415v1",
+  "source_url": "https://arxiv.org/pdf/2612.02415v1",
+  "retrieved": "2026-12-06",
+  "sha256": "cd82ec028886d1d89fec4d5a6b2a0dac4ac737774bc4b49d5181d2292dd8c9b2",
+  "inventory_complete": true,
+  "inventory_note": "The full versioned main.tex and matching 21-page PDF were read. The text ends on p. 19, followed by references. The inventory covers all fourteen numbered theorems, propositions and lemmas, both numbered definitions, Facts 1–3, and substantive intermediate and illustrative arguments. Theorem 1.1 has two conclusions, with different field and set hypotheses. Additional conclusions and comparison constructions outside its proof route have their own rows.",
+  "coverage_targets": {
+    "main_theorems": [
+      "main-nikodym",
+      "im-upper",
+      "im-product-lower"
+    ],
+    "proof_strategy": [
+      "nikodym-def",
+      "matching-def",
+      "matching-in-variety",
+      "weak-complement",
+      "product-complement",
+      "main-nikodym",
+      "im-upper",
+      "im-product-lower",
+      "variety-bound",
+      "small-degree-cut",
+      "cut-induction",
+      "full-space-count",
+      "hilbert-def",
+      "line-multiplicity",
+      "hilbert-cut",
+      "unrestricted-jets",
+      "bounded-jets",
+      "sum-local-hilbert",
+      "tangent-cone",
+      "local-hilbert-lower",
+      "sombra-hilbert",
+      "standard-monomials",
+      "hilbert-growth",
+      "sparse-cut",
+      "dense-cut",
+      "order-basis",
+      "trace-integral",
+      "square-trace-positive",
+      "reduction-box",
+      "plane-trace-fibers",
+      "plane-lift",
+      "fixed-order-plane",
+      "split-prime-family",
+      "mixed-digits",
+      "digit-parameters",
+      "digit-lines",
+      "digit-lift",
+      "digit-trace-contradiction",
+      "digit-size",
+      "fixed-order-product",
+      "prime-uniform"
+    ]
+  },
+  "source_archive": {
+    "url": "https://arxiv.org/src/2612.02415v1",
+    "sha256": "87a0f4f45a4aba0b2c937b462eb25041ad5c2416e684e5083205024e6e032388",
+    "member": "main.tex",
+    "member_sha256": "2f696b930cbc4fedbb671eeef449b56bb1f324aa68f23a73baebf24f00c9f38c"
+  },
+  "provenance": {
+    "external_registration": "https://palomar-registry.org/entry?id=PALOMAR-2026-09-06-000002&version=1",
+    "external_repository": "https://github.com/ShengtongZhang-alt/Nikodym/tree/0cd3550000630f4653fac67db43c2d264a0ca426",
+    "external_role": "The authors cite the registered proof of their main theorem. The local package is independently implemented from the paper and general-purpose Mathlib. External paper-specific Lean does not contribute local coverage or verification evidence."
+  },
+  "contextual_references": [
+    {
+      "location": "§1, pp. 1–2, lines 181–212",
+      "topic": "Kakeya bounds and history of finite-field Nikodym sets",
+      "note": "The introduction surveys geometric and probabilistic results, including bounded-characteristic bounds, the known planar case and earlier constructions. They motivate the main theorem. The new upper and lower proofs do not assume these numerical estimates."
+    },
+    {
+      "location": "§1, p. 2, line 225",
+      "topic": "Previously conjectured power saving for spread line sets",
+      "note": "The paper states that its prime-field construction refutes a conjectured exponent in Chao and Yu. The pinned article does not restate that conjecture. No additional Lean refutation of the earlier conjecture is attributed to this package.",
+      "url": "https://arxiv.org/abs/2601.20851"
+    },
+    {
+      "location": "§2.4, p. 8, lines 456–472",
+      "topic": "Earlier Hilbert-function bounds",
+      "note": "The proof uses Sombra’s finite-degree estimate (Proposition 10); see the corresponding lemma row. The eventual Hilbert polynomial, Chardin’s alternative bound and Stanley’s finer growth estimates explain the choice of estimate.",
+      "url": "https://doi.org/10.1016/S0022-4049(97)00028-5"
+    },
+    {
+      "location": "§3.1, pp. 10–12, lines 550–584",
+      "topic": "Integer square-difference-free sets and earlier matching constructions",
+      "note": "The two matching constructions have dedicated rows. The integer lower input follows locally from Krachun’s ranked-block construction. Earlier higher-dimensional exponents and the cited power-saving upper bound for square-difference-free sets provide historical context.",
+      "url": "https://arxiv.org/abs/2608.01325v1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "selector-residue-v1",
+      "kind": "claim",
+      "location": "§2.4, pp. 6–7, line 405",
+      "statement": "The powered product selector printed in the proof of Lemma 2.6 has residue one at its designated grid point for every positive jet order.",
+      "assumptions": "A two-dimensional grid over any finite base field Fq with any coefficient field extending it, at the origin and jet order q+1. The closed certificate specializes to the algebraic closure of F₂.",
+      "dependencies": [],
+      "status": "refuted",
+      "review": "The closed Lean certificate is over the algebraic closure of F₂. The stronger theorem Nikodym.refute_printedSelectorClaim_all_fields proves failure for every finite field and every extension: take dimension two, n=q+1, and specialize the full grid selector at the origin to a coordinate axis. Its degree-(q−1) coefficient is −1. Interpolation itself is proved by the corrected selectors.",
+      "discrepancy": "See ERRATA.md, local interpolation in the proof of Lemma 2.6.",
+      "declarations": [],
+      "conditional": false,
+      "refutation": {
+        "corrected_claim": "unrestricted-jets",
+        "erratum": "ERRATA.md",
+        "proposition": {
+          "name": "Nikodym.printedSelectorClaimF2",
+          "module": "Nikodym.SelectorErratum"
+        },
+        "theorem": {
+          "name": "Nikodym.refute_printedSelectorClaimF2",
+          "module": "Nikodym.SelectorErratum"
+        }
+      }
+    },
+    {
+      "id": "nikodym-def",
+      "kind": "definition",
+      "location": "§1, p. 1, lines 174–181",
+      "statement": "A true Nikodym set has a punctured affine line at every ambient point. A weak Nikodym set requires the same only outside the set.",
+      "assumptions": "Nonzero line direction in F_q^d. The introduction fixes d≥2.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent read the definitions and checked their elaborated types. A line has a nonzero direction. The true and weak conditions quantify over all points and the complement, respectively. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.Point",
+          "module": "Nikodym.Incidence"
+        },
+        {
+          "name": "Nikodym.Line",
+          "module": "Nikodym.Incidence"
+        },
+        {
+          "name": "Nikodym.IsNikodym",
+          "module": "Nikodym.Incidence"
+        },
+        {
+          "name": "Nikodym.IsWeakNikodym",
+          "module": "Nikodym.Incidence"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "matching-def",
+      "kind": "definition",
+      "location": "§1, pp. 2–3, lines 225–240",
+      "statement": "An induced matching assigns distinct lines to distinguished points, each line incident exactly to its assigned distinguished point. IM and IMˣ are maximum cardinalities over all matchings and Cartesian-product point sets, respectively.",
+      "assumptions": "Finite field F_q; genuine affine lines have nonzero direction.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the assigned-line injectivity and diagonal-only incidence, both finite power-set maxima and the requirement that product structure concerns the point set. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.IsInducedMatching",
+          "module": "Nikodym.Incidence"
+        },
+        {
+          "name": "Nikodym.IsProduct",
+          "module": "Nikodym.Extremal"
+        },
+        {
+          "name": "Nikodym.IM",
+          "module": "Nikodym.Extremal"
+        },
+        {
+          "name": "Nikodym.productIM",
+          "module": "Nikodym.Extremal"
+        },
+        {
+          "name": "Nikodym.card_le_IM",
+          "module": "Nikodym.Extremal"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "matching-in-variety",
+      "kind": "definition",
+      "location": "§2.1, p. 3, lines 258–266",
+      "statement": "IM(V) is the maximum cardinality of an induced matching whose points are rational, whose algebraic lines lie entirely in V, and each of whose lines contains exactly q rational points.",
+      "assumptions": "V is an affine variety over the algebraic closure of F_q. Containment is imposed on the entire algebraic line.",
+      "dependencies": [
+        "matching-def"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Compared the attained finite maximum with arbitrary extension-field lines, their exact q rational points and incidences with other distinguished points. The equivalence establishes that the rational direction used in the induction loses no geometric lines allowed by §2.1.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.varietyIM",
+          "module": "Nikodym.VarietyMatching"
+        },
+        {
+          "name": "Nikodym.varietyIM_attained",
+          "module": "Nikodym.VarietyMatching"
+        },
+        {
+          "name": "Nikodym.rational_line_ncard",
+          "module": "Nikodym.VarietyMatching"
+        },
+        {
+          "name": "Nikodym.MatchingIn",
+          "module": "Nikodym.ParameterKernel"
+        },
+        {
+          "name": "Nikodym.matchingIn_iff_geometric",
+          "module": "Nikodym.RationalLines"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "weak-complement",
+      "kind": "lemma",
+      "location": "§1, p. 2, lines 226–233",
+      "statement": "Complementation identifies weak Nikodym sets with distinguished point sets of induced matchings.",
+      "assumptions": "All points and lines are over the same finite field.",
+      "dependencies": [
+        "nikodym-def",
+        "matching-def"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked both directions of the compiled equivalence and the extremal bound with arbitrary real B over every finite field. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.weak_iff_compl_matching",
+          "module": "Nikodym.Incidence"
+        },
+        {
+          "name": "Nikodym.weak_complement_le_IM",
+          "module": "Nikodym.Extremal"
+        },
+        {
+          "name": "Nikodym.IM_attained_as_weak_complement",
+          "module": "Nikodym.Extremal"
+        },
+        {
+          "name": "Nikodym.weak_lower_iff_IM_upper",
+          "module": "Nikodym.Extremal"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "product-complement",
+      "kind": "lemma",
+      "location": "§1, pp. 2–3, lines 235–236",
+      "statement": "The complement of a product matching is a true Nikodym set. At an outside-product point one may keep an excluded coordinate fixed and vary a second coordinate.",
+      "assumptions": "d≥2. The one-dimensional matching result alone does not give this implication in dimension one.",
+      "dependencies": [
+        "nikodym-def",
+        "matching-def"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked that the complement is genuinely Nikodym, including points outside the product. The construction uses a second coordinate when d≥2, and injective parameterization of the original matching. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.complement_of_product_matching",
+          "module": "Nikodym.Incidence"
+        },
+        {
+          "name": "Nikodym.nikodym_of_productIM_lower",
+          "module": "Nikodym.Extremal"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "main-nikodym",
+      "kind": "theorem",
+      "location": "Theorem 1.1, p. 2, lines 214–223",
+      "statement": "For each d≥2, one positive C_d bounds the complement size of every weak Nikodym set by C_d q^(d−2^(1−d)) for every prime power q. For each ε>0 and all sufficiently large prime q, some true Nikodym set has complement size at least q^(d−2^(1−d)−ε).",
+      "assumptions": "Fix d before q tends to infinity. The threshold may depend on d and ε. The lower construction uses prime fields.",
+      "dependencies": [
+        "weak-complement",
+        "product-complement",
+        "im-upper",
+        "im-product-lower"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Independently checked the combined theorem. For each fixed d≥2, one positive C bounds the complement of every weak set over every finite field. For each ε>0 and every sufficiently large prime, a genuine strong set attains the lower deficit. The exponent is d−2^(1−d); only the three standard axioms occur.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.finite_field_nikodym",
+          "module": "Nikodym.MainTheorem"
+        },
+        {
+          "name": "Nikodym.weak_nikodym_lower",
+          "module": "Nikodym.UpperTheorems"
+        },
+        {
+          "name": "Nikodym.nikodym_construction",
+          "module": "Nikodym.LowerConstruction"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "sharp-exponent",
+      "kind": "corollary",
+      "location": "Abstract and §1, pp. 1–2, lines 168–170, 214–225",
+      "statement": "Among true Nikodym sets over prime fields the maximum complement has logarithmic exponent tending to d−2^(1−d). In particular all weak Nikodym sets have density tending to one as field size grows with d fixed.",
+      "assumptions": "d≥2. Two-sided exponent is through primes. The density-one assertion is through all prime powers.",
+      "dependencies": [
+        "main-nikodym"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The lower/upper prime-field estimates apply to the true maximum strong complement for each fixed d≥2 and every ε>0. The finite-field weak-set density approaches one uniformly in the field, with no prime restriction. A second reviewer checked the epsilon statements and axiom closure.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.sharp_prime_exponent",
+          "module": "Nikodym.SharpExponent"
+        },
+        {
+          "name": "Nikodym.weak_density_one",
+          "module": "Nikodym.SharpExponent"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "im-upper",
+      "kind": "theorem",
+      "location": "Theorem 1.2, p. 2, lines 225–233",
+      "statement": "The maximum induced matching has size at most C_d q^(d−2^(1−d)). The proof gives the bound over all finite fields, which is needed for the first assertion of Theorem 1.1.",
+      "assumptions": "Fixed positive dimension and finite fields of prime-power cardinality. The printed theorem says prime.",
+      "dependencies": [
+        "matching-def",
+        "variety-bound"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The bound for the actual ordinary induced matching maximum is uniform across finite fields of given dimension. The exponent reduces to d−2^(1−d), and the constant depends only on the ambient dimension. The quantification includes all prime powers.",
+      "discrepancy": "See ERRATA.md for the field-size discrepancy in the claimed equivalence.",
+      "declarations": [
+        {
+          "name": "Nikodym.induced_matching_upper",
+          "module": "Nikodym.UpperTheorems"
+        },
+        {
+          "name": "Nikodym.upperExponent_succ",
+          "module": "Nikodym.UpperExponent"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "im-product-lower",
+      "kind": "theorem",
+      "location": "Theorem 1.3, p. 3, lines 236–240, 848–857",
+      "statement": "For each d>0 and ε>0, every sufficiently large prime q has a product matching of size at least q^(d−2^(1−d)−ε).",
+      "assumptions": "The ε-threshold can depend on d. Dimension one is covered by a single distinguished point.",
+      "dependencies": [
+        "matching-def",
+        "prime-uniform"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Compared the compiled declaration with Theorem 1.3 and its epsilon quantifiers in §3.3. It uses the actual product-restricted extremum; k=d−1 includes dimension one. Independent checking found only the three standard axioms.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.product_matching_lower",
+          "module": "Nikodym.LowerConstruction"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "variety-bound",
+      "kind": "theorem",
+      "location": "Theorem 2.1, pp. 3–4, lines 258–270, 283–301",
+      "statement": "IM(V) is at most C_d deg(V) q^(r−2^(1−r)) for an irreducible variety V of dimension r.",
+      "assumptions": "Ambient dimension d fixed; V over the algebraic closure. Lines are contained in V as algebraic lines. Includes r=0,1.",
+      "dependencies": [
+        "matching-in-variety",
+        "cut-induction"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Specializing the actual size bound to its maximizing matching gives IM(V)≤C_d q^(r−2^(1−r))deg(V). The geometric coordinates are over an algebraically closed extension, r is the transcendence degree of the prime coordinate algebra, and degree is the integral affine multiplicity.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.matching_size_upper",
+          "module": "Nikodym.UpperTheorems"
+        },
+        {
+          "name": "Nikodym.variety_matching_upper",
+          "module": "Nikodym.UpperTheorems"
+        },
+        {
+          "name": "Nikodym.varietyIM_attained",
+          "module": "Nikodym.VarietyMatching"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "small-degree-cut",
+      "kind": "lemma",
+      "location": "Lemma 2.2, p. 4 and pp. 9–10, lines 275–282, 506–543",
+      "statement": "A polynomial vanishes identically on every matched line while remaining nonzero on V, with total degree at most C_d q^(r+1)deg(V)/|P|.",
+      "assumptions": "Irreducible V of dimension r≥2 and a nonempty matching for the displayed quotient. The cleared degree inequality covers an empty matching by a constant polynomial.",
+      "dependencies": [
+        "sparse-cut",
+        "dense-cut"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Compared the unconditional theorem with Lemma 2.2. For an actual induced matching of algebraically completed lines, clearing |P| gives the claimed O_d bound, a polynomial nonzero on V, and identically zero univariate restrictions on all assigned complete lines. Separate sparse and dense constructions provide the paper’s proof.",
+      "discrepancy": "The displayed quotient requires |P|>0. For empty P, take f=1 and use the equivalent cleared degree inequality.",
+      "declarations": [
+        {
+          "name": "Nikodym.sparse_line_polynomial",
+          "module": "Nikodym.SparsePolynomial"
+        },
+        {
+          "name": "Nikodym.dense_cut_from_hilbert",
+          "module": "Nikodym.DenseCut"
+        },
+        {
+          "name": "Nikodym.cutting_polynomial",
+          "module": "Nikodym.CuttingPolynomial"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "cut-induction",
+      "kind": "lemma",
+      "location": "§2.1, p. 4, lines 283–301",
+      "statement": "For r=0 no line fits, and a one-dimensional irreducible variety containing a line equals it. For r≥2 restrict the matching to components cut by the polynomial. Krull gives dimension r−1, Bézout bounds the sum of degrees, and the resulting bound on |P|² closes the induction.",
+      "assumptions": "Use nonempty P when dividing. A line lying in several components can be counted more than once in the upper bound.",
+      "dependencies": [
+        "small-degree-cut"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Independent review checked both base cases, partition of the matching by genuine minimal primes of the cut, exact one-dimensional drop, Bézout on all resulting components and the positive square-root recurrence. The unconditional size theorem supplies the cutting-polynomial input.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.zero_dimensional_matching",
+          "module": "Nikodym.MatchingBase"
+        },
+        {
+          "name": "Nikodym.curve_matching",
+          "module": "Nikodym.MatchingBase"
+        },
+        {
+          "name": "Nikodym.cut_component_dimension",
+          "module": "Nikodym.SectionDimension"
+        },
+        {
+          "name": "Nikodym.bezout_multiplicity",
+          "module": "Nikodym.Bezout"
+        },
+        {
+          "name": "Nikodym.induction_from_cut",
+          "module": "Nikodym.VarietyInduction"
+        },
+        {
+          "name": "Nikodym.matching_square_estimate",
+          "module": "Nikodym.UpperExponent"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "full-space-count",
+      "kind": "lemma",
+      "location": "§2.2, pp. 4–5, lines 304–325",
+      "statement": "Over full affine space the truncated Taylor evaluation kernel imposes multiplicity n on unmatched points. The coefficient and jet dimensions are binomial coefficients. The displayed strict dimension inequality yields a nonzero polynomial vanishing on all matched lines, with n of order q^d/|P| in the dense regime.",
+      "assumptions": "Positive integral n, polynomial degree ≤(q−1)n−1. Dense example assumes |P| sufficiently larger than q^(d−1).",
+      "dependencies": [
+        "line-multiplicity"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The map prescribes all truncated Taylor coefficients on unmatched points. The sizes are choose(D+d,d) and (q^d−|P|)choose(n+d−1,d). The strict inequality produces a nonzero polynomial with degree below (q−1)n and zero restriction on every matched geometric line. The dense corollary uses the actual integer n=⌊C_d q^d/|P|⌋+1.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.full_space_jet_dimension",
+          "module": "Nikodym.TaylorKernel"
+        },
+        {
+          "name": "Nikodym.mem_unmatchedTaylor_ker",
+          "module": "Nikodym.FullSpaceCount"
+        },
+        {
+          "name": "Nikodym.unmatchedTaylor_dimensions",
+          "module": "Nikodym.FullSpaceCount"
+        },
+        {
+          "name": "Nikodym.full_space_polynomial_of_count",
+          "module": "Nikodym.FullSpaceCount"
+        },
+        {
+          "name": "Nikodym.full_space_dense_count",
+          "module": "Nikodym.FullSpaceDense"
+        },
+        {
+          "name": "Nikodym.full_space_dense_polynomial",
+          "module": "Nikodym.FullSpaceDense"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "hilbert-def",
+      "kind": "definition",
+      "location": "Definitions 2.3 and 2.4, p. 5, lines 328–356",
+      "statement": "The affine Hilbert function is dim P(D)/I(D), set to zero at negative D. The local Hilbert–Samuel function is dim R/(m_p^n+I), set to zero for n≤0. At p outside V the latter quotient is trivial.",
+      "assumptions": "Polynomial ring over the algebraic closure. I is the vanishing ideal of V. The local function is also defined at points outside V.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent inspected the integer conventions, the image of the degree filtration in the actual coordinate ring, and the quotient by m_p^n+I, including points outside V. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.boundedClasses",
+          "module": "Nikodym.Hilbert"
+        },
+        {
+          "name": "Nikodym.hilbertFunctionNat",
+          "module": "Nikodym.Hilbert"
+        },
+        {
+          "name": "Nikodym.hilbertFunction",
+          "module": "Nikodym.Hilbert"
+        },
+        {
+          "name": "Nikodym.localJetIdeal",
+          "module": "Nikodym.Hilbert"
+        },
+        {
+          "name": "Nikodym.hilbertSamuel",
+          "module": "Nikodym.Hilbert"
+        },
+        {
+          "name": "Nikodym.hilbertSamuel_eq_zero_of_outside",
+          "module": "Nikodym.Hilbert"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "line-multiplicity",
+      "kind": "lemma",
+      "location": "§§2.2–2.3, pp. 4–6, lines 305–314, 371–382",
+      "statement": "At an unmatched rational point p on a matched line, f∈m_p^n+I(V) forces the restriction to have a root of multiplicity at least n. Each matched line has q−1 such points, so degree below (q−1)n forces its restriction to vanish identically.",
+      "assumptions": "n>0; the algebraic line has a parametrization over F_q with nonzero direction.",
+      "dependencies": [
+        "matching-in-variety"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the rational line parameter, actual point ideal, degree and simultaneous multiplicities at the q−1 unmatched rational parameters. The conclusion vanishes on the whole algebraic line. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.natDegree_lineRestriction_le",
+          "module": "Nikodym.LineRestriction"
+        },
+        {
+          "name": "Nikodym.line_jet_dvd",
+          "module": "Nikodym.LineRestriction"
+        },
+        {
+          "name": "Nikodym.eq_zero_of_jet_roots",
+          "module": "Nikodym.LineRestriction"
+        },
+        {
+          "name": "Nikodym.rational_parameter",
+          "module": "Nikodym.ParameterKernel"
+        },
+        {
+          "name": "Nikodym.lineRestriction_vanish_of_jets",
+          "module": "Nikodym.ParameterKernel"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "hilbert-cut",
+      "kind": "lemma",
+      "location": "Lemma 2.5, p. 6, lines 359–382",
+      "statement": "If h_V((q−1)n−1) exceeds the sum of h_{p,V}(n) at unmatched rational points on V, the simultaneous projection has a nonzero kernel class. A polynomial representing it is nonzero on V, has degree <(q−1)n, and vanishes on each matching line.",
+      "assumptions": "Irreducible V, an induced matching in V, integer n>0.",
+      "dependencies": [
+        "hilbert-def",
+        "line-multiplicity"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent inspected the strict dimension surplus over precisely the unmatched rational points of V, the strict degree bound, a witness of nonvanishing on V and vanishing at every algebraic parameter. No human review.",
+      "discrepancy": "See ERRATA.md for the overly strict intermediate degree in the proof.",
+      "declarations": [
+        {
+          "name": "Nikodym.exists_bounded_jet_kernel",
+          "module": "Nikodym.ParameterKernel"
+        },
+        {
+          "name": "Nikodym.polynomial_from_hilbert_inequality",
+          "module": "Nikodym.ParameterKernel"
+        },
+        {
+          "name": "Nikodym.polynomial_from_hilbert_inequality_int",
+          "module": "Nikodym.ParameterKernel"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "unrestricted-jets",
+      "kind": "lemma",
+      "location": "§2.4, pp. 6–7, lines 394–406",
+      "statement": "The full polynomial ring maps surjectively to arbitrary jets prescribed simultaneously at the whole finite rational grid.",
+      "assumptions": "n>0, any finite field and the polynomial coefficient extension used by the paper.",
+      "dependencies": [
+        "hilbert-def"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Verified both simultaneous interpolants against arbitrary quotient classes on the entire grid. The Frobenius choice gives the desired diagonal and off-diagonal residues for every q^e≥n over every field extension of a finite field.",
+      "discrepancy": "The selector printed in the justification has the wrong diagonal residue in general. See ERRATA.md. The surjectivity claim has a corrected proof.",
+      "declarations": [
+        {
+          "name": "Nikodym.jetSelector_at",
+          "module": "Nikodym.JetInterpolation"
+        },
+        {
+          "name": "Nikodym.unrestricted_jet_interpolation",
+          "module": "Nikodym.JetInterpolation"
+        },
+        {
+          "name": "Nikodym.grid_frobenius_factor",
+          "module": "Nikodym.FrobeniusSelector"
+        },
+        {
+          "name": "Nikodym.frobeniusSelector_at",
+          "module": "Nikodym.FrobeniusSelector"
+        },
+        {
+          "name": "Nikodym.interpolate_with_frobenius",
+          "module": "Nikodym.FrobeniusSelector"
+        },
+        {
+          "name": "Nikodym.unrestricted_jet_interpolation_frobenius",
+          "module": "Nikodym.FrobeniusSelector"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "bounded-jets",
+      "kind": "lemma",
+      "location": "§2.4, p. 7, lines 405–412",
+      "statement": "Reduce with z_i=x_i^q−x_i until each remaining x_i exponent is below q. Terms of total z-degree at least n vanish in all n-jets. Every collection of jets therefore has a representative of total degree at most q(n−1)+(q−1)d.",
+      "assumptions": "Integer n>0. Degree cap concerns the chosen representative after reducing the unrestricted interpolant.",
+      "dependencies": [
+        "unrestricted-jets"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked simultaneous interpolation with degree ≤q(n−1)+(q−1)d; the proof reduces coordinate powers using x_i^q−x_i and discards terms vanishing to order n. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.bounded_jet_interpolation",
+          "module": "Nikodym.GridReduction"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "sum-local-hilbert",
+      "kind": "lemma",
+      "location": "Lemma 2.6, pp. 6–7, lines 390–412",
+      "statement": "The sum of local Hilbert–Samuel values over rational points on V is bounded by h_V(q(n−1)+(q−1)d). The bounded jet map descends modulo the vanishing ideal.",
+      "assumptions": "Irreducible V; positive integer n.",
+      "dependencies": [
+        "hilbert-def",
+        "bounded-jets"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked that the sum ranges over the rational grid intersected with the actual zero locus. The terms and right-hand side use the paper’s integer Hilbert–Samuel and Hilbert functions; any ideal and field extension are admitted. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.bounded_classes_jet_surjective",
+          "module": "Nikodym.Hilbert"
+        },
+        {
+          "name": "Nikodym.sum_hilbert_samuel_le",
+          "module": "Nikodym.Hilbert"
+        },
+        {
+          "name": "Nikodym.sum_hilbert_samuel_grid",
+          "module": "Nikodym.Hilbert"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "tangent-cone",
+      "kind": "lemma",
+      "location": "§2.4, pp. 7–8, lines 424–452",
+      "statement": "The closure of {(t,x):t≠0,tx∈V} is irreducible of dimension r+1. Its special fiber at zero has dimension r, giving r algebraically independent coordinate restrictions. The lowest homogeneous part of a relation in I vanishes on the cone.",
+      "assumptions": "Translate p to the origin. The special fiber is nonempty since p∈V. Algebraically closed coefficient field.",
+      "dependencies": [
+        "hilbert-def"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The punctured family’s vanishing ideal is prime. The injection of the polynomial ring over the original coordinate algebra and the algebraicity of the dilation coordinates give dimension r+1. Every prime quotient of the actual t=0 cone has dimension at most r and one attains r. The lowest nonzero homogeneous relation supplies the source’s jet injection. Checked the dimension statements and their standard axiom closure.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.dilationIdeal_isPrime",
+          "module": "Nikodym.DilationIdeal"
+        },
+        {
+          "name": "Nikodym.dilation_product_injective",
+          "module": "Nikodym.DilationProduct"
+        },
+        {
+          "name": "Nikodym.dilation_trdeg",
+          "module": "Nikodym.DilationProduct"
+        },
+        {
+          "name": "Nikodym.tangent_cone_dimension",
+          "module": "Nikodym.TangentExact"
+        },
+        {
+          "name": "Nikodym.centered_jet_kernel",
+          "module": "Nikodym.TangentJets"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "local-hilbert-lower",
+      "kind": "lemma",
+      "location": "Lemma 2.7, p. 7, lines 417–453",
+      "statement": "The local Hilbert–Samuel value is at least binom(n+r−1,r). The chosen r independent coordinates yield linearly independent monomials through degree n−1 modulo m_p^n+I.",
+      "assumptions": "p∈V, irreducible V of dimension r, positive integer n.",
+      "dependencies": [
+        "tangent-cone"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Independently checked the source’s punctured dilation family, Krull height argument through its genuine rational origin, and Nullstellensatz on the special fiber. The full local bound follows at every point of every irreducible affine variety from its own transcendence degree, including singular points. Axiom closure contains only the three standard axioms.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.finite_local_jet",
+          "module": "Nikodym.TangentFamily"
+        },
+        {
+          "name": "Nikodym.centered_jet_kernel",
+          "module": "Nikodym.TangentJets"
+        },
+        {
+          "name": "Nikodym.principal_section_component",
+          "module": "Nikodym.PrincipalSection"
+        },
+        {
+          "name": "Nikodym.exists_tangent_component",
+          "module": "Nikodym.TangentLower"
+        },
+        {
+          "name": "Nikodym.local_hilbert_lower",
+          "module": "Nikodym.TangentLower"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "regular-equality",
+      "kind": "claim",
+      "location": "§2.4, p. 7, lines 417–423",
+      "statement": "At a regular point of an irreducible r-dimensional variety the local lower bound is attained.",
+      "assumptions": "n>0. This extra assertion is made by the authors but is unnecessary for Theorems 1.1–1.3.",
+      "dependencies": [
+        "local-hilbert-lower"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "For a geometric point p of an irreducible affine variety, regularity is expressed by equality of the rank of its cotangent space m_p/m_p² with the coordinate-ring dimension r. Cotangent-basis representatives give the upper dimension bound for every n>0. Lemma 2.7 gives the reverse inequality; the resulting equality and its axioms were checked.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.polynomial_jet_representatives",
+          "module": "Nikodym.CotangentPowers"
+        },
+        {
+          "name": "Nikodym.local_hilbert_upper_of_cotangent_rank",
+          "module": "Nikodym.RegularPoint"
+        },
+        {
+          "name": "Nikodym.regular_point_hilbert_samuel",
+          "module": "Nikodym.RegularPoint"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "sombra-hilbert",
+      "kind": "lemma",
+      "location": "Lemma 2.8, p. 8, lines 456–468",
+      "statement": "The affine Hilbert function at positive integer D is bounded above by deg(V)D^r+r, including degrees before stabilization to the Hilbert polynomial.",
+      "assumptions": "Irreducible r-dimensional V. The paper invokes Sombra (1997), Proposition 10.",
+      "dependencies": [
+        "hilbert-def"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Independently compared the compiled bound for every D≥0 with cited Sombra Proposition 10. Degree is the positive integral multiplicity from the eventual affine Hilbert polynomial, and r is the transcendence degree. The proof derives the minimal-degree inequality using projection and then the Veronese embedding. No theorem about the target bound is assumed.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.minimum_affine_degree",
+          "module": "Nikodym.Sombra"
+        },
+        {
+          "name": "Nikodym.sombra_hilbert_bound_dimension",
+          "module": "Nikodym.Sombra"
+        },
+        {
+          "name": "Nikodym.veronese_affineDegree",
+          "module": "Nikodym.VeroneseDegree"
+        },
+        {
+          "name": "Nikodym.veronese_hilbert_degree",
+          "module": "Nikodym.VeroneseDegree"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "standard-monomials",
+      "kind": "lemma",
+      "location": "§2.4, pp. 8–9, lines 477–499",
+      "statement": "Homogenize I(D); the standard monomials of homogeneous degree D count h_V(D). Removing one variable from an allowed degree-(D+1) monomial gives an allowed degree-D monomial. Their weighted incidence degrees are D+1 and at most D+d+1.",
+      "assumptions": "Lexicographic leading monomials in d+1 variables, including homogenizing variable.",
+      "dependencies": [
+        "hilbert-def"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the normal representatives by multivariate division with degree-lex order, the use of the actual ideal quotient, downward closure and the weighted adjacency count. The homogenizing exponent is D−deg a. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.standard_of_le",
+          "module": "Nikodym.StandardMonomials"
+        },
+        {
+          "name": "Nikodym.hilbertFunctionNat_eq_standard",
+          "module": "Nikodym.StandardMonomials"
+        },
+        {
+          "name": "Nikodym.weighted_monomial_growth",
+          "module": "Nikodym.MonomialCounting"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "hilbert-growth",
+      "kind": "lemma",
+      "location": "Lemma 2.9, pp. 8–9, lines 473–504",
+      "statement": "The ratio h_V(D)/binom(D+d,d) is nonincreasing. The one-step weighted count proves (D+d+1)h_V(D)≥(D+1)h_V(D+1).",
+      "assumptions": "Nonnegative D in the proof; the numbered assertion uses D₁≥D₂>0.",
+      "dependencies": [
+        "standard-monomials"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the compiled adjacent weighted inequality and the ratio for arbitrary nonnegative degrees with both binomial denominators. It uses the source’s integer Hilbert function for every defining ideal. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.hilbert_growth_step",
+          "module": "Nikodym.HilbertGrowth"
+        },
+        {
+          "name": "Nikodym.hilbert_growth",
+          "module": "Nikodym.HilbertGrowth"
+        },
+        {
+          "name": "Nikodym.normalized_hilbert_antitone",
+          "module": "Nikodym.HilbertGrowth"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "sparse-cut",
+      "kind": "construction",
+      "location": "§2.4, p. 9, lines 506–519",
+      "statement": "Choose two algebraically independent coordinate functions. Pull back the product defining every F_q-rational affine line in the coordinate plane. It vanishes on all rationally defined lines and has degree q²+q while remaining nonzero on V.",
+      "assumptions": "r≥2 and |P|<C_d q^(r−1)deg(V). A projected line may be a point.",
+      "dependencies": [
+        "matching-def"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Compared the plane product and its q(q+1) distinct-direction degree with §2.4. Algebraic independence follows from transcendence degree at least two. Restriction vanishes identically over every geometric completion; the final compiled statement uses only the standard axioms.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.exists_two_independent_coordinates",
+          "module": "Nikodym.SparsePolynomial"
+        },
+        {
+          "name": "Nikodym.sparsePolynomial_degree_eq",
+          "module": "Nikodym.SparsePolynomial"
+        },
+        {
+          "name": "Nikodym.sparsePolynomial_on_line",
+          "module": "Nikodym.SparsePolynomial"
+        },
+        {
+          "name": "Nikodym.sparsePolynomial_nonvanishing",
+          "module": "Nikodym.SparsePolynomial"
+        },
+        {
+          "name": "Nikodym.sparse_line_polynomial",
+          "module": "Nikodym.SparsePolynomial"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "dense-cut",
+      "kind": "lemma",
+      "location": "§2.4, pp. 9–10, lines 519–543",
+      "statement": "In the dense case compare the local sum against a difference of Hilbert values. Bound the binomial ratio by 1+C′_d(1/(q−1)+(d−1)/n), and choose a positive integral n of order q^r deg(V)/|P| to get strict positivity and hence the cutting polynomial.",
+      "assumptions": "r≥2 and |P|≥C_d q^(r−1)deg(V). Integer rounding can use |P|≲d q^r deg(V) from the global jet estimate at n=1.",
+      "dependencies": [
+        "sum-local-hilbert",
+        "local-hilbert-lower",
+        "sombra-hilbert",
+        "hilbert-growth",
+        "hilbert-cut"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The positive strict gap, two shifted degrees, controlled integer rounding and actual polynomial were independently reviewed. The full cutting lemma instantiates the geometric inputs with Lemmas 2.7 and 2.8 for the actual irreducible variety.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.dense_binomial_ratio",
+          "module": "Nikodym.HilbertParameters"
+        },
+        {
+          "name": "Nikodym.dense_hilbert_gap",
+          "module": "Nikodym.HilbertParameters"
+        },
+        {
+          "name": "Nikodym.dense_multiplicity",
+          "module": "Nikodym.HilbertParameters"
+        },
+        {
+          "name": "Nikodym.matching_card_from_hilbert",
+          "module": "Nikodym.DenseCut"
+        },
+        {
+          "name": "Nikodym.dense_cut_from_hilbert",
+          "module": "Nikodym.DenseCut"
+        },
+        {
+          "name": "Nikodym.cutting_polynomial",
+          "module": "Nikodym.CuttingPolynomial"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "paley-matching",
+      "kind": "construction",
+      "location": "§3.1, pp. 10–11, lines 550–565",
+      "statement": "For square-difference-free I the points 2y−x²∈I with tangent slope x form an induced matching of size q|I|. A nonsquare scalar multiple of the prime subfield yields size q^(3/2) over odd quadratic prime-field extensions.",
+      "assumptions": "q≡1 mod 4 in this construction; an ordered nonzero difference cannot be a square. This is a reproduced comparison construction.",
+      "dependencies": [
+        "matching-def"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The source's tangent construction yields an ordinary induced matching of exactly q|I| points in odd characteristic. For a quadratic extension of an odd finite field the scalar multiple of the subfield yields the exact q^(3/2) lower bound; the construction and axiom closure were independently checked.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.paley_matching",
+          "module": "Nikodym.Paley"
+        },
+        {
+          "name": "Nikodym.paley_ncard",
+          "module": "Nikodym.Paley"
+        },
+        {
+          "name": "Nikodym.paley_IM_lower",
+          "module": "Nikodym.Paley"
+        },
+        {
+          "name": "Nikodym.paley_square_field_lower",
+          "module": "Nikodym.Paley"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "integer-comparison",
+      "kind": "construction",
+      "location": "§3.1, p. 11, lines 567–577",
+      "statement": "The earlier integer construction restricts x and y to avoid reduction wraparound. Suitable square-difference-free I give an induced matching of size ≳√q |I| and hence ≳q^(5/4) with the cited lower bound for I.",
+      "assumptions": "Prime q sufficiently large; this comparison construction need not have a Cartesian-product point set. The earlier extremal results on integer sets are contextual citations.",
+      "dependencies": [
+        "paley-matching"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "An independently implemented ranked-block certificate following Krachun produces the integer input unconditionally for every sufficiently long interval. Transferring the set through the actual integer construction gives a five-quarter lower bound for all sufficiently large prime fields. The separate cited power-saving upper estimate for square-difference-free sets appears as background; its implication for this construction is checked.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.intPaley_sqrt_lower",
+          "module": "Nikodym.IntegerPaley"
+        },
+        {
+          "name": "Nikodym.intPaley_five_quarters",
+          "module": "Nikodym.IntegerPaley"
+        },
+        {
+          "name": "Nikodym.integer_square_difference_free_sets",
+          "module": "Nikodym.IntegerComparison"
+        },
+        {
+          "name": "Nikodym.integer_matching_five_quarters",
+          "module": "Nikodym.IntegerComparison"
+        },
+        {
+          "name": "Nikodym.intPaley_ncard_upper",
+          "module": "Nikodym.IntegerLimitation"
+        },
+        {
+          "name": "Nikodym.intPaley_power_saving",
+          "module": "Nikodym.IntegerLimitation"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "order-basis",
+      "kind": "definition",
+      "location": "§3.2, p. 12, lines 585–603",
+      "statement": "The order Z[√p₁,…,√p_m] in a totally real multiquadratic field has rank h=2^m with the subset-product radical basis. Conjugations change the independent signs of generators. Define trace and norm by their sum and product over all h signs.",
+      "assumptions": "Positive pairwise coprime square-free integers p_i>1. The construction uses the specified order and does not require the full ring of integers.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "The iterated quadratic algebra has an integer basis indexed by the 2^m subset choices and has image exactly the real subring generated by the positive square roots. The absolute value of each signed basis monomial is the square root of its corresponding subset product. Square-class independence gives injectivity for every real sign choice.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.independentRadicands_of_coprime_squarefree",
+          "module": "Nikodym.RadicalArithmetic"
+        },
+        {
+          "name": "Nikodym.card_basisIndex",
+          "module": "Nikodym.RadicalBasis"
+        },
+        {
+          "name": "Nikodym.radicalBasis_abs",
+          "module": "Nikodym.RadicalMonomials"
+        },
+        {
+          "name": "Nikodym.radicalBasis_bound",
+          "module": "Nikodym.RadicalMonomials"
+        },
+        {
+          "name": "Nikodym.realEval_injective",
+          "module": "Nikodym.RadicalIndependence"
+        },
+        {
+          "name": "Nikodym.radical_image",
+          "module": "Nikodym.RadicalImage"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "trace-integral",
+      "kind": "claim",
+      "location": "Fact 1, p. 12, lines 598–605",
+      "statement": "The trace and norm of every element in the multiquadratic order are integers.",
+      "assumptions": "Sign automorphisms permute the terms and the fixed subring in the order is Z.",
+      "dependencies": [
+        "order-basis"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The signed-real conjugate sum and product equal the casts of recursively calculated integers, and the conjugate numbering covers every sign choice.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.sum_realEval",
+          "module": "Nikodym.RadicalTower"
+        },
+        {
+          "name": "Nikodym.prod_realEval",
+          "module": "Nikodym.RadicalTower"
+        },
+        {
+          "name": "Nikodym.integral_radical_trace",
+          "module": "Nikodym.RadicalFacts"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "square-trace-positive",
+      "kind": "claim",
+      "location": "Fact 2, p. 12, lines 605–609",
+      "statement": "For nonzero y in the order, the trace of y² is strictly positive, hence at least one. This makes each linear trace fiber square-difference-free.",
+      "assumptions": "All conjugates are real embeddings.",
+      "dependencies": [
+        "trace-integral"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Every conjugate of a nonzero element under an admissible tower is nonzero. The sum of their positive squares equals an integer and is at least one. Independent check agrees with Fact 2.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.realEval_injective",
+          "module": "Nikodym.RadicalIndependence"
+        },
+        {
+          "name": "Nikodym.positive_radical_square",
+          "module": "Nikodym.RadicalFacts"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "reduction-box",
+      "kind": "claim",
+      "location": "Fact 3, pp. 12–13, lines 609–617",
+      "statement": "Choosing square roots modulo q defines a ring map from the order to F_q. If an element reduces to zero, q divides its norm. Reduction is injective on the coefficient box Λ(R) when 2hPR<q^(1/h), where P is the product of the radicands.",
+      "assumptions": "Odd prime q; all radicands nonzero quadratic residues. Every conjugate of a box element is bounded by hPR.",
+      "dependencies": [
+        "order-basis",
+        "trace-integral"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Independent review compared the true tower reduction, its norm divisibility over Z and box injectivity at the full strict threshold 2hPR < q^(1/h). The elementwise bound follows from the same estimate with the other point zero.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.radicalReduction_dvd_norm",
+          "module": "Nikodym.RadicalBasis"
+        },
+        {
+          "name": "Nikodym.radical_norm_lift",
+          "module": "Nikodym.RadicalFacts"
+        },
+        {
+          "name": "Nikodym.multiquadratic_box_injective",
+          "module": "Nikodym.PlaneCorollaries"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "plane-trace-fibers",
+      "kind": "construction",
+      "location": "§3.2, pp. 13–14, lines 626–639, 662–680",
+      "statement": "For R=q^(1/h)/(10h²P²), pigeonhole a common value of Tr(x²) on Λ(√R), and of Tr(y) on Λ(R). The fiber-size bounds use h³P²R+1 and 2h²PR+1 possible values; |Λ(T)|=(2 floor T+1)^h.",
+      "assumptions": "Sufficiently large q for the fixed order, and both image boxes inject under reduction.",
+      "dependencies": [
+        "trace-integral",
+        "reduction-box"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Independent review of the two actual finite trace fibers recovers at most h³P²R+1 and 2h²PR+1 values. The inputs are the trace integrality and embedding estimates stated as facts in this section.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.square_shell",
+          "module": "Nikodym.Shells"
+        },
+        {
+          "name": "Nikodym.trace_shell",
+          "module": "Nikodym.Shells"
+        },
+        {
+          "name": "Nikodym.box_trace_shell",
+          "module": "Nikodym.Shells"
+        },
+        {
+          "name": "Nikodym.plane_square_shell",
+          "module": "Nikodym.Shells"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "plane-lift",
+      "kind": "lemma",
+      "location": "§3.2, pp. 13–14, lines 638–664",
+      "statement": "For two alleged incidences, the norm bound lifts y₁−y₀=x₀(x₁−x₀) from F_q to the order. The two level-set constraints make Tr((x₁−x₀)²)=0, forcing equality of both coordinates.",
+      "assumptions": "Product X×Y with the stated trace-level and box conditions.",
+      "dependencies": [
+        "plane-trace-fibers",
+        "square-trace-positive",
+        "reduction-box"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Compared the genuine equality of reduced point coordinates and the trace-level argument on a common shell. The no-wrap premise is precisely the separate norm fact.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.plane_trace_matching",
+          "module": "Nikodym.PlaneMatching"
+        },
+        {
+          "name": "Nikodym.plane_box_matching",
+          "module": "Nikodym.PlaneMatching"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "fixed-order-plane",
+      "kind": "lemma",
+      "location": "Lemma 3.1, pp. 13–15, lines 618–680",
+      "statement": "Each fixed multiquadratic order gives a product matching of size ≥c_O q^(3/2−2/h) at every odd prime for which all the radicands are nonzero squares.",
+      "assumptions": "c_O>0 is uniform in such q. Small q are handled by a one-point matching.",
+      "dependencies": [
+        "plane-lift",
+        "plane-trace-fibers"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The actual squarefree, pairwise coprime tuple yields its order, embeddings, integer trace, and reduction at every qualifying odd prime. The genuine product extremum has the sharper exponent 3/2−2/2^m with a constant independent of q.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.fixed_order_plane",
+          "module": "Nikodym.FixedOrder"
+        },
+        {
+          "name": "Nikodym.fixed_order_data_plane",
+          "module": "Nikodym.OrderLower"
+        },
+        {
+          "name": "Nikodym.plane_multiquadratic_matching",
+          "module": "Nikodym.LowerConstruction"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "split-prime-family",
+      "kind": "proposition",
+      "location": "Proposition 3.2, p. 15, lines 683–700",
+      "statement": "For every positive m a finite family of m-tuples of pairwise coprime square-free integers >1 contains a tuple split by every prime outside a finite exceptional set. Per pair of fixed odd primes use a, b, or ab according to their two Legendre signs.",
+      "assumptions": "The tuple may depend on q. The finite family is chosen before q.",
+      "dependencies": [
+        "order-basis"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the finite family of positive square-free pairwise coprime radicands, its construction from disjoint prime pairs, and the order of the quantifiers. For all sufficiently large primes the chosen tuple has simultaneous nonzero square reductions. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.exists_residue_family",
+          "module": "Nikodym.ResidueFamily"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "all-primes-plane",
+      "kind": "corollary",
+      "location": "§3.2, p. 15, line 701",
+      "statement": "For all large primes q the two-dimensional product matching exponent is at least 3/2−o(1).",
+      "assumptions": "Choose m for a given exponent loss; take the minimum positive constant over the finite family.",
+      "dependencies": [
+        "fixed-order-plane",
+        "split-prime-family"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The sharper 3/2−2/h construction is used at each fixed tuple before the finite residue-family argument absorbs the loss. Independent review checked the epsilon quantifiers and the use of the actual two-dimensional product extremum.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.plane_multiquadratic_matching",
+          "module": "Nikodym.LowerConstruction"
+        },
+        {
+          "name": "Nikodym.all_primes_plane",
+          "module": "Nikodym.PlaneCorollaries"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "mixed-digits",
+      "kind": "lemma",
+      "location": "Lemma 3.3, pp. 15–16, lines 709–731",
+      "statement": "With D_i the product of later radices, the map (w_i)↦ΣD_i w_i is injective on Λ((R_i−1)/2) in each digit. Coefficients of the last digit difference divisible by R_k have absolute value <R_k, and induction recovers all digits.",
+      "assumptions": "k≥1 and R_i≥1 are integers; coefficients in the order’s integral basis.",
+      "dependencies": [
+        "order-basis"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the ordered radix weights, the box radius (R_i−1)/2 and injectivity of the map, including radices one. The basis-general result specializes to the specified multiquadratic order. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.digitMap_split",
+          "module": "Nikodym.MixedDigits"
+        },
+        {
+          "name": "Nikodym.mixed_digit_injective",
+          "module": "Nikodym.MixedDigits"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "digit-parameters",
+      "kind": "construction",
+      "location": "§3.3, p. 16, lines 741–769",
+      "statement": "For k=d−1 and R_i=floor(R^(2^(i−d))), the weights satisfy R_i D_{i−1}≤R. Small digit boxes embed by the mixed-digit map, and the encoded first coordinate and the remaining coordinates lie in boxes with injective reduction.",
+      "assumptions": "d≥2; q sufficiently large relative to the fixed order and d; R_i>1.",
+      "dependencies": [
+        "mixed-digits",
+        "reduction-box"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The floor schedule, smaller box injection, and image bound have the paper's zero-based reindexing. The embedding and no-wrap inputs are supplied separately for the order.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.dyadicRadix_large",
+          "module": "Nikodym.Dyadic"
+        },
+        {
+          "name": "Nikodym.dyadicRadix_cap",
+          "module": "Nikodym.Dyadic"
+        },
+        {
+          "name": "Nikodym.dyadicRadix_product_lower",
+          "module": "Nikodym.Dyadic"
+        },
+        {
+          "name": "Nikodym.digitImage_ncard",
+          "module": "Nikodym.DigitBoxes"
+        },
+        {
+          "name": "Nikodym.digitImage_in_box",
+          "module": "Nikodym.DigitBoxes"
+        },
+        {
+          "name": "Nikodym.coeffBox_reduction_injective",
+          "module": "Nikodym.BoxReduction"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "digit-lines",
+      "kind": "construction",
+      "location": "§3.3, pp. 16–17, lines 754–788",
+      "statement": "Construct P=X̄×Ȳ^(d−1) and for each point use direction (1,w̄₁,…,w̄_{d−1}) from the unique digit expansion of the first coordinate. Any second point on this line yields ȳ′_i−ȳ_i=w̄_i(x̄′−x̄) in every coordinate.",
+      "assumptions": "X and Y are trace-square and trace fibers, respectively, of the controlled digit boxes.",
+      "dependencies": [
+        "digit-parameters"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The computed first coordinate uniquely specifies the digit tuple. The line uses direction with first coordinate one and the digit slopes, and its incidences certify the product point set as an actual induced matching.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.matching_of_slopes",
+          "module": "Nikodym.DigitMatching"
+        },
+        {
+          "name": "Nikodym.digit_product_matching",
+          "module": "Nikodym.DigitMatching"
+        },
+        {
+          "name": "Nikodym.dyadic_box_matching",
+          "module": "Nikodym.DigitBoxMatching"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "digit-lift",
+      "kind": "lemma",
+      "location": "§3.3, p. 17, lines 779–806",
+      "statement": "If i* is the first different digit, all congruences up to i* lift to equations in the order. The tail bounds give |σ(x′−x)|≤D_{i*−1}/(2h), so each relevant incidence residual has norm of magnitude below q.",
+      "assumptions": "Distinct encoded first coordinates and the sizes of the selected digit boxes.",
+      "dependencies": [
+        "digit-lines",
+        "reduction-box"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The conjugate bounds apply through the first differing digit. Checking the lifted residuals at every embedding meets precisely the norm threshold; the subsequent argument forces equality.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.delta_conjugate_bound",
+          "module": "Nikodym.DigitBounds"
+        },
+        {
+          "name": "Nikodym.incidence_error_bound",
+          "module": "Nikodym.DigitSeparation"
+        },
+        {
+          "name": "Nikodym.digits_eq_of_incidence",
+          "module": "Nikodym.DigitSeparation"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "digit-trace-contradiction",
+      "kind": "lemma",
+      "location": "§3.3, pp. 17–18, lines 799–829",
+      "statement": "Subtract the earlier trace equations and isolate the first differing digit δ. Bounding the tails in every embedding gives Tr(δ²)≤5/(8h)<1, contrary to positive integral square trace. Thus there are no additional incidences.",
+      "assumptions": "X has constant Tr(x²), and Y constant Tr(y). If the first coordinates agree, the line equations already force full equality.",
+      "dependencies": [
+        "digit-lift",
+        "square-trace-positive"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The source's leading trace identity, cross-term margin, and trailing estimate give a trace square strictly below one. The actual residual bounds and integer positivity hypotheses are used on the genuine coefficient-box coordinates.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.leading_trace_identity",
+          "module": "Nikodym.TraceSeparation"
+        },
+        {
+          "name": "Nikodym.leading_term_error",
+          "module": "Nikodym.TraceSeparation"
+        },
+        {
+          "name": "Nikodym.tail_trace_bound",
+          "module": "Nikodym.TraceSeparation"
+        },
+        {
+          "name": "Nikodym.trace_separation",
+          "module": "Nikodym.TraceSeparation"
+        },
+        {
+          "name": "Nikodym.digits_eq_of_incidence",
+          "module": "Nikodym.DigitSeparation"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "digit-size",
+      "kind": "lemma",
+      "location": "§3.3, p. 18, lines 829–846",
+      "statement": "Pigeonholing Tr(x²) costs at most R²+1 levels and Tr(y) at most 2h²PR+1. Combine all digit box sizes with Σ_{i=1}^{d−1}2^(i−d)=1−2^(1−d) to obtain the fixed-order exponent.",
+      "assumptions": "Fixed d and order; positive constants absorb floors and finitely many primes.",
+      "dependencies": [
+        "digit-parameters",
+        "trace-integral"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Compared both integer level counts, the actual Cartesian product cardinality and the dyadic product volume with the §3.3 size calculation.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.digit_square_shell",
+          "module": "Nikodym.Shells"
+        },
+        {
+          "name": "Nikodym.box_trace_shell",
+          "module": "Nikodym.Shells"
+        },
+        {
+          "name": "Nikodym.digitProduct_ncard",
+          "module": "Nikodym.DigitBoxes"
+        },
+        {
+          "name": "Nikodym.mixed_shell_count",
+          "module": "Nikodym.FixedOrderCount"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "fixed-order-product",
+      "kind": "lemma",
+      "location": "Lemma 3.4, pp. 16–18, lines 733–846",
+      "statement": "For an admissible fixed order and every odd prime splitting its radicands, there is a product matching of size ≥c_{O,d}q^(d−2^(1−d)−(d+1)/h).",
+      "assumptions": "d≥2, h=2^m; c_{O,d}>0 independent of q.",
+      "dependencies": [
+        "digit-lines",
+        "digit-trace-contradiction",
+        "digit-size"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The actual multiquadratic order over each admissible tuple now supplies every hypothesis. Under the nonzero-square condition on each radicand at an odd prime, one strictly positive constant works for all such primes with exponent d−2^(1−d)−(d+1)/2^m.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.fixed_order_mixed",
+          "module": "Nikodym.FixedOrder"
+        },
+        {
+          "name": "Nikodym.fixed_order_data_mixed",
+          "module": "Nikodym.OrderLower"
+        },
+        {
+          "name": "Nikodym.multiquadratic_fixed_tuple",
+          "module": "Nikodym.LowerConstruction"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "prime-uniform",
+      "kind": "lemma",
+      "location": "Proof of Theorem 1.3, p. 19, lines 848–857",
+      "statement": "Choose 2^(−m)<ε/(2(d+1)), take the minimum positive constant for the finite family of orders, and absorb it into q^(−ε/2). The resulting estimate holds for every sufficiently large prime. For d=1 use a one-point matching.",
+      "assumptions": "d≥1, ε>0. No density or subsequence restriction on the primes.",
+      "dependencies": [
+        "fixed-order-product",
+        "split-prime-family"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The integral order with degree 2^m supplies the fixed-tuple estimate. The positivity-preserving minimum over the finite family handles every sufficiently large prime and absorbs the two epsilon losses.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.exists_residue_family",
+          "module": "Nikodym.ResidueFamily"
+        },
+        {
+          "name": "Nikodym.prime_asymptotic_lower",
+          "module": "Nikodym.AsymptoticLower"
+        },
+        {
+          "name": "Nikodym.multiquadratic_fixed_tuple",
+          "module": "Nikodym.LowerConstruction"
+        },
+        {
+          "name": "Nikodym.product_matching_lower",
+          "module": "Nikodym.LowerConstruction"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "explicit-transverse-cuts",
+      "kind": "construction",
+      "location": "§3.4, p. 19, lines 859–878",
+      "statement": "For dimension i of the slope, multiply (y_i−z_i x)^q−(y_i−z_i x) over admissible digits z_i. This cuts the completed lines and has degree q|Λ(R_i/(4dh²P))| comparable to q^(1+2^(i−d)). Each polynomial is monic in its own y_i, giving proper successive cuts for the constructed family.",
+      "assumptions": "Fixed order, d≥2, 1≤i≤d−1 and sufficiently large split primes. The section explains how these degrees correspond to the polynomial argument.",
+      "dependencies": [
+        "digit-lines",
+        "digit-size",
+        "small-degree-cut"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The displayed polynomials vanish on the actual completed digit lines and have degree comparable to q^(1+2^(i−d)) for each source index. Each successive cut splits a former graph plane into the stated branches, cuts that plane properly, and ends at a line. Reviewed the fixed-order estimates and the compiled branch identities.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Nikodym.slopeTransversal_on_line",
+          "module": "Nikodym.Transversal"
+        },
+        {
+          "name": "Nikodym.slopeTransversal_degree",
+          "module": "Nikodym.Transversal"
+        },
+        {
+          "name": "Nikodym.digit_transversals_on_line",
+          "module": "Nikodym.TransversalDegrees"
+        },
+        {
+          "name": "Nikodym.fixed_order_transversal_degree_bounds",
+          "module": "Nikodym.TransversalDegrees"
+        },
+        {
+          "name": "Nikodym.slopeTransversal_zero_iff",
+          "module": "Nikodym.TransversalCuts"
+        },
+        {
+          "name": "Nikodym.digitGraphPlane_cut",
+          "module": "Nikodym.TransversalCuts"
+        },
+        {
+          "name": "Nikodym.digitGraphPlane_cut_proper",
+          "module": "Nikodym.TransversalCuts"
+        },
+        {
+          "name": "Nikodym.digitGraphPlane_univ",
+          "module": "Nikodym.TransversalCuts"
+        }
+      ],
+      "conditional": false
+    }
+  ]
+}

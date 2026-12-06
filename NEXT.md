@@ -10,6 +10,6 @@ python scripts/verify.py arxiv-2407-14084 --inspect
 
 ## Next paper
 
-Continue the independent formalization of *The Nikodym set problem over finite fields* at arXiv:2612.02415v1. The lower bound in Theorem 1.1 concerns weak Nikodym sets over prime powers. Its construction gives genuine Nikodym sets over all sufficiently large primes. Track both quantifier ranges and the reductions to induced matchings. The versioned PDF and source archive are in local source storage. The catalogue retains a link to the external Lean implementation. [Mathematical source](https://arxiv.org/abs/2612.02415v1) · [Catalogue](catalogue.json)
+Continue the independent formalization of Bukh and Chao’s *Sharp density bounds on the finite field Kakeya problem*. In the local package for arXiv:2108.00074v2, check the Hasse derivative and multiplicity lemmas, the separate three-dimensional argument, and the local codimension count for the general bound. The catalogue retains the external formalization link. [Mathematical source](https://arxiv.org/abs/2108.00074v2) · [Catalogue](catalogue.json)
 
 Keep work on the next paper local until its full claim ledger, source review and clean-build audit are complete. Leave the Du–Chao–Yeh graph-polynomial paper until every other paper in the portfolio is finished. Its catalogue entry records the rights review for use when that turn arrives. [Queue](STATUS.md) · [Project instructions](AGENTS.md)

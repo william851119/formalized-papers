@@ -19,7 +19,7 @@ This collection tracks published papers and public research preprints by Ting-We
 | [Asymptotics of the Brown–Erdős–Sós problem at integer exponents](https://arxiv.org/abs/2609.38115v1) | — | Queued |
 | [On Colorful Kruskal–Katona Theorems](https://arxiv.org/abs/2610.02165v1) | — | Queued |
 | [A nearly tight bound on the probability G(n,p) is even-degenerate](https://arxiv.org/abs/2611.03444v1) | — | Queued |
-| [The Nikodym Set problem over finite fields](https://arxiv.org/abs/2612.02415v1) | [External Nikodym (unaudited)](https://github.com/ShengtongZhang-alt/Nikodym/tree/0cd3550000630f4653fac67db43c2d264a0ca426) | Queued |
+| [The Nikodym Set problem over finite fields](https://arxiv.org/abs/2612.02415v1) | [Lean package](papers/arxiv-2612-02415/) · [External Nikodym (unaudited)](https://github.com/ShengtongZhang-alt/Nikodym/tree/0cd3550000630f4653fac67db43c2d264a0ca426) | Done |
 | [Uniform set systems with small VC-dimension](https://arxiv.org/abs/2501.13850v2) | — | Queued |
 | [The Oddtown problem modulo a composite number](https://arxiv.org/abs/2509.00586v2) | — | Queued |
 | [Edge inducibility via local directed graphs](https://arxiv.org/abs/2509.24064v1) | — | Queued |

@@ -18,8 +18,12 @@ The package proves Theorems 1.2 and 1.3 by the paper’s arguments. It derives t
 
 A fresh checkout of `4eb1d0b` rebuilt and kernel-replayed all 30 paper modules and checked all 129 listed declarations for transitive axiom dependencies. The semantic audit covers 37 source obligations. [Tested revision](https://github.com/william851119/formalized-papers/commit/4eb1d0ba89200167b8e1ae2066058c7849636d88) · [Paper audit](papers/arxiv-2607-25920/AUDIT.md)
 
+## Finite-field Nikodym sets
+
+The Lean package proves both conclusions of Theorem 1.1, the matching bounds in Theorems 1.2 and 1.3, and the sharp exponent for prime fields. The upper bound for weak sets holds over every finite field. The proof uses polynomial cuts of irreducible varieties and a multiquadratic construction over sufficiently large primes. [Combined theorem](papers/arxiv-2612-02415/Nikodym/MainTheorem.lean) · [Claim ledger](papers/arxiv-2612-02415/coverage.json) · [Proof audit](papers/arxiv-2612-02415/AUDIT.md)
+
 ## Work queue
 
-1. Develop independent proofs for the Nikodym and finite-field Kakeya papers at fixed mathematical source versions. Retain the registered external implementations for attribution and later comparison. [External Nikodym formalization](https://github.com/ShengtongZhang-alt/Nikodym/tree/0cd3550000630f4653fac67db43c2d264a0ca426) · [External Kakeya formalization](https://github.com/yooeonwoo/kakeya-finite-lean/tree/98c3dce17c900edea26a1c29c7747f7aad519b00)
+1. Formalize the finite-field Kakeya paper independently, including the three-dimensional proof and the all-dimensional bound for almost Kakeya sets. [Versioned source](https://arxiv.org/abs/2108.00074v2) · [Registered external formalization](https://github.com/yooeonwoo/kakeya-finite-lean/tree/98c3dce17c900edea26a1c29c7747f7aad519b00)
 2. Complete the other queued papers, comparing journal and arXiv versions before choosing a target, particularly for the corrected joints and VC-dimension papers. [Catalogue](catalogue.json)
 3. **Last in the portfolio** is the Du–Chao–Yeh graph-polynomial paper, *Several improved asymptotic normality criteria and their applications to graph polynomials*. When the other 26 papers are finished, obtain the full text through the authors or licensed access and check the notice on that version. The publisher preview and Crossref record establish no public ShareAlike grant. [Journal article](https://doi.org/10.1016/j.disc.2022.113303) · [Catalogue and rights review](catalogue.json)
