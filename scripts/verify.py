@@ -304,9 +304,10 @@ def verify_package(package, ledger, inspect=False, fetch_cache=False):
     check_lock(package, manifest)
     print(audit(package, modules, sorted(decls), inspect, theorems, refutations))
     # Use the bundled leanchecker's replay routine one file at a time. Entropy modules have large imports.
-    replay_script = ['import LeanChecker', '#eval show IO Unit from do']
+    replay_script = ['import LeanChecker']
     for m in modules:
-        replay_script.extend([f'  replayFromImports `{m}', f'  IO.println "replaying {m}"'])
+        replay_script.extend(['#eval show IO Unit from do',
+                              f'  replayFromImports `{m}', f'  IO.println "replaying {m}"'])
     replay = run(['lake', 'env', 'lean', '--stdin'], package, stdin='\n'.join(replay_script) + '\n')
     replayed = {line.removeprefix('replaying ') for line in replay.splitlines() if line.startswith('replaying ')}
     require(set(modules) <= replayed, f'Kernel replay omitted modules: {sorted(set(modules) - replayed)}')
