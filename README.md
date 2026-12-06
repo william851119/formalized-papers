@@ -32,7 +32,7 @@ This collection tracks published papers and public research preprints by Ting-We
 | [Empty axis-parallel boxes](https://arxiv.org/abs/2009.05820v3) | — | Queued |
 | [Digital almost nets](https://arxiv.org/abs/2102.12872v3) | — | Queued |
 | [A simple proof of the Gan-Loh-Sudakov conjecture](https://arxiv.org/abs/2201.05181v2) | — | Queued |
-| [Sharp density bounds on the finite field Kakeya problem](https://arxiv.org/abs/2108.00074v2) | [External kakeya-finite-lean (unaudited)](https://github.com/yooeonwoo/kakeya-finite-lean/tree/98c3dce17c900edea26a1c29c7747f7aad519b00) | Queued |
+| [Sharp density bounds on the finite field Kakeya problem](https://arxiv.org/abs/2108.00074v2) | [Lean package](papers/arxiv-2108-00074/) · [External kakeya-finite-lean (unaudited)](https://github.com/yooeonwoo/kakeya-finite-lean/tree/98c3dce17c900edea26a1c29c7747f7aad519b00) | Done |
 | [1/k-Eulerian Polynomials and k-Inversion Sequences](https://doi.org/10.37236/8466) | — | Queued |
 | [Several improved asymptotic normality criteria and their applications to graph polynomials](https://doi.org/10.1016/j.disc.2022.113303) | — | Queued |
 
