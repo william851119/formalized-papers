@@ -1,0 +1,20 @@
+name = "spread"
+version = "0.1.0"
+license = "CC-BY-NC-SA-4.0"
+licenseFiles = ["../LICENSE"]
+defaultTargets = ["Spread"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
+
+[[lean_lib]]
+name = "Spread"
+globs = ["Spread", "Spread.+"]
+
+[[require]]
+name = "kakeya"
+git = "https://github.com/william851119/formalized-papers.git"
+rev = "129c41ea382d2485983df84ba45b595f40d02c0c"
+subDir = "papers/arxiv-2108-00074"

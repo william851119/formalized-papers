@@ -32,8 +32,12 @@ The package proves the density bounds for Kakeya and almost Kakeya sets over eve
 
 The package proves the sharp bound for all clique sizes $t\ge3$ by the paper’s neighborhood-deletion and ordered-tuple argument. A clean build replayed 16 modules and audited 44 declarations. [Proof index](papers/arxiv-2201-05181/README.md) · [Verification](papers/arxiv-2201-05181/AUDIT.md#verification)
 
+## Nikodym sets with spread witness lines
+
+Theorem 1.2 holds under the spreadness hypothesis, with constant $2d$. The source-to-Lean index covers both genericity and the polynomial proof. A separate comparison with the later Nikodym construction refutes unrestricted Conjecture 1.1 for every dimension at least three. [Proof index](papers/arxiv-2601-20851/README.md) · [Comparison](comparisons/nikodym/README.md) · [Proof audit](papers/arxiv-2601-20851/AUDIT.md)
+
 ## Work queue
 
-1. Formalize the Nikodym result under the algebraically spread line hypothesis. It shares the Hasse-derivative methods of the Kakeya package. [Versioned source](https://arxiv.org/abs/2601.20851v2)
+1. Formalize Bukh and Chao’s *Digital almost nets*. [Versioned source](https://arxiv.org/abs/2102.12872v3)
 2. Complete the other queued papers, comparing journal and arXiv versions before choosing a target, particularly for the corrected joints and VC-dimension papers. [Catalogue](catalogue.json)
 3. **Last in the portfolio** is the Du–Chao–Yeh graph-polynomial paper, *Several improved asymptotic normality criteria and their applications to graph polynomials*. When the other 26 papers are finished, obtain the full text through the authors or licensed access and check the notice on that version. The publisher preview and Crossref record establish no public ShareAlike grant. [Journal article](https://doi.org/10.1016/j.disc.2022.113303) · [Catalogue and rights review](catalogue.json)

@@ -11,7 +11,7 @@ This collection tracks published papers and public research preprints by Ting-We
 | [When Joints Meet Extremal Graph Theory: Hypergraph Joints](https://arxiv.org/abs/2410.06498v1) | — | Queued |
 | [When entropy meets Turán: new proofs and hypergraph Turán results](https://arxiv.org/abs/2412.08075v3) | — | Queued |
 | [Even-degeneracy of a random graph](https://arxiv.org/abs/2506.01021v2) | — | Queued |
-| [Finite field Nikodym problem for spread line sets](https://arxiv.org/abs/2601.20851v2) | — | Queued |
+| [Finite field Nikodym problem for spread line sets](https://arxiv.org/abs/2601.20851v2) | [Lean package](papers/arxiv-2601-20851/) · [External open-math-agents (unaudited)](https://github.com/lefttosolve2/open-math-agents/blob/7e5c5c525a8585a53714dc1ad2841354f7368218/proofs/arxiv-2601.20851.lean) | Done |
 | [Uniform Set Systems with Uniform Witnesses](https://arxiv.org/abs/2602.17459v2) | — | Queued |
 | [Vertex-minor universality of a random graph](https://arxiv.org/abs/2603.13600v3) | — | Queued |
 | [A dichotomy for hypergraph Zarankiewicz problems on axis-parallel boxes](https://arxiv.org/abs/2604.20815v1) | — | Queued |

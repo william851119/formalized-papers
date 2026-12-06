@@ -236,10 +236,21 @@
         "retrieved_on": "2026-12-06",
         "sha256": "fdd803f376bec8c7068acac0c2e96394f881d52bc48e3920a7e0c5f536458764"
       },
-      "formalization_target": null,
-      "existing_formalizations": [],
-      "package": null,
-      "coverage": null
+      "formalization_target": "arXiv:2601.20851v2",
+      "existing_formalizations": [
+        {
+          "kind": "external-formalization",
+          "formalizer": "AkiRA-COM-FP (statement), alireza-karimi (dimension-three refutation)",
+          "repository": "https://github.com/lefttosolve2/open-math-agents",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/7e5c5c525a8585a53714dc1ad2841354f7368218/proofs/arxiv-2601.20851.lean",
+          "commit": "7e5c5c525a8585a53714dc1ad2841354f7368218",
+          "license": "Apache-2.0",
+          "scope": "Unrestricted Conjecture 1.1. The portfolio independently proves the paper's conditional Theorem 1.2 and separately checks the later refutation.",
+          "portfolio_verification": "unaudited"
+        }
+      ],
+      "package": "papers/arxiv-2601-20851",
+      "coverage": "papers/arxiv-2601-20851/coverage.json"
     },
     {
       "id": "arxiv-2602-17459",

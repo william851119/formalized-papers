@@ -1,0 +1,16 @@
+name = "nikodymComparison"
+version = "0.1.0"
+license = "CC-BY-NC-SA-4.0"
+licenseFiles = ["../../papers/LICENSE"]
+defaultTargets = ["Comparison"]
+
+[[require]]
+name = "spread"
+path = "../../papers/arxiv-2601-20851"
+
+[[require]]
+name = "nikodym"
+path = "../../papers/arxiv-2612-02415"
+
+[[lean_lib]]
+name = "Comparison"

@@ -1,0 +1,1166 @@
+{
+  "paper_id": "arxiv-2601-20851",
+  "source_version": "arXiv:2601.20851v2",
+  "source_url": "https://arxiv.org/pdf/2601.20851v2",
+  "retrieved": "2026-12-06",
+  "sha256": "fdd803f376bec8c7068acac0c2e96394f881d52bc48e3920a7e0c5f536458764",
+  "inventory_complete": true,
+  "inventory_note": "All eight pages of arXiv v2 were compared with the declarations, including the two introduction examples, the generic-point qualification, the test-space and jet counts, their volumes, and the asymptotic estimates. The 36 obligations include three refutations with checked corrections. Conjecture 1.1 and the question after Example 3.2 are recorded separately.",
+  "contextual_references": [
+    {
+      "topic": "Earlier formal statement of unrestricted Conjecture 1.1 by AkiRA-COM-FP",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/65025"
+    },
+    {
+      "topic": "Earlier dimension-three refutation of unrestricted Conjecture 1.1 by alireza-karimi",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/7e5c5c525a8585a53714dc1ad2841354f7368218/proofs/arxiv-2601.20851.lean",
+      "source": "https://github.com/shengtongz/Nikodym/tree/38d16dcdbaef04f6f85e5dee92905b7db2eba930",
+      "license": "Apache-2.0",
+      "note": "The contributor cites Shengtong Zhang's construction. The repository and its proof are external references. The present package develops its proofs independently."
+    },
+    {
+      "topic": "Later unrestricted estimate and prime-field examples",
+      "url": "https://arxiv.org/abs/2612.02415v1"
+    },
+    {
+      "topic": "Earlier results on planar Nikodym sets",
+      "url": "https://arxiv.org/abs/2601.19879"
+    }
+  ],
+  "coverage_targets": {
+    "main_theorems": [
+      "main"
+    ],
+    "proof_strategy": [
+      "nikodym",
+      "weak",
+      "small-dimensions",
+      "main",
+      "hasse",
+      "point-order",
+      "restriction",
+      "line-order",
+      "affine",
+      "root-count",
+      "spread-points",
+      "rank-test",
+      "points-extension",
+      "points-generic",
+      "spread-lines",
+      "sections",
+      "avoiding-plane",
+      "punctured",
+      "joint",
+      "test-space",
+      "vanishing",
+      "global-rank",
+      "test-volume",
+      "jet-volume",
+      "high-volume",
+      "point-rank",
+      "mass",
+      "moment",
+      "convex-power",
+      "scalar-estimate",
+      "geometric-bound"
+    ]
+  },
+  "claims": [
+    {
+      "id": "nikodym",
+      "kind": "definition",
+      "location": "§1, p. 1",
+      "statement": "A witness line through a point contains only members of N away from that point. A weak set requires a witness at each missing point, while a strong set requires one at every point.",
+      "assumptions": "A finite field, positive dimension.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "A nonzero direction makes the parameterization injective. Point membership, erasure and the missing-point subtype give the geometric definitions on the finite field. A second Codex agent compared the Lean statements with the pinned source. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Spread.WitnessFor",
+          "module": "Spread.WeakNikodym"
+        },
+        {
+          "name": "Spread.IsNikodym",
+          "module": "Spread.WeakNikodym"
+        },
+        {
+          "name": "Spread.IsWeakNikodym",
+          "module": "Spread.WeakNikodym"
+        },
+        {
+          "name": "Spread.Associated",
+          "module": "Spread.WeakNikodym"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "weak",
+      "kind": "claim",
+      "location": "§1, p. 1",
+      "statement": "Every Nikodym set is a weak Nikodym set, and a choice of witnesses at the missing points gives an associated line family.",
+      "assumptions": "Each line has nonzero direction.",
+      "dependencies": [
+        "nikodym"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The chosen family has domain the complement. The equivalence constructs and recovers the pointwise witnesses, including when the complement is empty. A second Codex agent compared the Lean statements with the pinned source. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Spread.IsNikodym.weak",
+          "module": "Spread.WeakNikodym"
+        },
+        {
+          "name": "Spread.weak_iff_associated",
+          "module": "Spread.WeakNikodym"
+        },
+        {
+          "name": "Spread.univ_empty_witnesses",
+          "module": "Spread.WeakNikodym"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "unrestricted",
+      "kind": "conjecture",
+      "location": "§1, p. 2, Conjecture 1.1",
+      "statement": "The deficit of every weak Nikodym set is O_d(q^(d−1/d)).",
+      "assumptions": "d≥3, arbitrary finite field.",
+      "dependencies": [
+        "weak"
+      ],
+      "status": "statement-only",
+      "review": "The source poses the unrestricted estimate as a conjecture. The proposition quantifies the dimension-only constant before the finite field. Later prime-field examples disprove it in every d≥3.",
+      "discrepancy": "Conjecture as posed in this source. The subsequent construction in arXiv:2612.02415v1 disproves it for d≥3 over sufficiently large primes. Theorem 1.2 below has an additional hypothesis.",
+      "declarations": [
+        {
+          "name": "Spread.conjecture_one_one",
+          "module": "Spread.Conjecture"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "small-dimensions",
+      "kind": "claim",
+      "location": "§1, p. 2, paragraph after Conjecture 1.1",
+      "statement": "In dimension one a weak Nikodym set misses at most one point. The known two-dimensional deficit has order at most q^(3/2).",
+      "assumptions": "Finite fields.",
+      "dependencies": [
+        "weak"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The one-dimensional bound counts the complement. In the plane, pairwise intersections of the actual missing-point witnesses bound the variance, uniformly for every finite field, including q=2. Independently compared with the versioned paper by Codex agents. Human review remains open.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Spread.weak_dimension_one",
+          "module": "Spread.WeakNikodym"
+        },
+        {
+          "name": "Spread.weak_plane_complement",
+          "module": "Spread.SmallDimension"
+        },
+        {
+          "name": "Spread.weak_dimension_two",
+          "module": "Spread.SmallDimension"
+        },
+        {
+          "name": "Spread.planar_private_bound",
+          "module": "Spread.PlaneVariance"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "main",
+      "kind": "theorem",
+      "location": "§1, p. 2, Theorem 1.2",
+      "statement": "There is a positive constant depending only on the dimension such that a weak Nikodym set with algebraically spread associated lines misses at most C_d q^(d−1/d) points.",
+      "assumptions": "Every finite field, every field extension in which the associated lines are algebraically spread, every positive dimension.",
+      "dependencies": [
+        "weak",
+        "avoiding-plane",
+        "punctured",
+        "geometric-bound"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The positive constant is chosen before the arbitrary finite field and field extension. The associated witnesses imply the weak condition. The power d−1/d and the spread hypothesis match the typeset theorem on page 2. A second Codex agent compared the Lean statements with the pinned source. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Spread.theorem_one_two",
+          "module": "Spread.MainTheorem"
+        },
+        {
+          "name": "Spread.theorem_one_two_explicit",
+          "module": "Spread.MainTheorem"
+        },
+        {
+          "name": "Spread.spread_complement_bound",
+          "module": "Spread.MainTheorem"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "grid-corollary",
+      "kind": "corollary",
+      "location": "§1, p. 2, paragraph after Theorem 1.2",
+      "statement": "The same bound holds when the witness lines meet a hyperplane in a Cartesian product of equal finite sets in affine coordinates.",
+      "assumptions": "Transverse, pairwise distinct intersections in the hyperplane.",
+      "dependencies": [
+        "main",
+        "cartesian-grid",
+        "spread-lines",
+        "affine"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "An arbitrary affine copy of the grid in a transverse hyperplane produces a spread section. Its conclusion applies Theorem 1.2 to the actual associated family after any field extension. Independently compared with the versioned paper by Codex agents. Human review remains open.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Spread.linesSpread_of_grid_section",
+          "module": "Spread.GridExample"
+        },
+        {
+          "name": "Spread.grid_section_bound",
+          "module": "Spread.GridExample"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "hasse",
+      "kind": "definition",
+      "location": "§2, p. 2, Definition 2.1",
+      "statement": "The Hasse derivative is the coefficient of the increment monomial in the polynomial Taylor expansion.",
+      "assumptions": "Polynomials over a field.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "The polynomial-valued linear Hasse operator extracts the Taylor coefficient over any field. Independently compared with the versioned paper by Codex agents. Human review remains open.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Spread.hasseDerivative",
+          "module": "Spread.Multiplicity"
+        },
+        {
+          "name": "Spread.hasse_expansion",
+          "module": "Spread.Multiplicity"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "point-order",
+      "kind": "definition",
+      "location": "§2, p. 2, Definition 2.2",
+      "statement": "Multiplicity is the first degree of a nonzero derivative at the point, and infinity if all vanish.",
+      "assumptions": "Every point and polynomial.",
+      "dependencies": [
+        "hasse"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The minimum support degree after shifting is the first nonzero Taylor order. Its finite thresholds are equivalent to simultaneous vanishing, and the zero polynomial has infinite order. Independently compared with the versioned paper by Codex agents. Human review remains open.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Spread.multiplicity",
+          "module": "Spread.Multiplicity"
+        },
+        {
+          "name": "Spread.le_multiplicity",
+          "module": "Spread.Multiplicity"
+        },
+        {
+          "name": "Spread.multiplicity_zero",
+          "module": "Spread.Multiplicity"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "restriction",
+      "kind": "definition",
+      "location": "§2, p. 2, Definition 2.3",
+      "statement": "Restriction to a flat is substitution of its affine parametrization into the polynomial.",
+      "assumptions": "A base point and r linearly independent direction vectors.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "Substitution into an arbitrary affine parametrization has exactly the stated evaluation. The map is defined even when the directions are dependent. Independently compared with the versioned paper by Codex agents. Human review remains open.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Spread.flatRestriction",
+          "module": "Spread.Restrictions"
+        },
+        {
+          "name": "Spread.eval_flatRestriction",
+          "module": "Spread.Restrictions"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "line-order",
+      "kind": "definition",
+      "location": "§2, p. 2, Definition 2.4",
+      "statement": "On a line, multiplicity at the point is the order of its univariate restriction at the corresponding parameter, with infinity on the zero restriction.",
+      "assumptions": "Nonzero direction.",
+      "dependencies": [
+        "restriction",
+        "point-order"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The zero restriction has infinite order. Each finite threshold is equivalent both to divisibility by the corresponding root factor and to vanishing of all lower Hasse derivatives on the parameter line. Independently compared with the versioned paper by Codex agents. Human review remains open.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Spread.lineMultiplicity",
+          "module": "Spread.Multiplicity"
+        },
+        {
+          "name": "Spread.le_lineMultiplicity",
+          "module": "Spread.Multiplicity"
+        },
+        {
+          "name": "Spread.lineMultiplicity_hasse",
+          "module": "Spread.Multiplicity"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "affine",
+      "kind": "proposition",
+      "location": "§2, p. 2, Proposition 2.5",
+      "statement": "Point and line multiplicities are invariant under invertible affine transformations.",
+      "assumptions": "Arbitrary field, including infinite extensions.",
+      "dependencies": [
+        "point-order",
+        "line-order"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The equivalences hold at every finite threshold for all invertible affine transformations over an arbitrary field. Pullback commutes with the actual parametrized line restriction. Independently compared with the versioned paper by Codex agents. Human review remains open.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Spread.affine_point_order",
+          "module": "Spread.AffineCoordinates"
+        },
+        {
+          "name": "Spread.lineRestriction_affine",
+          "module": "Spread.AffineCoordinates"
+        },
+        {
+          "name": "Spread.affine_line_order",
+          "module": "Spread.AffineCoordinates"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "root-count",
+      "kind": "proposition",
+      "location": "§2, p. 3, Proposition 2.6",
+      "statement": "If the sum of the multiplicities of the restricted polynomial at distinct marked points exceeds the total degree, the restriction is zero.",
+      "assumptions": "One line, pairwise distinct marked points.",
+      "dependencies": [
+        "line-order"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The strict comparison uses the sum in the natural numbers extended by infinity. The degree bound on a nonzero restricted polynomial permits each distinct parameter to be counted with its root multiplicity. See ERRATA.md for the distinct-point convention. Independently compared with the versioned paper by Codex agents. Human review remains open.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Spread.proposition_two_six",
+          "module": "Spread.Multiplicity"
+        },
+        {
+          "name": "Spread.line_zero_of_orders",
+          "module": "Spread.Restrictions"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "spread-points",
+      "kind": "definition",
+      "location": "§3, p. 3, Definition 3.1",
+      "statement": "For every ε>0 and all sufficiently high orders n, a polynomial of degree below (1−ε)k^(1/r)n vanishing to order n at all k points is zero.",
+      "assumptions": "An r-flat in affine coordinates with r positive.",
+      "dependencies": [
+        "point-order"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The quantifiers range over every positive real epsilon, all sufficiently high natural jet orders and all polynomials of strictly bounded degree. A finite injective family represents a set of k points. A second Codex agent compared the Lean statements with the pinned source. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Spread.PointsSpread",
+          "module": "Spread.Spreadness"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "cartesian-grid",
+      "kind": "example",
+      "location": "§3, p. 3, Example 3.2",
+      "statement": "A Cartesian product of r sets of equal size a has a^r points. Vanishing to order n on the grid forces every polynomial of degree below an to be zero, hence the grid is algebraically spread.",
+      "assumptions": "Finite subsets of an arbitrary field in affine coordinates.",
+      "dependencies": [
+        "spread-points"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The grid consists of independent coordinate choices from arbitrary finite subsets of equal cardinality in an arbitrary field. Slice induction and cancellation of its distinct linear factors prove the multiplicity bound and spreadness. Independently compared with the versioned paper by Codex agents. Human review remains open.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Spread.cartesian_card",
+          "module": "Spread.CartesianGrid"
+        },
+        {
+          "name": "Spread.cartesian_zero",
+          "module": "Spread.CartesianGrid"
+        },
+        {
+          "name": "Spread.cartesian_points_spread",
+          "module": "Spread.CartesianGrid"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "generic-points-question",
+      "kind": "open-question",
+      "location": "§3, p. 3, following Example 3.2",
+      "statement": "Must a very general choice of sufficiently many points be algebraically spread, without assuming a witness configuration of that cardinality?",
+      "assumptions": "The nonsquare planar case with k>9 is connected to Nagata’s conjecture.",
+      "dependencies": [],
+      "status": "statement-only",
+      "review": "The paper poses the question in general. Proposition 3.3 assumes an existing spread configuration of that cardinality.",
+      "discrepancy": null,
+      "declarations": [],
+      "conditional": false
+    },
+    {
+      "id": "rank-test",
+      "kind": "claim",
+      "location": "§3, p. 3, proof of Proposition 3.3",
+      "statement": "Spreadness gives integer degree thresholds with limiting slope k^(1/r). At fixed thresholds the Hasse-jet matrix has full column rank exactly when only the zero polynomial satisfies all conditions.",
+      "assumptions": "Finite point set, polynomial degree and jet order fixed.",
+      "dependencies": [
+        "spread-points"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Powers of a polynomial give the sharp fixed-order bound. For a nonempty set the ceiling sequence realizes the printed positive integer thresholds. Matrix entries are the evaluated Hasse derivatives. Nonzero maximal minors characterize full column rank. A second Codex agent compared the Lean statements with the pinned source. No human review.",
+      "discrepancy": "See ERRATA.md for the matrix indices.",
+      "declarations": [
+        {
+          "name": "Spread.PointsSpread.zero_of_degree_lt",
+          "module": "Spread.DegreeSequence"
+        },
+        {
+          "name": "Spread.spread_degree_sequence",
+          "module": "Spread.DegreeSequence"
+        },
+        {
+          "name": "Spread.jetMatrix",
+          "module": "Spread.Spreadness"
+        },
+        {
+          "name": "Spread.uniqueJets_iff_injective",
+          "module": "Spread.Spreadness"
+        },
+        {
+          "name": "Spread.fullRank_open_cover",
+          "module": "Spread.Minors"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "points-extension",
+      "kind": "proposition",
+      "location": "§3, p. 3, Proposition 3.3, first conclusion",
+      "statement": "A spread family of points remains spread after any scalar extension.",
+      "assumptions": "Any extension of the original field.",
+      "dependencies": [
+        "rank-test"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proof maps a rank certificate across an injective field homomorphism and proves uniqueness for all polynomials over the larger field. A second Codex agent compared the Lean statements with the pinned source. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Spread.pointsSpread_extend",
+          "module": "Spread.PointLocus"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "points-generic",
+      "kind": "proposition",
+      "location": "§3, p. 3, Proposition 3.3, second conclusion",
+      "statement": "If one spread configuration of k points exists then very general configurations are spread. For each jet test an explicit polynomial minor detects a Zariski-open neighborhood of the witness.",
+      "assumptions": "Outside a countable union of proper closed sets.",
+      "dependencies": [
+        "rank-test"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The two natural-number indices enumerate degree and order tests. Each guard is nonzero at the given witness. Polynomial minors describe the full-rank locus, and the additional guard preserves distinctness. A second Codex agent compared the Lean statements with the pinned source. No human review.",
+      "discrepancy": "See ERRATA.md for the corrected description of very generic.",
+      "declarations": [
+        {
+          "name": "Spread.pointGuard_at_witness",
+          "module": "Spread.PointLocus"
+        },
+        {
+          "name": "Spread.very_generic_points",
+          "module": "Spread.PointLocus"
+        },
+        {
+          "name": "Spread.distinctGuard_at_witness",
+          "module": "Spread.HyperplaneLocus"
+        },
+        {
+          "name": "Spread.very_generic_distinct_points",
+          "module": "Spread.HyperplaneLocus"
+        },
+        {
+          "name": "Spread.fullRank_open_cover",
+          "module": "Spread.Minors"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "spread-lines",
+      "kind": "definition",
+      "location": "§3, p. 4, Definition 3.4",
+      "statement": "A transverse hyperplane cuts the lines in pairwise distinct points which are algebraically spread in the hyperplane.",
+      "assumptions": "Finite line family.",
+      "dependencies": [
+        "spread-points",
+        "restriction"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Each line has a nonzero direction. The hyperplane chart is an equivalence with affine coordinate space, and the transverse line parameter is uniquely determined. A second Codex agent compared the Lean statements with the pinned source. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Spread.Plane.chartEquiv",
+          "module": "Spread.Sections"
+        },
+        {
+          "name": "Spread.Plane.meets_iff",
+          "module": "Spread.Sections"
+        },
+        {
+          "name": "Spread.SpreadSection",
+          "module": "Spread.Sections"
+        },
+        {
+          "name": "Spread.LinesSpread",
+          "module": "Spread.Sections"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "sections",
+      "kind": "corollary",
+      "location": "§3, p. 4, Corollary 3.5",
+      "statement": "Algebraic spreadness of lines persists after field extension. Very general hyperplanes cut the lines in distinct algebraically spread points.",
+      "assumptions": "Given one transverse spread section.",
+      "dependencies": [
+        "spread-lines",
+        "points-extension",
+        "points-generic"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Clearing the transverse denominators gives polynomial tests nonzero at the witness hyperplane. Every candidate outside the countably many zero sets has the required section. A second Codex agent compared the Lean statements with the pinned source. No human review.",
+      "discrepancy": "The coordinates of the intersections are regular on the transverse open set, as explained in ERRATA.md.",
+      "declarations": [
+        {
+          "name": "Spread.linesSpread_extend",
+          "module": "Spread.GenericExtension"
+        },
+        {
+          "name": "Spread.sectionGuard_at_witness",
+          "module": "Spread.HyperplaneLocus"
+        },
+        {
+          "name": "Spread.very_generic_hyperplane",
+          "module": "Spread.HyperplaneLocus"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "avoiding-plane",
+      "kind": "construction",
+      "location": "§4, p. 4, proof that Theorem 4.1 implies Theorem 1.2",
+      "statement": "After a field extension a spread section can be chosen disjoint from the finite ambient grid.",
+      "assumptions": "Base field and any extension witnessing line spreadness.",
+      "dependencies": [
+        "sections"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The coefficients of a generic hyperplane are independent indeterminates in a rational function field. Evaluating a nonzero polynomial at them preserves nonvanishing, simultaneously giving a spread section and avoiding the entire original affine space. A second Codex agent compared the Lean statements with the pinned source. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Spread.exists_extended_avoiding",
+          "module": "Spread.GenericExtension"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "punctured",
+      "kind": "claim",
+      "location": "§4, p. 4, proof of Theorem 1.2",
+      "statement": "Each chosen line has q−1 marked points. Their union is contained in N, and the number of lines equals the deficit.",
+      "assumptions": "One witness per missing point.",
+      "dependencies": [
+        "weak",
+        "avoiding-plane"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A coordinate with nonzero direction recovers the original field parameter. Erasing the missing point gives exactly the intersection with N, its embedded image has q−1 elements, and the union plus the number of lines is bounded by q^d. A second Codex agent compared the Lean statements with the pinned source. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Spread.associated_line_card",
+          "module": "Spread.WeakNikodym"
+        },
+        {
+          "name": "Spread.associated_intersection",
+          "module": "Spread.WeakNikodym"
+        },
+        {
+          "name": "Spread.on_extended_line_iff",
+          "module": "Spread.WeakNikodym"
+        },
+        {
+          "name": "Spread.puncturedLift_card",
+          "module": "Spread.WeakNikodym"
+        },
+        {
+          "name": "Spread.puncturedLift_onLine",
+          "module": "Spread.WeakNikodym"
+        },
+        {
+          "name": "Spread.puncturedLift_subset",
+          "module": "Spread.WeakNikodym"
+        },
+        {
+          "name": "Spread.puncturedLift_room",
+          "module": "Spread.WeakNikodym"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "joint",
+      "kind": "definition",
+      "location": "§4, p. 4, Definition 4.2",
+      "statement": "The horizontal derivative of index α, for |α|<u, has order at least v−|α|/γ on the line at the point.",
+      "assumptions": "Normalized transverse lines and γ>0. The horizontal order u is the natural integer n used in the proof. Definition 4.2 for real u follows by the equivalent ceiling cutoff.",
+      "dependencies": [
+        "hasse",
+        "line-order"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Vanishing on an affine line is divisibility at its parameter. Taking the natural ceiling preserves the strict real cutoff for Taylor indices. Independently reviewed by Codex against arXiv v2. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Spread.JointVanishing",
+          "name": "Spread.JointOrder"
+        },
+        {
+          "module": "Spread.ClaimEstimates",
+          "name": "Spread.realJointOrder"
+        },
+        {
+          "module": "Spread.ClaimEstimates",
+          "name": "Spread.realJointOrder_iff"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "test-space",
+      "kind": "definition",
+      "location": "§4, p. 4, before Lemma 4.3",
+      "statement": "Test polynomials have horizontal degree below r and total degree below s.",
+      "assumptions": "Nonnegative integer cutoffs represent the two strict degree bounds.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "Exponent tail is the horizontal component. Coordinate 0 is the distinguished coordinate, and strict real degree bounds use natural ceilings. Independently reviewed by Codex against arXiv v2. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Spread.TestSpace",
+          "name": "Spread.testSpace"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "vanishing",
+      "kind": "lemma",
+      "location": "§4, pp. 4–5, Lemma 4.3",
+      "statement": "Sufficiently large multiplicity forces a test polynomial with all the specified line orders to vanish. One divides by the distinguished coordinate, which is nonzero at the marked points.",
+      "assumptions": "A spread section, ε>0, q−1 positive, and q−1 distinct marked parameters per line, all nonzero. The conclusion holds for all sufficiently large jet orders.",
+      "dependencies": [
+        "joint",
+        "test-space",
+        "spread-points",
+        "root-count"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The test space and marked parameters are the ones in the source. Each horizontal derivative has q−1 contributing distinct roots. After specializing to the spread section, division reduces total degree and preserves the line orders. Independently reviewed by Codex against arXiv v2. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Spread.JointVanishing",
+          "name": "Spread.horizontal_line_zero"
+        },
+        {
+          "module": "Spread.JointVanishing",
+          "name": "Spread.jointOrder_cancel_X"
+        },
+        {
+          "module": "Spread.Vanishing",
+          "name": "Spread.lemma_four_three"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "global-rank",
+      "kind": "claim",
+      "location": "§4, p. 5, equation (4.1)",
+      "statement": "The dimension of the test space is bounded by the sum of restricted codimensions, and in turn by the sum of full local codimensions.",
+      "assumptions": "A finite set of marked points and finite-codimensional point conditions. Lemma 4.3 supplies the zero joint kernel.",
+      "dependencies": [
+        "vanishing"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The formal statement includes the quotient by the joint kernel and the two inequalities through the test-space quotients. Applying it to realPointSpace gives the finite rank estimate used in Lemma 4.4. Independently reviewed by Codex against arXiv v2. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Spread.GlobalRanks",
+          "name": "Spread.global_codimension_chain"
+        },
+        {
+          "module": "Spread.GlobalRanks",
+          "name": "Spread.global_count"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "test-volume",
+      "kind": "claim",
+      "location": "§4, p. 5, Claim 4.5",
+      "statement": "The normalized test-space dimension equals the leading coefficient obtained by integrating the truncated simplex. The ε loss vanishes as the horizontal degree approaches its critical value.",
+      "assumptions": "Fixed positive horizontal cutoff u, v≥u, and then u approaches the critical line-count root from below.",
+      "dependencies": [
+        "test-space"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The exact dimension uses binomial coefficients with the natural ceilings of un and vn. Normalization by n^(s+1) gives the Lebesgue volume of the source's closed polytope. The sequential limit lets ε approach zero from above. Independently reviewed by Codex against arXiv v2. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Spread.TestSpace",
+          "name": "Spread.testSpace_dimension"
+        },
+        {
+          "module": "Spread.RoundedFibers",
+          "name": "Spread.test_lattice_membership"
+        },
+        {
+          "module": "Spread.LatticeLimits",
+          "name": "Spread.test_dimension_limit"
+        },
+        {
+          "module": "Spread.PolytopeFaces",
+          "name": "Spread.volume_closedTestPolytope"
+        },
+        {
+          "module": "Spread.ClaimEstimates",
+          "name": "Spread.claim_four_five"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "jet-volume",
+      "kind": "claim",
+      "location": "§4, p. 6, equations (4.2)–(4.3)",
+      "statement": "The common low jet has the binomial codimension and stated leading asymptotic. Higher conditions are counted once per line.",
+      "assumptions": "Positive common jet order U=ceil(un), where u is the positive incidence root.",
+      "dependencies": [
+        "point-order",
+        "joint"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The common jet map is onto, at every marked point in every characteristic. On its kernel the remaining constraints factor through the high-coefficient target, with dimension bounded by the number of directions times the number of high exponents. Independently reviewed by Codex against arXiv v2. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Spread.JetRank",
+          "name": "Spread.pointJet_vanishes"
+        },
+        {
+          "module": "Spread.JetRank",
+          "name": "Spread.pointJet_surjective"
+        },
+        {
+          "module": "Spread.JetRank",
+          "name": "Spread.common_jet_codimension"
+        },
+        {
+          "module": "Spread.JetRank",
+          "name": "Spread.common_jet_limit"
+        },
+        {
+          "module": "Spread.RoundedFibers",
+          "name": "Spread.high_line_codimension"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "high-volume",
+      "kind": "claim",
+      "location": "§4, p. 6, proof of Claim 4.6",
+      "statement": "The admissible exponents give the high-index lattice count, and its limiting volume is the sum of the volumes of the two specified regions.",
+      "assumptions": "s=d−1, γ=q−1≥1, c≥u≥1, with all three fixed as the jet order tends to infinity.",
+      "dependencies": [
+        "jet-volume"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The strict real line threshold is retained for each lattice exponent. Rounding changes at most one ordinate per horizontal exponent, which disappears after normalization. Vertical slices give both volumes, including the closed first band used in the source. Independently reviewed by Codex against arXiv v2. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Spread.LocalRanks",
+          "name": "Spread.high_count_exact"
+        },
+        {
+          "module": "Spread.LocalLimits",
+          "name": "Spread.high_lattice_limit"
+        },
+        {
+          "module": "Spread.RoundedFibers",
+          "name": "Spread.high_lattice_membership"
+        },
+        {
+          "module": "Spread.RoundedFibers",
+          "name": "Spread.real_high_rounding"
+        },
+        {
+          "module": "Spread.RoundedFibers",
+          "name": "Spread.real_high_lattice_density"
+        },
+        {
+          "module": "Spread.RankVolumes",
+          "name": "Spread.high_polytope_dissection"
+        },
+        {
+          "module": "Spread.PolytopeFaces",
+          "name": "Spread.volume_closedHighBand₁"
+        },
+        {
+          "module": "Spread.RankVolumes",
+          "name": "Spread.volume_highBand₂"
+        },
+        {
+          "module": "Spread.RankVolumes",
+          "name": "Spread.volume_localPolytope"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "point-rank",
+      "kind": "claim",
+      "location": "§4, pp. 5–7, Claim 4.6",
+      "statement": "The local quotient dimension has the upper asymptotic given by its common low jet and the high-index volumes on its incident lines.",
+      "assumptions": "d≥2, each marked point has m≥1 incident lines, and c≥m^(1/(d−1)).",
+      "dependencies": [
+        "jet-volume",
+        "high-volume"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The quotient is the simultaneous vanishing space with the actual real cutoff cn−|α|/(q−1). The final coefficient uses the number of incident directions at this point and its (d−1)st root. The equivalence on the common jet kernel supplies the direction required for the dimension bound. Independently reviewed by Codex against arXiv v2. No human review.",
+      "discrepancy": "See ERRATA.md for the direction of the coefficient-space inclusion.",
+      "declarations": [
+        {
+          "module": "Spread.RoundedFibers",
+          "name": "Spread.real_high_equations"
+        },
+        {
+          "module": "Spread.LocalRanks",
+          "name": "Spread.point_codimension_bound"
+        },
+        {
+          "module": "Spread.RealConditions",
+          "name": "Spread.real_codimension_bound"
+        },
+        {
+          "module": "Spread.RealConditions",
+          "name": "Spread.point_codimension_asymptotic"
+        },
+        {
+          "module": "Spread.ClaimEstimates",
+          "name": "Spread.claim_four_six"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "mass",
+      "kind": "claim",
+      "location": "§4, p. 7, after Claim 4.6",
+      "statement": "The sum of the numbers of incident marked lines is (q−1) times the number of lines.",
+      "assumptions": "Each line has q−1 distinct marked points and the transverse intersections with the section are pairwise distinct.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "A bijection maps a line and its marked parameter to the marked point and its incident slope. Equality of slopes at a common point recovers its intersection with the spread section, which identifies the line. Independently reviewed by Codex against arXiv v2. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Spread.MarkedPoints",
+          "name": "Spread.slope_count_pos"
+        },
+        {
+          "module": "Spread.MarkedPoints",
+          "name": "Spread.incidence_mass"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "moment",
+      "kind": "lemma",
+      "location": "§4, pp. 5–7, Lemma 4.4",
+      "statement": "The sum of m_p(m_p^(1/(d−1))−1) is at most |L|(|L|^(1/(d−1))−1).",
+      "assumptions": "d≥2, a spread section with distinct intersections, and q−1 distinct marked points per line off that section.",
+      "dependencies": [
+        "global-rank",
+        "test-volume",
+        "point-rank",
+        "mass"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The source's local and global finranks are applied to actual marked points and slopes. An integer majorant c suffices in the global proof because its contribution cancels via incidence_mass; the per-point bounds separately cover the real maximum used in the source. The empty line family is included. Independently reviewed by Codex against arXiv v2. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Spread.Moment",
+          "name": "Spread.lemma_four_four_from_counts"
+        },
+        {
+          "module": "Spread.NormalizedBound",
+          "name": "Spread.normalized_moment"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "convex-power",
+      "kind": "claim",
+      "location": "§4, p. 7, Jensen’s inequality",
+      "statement": "Convexity gives the lower bound on the sum of incidence powers, after padding the sum with zeros.",
+      "assumptions": "d≥2, nonnegative multiplicities, |N|+|L|≤q^d, and the incidence mass identity.",
+      "dependencies": [
+        "moment"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The normalized expression preserves the q−2 term from the incidence sum. Jensen applies to the marked counts, with the cardinality slack accounting for any additional zero terms. Independently reviewed by Codex against arXiv v2. No human review.",
+      "discrepancy": "The text says concavity. See ERRATA.md.",
+      "declarations": [
+        {
+          "module": "Spread.IncidenceErrata",
+          "name": "Spread.incidence_power_convex"
+        },
+        {
+          "module": "Spread.IncidenceBound",
+          "name": "Spread.incidence_moment"
+        },
+        {
+          "module": "Spread.IncidenceBound",
+          "name": "Spread.incidence_jensen"
+        },
+        {
+          "module": "Spread.IncidenceBound",
+          "name": "Spread.normalized_incidence"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "scalar-estimate",
+      "kind": "claim",
+      "location": "§4, pp. 7–8, last calculation",
+      "statement": "Bernoulli’s inequalities and (1−A)⁻¹(1−B)≥1+A−B give the sharpened uniform asymptotic coefficient and hence the dimension-dependent bound.",
+      "assumptions": "q≥2, d≥2, the stated mass and cardinality inequalities. The scalar quotient identity also requires 0≤B≤A<1.",
+      "dependencies": [
+        "convex-power"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The sharpened bound includes an explicit lower-order d q^(d−1) term. For fixed d the eventual bound has the stated sharp factor with arbitrarily small relative error. The auxiliary quotient inequality is valid in its application because the nonempty incidence data force A<1. Independently reviewed by Codex against arXiv v2. No human review.",
+      "discrepancy": "See ERRATA.md for the required upper bound on A.",
+      "declarations": [
+        {
+          "module": "Spread.IncidenceErrata",
+          "name": "Spread.auxiliary_inequality"
+        },
+        {
+          "module": "Spread.IncidenceErrata",
+          "name": "Spread.incidence_fraction_lt_one"
+        },
+        {
+          "module": "Spread.IncidenceBound",
+          "name": "Spread.incidence_bernoulli"
+        },
+        {
+          "module": "Spread.IncidenceBound",
+          "name": "Spread.incidence_sharp_bound"
+        },
+        {
+          "module": "Spread.IncidenceBound",
+          "name": "Spread.incidence_asymptotic"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "geometric-bound",
+      "kind": "theorem",
+      "location": "§4, p. 4, Theorem 4.1",
+      "statement": "If the union of the marked points and the number of lines have combined size at most q^d, then the number of lines is O_d(q^(d−1/d)).",
+      "assumptions": "Any finite line family over a field, q≥2, positive dimension, a transverse hyperplane with distinct spread intersections, and the stated combined cardinality bound.",
+      "dependencies": [
+        "affine",
+        "spread-lines",
+        "moment",
+        "scalar-estimate"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The affine change of coordinates preserves the actual marked union and each line's distinct marked parameters. Its q−1 points lie off the plane, and the coordinates transport its spread section. The empty family and dimension one are covered. Independently reviewed by Codex against arXiv v2. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Spread.NormalizedBound",
+          "name": "Spread.normalized_size_bound"
+        },
+        {
+          "module": "Spread.GeometryBound",
+          "name": "Spread.Plane.card_markedParameters"
+        },
+        {
+          "module": "Spread.GeometryBound",
+          "name": "Spread.Plane.marked_union_image"
+        },
+        {
+          "module": "Spread.GeometryBound",
+          "name": "Spread.theorem_four_one"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "abstract",
+      "kind": "other",
+      "location": "Abstract, p. 1",
+      "statement": "The abstract gives deficit O_d(q^(d/(d−1))) under algebraic spreadness.",
+      "assumptions": "Compare the positive-dimensional setting in Theorem 1.2.",
+      "dependencies": [
+        "main"
+      ],
+      "status": "refuted",
+      "review": "In dimension three the complement of the coordinate plane is strong, its vertical witnesses have a spread plane section, and its deficit is q². Arbitrarily large primes defeat any constant times q^(3/2). Two other Codex agents inspected the construction and the scope of the negated statement. Human review remains open.",
+      "discrepancy": "The printed exponent differs from the proved one. The complement of a plane over a growing field in dimension three contradicts the printed exponent. See ERRATA.md.",
+      "declarations": [],
+      "conditional": false,
+      "refutation": {
+        "proposition": {
+          "name": "Spread.printedAbstract",
+          "module": "Spread.AbstractExponent"
+        },
+        "theorem": {
+          "name": "Spread.refute_printedAbstract",
+          "module": "Spread.AbstractExponent"
+        },
+        "corrected_claim": "main",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "printed-concavity",
+      "kind": "claim",
+      "location": "§4, p. 7",
+      "statement": "The power d/(d−1) is concave on the nonnegative reals.",
+      "assumptions": "d≥2.",
+      "dependencies": [],
+      "status": "refuted",
+      "review": "For d=2, the values at 0 and 2 violate the concave midpoint inequality. The Jensen inequality displayed on the page has the convex direction. The counterexample and corrected scope were independently checked by Codex against the source. No human review.",
+      "discrepancy": "For d=2, the values at 0 and 2 violate the concave midpoint inequality. The Jensen inequality displayed on the page has the convex direction. See ERRATA.md.",
+      "declarations": [],
+      "conditional": false,
+      "refutation": {
+        "proposition": {
+          "module": "Spread.IncidenceErrata",
+          "name": "Spread.printedConcavity"
+        },
+        "theorem": {
+          "module": "Spread.IncidenceErrata",
+          "name": "Spread.refute_printedConcavity"
+        },
+        "corrected_claim": "convex-power",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "printed-auxiliary-inequality",
+      "kind": "claim",
+      "location": "§4, p. 8",
+      "statement": "For all A≥B≥0, the quantity (1−A)⁻¹(1−B) is at least 1+A−B.",
+      "assumptions": "A and B are real.",
+      "dependencies": [],
+      "status": "refuted",
+      "review": "A=2 and B=0 give opposite signs. The corrected bound adds A<1, which holds for the nonempty incidence configurations in the proof. The counterexample and corrected scope were independently checked by Codex against the source. No human review.",
+      "discrepancy": "A=2 and B=0 give opposite signs. The corrected bound adds A<1, which holds for the nonempty incidence configurations in the proof. See ERRATA.md.",
+      "declarations": [],
+      "conditional": false,
+      "refutation": {
+        "proposition": {
+          "module": "Spread.IncidenceErrata",
+          "name": "Spread.printedAuxiliaryInequality"
+        },
+        "theorem": {
+          "module": "Spread.IncidenceErrata",
+          "name": "Spread.refute_printedAuxiliaryInequality"
+        },
+        "corrected_claim": "scalar-estimate",
+        "erratum": "ERRATA.md"
+      }
+    }
+  ]
+}
