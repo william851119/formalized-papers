@@ -2,7 +2,7 @@
 
 This collection tracks published papers and public research preprints by Ting-Wei Chao and coauthors. Each active package specifies the source version, the Lean statements corresponding to it and the results checked so far. Bibliographic coverage is provisional. [Paper catalogue](catalogue.json) · [Work queue](STATUS.md) · [Resume instructions](NEXT.md)
 
-**Done** means this collection has formalized the main theorem and the paper's proof strategy. All other papers are **Queued**. For the rainbow-triangle paper, the package guide follows the entropy proof of $T^2 \le 2RGB$ step by step. [Theorem 1.1](papers/arxiv-2407-14084/Rainbow/Entropy/SourceProof.lean) · [Package guide](papers/arxiv-2407-14084/README.md)
+**Done** means this collection has formalized the main theorem and the paper's proof strategy. All other papers are **Queued**.
 
 <!-- coverage:start -->
 

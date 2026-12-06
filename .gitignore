@@ -1,5 +1,6 @@
 .lake/
 .work/
+drafts/
 .tools/
 .cache/
 __pycache__/
