@@ -5,7 +5,7 @@
   "retrieved": "2026-12-06",
   "sha256": "9af94ceff38fe18fad3373b7f59ce9731f05cf081569a9335c104fff25a15e99",
   "inventory_complete": true,
-  "inventory_note": "Read all five pages including figures, the concluding research direction and references. There are no mathematical appendices. Coverage of proofs remains partial; the sentence with transposed coordinates is tracked separately.",
+  "inventory_note": "All five pages were read, including the figures, concluding research direction and references. There are no mathematical appendices. The 25 obligations include one statement refuted as printed. The ledger records its corrected counterpart, the complete positive proof chain and separate auxiliary results.",
   "claims": [
     {
       "id": "graph",
@@ -119,6 +119,7 @@
       "statement": "T² ≤ 2·R·G·B for the actual edge and triangle counts.",
       "assumptions": "A simple undirected graph whose present edges each have exactly one of red, green, blue. Finite counts; isolated vertices do not affect them.",
       "dependencies": [
+        "log-bound",
         "counts",
         "local-count",
         "incidence",
@@ -126,9 +127,17 @@
         "finite-support"
       ],
       "status": "fidelity-reviewed",
-      "review": "A second Codex agent compared the elaborated arbitrary-vertex theorem and its unordered edge/triangle counts with Theorem 1.1; the implementing agent also inspected its production type and transitive axioms on 2026-12-06. The final theorem has only finiteness of the three color classes. No human review.",
+      "review": "Independent Codex review compared the final types and proof routes with Theorem 1.1. Both routes use actual unordered triangle and edge counts, include T=0, and extend to arbitrary vertex types with finite color classes through the finite induced support.",
       "discrepancy": null,
       "declarations": [
+        {
+          "name": "Rainbow.Entropy.rainbow_triangle_bound_by_entropy_finite",
+          "module": "Rainbow.Entropy.SourceProof"
+        },
+        {
+          "name": "Rainbow.Entropy.rainbow_triangle_bound_by_entropy",
+          "module": "Rainbow.Entropy.SourceProof"
+        },
         {
           "name": "Rainbow.Counting.rainbow_triangle_bound_finite",
           "module": "Rainbow.MainBound"
@@ -139,7 +148,7 @@
         }
       ],
       "conditional": false,
-      "proof_method": "Alternate proof using the paper's Lemma 2.1, the resulting local cardinal inequality, double counting of edge ends and integer Cauchy–Schwarz. The source entropy argument is independently inventoried."
+      "proof_method": "The source entropy proof constructs the experiment, applies Lemma 2.1, bounds the edge entropies and treats T=0 separately. An alternate counting proof uses the same lemma, a local cardinal inequality, double counting and integer Cauchy–Schwarz."
     },
     {
       "id": "sampling",
@@ -148,12 +157,27 @@
       "statement": "Choose Δ uniformly among rainbow triangles; given its red-opposite vertex v_r, sample u uniformly from its blue neighbors independently of the red edge of Δ. Write L_b={v_r,u}. Draw (Δ′,L′_b) from the conditional law of (Δ,L_b) given that same unordered edge, independently of the first draw conditional on L_b.",
       "assumptions": "A simple undirected graph whose present edges each have exactly one of red, green, blue. Finite graph; T>0 so each sampled triangle exists and its root has a blue neighbor.",
       "dependencies": [
-        "counts"
+        "primary-sampler",
+        "entropy-observables",
+        "resample-anchor"
       ],
-      "status": "unstarted",
-      "review": "Source statement recorded; no Lean statement review.",
+      "status": "fidelity-reviewed",
+      "review": "Independent Codex agents checked the uniform marginal, conditional law on every positive root fiber, and independence of u and its triangle's opposite red edge given the root. The assembled experiment supplies the actual primary joint law, a matching copied triangle/edge joint law and the conditional independence of the triangles on the common unordered blue edge.",
       "discrepancy": null,
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "Rainbow.Sampling.source_experiment",
+          "module": "Rainbow.Entropy.Resampling"
+        },
+        {
+          "name": "Rainbow.Sampling.neighborLaw_of_condition",
+          "module": "Rainbow.Entropy.Neighbor"
+        },
+        {
+          "name": "Rainbow.Sampling.neighbor_red_condIndepFun",
+          "module": "Rainbow.Entropy.Neighbor"
+        }
+      ],
       "conditional": false
     },
     {
@@ -163,10 +187,10 @@
       "statement": "The red-opposite vertex v′_r belongs to {v_r,u}, since the second blue edge is the same unordered edge.",
       "assumptions": "Finite graph; T>0. All entropies are discrete, base two. The joint law is the experiment in sampling: conditionally independent resampling given the unordered blue edge.",
       "dependencies": [
-        "sampling"
+        "graph"
       ],
       "status": "fidelity-reviewed",
-      "review": "A second Codex agent checked the elaborated type, definitions and concrete coordinates against arXiv v1 pp. 1–3 on 2026-12-06. This is a pointwise support statement; the probability law is pending. No human review.",
+      "review": "Independent review compared the pointwise unordered-edge implication with §2.1. In the experiment, resampled_copies proves the two edge equalities and yields this disjunction for each outcome.",
       "discrepancy": null,
       "declarations": [
         {
@@ -185,10 +209,15 @@
       "dependencies": [
         "sampling"
       ],
-      "status": "unstarted",
-      "review": "Source statement recorded; no Lean statement review.",
+      "status": "fidelity-reviewed",
+      "review": "The elaborated existential experiment compares both joint laws with the primary law, asserts independence of copies conditioned on their shared unordered edge, equates the conditional triangle laws on each edge and equates conditional entropies in bits. Reviewed against Figure 1 and its following paragraph.",
       "discrepancy": null,
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "Rainbow.Sampling.resampled_copies",
+          "module": "Rainbow.Entropy.Resampling"
+        }
+      ],
       "conditional": false
     },
     {
@@ -198,12 +227,22 @@
       "statement": "H(Δ,u)=H(L_b)+H(Δ|L_b)=H(Δ)+H(u|Δ). The first equality uses the mutual determination of (Δ,u) and (Δ,L_b).",
       "assumptions": "Finite graph; T>0. All entropies are discrete, base two. The joint law is the experiment in sampling: conditionally independent resampling given the unordered blue edge.",
       "dependencies": [
-        "sampling"
+        "sampling",
+        "entropy-observables"
       ],
-      "status": "unstarted",
-      "review": "Source statement recorded; no Lean statement review.",
+      "status": "fidelity-reviewed",
+      "review": "An independent Codex agent inspected both chain rules for the same H(Δ,u) and the injective recoding (Δ,u) ↔ (Δ,L_b). Given Δ, its red-opposite root is known, so the unordered edge still determines u.",
       "discrepancy": null,
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "Rainbow.Entropy.joint_chain",
+          "module": "Rainbow.Entropy.Chain"
+        },
+        {
+          "name": "Rainbow.Entropy.joint_chain_bits",
+          "module": "Rainbow.Entropy.Bits"
+        }
+      ],
       "conditional": false
     },
     {
@@ -217,10 +256,27 @@
         "conditional-copies",
         "joint-chain"
       ],
-      "status": "unstarted",
-      "review": "Source statement recorded; no Lean statement review.",
+      "status": "fidelity-reviewed",
+      "review": "A second agent inspected the conditional measure on equal-root fibers, the averaged log blue degree, and transfer to the sampled law. The single-draw identity displays both conditional triangle terms and the subtraction of H(u|v_r) in bits.",
       "discrepancy": null,
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "Rainbow.Sampling.entropy_neighbor_given_triangle_eq",
+          "module": "Rainbow.Entropy.Neighbor"
+        },
+        {
+          "name": "Rainbow.Sampling.entropy_neighbor_given_root",
+          "module": "Rainbow.Entropy.Neighbor"
+        },
+        {
+          "name": "Rainbow.Sampling.sampled_neighbor_entropies",
+          "module": "Rainbow.Entropy.Neighbor"
+        },
+        {
+          "name": "Rainbow.Entropy.single_draw_entropy_bits",
+          "module": "Rainbow.Entropy.NeighborIdentity"
+        }
+      ],
       "conditional": false
     },
     {
@@ -234,10 +290,19 @@
         "uniform-neighbor",
         "joint-chain"
       ],
-      "status": "unstarted",
-      "review": "Source statement recorded; no Lean statement review.",
+      "status": "fidelity-reviewed",
+      "review": "An independent Codex agent compared both equalities to (2.1), including conditional independence given the shared unordered edge, the equality in law of the two triangle/edge pairs and the common H(u|v_r). All three premises are supplied for the constructed experiment.",
       "discrepancy": null,
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "Rainbow.Entropy.equation_2_1_of_laws",
+          "module": "Rainbow.Entropy.Chain"
+        },
+        {
+          "name": "Rainbow.Entropy.equation_2_1_bits",
+          "module": "Rainbow.Entropy.Bits"
+        }
+      ],
       "conditional": false
     },
     {
@@ -312,13 +377,26 @@
       "assumptions": "Finite graph; T>0. All entropies are discrete, base two. The joint law is the experiment in sampling: conditionally independent resampling given the unordered blue edge.",
       "dependencies": [
         "source",
-        "sampling"
+        "sampling",
+        "p2-refutation"
       ],
-      "status": "blocked",
-      "review": "Agent review of v1 found the literal statement false. See p2-refutation and ERRATA.md.",
-      "discrepancy": "See ERRATA.md#e1-coordinate-order-on-page-2 for the original order, correction and proof.",
+      "status": "refuted",
+      "review": "Independent Codex review inspected the printed coordinate ordering, the full §2.1 law in the formal proposition, a graph with T>0, and the Lean theorem whose type is the negation of that proposition. The corrected membership is proved independently.",
+      "discrepancy": "See ERRATA.md, E1. The source's p. 3 membership uses the corrected coordinates.",
       "declarations": [],
-      "conditional": false
+      "conditional": false,
+      "refutation": {
+        "proposition": {
+          "name": "Rainbow.Sampling.printedOrderClaim",
+          "module": "Rainbow.Entropy.PrintedOrder"
+        },
+        "theorem": {
+          "name": "Rainbow.Sampling.refute_printedOrderClaim",
+          "module": "Rainbow.Entropy.PrintedOrder"
+        },
+        "corrected_claim": "sample-membership",
+        "erratum": "ERRATA.md"
+      }
     },
     {
       "id": "p2-refutation",
@@ -332,7 +410,7 @@
         "sample-membership"
       ],
       "status": "fidelity-reviewed",
-      "review": "A second Codex agent checked the elaborated type, definitions and concrete coordinates against arXiv v1 pp. 1–3 on 2026-12-06. This is a pointwise support statement; the probability law is pending. No human review.",
+      "review": "Independent Codex review checked the pointwise contradiction and the realized three-vertex graph against pp. 2–3. The separate refuted row verifies the literal assertion under the full sampling law.",
       "discrepancy": null,
       "declarations": [
         {
@@ -354,6 +432,10 @@
         {
           "name": "Rainbow.threeVertex_counterexample",
           "module": "Rainbow.Membership"
+        },
+        {
+          "name": "Rainbow.Sampling.printedTupleOccurs",
+          "module": "Rainbow.Entropy.PrintedOrder"
         }
       ],
       "conditional": false
@@ -369,7 +451,7 @@
         "resample-anchor"
       ],
       "status": "fidelity-reviewed",
-      "review": "A second Codex agent checked the elaborated type, definitions and concrete coordinates against arXiv v1 pp. 1–3 on 2026-12-06. This is a pointwise support statement; the probability law is pending. No human review.",
+      "review": "The independent review checked all six coordinates of the corrected tuple, including the branch condition for the copied root. The sampled construction assembles a source tuple with precisely these coordinates on every outcome. The p. 2 correction is in ERRATA.md.",
       "discrepancy": null,
       "declarations": [
         {
@@ -475,10 +557,19 @@
         "lemma-2.1",
         "sample-membership"
       ],
-      "status": "unstarted",
-      "review": "Source statement recorded; no Lean statement review.",
+      "status": "fidelity-reviewed",
+      "review": "Independent review matched both observable four-tuples, the same conditioning root and the identical distribution of the remaining information under the injective recoding. The left tuple records the unordered copied triangle, the right tuple an unordered red edge. entropyPair gives the identity in bits.",
       "discrepancy": null,
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "Rainbow.Entropy.sampled_condEntropy_encode",
+          "module": "Rainbow.Entropy.Encode"
+        },
+        {
+          "name": "Rainbow.Entropy.entropyPair",
+          "module": "Rainbow.Entropy.Encode"
+        }
+      ],
       "conditional": false
     },
     {
@@ -491,10 +582,27 @@
         "eq-2.1",
         "eq-2.2"
       ],
-      "status": "unstarted",
-      "review": "Source statement recorded; no Lean statement review.",
+      "status": "fidelity-reviewed",
+      "review": "The source-order swap, splitting off the root and the displayed equality after substituting the encoded tuple were checked against p. 3. The same paper experiment supplies all sampling hypotheses.",
       "discrepancy": null,
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "Rainbow.Entropy.entropy_split_root",
+          "module": "Rainbow.Entropy.Chain"
+        },
+        {
+          "name": "Rainbow.Entropy.swap_input_entropy",
+          "module": "Rainbow.Entropy.Chain"
+        },
+        {
+          "name": "Rainbow.Entropy.source_entropy_steps",
+          "module": "Rainbow.Entropy.SourceProof"
+        },
+        {
+          "name": "Rainbow.Entropy.source_entropy_steps_bits",
+          "module": "Rainbow.Entropy.Bits"
+        }
+      ],
       "conditional": false
     },
     {
@@ -505,13 +613,38 @@
       "assumptions": "Finite graph; T>0. All entropies are discrete, base two. The joint law is the experiment in sampling: conditionally independent resampling given the unordered blue edge.",
       "dependencies": [
         "target",
-        "sampling",
+        "uniform-neighbor",
         "eq-2.2"
       ],
-      "status": "unstarted",
-      "review": "Source statement recorded; no Lean statement review.",
+      "status": "fidelity-reviewed",
+      "review": "Independent Codex review matched subadditivity for the four coordinates and the separate conditional bounds for both blue neighbors on each root fiber. The measured root probabilities weight log blue degree, which sampled_neighbor_entropies identifies with H(u|v_r). The red edge uses its unconditional entropy bound. The explicit base-two theorem places the same four-term sum on both sides of the chained inequalities.",
       "discrepancy": null,
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "Rainbow.Entropy.output_conditional_subadditivity",
+          "module": "Rainbow.Entropy.Domination"
+        },
+        {
+          "name": "Rainbow.Entropy.blueNeighbor_condEntropy_le",
+          "module": "Rainbow.Entropy.Domination"
+        },
+        {
+          "name": "Rainbow.Entropy.output_entropy_le_mean_log_degree",
+          "module": "Rainbow.Entropy.Domination"
+        },
+        {
+          "name": "Rainbow.Entropy.encoded_entropy_le_mean_log_degree",
+          "module": "Rainbow.Entropy.Domination"
+        },
+        {
+          "name": "Rainbow.Entropy.encoded_entropy_le_uniform_bits",
+          "module": "Rainbow.Entropy.Domination"
+        },
+        {
+          "name": "Rainbow.Entropy.encoded_marginal_bounds_bits",
+          "module": "Rainbow.Entropy.Intermediate"
+        }
+      ],
       "conditional": false
     },
     {
@@ -524,10 +657,19 @@
         "entropy-split",
         "entropy-domination"
       ],
-      "status": "unstarted",
-      "review": "Source statement recorded; no Lean statement review.",
+      "status": "fidelity-reviewed",
+      "review": "The third and fourth components give the exact four-term upper bound and its chain-rule expression with the ordered pair (v_r,w). R is the output's unordered red edge and L_b is the original unordered blue edge. The base-two version divides by the positive quantity ln 2.",
       "discrepancy": null,
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "Rainbow.Entropy.source_entropy_steps",
+          "module": "Rainbow.Entropy.SourceProof"
+        },
+        {
+          "name": "Rainbow.Entropy.source_entropy_steps_bits",
+          "module": "Rainbow.Entropy.Bits"
+        }
+      ],
       "conditional": false
     },
     {
@@ -538,12 +680,18 @@
       "assumptions": "Finite graph; T>0. All entropies are discrete, base two. The joint law is the experiment in sampling: conditionally independent resampling given the unordered blue edge.",
       "dependencies": [
         "entropy-edges",
+        "edge-support",
         "counts"
       ],
-      "status": "unstarted",
-      "review": "Source statement recorded; no Lean statement review.",
+      "status": "fidelity-reviewed",
+      "review": "Independent Codex review checked all three base-two comparisons, the uniform triangle entropy, and the distinct supports of the oriented green pair and the two unordered edges. Nonzero edges for the logarithmic algebra follow from T>0. The final proof treats T=0 separately.",
       "discrepancy": null,
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "Rainbow.Entropy.final_entropy_bound",
+          "module": "Rainbow.Entropy.Bounds"
+        }
+      ],
       "conditional": false
     },
     {
@@ -632,7 +780,7 @@
       "id": "weight-bound",
       "kind": "helper",
       "location": "Alternative arithmetic route to Theorem 1.1",
-      "statement": "For any finite list of edges, natural numbers t at the endpoints, and integer weights w, the square of the sum of the loads w(x)t(x)+w(y)t(y) is at most the length times the sum of (t(x)+t(y))(w(x)²t(x)+w(y)²t(y)). The proof includes finite Cauchy–Schwarz for arbitrary integers. Identification with actual graph counts remains open.",
+      "statement": "For any finite list of edges, natural numbers t at the endpoints, and integer weights w, the square of the sum of the loads w(x)t(x)+w(y)t(y) is at most the length times the sum of (t(x)+t(y))(w(x)²t(x)+w(y)²t(y)). The proof includes finite Cauchy–Schwarz for arbitrary integers. The incidence lemmas identify the sums with actual graph counts in the arithmetic proof.",
       "assumptions": "See the declaration's explicit arguments. No finite-cardinality hypotheses or probability laws are assumed.",
       "dependencies": [],
       "status": "proof-checked",
@@ -778,6 +926,207 @@
           "module": "Rainbow.FiniteSupport"
         }
       ],
+      "conditional": false
+    },
+    {
+      "id": "primary-sampler",
+      "kind": "helper",
+      "location": "§2.1, pp. 1–2, construction up to the definition of L_b",
+      "statement": "When T>0, draw an unordered triangle uniformly, then draw a vertex uniformly from the blue neighbors of its root. The primary joint mass factors into its triangle marginal and a kernel depending only on the root. Conditioning on a specific triangle recovers this uniform-neighbor kernel.",
+      "assumptions": "Finite vertex type; actual unordered triangle count T is positive. For two triangles with equal roots, the next-vertex kernels coincide.",
+      "dependencies": [
+        "counts",
+        "triangle-orientation"
+      ],
+      "status": "proof-checked",
+      "review": "An independent Codex agent checked the PMF, uniform triangle marginal, positive triangle masses, root-dependent kernel and conditional atom probabilities against pp. 1–2. The kernel is uniform on actual blue neighbors.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Rainbow.Sampling.root",
+          "module": "Rainbow.Sampling"
+        },
+        {
+          "name": "Rainbow.Sampling.blueNeighbors",
+          "module": "Rainbow.Sampling"
+        },
+        {
+          "name": "Rainbow.Sampling.triangleLaw",
+          "module": "Rainbow.Sampling"
+        },
+        {
+          "name": "Rainbow.Sampling.triangleLaw_apply",
+          "module": "Rainbow.Sampling"
+        },
+        {
+          "name": "Rainbow.Sampling.neighborLaw",
+          "module": "Rainbow.Sampling"
+        },
+        {
+          "name": "Rainbow.Sampling.neighborLaw_apply",
+          "module": "Rainbow.Sampling"
+        },
+        {
+          "name": "Rainbow.Sampling.neighborLaw_eq_of_root_eq",
+          "module": "Rainbow.Sampling"
+        },
+        {
+          "name": "Rainbow.Sampling.primaryLaw",
+          "module": "Rainbow.Sampling"
+        },
+        {
+          "name": "Rainbow.Sampling.primaryLaw_triangleMarginal",
+          "module": "Rainbow.Sampling"
+        },
+        {
+          "name": "Rainbow.Sampling.primaryLaw_apply",
+          "module": "Rainbow.Sampling"
+        },
+        {
+          "name": "Rainbow.Sampling.primaryLaw_conditional",
+          "module": "Rainbow.Sampling"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "entropy-observables",
+      "kind": "helper",
+      "location": "§§2.1–2.2, random variables and support",
+      "statement": "An assembled sample records a root and a source sextuple. Its two triangle observables and its blue edge are unordered. The ordered input or encoded output together with the root determine the observables used in entropy identities.",
+      "assumptions": "An edge-colored simple graph. Finiteness of V is used when finite alphabets or finite-range observables are required.",
+      "dependencies": [
+        "triangle-orientation",
+        "source",
+        "target",
+        "encode",
+        "counts",
+        "primary-sampler"
+      ],
+      "review": "Checked the two non-root vertex slots and the unordered triangle and edge outputs against the source variable definitions. The triangle root recovers the first coordinate of the sample. The joint tuple injectivity does not require the added blue neighbor to lie outside the triangle.",
+      "declarations": [
+        {
+          "name": "Rainbow.Entropy.Sample",
+          "module": "Rainbow.Entropy.Encode"
+        },
+        {
+          "name": "Rainbow.Entropy.input",
+          "module": "Rainbow.Entropy.Encode"
+        },
+        {
+          "name": "Rainbow.Entropy.output",
+          "module": "Rainbow.Entropy.Encode"
+        },
+        {
+          "name": "Rainbow.Entropy.input_joint_injective",
+          "module": "Rainbow.Entropy.Encode"
+        },
+        {
+          "name": "Rainbow.Entropy.sampleMeasurable",
+          "module": "Rainbow.Entropy.Encode"
+        },
+        {
+          "name": "Rainbow.Entropy.sampleDiscrete",
+          "module": "Rainbow.Entropy.Encode"
+        },
+        {
+          "name": "Rainbow.Entropy.sampleFinite",
+          "module": "Rainbow.Entropy.Encode"
+        },
+        {
+          "name": "Rainbow.Entropy.firstTriangle",
+          "module": "Rainbow.Entropy.Variables"
+        },
+        {
+          "name": "Rainbow.Entropy.secondTriangle",
+          "module": "Rainbow.Entropy.Variables"
+        },
+        {
+          "name": "Rainbow.Entropy.blueEdge",
+          "module": "Rainbow.Entropy.Variables"
+        },
+        {
+          "name": "Rainbow.Entropy.first_root",
+          "module": "Rainbow.Entropy.Variables"
+        },
+        {
+          "name": "Rainbow.Entropy.triangle_edge_injective",
+          "module": "Rainbow.Entropy.Variables"
+        },
+        {
+          "name": "Rainbow.Sampling.Primary",
+          "module": "Rainbow.Entropy.Resampling"
+        },
+        {
+          "name": "Rainbow.Sampling.sampledEdge",
+          "module": "Rainbow.Entropy.Resampling"
+        },
+        {
+          "name": "Rainbow.Sampling.matchesBlue",
+          "module": "Rainbow.Entropy.Resampling"
+        },
+        {
+          "name": "Rainbow.Sampling.primary_matchesBlue",
+          "module": "Rainbow.Entropy.Resampling"
+        },
+        {
+          "name": "Rainbow.Sampling.triangleRedEdge",
+          "module": "Rainbow.Entropy.Neighbor"
+        },
+        {
+          "name": "Rainbow.Entropy.inBits",
+          "module": "Rainbow.Entropy.Bits"
+        }
+      ],
+      "status": "proof-checked",
+      "discrepancy": null,
+      "conditional": false
+    },
+    {
+      "id": "edge-support",
+      "kind": "helper",
+      "location": "§2.2, p. 3, supports of the three edge variables",
+      "statement": "The ordered green endpoint pair has at most 2G possible values. Each unordered red or blue edge has at most R or B values. The uniform triangle entropy is log T. The log estimates yield the integer inequality, including its zero case.",
+      "assumptions": "Finite graph. Entropies on finite supports; positivity of T for its uniform law.",
+      "dependencies": [
+        "counts",
+        "incidence",
+        "sampling",
+        "target"
+      ],
+      "review": "Checked the precise finite supports and the positivity argument that derives nonempty color classes from a rainbow triangle.",
+      "declarations": [
+        {
+          "name": "Rainbow.Entropy.card_oriented_edges",
+          "module": "Rainbow.Entropy.Bounds"
+        },
+        {
+          "name": "Rainbow.Entropy.green_pair_entropy_le",
+          "module": "Rainbow.Entropy.Bounds"
+        },
+        {
+          "name": "Rainbow.Entropy.red_edge_entropy_le",
+          "module": "Rainbow.Entropy.Bounds"
+        },
+        {
+          "name": "Rainbow.Entropy.blue_edge_entropy_le",
+          "module": "Rainbow.Entropy.Bounds"
+        },
+        {
+          "name": "Rainbow.Entropy.primary_triangle_entropy",
+          "module": "Rainbow.Entropy.Bounds"
+        },
+        {
+          "name": "Rainbow.Entropy.support_log_bound",
+          "module": "Rainbow.Entropy.Bounds"
+        },
+        {
+          "name": "Rainbow.Entropy.count_bound_of_log",
+          "module": "Rainbow.Entropy.Bounds"
+        }
+      ],
+      "status": "proof-checked",
+      "discrepancy": null,
       "conditional": false
     }
   ]

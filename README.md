@@ -2,6 +2,8 @@
 
 This collection tracks published papers and public research preprints by Ting-Wei Chao and coauthors. Each active package specifies the source version, the Lean statements corresponding to it and the results checked so far. Bibliographic coverage is provisional. [Paper catalogue](catalogue.json) · [Work queue](STATUS.md) · [Resume instructions](NEXT.md)
 
+For the rainbow-triangle paper, start with `Rainbow.Entropy.rainbow_triangle_bound_by_entropy`, the source proof that $T^2 \le 2RGB$. The package guide maps each step to Lean, and the errata file gives the page-2 coordinate correction. [Theorem 1.1](papers/arxiv-2407-14084/Rainbow/Entropy/SourceProof.lean) · [Package guide](papers/arxiv-2407-14084/README.md) · [Errata](papers/arxiv-2407-14084/ERRATA.md)
+
 <!-- coverage:start -->
 
 | Paper | Formalization | Coverage |
@@ -22,17 +24,17 @@ This collection tracks published papers and public research preprints by Ting-We
 | [The Oddtown problem modulo a composite number](https://arxiv.org/abs/2509.00586v2) | — | Queued |
 | [Edge inducibility via local directed graphs](https://arxiv.org/abs/2509.24064v1) | — | Queued |
 | [Kruskal–Katona-Type Problems via the Entropy Method](https://doi.org/10.1016/j.jctb.2024.08.003) | — | Queued |
-| [A Purely Entropic Approach to the Rainbow Triangle Problem](https://arxiv.org/abs/2407.14084v1) | [Lean package](papers/arxiv-2407-14084/) | 14/25 listed obligations checked, 14 fidelity-reviewed. Full claim inventory |
+| [A Purely Entropic Approach to the Rainbow Triangle Problem](https://arxiv.org/abs/2407.14084v1) | [Lean package](papers/arxiv-2407-14084/) | 24/25 verified as written, 24 fidelity-reviewed. 1 documented correction with checked refutation. Full claim inventory |
 | [Empty red-red-blue triangles](https://arxiv.org/abs/2409.17078v3) | — | Queued |
 | [Many cliques with small degree powers](https://arxiv.org/abs/2410.04744v2) | — | Queued |
 | [Tight Bound and Structural Theorem for Joints](https://arxiv.org/abs/2307.15380v3) | — | Queued |
-| [Several improved asymptotic normality criteria and their applications to graph polynomials](https://doi.org/10.1016/j.disc.2022.113303) | — | Queued |
 | [On convex holes in d-dimensional point sets](https://doi.org/10.1017/s0963548321000195) | — | Queued |
 | [Empty axis-parallel boxes](https://doi.org/10.1093/imrn/rnab123) | — | Queued |
 | [Digital almost nets](https://doi.org/10.37236/10791) | — | Queued |
 | [A simple proof of the Gan-Loh-Sudakov conjecture](https://doi.org/10.37236/10972) | — | Queued |
 | [Sharp density bounds on the finite field Kakeya problem](https://doi.org/10.19086/da.30707) | [External kakeya-finite-lean (unaudited)](https://github.com/yooeonwoo/kakeya-finite-lean/tree/98c3dce17c900edea26a1c29c7747f7aad519b00) | Queued |
 | [1/k-Eulerian Polynomials and k-Inversion Sequences](https://doi.org/10.37236/8466) | — | Queued |
+| [Several improved asymptotic normality criteria and their applications to graph polynomials](https://doi.org/10.1016/j.disc.2022.113303) | — | Queued |
 
 <!-- coverage:end -->
 

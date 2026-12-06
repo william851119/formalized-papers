@@ -19,13 +19,34 @@ def rejected(call, reason):
     raise AssertionError(f'Expected rejection for {reason}')
 
 
+def refutation_records():
+    fields = dict(kind='lemma', location='fixture', assumptions=[], dependencies=[],
+                  conditional=False, review='test reviewer', discrepancy=None)
+    target = {'name': 'falseClaim', 'module': 'Fixture.Good'}
+    proof = {'name': 'refutation', 'module': 'Fixture.Good'}
+    refuted = dict(fields, id='printed', statement='False', status='refuted', declarations=[],
+                   discrepancy='opposite truth value', refutation={'proposition': target, 'theorem': proof,
+                   'corrected_claim': 'corrected', 'erratum': 'ERRATA.md'})
+    fixed = dict(fields, id='corrected', statement='True', status='fidelity-reviewed',
+                 declarations=[{'name': 'trueClaim', 'module': 'Fixture.Good'}])
+    ledger = dict(paper_id='fixture', source_version='fixture v1', inventory_complete=True, claims=[refuted, fixed])
+    verify.ledger_rows(ledger, 'fixture')
+    assert verify.status_text(ledger).startswith('1/2 verified as written')
+    fixed['conditional'] = True
+    rejected(lambda: verify.ledger_rows(ledger, 'fixture'), 'Missing checked correction')
+    fixed['conditional'] = False
+    refuted['declarations'] = [proof]
+    rejected(lambda: verify.ledger_rows(ledger, 'fixture'), 'Incomplete refutation record')
+
+
 def fixtures(pin):
     with TemporaryDirectory() as directory:
         package = Path(directory)
         (package / 'lean-toolchain').write_text(pin, encoding='utf-8')
         (package / 'lakefile.toml').write_text('name = "fixtures"\n[[lean_lib]]\nname = "Fixture"\n')
         cases = [
-            ('Good', 'def aStatement : Prop := True\n'
+            ('Good', 'def aStatement : Prop := True\ndef falseClaim : Prop := False\n'
+             'theorem refutation : ¬falseClaim := id\ntheorem trueClaim : True := trivial\n'
              'theorem good (p q : Prop) (h : p ↔ q) : p = q := propext h', 'good', None),
             ('Hole', 'theorem hole : True := by sorry', 'hole', 'forbidden axiom sorryAx'),
             ('Indirect', 'axiom unsupported : False\ntheorem middle : False := unsupported\n'
@@ -48,6 +69,12 @@ def fixtures(pin):
                          'Missing declaration True.intro in Fixture.Good')
                 rejected(lambda: verify.audit(package, [module], [('aStatement', module)],
                                               theorems={'aStatement'}), 'Expected theorem aStatement')
+                verify.audit(package, [module], [('refutation', module), ('falseClaim', module)],
+                             theorems={'refutation'}, refutations=[('falseClaim', 'refutation')])
+                rejected(lambda: verify.audit(package, [module], [('trueClaim', module), ('falseClaim', module)],
+                                              theorems={'trueClaim'}, refutations=[('falseClaim', 'trueClaim')]),
+                         'Type mismatch')
+                refutation_records()
         path = package / 'README.md'
         path.write_text(verify.BEGIN + '\nUnsubstantiated completion claim\n' + verify.END)
         rejected(lambda: verify.sync_blocks({path: '0/1 checked'}), 'Stale status')

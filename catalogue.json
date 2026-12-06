@@ -2,6 +2,7 @@
   "schema_version": 1,
   "as_of": "2026-12-06",
   "author": "Ting-Wei Chao",
+  "formalization_policy": "Develop an independent formalization of each paper from its mathematical source. Preserve external implementations, versions and authorship as reference links. Portfolio coverage counts locally verified independent results.",
   "bibliographic_coverage": {
     "status": "cross-checked, exhaustiveness unconfirmed",
     "scope": "Identifiable authored and coauthored research papers and public research preprints. Journal and arXiv versions are grouped.",
@@ -930,46 +931,6 @@
       "coverage": null
     },
     {
-      "id": "dm-2023-graph-polynomial-normality",
-      "title": "Several improved asymptotic normality criteria and their applications to graph polynomials",
-      "authors": [
-        "Zhibin Du",
-        "Ting-Wei Chao",
-        "Yeong-Nan Yeh"
-      ],
-      "year": 2023,
-      "arxiv": null,
-      "doi": "10.1016/j.disc.2022.113303",
-      "arxiv_doi": null,
-      "source_url": "https://doi.org/10.1016/j.disc.2022.113303",
-      "journal": {
-        "name": "Discrete Mathematics",
-        "status": "published",
-        "year": 2023,
-        "online_year": null,
-        "volume": "346",
-        "issue": "5",
-        "doi": "10.1016/j.disc.2022.113303",
-        "url": "https://doi.org/10.1016/j.disc.2022.113303"
-      },
-      "discovery_evidence": [
-        "https://www.twchao.org/research/",
-        "https://www.twchao.org/assets/documents/ting-wei-chao-cv.pdf",
-        "https://doi.org/10.1016/j.disc.2022.113303",
-        "https://dblp.org/pid/260/0479.html"
-      ],
-      "versions": {
-        "note": "The publisher lists article 113303 in the May 2023 issue. Use its author order. The DOI contains 2022.",
-        "comparison": "No matching arXiv version identified."
-      },
-      "source_availability": "Only publisher preview available. OpenAlex records closed access. A full copy from the author or a public repository is needed.",
-      "source_snapshot": null,
-      "formalization_target": null,
-      "existing_formalizations": [],
-      "package": null,
-      "coverage": null
-    },
-    {
       "id": "arxiv-2007-08972",
       "title": "On convex holes in d-dimensional point sets",
       "authors": [
@@ -1262,6 +1223,62 @@
         "retrieved_on": "2026-12-06",
         "sha256": "50463bf46348f932d2e34e460a0c587294c18ed292bd5a63166a21fbe1dde507"
       },
+      "formalization_target": null,
+      "existing_formalizations": [],
+      "package": null,
+      "coverage": null
+    },
+    {
+      "id": "dm-2023-graph-polynomial-normality",
+      "title": "Several improved asymptotic normality criteria and their applications to graph polynomials",
+      "authors": [
+        "Zhibin Du",
+        "Ting-Wei Chao",
+        "Yeong-Nan Yeh"
+      ],
+      "year": 2023,
+      "arxiv": null,
+      "doi": "10.1016/j.disc.2022.113303",
+      "arxiv_doi": null,
+      "source_url": "https://doi.org/10.1016/j.disc.2022.113303",
+      "journal": {
+        "name": "Discrete Mathematics",
+        "status": "published",
+        "year": 2023,
+        "online_year": null,
+        "volume": "346",
+        "issue": "5",
+        "doi": "10.1016/j.disc.2022.113303",
+        "url": "https://doi.org/10.1016/j.disc.2022.113303"
+      },
+      "discovery_evidence": [
+        "https://www.twchao.org/research/",
+        "https://www.twchao.org/assets/documents/ting-wei-chao-cv.pdf",
+        "https://doi.org/10.1016/j.disc.2022.113303",
+        "https://dblp.org/pid/260/0479.html"
+      ],
+      "versions": {
+        "note": "The publisher lists article 113303 in the May 2023 issue. Use its author order. The DOI contains 2022.",
+        "comparison": "No matching arXiv version identified."
+      },
+      "source_availability": "Only publisher preview available. OpenAlex records closed access. A full copy from the author or a public repository is needed.",
+      "rights_review": {
+        "checked_on": "2026-12-06",
+        "version_of_record": "ScienceDirect shows a subscription/purchase preview. The publisher-deposited Crossref record lists TDM and STM sharing policies. No public CC BY-SA grant for this version was found.",
+        "accepted_manuscript": "Elsevier's general sharing policy specifies CC BY-NC-ND for self-archived accepted manuscripts. No full author manuscript with a version-specific notice was available for inspection. Check the notice and any author agreement for the actual copy.",
+        "share_alike": "When CC BY-SA 4.0 applies, distributing an adaptation of protected expression requires attribution, disclosure of changes and the same or a compatible license. The independent code in this collection formalizes mathematical facts and methods in original expression.",
+        "portfolio_use": "Cite the DOI and independently formalize the mathematical facts and proofs from a lawfully accessible source. Apache-2.0 covers the new code. Do not redistribute the manuscript, illustrations or copied prose based on this record.",
+        "references": [
+          "https://www.sciencedirect.com/science/article/pii/S0012365X2200509X",
+          "https://api.crossref.org/works/10.1016/j.disc.2022.113303",
+          "https://www.elsevier.com/en-gb/about/policies-and-standards/sharing",
+          "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
+          "https://openalex.org/W4313892765",
+          "https://www.copyright.gov/circs/circ33.pdf"
+        ]
+      },
+      "source_snapshot": null,
       "formalization_target": null,
       "existing_formalizations": [],
       "package": null,

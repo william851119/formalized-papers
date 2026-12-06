@@ -11,7 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECKED = {"proof-checked", "fidelity-reviewed"}
-STATUSES = CHECKED | {"unstarted", "statement-only", "proof-in-progress", "blocked"}
+STATUSES = CHECKED | {"unstarted", "statement-only", "proof-in-progress", "blocked", "refuted"}
 OPEN = {"conjecture", "open-question"}
 KINDS = OPEN | {"definition", "theorem", "lemma", "proposition", "corollary", "construction",
                 "example", "counterexample", "claim", "other", "helper"}
@@ -75,14 +75,31 @@ def ledger_rows(ledger, paper_id):
                 and isinstance(row['declarations'], list), f"Invalid claim metadata: {key}")
         if row['status'] in CHECKED:
             require(row['declarations'] and row['kind'] not in OPEN, f"No proved result: {key}")
-        if row['status'] == 'fidelity-reviewed':
+        if row['status'] in {'fidelity-reviewed', 'refuted'}:
             require(row['review'] and str(row['review']).lower() not in {'pending', 'unreviewed', 'none'},
                     f"Missing fidelity reviewer: {key}")
         for decl in row['declarations']:
             require(lean_name(decl['name']) and lean_name(decl['module']), f"Invalid declaration: {key}")
+    by_id = {r['id']: r for r in ledger['claims']}
     for row in ledger['claims']:
         for dep in row['dependencies']:
             require(dep in ids and dep != row['id'], f"Invalid dependency {dep} for {row['id']}")
+        if row['status'] != 'refuted':
+            require('refutation' not in row, f"Refutation attached to {row['status']} row {row['id']}")
+            continue
+        ref = row.get('refutation')
+        require(isinstance(ref, dict) and not row['conditional'] and not row['declarations']
+                and row['discrepancy'] and row['kind'] not in OPEN | {'helper'},
+                f"Incomplete refutation record for {row['id']}")
+        for field in ('proposition', 'theorem'):
+            decl = ref.get(field, {})
+            require(lean_name(decl.get('name')) and lean_name(decl.get('module')),
+                    f"Missing refutation {field} for {row['id']}")
+        corrected = by_id.get(ref.get('corrected_claim'))
+        require(corrected and corrected['status'] == 'fidelity-reviewed' and not corrected['conditional']
+                and corrected['kind'] not in OPEN | {'helper'}, f"Missing checked correction for {row['id']}")
+        require(re.fullmatch(r'[A-Za-z0-9_-]+\.md', ref.get('erratum', '')),
+                f"Expected an erratum file for {row['id']}")
     return ledger['claims']
 
 
@@ -99,6 +116,10 @@ def load_portfolio(root):
         require(record['package'] == 'papers/' + key, f"Wrong package path for {key}")
         ledger = read_json(root / record['package'] / 'coverage.json')
         ledger_rows(ledger, key)
+        for row in ledger['claims']:
+            if row['status'] == 'refuted':
+                erratum = root / record['package'] / row['refutation']['erratum']
+                require(erratum.is_file() and erratum.read_text(encoding='utf-8').strip(), f'Missing erratum: {erratum}')
         snapshot = record['source_snapshot']
         require(record['formalization_target'] == ledger['source_version'] == snapshot['version'],
                 f'Mismatched source version for {key}')
@@ -122,7 +143,12 @@ def status_text(ledger):
     rows = obligations(ledger)
     checked = sum(covered(r) for r in rows)
     reviewed = sum(covered(r) and r['status'] == 'fidelity-reviewed' for r in rows)
+    refuted = sum(r['status'] == 'refuted' for r in rows)
     scope = 'full claim inventory' if ledger['inventory_complete'] else 'claim inventory in progress'
+    if refuted:
+        corrections = 'documented correction' if refuted == 1 else 'documented corrections'
+        return (f'{checked}/{len(rows)} verified as written, {reviewed} fidelity-reviewed. '
+                f'{refuted} {corrections} with checked refutation. {scope.capitalize()}')
     return f'{checked}/{len(rows)} listed obligations checked, {reviewed} fidelity-reviewed. {scope.capitalize()}'
 
 
@@ -141,9 +167,9 @@ def coverage_blocks(root, records, ledgers):
             continue
         ledger, package = ledgers[key], paper['package']
         summary = status_text(ledger)
-        remaining = [r['id'] for r in obligations(ledger) if not covered(r)]
+        remaining = [r['id'] for r in obligations(ledger) if not covered(r) and r['status'] != 'refuted']
         pending = ('Outstanding listed obligations include ' + ', '.join(f'`{key}`' for key in remaining)
-                   if remaining else 'All currently listed obligations are checked')
+                   if remaining else 'No listed obligations remain pending')
         blocks[root / package / 'README.md'] = summary + '.\n\n' + pending + '. See [the ledger](coverage.json).'
         links.insert(0, f'[Lean package]({package}/)')
         table.append(f"| {source} | {' · '.join(links)} | {summary} |")
@@ -177,17 +203,31 @@ def get_mathlib_cache(package, modules, manifest):
         return
     # This set only narrows cache downloads. Lake builds every actual import independently.
     imports = set()
-    pattern = r'^(?:(?:public|meta)\s+)*import\s+(?:all\s+)?(Mathlib(?:\.[\w\']+)*)\b'
-    for module in modules:
-        path = package / Path(*module.split('.')).with_suffix('.lean')
-        imports.update(re.findall(pattern, path.read_text(encoding='utf-8'), re.MULTILINE))
+    pattern = r"^(?:(?:public|meta) +)*import +(?:all +)?([\w'.]+)"
+    deps = [package / manifest['packagesDir'] / d['name'] / (d.get('subDir') or '')
+            for d in manifest['packages'] if d['name'] != 'mathlib']
+    pending = [package / Path(*m.split('.')).with_suffix('.lean') for m in modules]
+    visited = set(modules)
+    while pending:
+        path = pending.pop()
+        for module in re.findall(pattern, path.read_text(encoding='utf-8'), re.MULTILINE):
+            if module in visited:
+                continue
+            visited.add(module)
+            if module.split('.')[0] == 'Mathlib':
+                imports.add(module)
+                continue
+            relative = Path(*module.split('.')).with_suffix('.lean')
+            source = next((d / relative for d in deps if (d / relative).is_file()), None)
+            if source:
+                pending.append(source)
     build = package / manifest['packagesDir'] / 'mathlib' / '.lake' / 'build' / 'lib' / 'lean'
     missing = [m for m in sorted(imports) if not (build / Path(*m.split('.')).with_suffix('.olean')).is_file()]
     if missing:
         print(run(['lake', 'exe', 'cache', 'get', *missing], package))
 
 
-def audit(package, modules, decls, inspect=False, theorems=()):
+def audit(package, modules, decls, inspect=False, theorems=(), refutations=()):
     """Check projected axioms on the compiled environment, including unlisted local helpers."""
     imports = ['import Lean', *(f'import {module}' for module in modules)]
     declared = ', '.join(f'(`{d[0]}, `{d[1]})' for d in decls)
@@ -214,6 +254,9 @@ run_cmd do
     for name in env.header.moduleData[idx]!.constNames do
       for ax in (← collectAxioms name) do
         unless allowed.contains ax do throwError m!"{{name}} uses forbidden axiom {{ax}}"''']
+    for target, theorem in refutations:
+        # Lean checks both the recorded proposition and the exact type of its negative certificate.
+        commands.extend([f'#check ({target} : Prop)', f'example : ¬ {target} := {theorem}'])
     if inspect:
         commands += ['set_option pp.universes true', 'set_option pp.explicit true']
         names = ', '.join('`' + d[0] for d in decls)
@@ -245,9 +288,16 @@ def verify_package(package, ledger, inspect=False, fetch_cache=False):
         get_mathlib_cache(package, modules, manifest)
     decls = set()
     theorems = set()
+    refutations = []
     for row in ledger['claims']:
-        for decl in row['declarations']:
-            if decl['module'].split('.')[0] == 'drafts' and row['status'] not in CHECKED:
+        entries = row['declarations']
+        if row['status'] == 'refuted':
+            ref = row['refutation']
+            entries = [ref['proposition'], ref['theorem']]
+            refutations.append((ref['proposition']['name'], ref['theorem']['name']))
+            theorems.add(ref['theorem']['name'])
+        for decl in entries:
+            if decl['module'].split('.')[0] == 'drafts' and row['status'] not in CHECKED | {'refuted'}:
                 require((package / Path(*decl['module'].split('.')).with_suffix('.lean')).is_file(),
                         f"Missing draft file for {row['id']}")
                 continue
@@ -258,10 +308,12 @@ def verify_package(package, ledger, inspect=False, fetch_cache=False):
     print(run(['lake', 'build', *('+' + module for module in modules)], package))
     require(manifest_path.read_bytes() == lock, 'Lake changed the pinned manifest during the build')
     check_lock(package, manifest)
-    print(audit(package, modules, sorted(decls), inspect, theorems))
-    # leanchecker replays every imported module matching a prefix. Avoid rescanning Mathlib for each file.
-    roots = [m for m in modules if not any(m.startswith(other + '.') for other in modules)]
-    replay = run(['lake', 'env', 'leanchecker', '--verbose', *roots], package)
+    print(audit(package, modules, sorted(decls), inspect, theorems, refutations))
+    # Use the bundled leanchecker's replay routine one file at a time. Entropy modules have large imports.
+    replay_script = ['import LeanChecker', '#eval show IO Unit from do']
+    for m in modules:
+        replay_script.extend([f'  replayFromImports `{m}', f'  IO.println "replaying {m}"'])
+    replay = run(['lake', 'env', 'lean', '--stdin'], package, stdin='\n'.join(replay_script) + '\n')
     replayed = {line.removeprefix('replaying ') for line in replay.splitlines() if line.startswith('replaying ')}
     require(set(modules) <= replayed, f'Kernel replay omitted modules: {sorted(set(modules) - replayed)}')
     print(replay)
