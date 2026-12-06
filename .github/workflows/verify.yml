@@ -23,10 +23,14 @@ jobs:
             ~/.elan/toolchains
             papers/*/.lake/packages
           key: lean-${{ runner.os }}-${{ hashFiles('papers/*/lean-toolchain', 'papers/*/lake-manifest.json') }}
-      - name: Install pinned Lean versions
+      - name: Ensure pinned Lean versions are available
         run: |
           for pin in papers/*/lean-toolchain; do
-            elan toolchain install "$(cat "$pin")"
+            toolchain=$(cat "$pin")
+            if ! elan run "$toolchain" lean --version; then
+              elan toolchain install "$toolchain"
+              elan run "$toolchain" lean --version
+            fi
           done
       - name: Fetch only the pinned Mathlib revision on cold runners
         shell: bash
