@@ -1109,7 +1109,7 @@
         "arxiv_latest_submitted": "2022-08-11",
         "revision_history_url": "https://arxiv.org/abs/2201.05181#submission-history",
         "note": null,
-        "comparison": "Journal and arXiv mathematical texts have not yet been collated."
+        "comparison": "Both four-page PDFs contain Theorem 1, Lemma 2, equations (1)–(4), and the same three cases. Both give the same short leaf list in the middle case, documented in ERRATA.md. Page breaks differ."
       },
       "source_availability": "Full versioned arXiv PDF retrieved.",
       "source_snapshot": {
@@ -1118,10 +1118,10 @@
         "retrieved_on": "2026-12-06",
         "sha256": "7e7b1f46d9a86d78329b0b3816cc5e88dcfdc19cf6dd4e24700a3d674e43563a"
       },
-      "formalization_target": null,
+      "formalization_target": "arXiv:2201.05181v2",
       "existing_formalizations": [],
-      "package": null,
-      "coverage": null
+      "package": "papers/arxiv-2201-05181",
+      "coverage": "papers/arxiv-2201-05181/coverage.json"
     },
     {
       "id": "arxiv-2108-00074",
@@ -1157,7 +1157,7 @@
         "arxiv_latest_submitted": "2021-12-11",
         "revision_history_url": "https://arxiv.org/abs/2108.00074#submission-history",
         "note": null,
-        "comparison": "Journal and arXiv mathematical texts have not yet been collated."
+        "comparison": "The journal directs readers to arXiv 2108.00074 as its full article. The latest version is v2, submitted 2021-12-11. The pinned PDF displays the journal masthead, article number, publication date and DOI."
       },
       "source_availability": "Full versioned arXiv PDF retrieved.",
       "source_snapshot": {
@@ -1166,7 +1166,7 @@
         "retrieved_on": "2026-12-06",
         "sha256": "b0b2a3c979d8ce5a8a9662a30383780a75984c71730c68e5cadb1f9ba9a0b48a"
       },
-      "formalization_target": null,
+      "formalization_target": "arXiv:2108.00074v2",
       "existing_formalizations": [
         {
           "kind": "external-formalization",
@@ -1179,8 +1179,8 @@
           "portfolio_verification": "unaudited"
         }
       ],
-      "package": null,
-      "coverage": null
+      "package": "papers/arxiv-2108-00074",
+      "coverage": "papers/arxiv-2108-00074/coverage.json"
     },
     {
       "id": "ejc-2019-k-inversion-sequences",

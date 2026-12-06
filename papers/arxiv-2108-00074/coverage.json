@@ -1,0 +1,993 @@
+{
+  "paper_id": "arxiv-2108-00074",
+  "source_version": "arXiv:2108.00074v2",
+  "source_url": "https://arxiv.org/pdf/2108.00074v2",
+  "retrieved": "2026-12-06",
+  "sha256": "b0b2a3c979d8ce5a8a9662a30383780a75984c71730c68e5cadb1f9ba9a0b48a",
+  "source_archive": {
+    "url": "https://arxiv.org/src/2108.00074v2",
+    "sha256": "dbd1a7c55b3197fa130cf5e9e4c32defae8af374959bf4b038a76b3f2d62a73c",
+    "member": "bukh2021.tex",
+    "member_sha256": "f36754fe45f1b845de6be93ba51206e986dca14b62b6cb6bd049fcc07ed77ef8"
+  },
+  "journal": {
+    "reference": "Discrete Analysis 2021:26, 9 pp.",
+    "publication_date": "2021-12-14",
+    "url": "https://discreteanalysisjournal.com/article/30707-sharp-density-bounds-on-the-finite-field-kakeya-problem",
+    "doi": "10.19086/da.30707",
+    "comparison": "The journal directs readers to arXiv 2108.00074 as its full article. The latest version is v2, submitted 2021-12-11. The pinned PDF displays the journal masthead, article number, publication date and DOI."
+  },
+  "inventory_complete": true,
+  "inventory_note": "All nine pages and bukh2021.tex were read. The inventory includes Theorems 1, 1′ and 2, Lemmas 3, 7, 9 and 10, Definitions 4, 5 and 8, Propositions 6 and 11, and the auxiliary results in §§2–4. The hypotheses use positive ambient dimension as in the line constructions. The introduction and §4 additionally cite comparison results.",
+  "coverage_targets": {
+    "main_theorems": [
+      "main-density",
+      "almost-density"
+    ],
+    "proof_strategy": [
+      "kakeya",
+      "main-density",
+      "three-space",
+      "three-vanishing",
+      "three-ranks",
+      "three-density",
+      "almost-kakeya",
+      "hasse-definition",
+      "multiplicity",
+      "hasse-properties",
+      "multiplicity-schwartz-zippel",
+      "incidences",
+      "joint-orders",
+      "test-space",
+      "line-vanishing",
+      "condition-ranks",
+      "low-rank",
+      "high-rank",
+      "high-polytope",
+      "high-asymptotic",
+      "point-codimension",
+      "test-space-count",
+      "rank-comparison",
+      "almost-density"
+    ]
+  },
+  "contextual_references": [
+    {
+      "location": "§1, pp. 1–2, lines 173–194",
+      "topic": "Previously known lower and upper density estimates, including equation (1), and the bounded-degree curve extension.",
+      "note": "The improvement factor for (1) is 2−1/q. References [2]–[5] supply historical comparisons."
+    },
+    {
+      "location": "§3, pp. 3–4, lines 280–288",
+      "topic": "Ordinary versus Hasse derivatives in positive characteristic.",
+      "note": "See ERRATA.md for the scope of the ordinary-derivative remark."
+    },
+    {
+      "location": "§4, pp. 7–8, lines 499–518 and 539–540",
+      "topic": "Sharp planar bounds by parity and the even-field construction.",
+      "note": "The cited results give the odd planar sharp bound q(q+1)/2+(q−1)/2, sharpness of q(q+1)/2 for even q, and an even-field example of size 2^(1−n)q^n+(1−2^(1−n))q^(n−1). The paper asks to close the second-order gap for almost Kakeya sets."
+    }
+  ],
+  "claims": [
+    {
+      "id": "kakeya",
+      "kind": "definition",
+      "location": "§1, p. 1, lines 172–175",
+      "statement": "K contains an affine line in each nonzero direction of F_q^n.",
+      "assumptions": "Finite field of size q, n≥1.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "The finite-field definition ranges over all nonzero vectors. Scalar multiples describe the same direction.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.linePoint",
+          "module": "Kakeya.Lines"
+        },
+        {
+          "name": "Kakeya.IsKakeya",
+          "module": "Kakeya.Lines"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "main-density",
+      "kind": "theorem",
+      "location": "§1, pp. 1–2, Theorem 1, lines 192–200",
+      "statement": "Every Kakeya set has size at least q^n/(2−1/q)^(n−1), hence density at least 2^(1−n).",
+      "assumptions": "Every finite field and every positive dimension.",
+      "dependencies": [
+        "kakeya",
+        "almost-density"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The independent statement review checked the exact finite-field constant, every positive ambient dimension and the dimension-only density corollary.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.kakeya_bound",
+          "module": "Kakeya.Main"
+        },
+        {
+          "name": "Kakeya.kakeya_density",
+          "module": "Kakeya.Main"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "three-space",
+      "kind": "definition",
+      "location": "§2, p. 2, lines 219–229",
+      "statement": "The space V in three variables has support a+b+c<2q, a<q, b<q. Order two means vanishing of both value and gradient.",
+      "assumptions": "All exponents are nonnegative integers.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "The support has both individual degree caps. The four scalar jet coordinates detect precisely order-two vanishing.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.simpleSupport",
+          "module": "Kakeya.ThreeDimensional"
+        },
+        {
+          "name": "Kakeya.simpleSpace",
+          "module": "Kakeya.ThreeDimensional"
+        },
+        {
+          "name": "Kakeya.simpleJet",
+          "module": "Kakeya.ThreeDimensional"
+        },
+        {
+          "name": "Kakeya.simpleJet_eq_zero_iff",
+          "module": "Kakeya.ThreeDimensional"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "three-vanishing",
+      "kind": "lemma",
+      "location": "§2, pp. 2–3, Lemma 3, lines 231–234 and 246–262",
+      "statement": "In the three-dimensional space V, order-two vanishing at every point of a Kakeya set forces P=0. The line restrictions vanish identically and the top homogeneous part dehomogenized at the last coordinate has individual degrees below q.",
+      "assumptions": "Three variables over F_q.",
+      "dependencies": [
+        "kakeya",
+        "three-space"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The independent review checked the line-root count, specialization of the nonzero top homogeneous part, and both individual degree constraints. The proof also covers almost-Kakeya sets.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.simple_polynomial_eq_zero",
+          "module": "Kakeya.ThreeDimensional"
+        },
+        {
+          "name": "Kakeya.line_jet_dvd",
+          "module": "Kakeya.Lines"
+        },
+        {
+          "name": "Kakeya.eq_zero_of_line_roots",
+          "module": "Kakeya.Lines"
+        },
+        {
+          "name": "Kakeya.lineRestriction_top",
+          "module": "Kakeya.Leading"
+        },
+        {
+          "name": "Kakeya.specializeAt_one_ne_zero",
+          "module": "Kakeya.Dehomogenize"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "three-ranks",
+      "kind": "lemma",
+      "location": "§2, p. 2, lines 237–244",
+      "statement": "At one point the four value/gradient conditions have codimension four in V. The exponent count and dimension of V equal q³+q².",
+      "assumptions": "Any point in F_q³.",
+      "dependencies": [
+        "three-space"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The independent review compared the exact support cardinality, its polynomial-space dimension and the dimension of the quotient by the kernel of the four jets.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.simpleSupport_card",
+          "module": "Kakeya.ThreeDimensional"
+        },
+        {
+          "name": "Kakeya.simpleSpace_finrank",
+          "module": "Kakeya.ThreeDimensional"
+        },
+        {
+          "name": "Kakeya.simpleJet_surjective",
+          "module": "Kakeya.ThreeDimensionalJets"
+        },
+        {
+          "name": "Kakeya.simpleJet_codimension",
+          "module": "Kakeya.ThreeDimensionalJets"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "three-density",
+      "kind": "theorem",
+      "location": "§2, p. 2, Theorem 2, lines 213–217 and 237–244",
+      "statement": "Every three-dimensional Kakeya set satisfies 4|K|≥q³+q² by the pointwise four-condition argument.",
+      "assumptions": "Any finite field.",
+      "dependencies": [
+        "three-vanishing",
+        "three-ranks"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The checked bound has the paper's exact two terms. The independent review verified the stronger almost-Kakeya hypothesis and the four-condition proof.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.three_dimensional_bound",
+          "module": "Kakeya.ThreeDimensional"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "almost-kakeya",
+      "kind": "definition",
+      "location": "§3, p. 3, lines 265–272",
+      "statement": "A non-horizontal direction has representative (b,1). An almost Kakeya set contains a line with each such direction.",
+      "assumptions": "n=s+1 with s horizontal coordinates.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "Lean uses the first coordinate for the paper’s last coordinate. The remaining coordinates range over all horizontal slopes.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.IsAlmostKakeya",
+          "module": "Kakeya.Lines"
+        },
+        {
+          "name": "Kakeya.IsKakeya.isAlmostKakeya",
+          "module": "Kakeya.Lines"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "ordinary-mixed-as-printed",
+      "kind": "other",
+      "location": "§3, p. 3, sentence before Definition 4, line 285",
+      "statement": "As printed, every ordinary derivative of total order higher than the field characteristic vanishes. The formal proposition specializes this assertion to three variables over the two-element field.",
+      "assumptions": "The literal reading includes mixed partial derivatives.",
+      "dependencies": [],
+      "status": "refuted",
+      "review": "Independent Codex review checked the three distinct differentiation indices, the characteristic-two field and the explicit polynomial whose third mixed ordinary derivative is one.",
+      "discrepancy": "The sentence is correct for repeated differentiation in one coordinate. See ERRATA.md.",
+      "declarations": [],
+      "conditional": false,
+      "refutation": {
+        "proposition": {
+          "name": "Kakeya.printedOrdinaryClaim",
+          "module": "Kakeya.OrdinaryDerivatives"
+        },
+        "theorem": {
+          "name": "Kakeya.refute_printedOrdinaryClaim",
+          "module": "Kakeya.OrdinaryDerivatives"
+        },
+        "corrected_claim": "ordinary-fixed-coordinate",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "ordinary-fixed-coordinate",
+      "kind": "other",
+      "location": "§3, p. 3, correction to the sentence before Definition 4",
+      "statement": "Over a field of positive characteristic p, k ordinary derivatives in a single fixed variable give zero for every k≥p.",
+      "assumptions": "Positive characteristic, arbitrary set of polynomial variables, one fixed differentiation coordinate.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "Independent Codex review checked the proof that p divides the length-k falling factorial on each monomial. This proves the single-variable interpretation and preserves the motivation for Hasse derivatives.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.repeated_partial_eq_zero",
+          "module": "Kakeya.OrdinaryDerivatives"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "hasse-definition",
+      "kind": "definition",
+      "location": "§3, p. 3, Definition 4, lines 289–292",
+      "statement": "The Hasse derivative P^(i)(X) is the Y^i coefficient of P(X+Y).",
+      "assumptions": "Arbitrary multi-index i.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "An independent Codex reviewer checked the image of each generator, extraction of the increment coefficient as a linear map, and reconstruction of the Taylor expansion.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.expansion",
+          "module": "Kakeya.Hasse"
+        },
+        {
+          "name": "Kakeya.hasse",
+          "module": "Kakeya.Hasse"
+        },
+        {
+          "name": "Kakeya.taylor_identity",
+          "module": "Kakeya.Hasse"
+        },
+        {
+          "name": "Kakeya.eval_hasse",
+          "module": "Kakeya.Hasse"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "multiplicity",
+      "kind": "definition",
+      "location": "§3, p. 4, Definition 5, lines 294–302",
+      "statement": "Vanishing to order at least m means every Hasse derivative of order below m is zero at the point. Line multiplicity is the univariate order after restriction at the corresponding parameter.",
+      "assumptions": "For zero polynomials every finite order is attained.",
+      "dependencies": [
+        "hasse-definition"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "An independent Codex reviewer checked every finite order threshold, including for the zero polynomial, and the point ideal criterion. Line multiplicity uses divisibility of the actual restricted univariate polynomial at the specified parameter.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.Vanishes",
+          "module": "Kakeya.Hasse"
+        },
+        {
+          "name": "Kakeya.vanishes_iff_mem",
+          "module": "Kakeya.Hasse"
+        },
+        {
+          "name": "Kakeya.lineRestriction",
+          "module": "Kakeya.Lines"
+        },
+        {
+          "name": "Kakeya.eval_lineRestriction",
+          "module": "Kakeya.Lines"
+        },
+        {
+          "name": "Kakeya.line_jet_dvd",
+          "module": "Kakeya.Lines"
+        },
+        {
+          "name": "Kakeya.line_multiplicity_reparam",
+          "module": "Kakeya.LineParameter"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "hasse-properties",
+      "kind": "proposition",
+      "location": "§3, p. 4, Proposition 6, lines 305–314",
+      "statement": "Hasse derivatives are linear, send each monomial to its multi-binomial coefficient times the reduced monomial, and vanishing order is invariant under invertible affine coordinate changes. In particular line multiplicity is parametrization-independent.",
+      "assumptions": "The source uses the order convention from Definition 5.",
+      "dependencies": [
+        "hasse-definition",
+        "multiplicity"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "An independent Codex reviewer checked the multi-index binomial formula including indices outside the monomial's support, the coordinate-ring pullback of an arbitrary invertible affine map, and every invertible affine reparametrization of a line. Linearity is part of the type of the Hasse map in Definition 4.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.hasse_monomial",
+          "module": "Kakeya.HasseFormula"
+        },
+        {
+          "name": "Kakeya.hasse_polynomial",
+          "module": "Kakeya.HasseFormula"
+        },
+        {
+          "name": "Kakeya.affine_multiplicity",
+          "module": "Kakeya.AffineMultiplicity"
+        },
+        {
+          "name": "Kakeya.line_multiplicity_reparam",
+          "module": "Kakeya.LineParameter"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "multiplicity-schwartz-zippel",
+      "kind": "lemma",
+      "location": "§3, p. 4, Lemma 7, lines 315–318",
+      "statement": "A nonzero polynomial vanishing to order r at every point of F_q^n has degree at least rq.",
+      "assumptions": "Any finite field and nonnegative integer r.",
+      "dependencies": [
+        "multiplicity"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The independent reviewer checked both elaborated types and their axiom reports against Lemma 7. The order-r condition uses every Hasse derivative of degree below r at every grid point, including in dimension zero. The proof divides out the q coordinate hyperplanes with exact degree loss q. A second Codex agent performed the review. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.generalized_schwartz_zippel",
+          "module": "Kakeya.SchwartzZippel"
+        },
+        {
+          "name": "Kakeya.eq_zero_of_grid_vanishing",
+          "module": "Kakeya.SchwartzZippel"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "incidences",
+      "kind": "construction",
+      "location": "§3, pp. 4 and 7, lines 320–326 and 492",
+      "statement": "Choose one line for each normalized direction. There are q^(n−1) such lines. Their point-incidence count is q^n, equal to the sum over points of |L_p|.",
+      "assumptions": "K almost Kakeya. Each selected line lies in K.",
+      "dependencies": [
+        "almost-kakeya"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The independent review checked the bijection from a normalized slope and a parameter to a point with an incident line. Slopes are indexed by all of F^n.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.selectedDirections",
+          "module": "Kakeya.SelectedLines"
+        },
+        {
+          "name": "Kakeya.mem_selectedDirections",
+          "module": "Kakeya.SelectedLines"
+        },
+        {
+          "name": "Kakeya.sum_selectedDirections",
+          "module": "Kakeya.SelectedLines"
+        },
+        {
+          "name": "Kakeya.selectedLine_injective",
+          "module": "Kakeya.SelectedFamily"
+        },
+        {
+          "name": "Kakeya.selected_line_count",
+          "module": "Kakeya.SelectedFamily"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "joint-orders",
+      "kind": "definition",
+      "location": "§3, p. 4, Definition 8, lines 329–336",
+      "statement": "Vanishing to (r,r′) along a selected line at p requires the ith horizontal Hasse derivative to have line order at least r′−|i|/q for every |i|<r. Ordinary point order (2−1/q)r suffices for the pair (r,r).",
+      "assumptions": "The proof takes r positive and divisible by q, r′=(2−1/q)r.",
+      "dependencies": [
+        "hasse-properties",
+        "multiplicity"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "At an integer line order the real threshold is rounded upward. The observation after Definition 8 is checked for every natural r, including when q does not divide r.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.VanishesAlong",
+          "module": "Kakeya.Along"
+        },
+        {
+          "name": "Kakeya.vanishesAlong_iff",
+          "module": "Kakeya.PointConditions"
+        },
+        {
+          "name": "Kakeya.vanishes_joint_orders",
+          "module": "Kakeya.JointOrders"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "test-space",
+      "kind": "definition",
+      "location": "§3, p. 4, lines 338–346",
+      "statement": "A is the set of nonnegative indices with total order <(2q−1)r and horizontal order <rq. V is the polynomial space they span.",
+      "assumptions": "n=s+1, r is a positive multiple of q.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "The polynomial support uses precisely the two strict inequalities on the split exponent. The finrank proof identifies its monomials with the counted index pairs.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.testSupport",
+          "module": "Kakeya.Along"
+        },
+        {
+          "name": "Kakeya.testSpace",
+          "module": "Kakeya.SelectedLines"
+        },
+        {
+          "name": "Kakeya.testSpace_finrank",
+          "module": "Kakeya.SelectedLines"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "line-vanishing",
+      "kind": "lemma",
+      "location": "§3, p. 5, Lemma 9, lines 348–365",
+      "statement": "The joint vanishing conditions at all incidences force every P in V to be zero. Restricted horizontal derivatives vanish as univariate polynomials. Their leading coefficients give order r for the top component on the dehomogenizing chart, contradicting Lemma 7.",
+      "assumptions": "One chosen line for every (b,1), every incidence, P∈V.",
+      "dependencies": [
+        "joint-orders",
+        "incidences",
+        "test-space",
+        "multiplicity-schwartz-zippel"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The independent statement review checked the exact rounding of the derivative orders, the line-root argument and the application of Lemma 7 to the nonzero dehomogenized top part. The source subscript is corrected in ERRATA.md.",
+      "discrepancy": "The last application of the leading coefficient uses P_d. See ERRATA.md.",
+      "declarations": [
+        {
+          "name": "Kakeya.line_count_degree",
+          "module": "Kakeya.ZeroPolynomial"
+        },
+        {
+          "name": "Kakeya.zero_polynomial",
+          "module": "Kakeya.ZeroPolynomial"
+        },
+        {
+          "name": "Kakeya.lineRestriction_top",
+          "module": "Kakeya.Leading"
+        },
+        {
+          "name": "Kakeya.eval_hasse_specializeAt",
+          "module": "Kakeya.Dehomogenize"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "condition-ranks",
+      "kind": "lemma",
+      "location": "§3, pp. 5–6, lines 379–405, equations (2) and (3)",
+      "statement": "Each scalar Hasse/line-coefficient condition has codimension one. In coordinates centered at p it only involves total degree |i|+j. Splitting conditions there gives codim W_p=codim W_p⁻+codim W_p⁺.",
+      "assumptions": "Unbounded polynomial space and normalized last direction coordinate.",
+      "dependencies": [
+        "joint-orders",
+        "hasse-properties"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "An independent Codex reviewer compared the scalar coefficient functional, its mixed-monomial witness and the translated degree decomposition with pp. 5–6. The actual low and high kernels have additive quotient dimensions. The coefficient notation follows the correction in ERRATA.md.",
+      "discrepancy": "See ERRATA.md for the t-power and multi-index in the displayed coefficient description.",
+      "declarations": [
+        {
+          "name": "Kakeya.lineCoefficient_component",
+          "module": "Kakeya.ConstraintDegrees"
+        },
+        {
+          "name": "Kakeya.lineCoefficient_surjective",
+          "module": "Kakeya.ConstraintDegrees"
+        },
+        {
+          "name": "Kakeya.lineCoefficient_codimension",
+          "module": "Kakeya.ConstraintDegrees"
+        },
+        {
+          "name": "Kakeya.condition_split_ker",
+          "module": "Kakeya.ConstraintSplit"
+        },
+        {
+          "name": "Kakeya.point_codimension_split",
+          "module": "Kakeya.ConstraintSplit"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "low-rank",
+      "kind": "lemma",
+      "location": "§3, p. 6, equation (4), lines 406–410",
+      "statement": "The lower-degree constraints at p have codimension at most choose(r′+n−1,n), equal to (r′)^n/n!+O_{n,q}(r^(n−1)).",
+      "assumptions": "Fixed n,q and positive multiples r of q.",
+      "dependencies": [
+        "condition-ranks"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "An independent Codex reviewer checked the quotient by the low conditions and the binomial expansion in equation (4). The field parameter is fixed while r=qk tends to infinity, and the ambient dimension is s+1.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.low_codimension",
+          "module": "Kakeya.SplitBounds"
+        },
+        {
+          "name": "Kakeya.low_count_asymptotic",
+          "module": "Kakeya.SplitBounds"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "high-rank",
+      "kind": "lemma",
+      "location": "§3, p. 6, equation (5), lines 412–417",
+      "statement": "The higher-degree conditions at p have codimension at most |L_p| times the number of (i,j) with |i|<r, j<r′−|i|/q and |i|+j≥r′.",
+      "assumptions": "Integer multi-indices and nonnegative j.",
+      "dependencies": [
+        "condition-ranks"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "An independent Codex reviewer verified that the finite set indexes exactly the scalar constraints of equation (5) and that the quotient dimension is at most its cardinality times the number of selected directions at the point.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.mem_highIndices",
+          "module": "Kakeya.IndexCounts"
+        },
+        {
+          "name": "Kakeya.high_fibers",
+          "module": "Kakeya.IndexCounts"
+        },
+        {
+          "name": "Kakeya.high_codimension",
+          "module": "Kakeya.SplitBounds"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "high-polytope",
+      "kind": "lemma",
+      "location": "§3, pp. 6–7, equation (6) and figure, lines 415–471",
+      "statement": "The high-index count is the lattice count of the scaled region. Its volume is (n−1)(1−1/q)/n!, also given by the cylinder minus first simplex plus second simplex. The unscaled volumes are (1−1/q)/(n−1)!, 1/n! and 1/(q n!), respectively.",
+      "assumptions": "Fixed n≥2 for the n-dimensional dissection and q≥2. For n=1 the high-index region is empty.",
+      "dependencies": [
+        "high-rank"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "An independent Codex reviewer compared both disjoint unions and all four Lebesgue volumes with Figure 1, including all boundary inequalities. The normalized map sends (i,j) to (j/r,i/r), with the vertical coordinate first. Avoiding a general lattice-counting theorem, the formalization evaluates the integer slices explicitly.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.mem_highIndices_iff_scaled",
+          "module": "Kakeya.LatticeVolume"
+        },
+        {
+          "name": "Kakeya.polytope_dissection",
+          "module": "Kakeya.PolytopeVolume"
+        },
+        {
+          "name": "Kakeya.volume_simplexCylinder",
+          "module": "Kakeya.PolytopeVolume"
+        },
+        {
+          "name": "Kakeya.volume_lowerSimplex",
+          "module": "Kakeya.PolytopeVolume"
+        },
+        {
+          "name": "Kakeya.volume_upperSimplex",
+          "module": "Kakeya.PolytopeVolume"
+        },
+        {
+          "name": "Kakeya.volume_highPolytope",
+          "module": "Kakeya.PolytopeVolume"
+        },
+        {
+          "name": "Kakeya.volume_positiveSimplex",
+          "module": "Kakeya.SimplexVolume"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "high-asymptotic",
+      "kind": "lemma",
+      "location": "§3, pp. 6–7, equation (7), lines 419–420 and 465–475",
+      "statement": "The high-index count has leading term (n−1)(1−1/q)r^n/n! with error O_{n,q}(r^(n−1)). Multiplying by the number of incident selected lines gives the high-codimension bound.",
+      "assumptions": "Fixed dimension and field size. The number of selected lines is bounded by q^(n−1).",
+      "dependencies": [
+        "high-rank",
+        "high-polytope"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "An independent Codex reviewer compared the volume coefficient, the O(r^(n−1)) error, and the finite index bound with equation (7). The degree count retains the exact integer rounding. The pointwise bound uses a uniform error because at most q^(n−1) selected directions pass through a point.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.high_index_remainder",
+          "module": "Kakeya.HighCounts"
+        },
+        {
+          "name": "Kakeya.high_index_bounds",
+          "module": "Kakeya.HighCounts"
+        },
+        {
+          "name": "Kakeya.high_count_asymptotic",
+          "module": "Kakeya.HighAsymptotic"
+        },
+        {
+          "name": "Kakeya.high_leading_coefficient",
+          "module": "Kakeya.HighAsymptotic"
+        },
+        {
+          "name": "Kakeya.high_lattice_volume_asymptotic",
+          "module": "Kakeya.LatticeVolume"
+        },
+        {
+          "name": "Kakeya.high_codimension_asymptotic",
+          "module": "Kakeya.CountStatements"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "point-codimension",
+      "kind": "lemma",
+      "location": "§3, pp. 5–7, Lemma 10, lines 370–377 and 471–476",
+      "statement": "codim W_p ≤ ((2−1/q)^n+|L_p|(n−1)(1−1/q))r^n/n!+O_{n,q}(r^(n−1)).",
+      "assumptions": "Every p∈K, fixed n,q and positive multiples r of q.",
+      "dependencies": [
+        "condition-ranks",
+        "low-rank",
+        "high-asymptotic"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Two independent Codex reviews compared the finite bound and Lemma 10 with the actual quotient by all selected-line conditions. Both the constant and the starting multiplicity are uniform in the point and its incident directions. The error and coefficient use r=qk and n=s+1.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.point_codimension",
+          "module": "Kakeya.PointRank"
+        },
+        {
+          "name": "Kakeya.local_codimension_asymptotic",
+          "module": "Kakeya.LocalAsymptotic"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "test-space-count",
+      "kind": "lemma",
+      "location": "§3, p. 7, equation (8), lines 479–484",
+      "statement": "The test-space dimension equals (q−1)r·choose(rq+n−2,n−1)+choose(rq+n−1,n); its leading r^n coefficient is (1−1/q)q^n/(n−1)! + q^n/n!.",
+      "assumptions": "Fixed n,q, r positive and divisible by q.",
+      "dependencies": [
+        "test-space"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "An independent Codex reviewer compared the number of allowed monomials, its exact binomial expression, and its leading coefficient with equation (8). The finrank is taken for the polynomial space of the paper for every positive multiple r=qk.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.card_testIndices",
+          "module": "Kakeya.IndexCounts"
+        },
+        {
+          "name": "Kakeya.testCountPoly_eval",
+          "module": "Kakeya.CountParts"
+        },
+        {
+          "name": "Kakeya.testCountPoly_coeff",
+          "module": "Kakeya.CountParts"
+        },
+        {
+          "name": "Kakeya.test_count_asymptotic",
+          "module": "Kakeya.CountParts"
+        },
+        {
+          "name": "Kakeya.test_space_dimension",
+          "module": "Kakeya.CountStatements"
+        },
+        {
+          "name": "Kakeya.test_space_dimension_asymptotic",
+          "module": "Kakeya.CountStatements"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "rank-comparison",
+      "kind": "lemma",
+      "location": "§3, p. 7, lines 485–497",
+      "statement": "The global restriction map bounds dim V by the sum of the local codimensions. Dividing by r^n/n! and taking r along positive multiples of q gives n(1−1/q)q^n+q^n ≤ |K|(2−1/q)^n+q^n(n−1)(1−1/q).",
+      "assumptions": "Every almost Kakeya K, with the selected lines.",
+      "dependencies": [
+        "line-vanishing",
+        "point-codimension",
+        "test-space-count",
+        "incidences"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The independent review checked both inequalities with the actual point spaces, the finite index inequality at each r=qk, and the source's normalized comparison in dimension n+1.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.global_codimension_chain",
+          "module": "Kakeya.GlobalCodimension"
+        },
+        {
+          "name": "Kakeya.rank_leading_comparison",
+          "module": "Kakeya.GlobalCodimension"
+        },
+        {
+          "name": "Kakeya.almost_index_count",
+          "module": "Kakeya.Main"
+        },
+        {
+          "name": "Kakeya.density_from_index_counts",
+          "module": "Kakeya.CountComparison"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "almost-density",
+      "kind": "theorem",
+      "location": "§3, pp. 3–7, Theorem 1′, lines 269–272 and 490–497",
+      "statement": "Every almost Kakeya set has size at least q^n/(2−1/q)^(n−1).",
+      "assumptions": "Every finite field, n≥1.",
+      "dependencies": [
+        "almost-kakeya",
+        "rank-comparison"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The independent review checked all finite fields, the positive-dimension convention and the precise almost-Kakeya assumption. The accompanying integer inequality has no rounding loss.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.almost_kakeya_bound",
+          "module": "Kakeya.Main"
+        },
+        {
+          "name": "Kakeya.almost_kakeya_cardinality",
+          "module": "Kakeya.Main"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "planar-lower",
+      "kind": "lemma",
+      "location": "§4, p. 7, lines 499–505",
+      "statement": "The pairwise intersection bound on distinct lines gives |K|≥q(q+1)/2 in two dimensions.",
+      "assumptions": "K Kakeya in F_q².",
+      "dependencies": [
+        "kakeya"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The independent reviewer checked the finite-slope incidence argument, the bound q(q+1) ≤ 2|K| and its standard axiom report. The proof works for almost Kakeya sets, which includes the paper’s Kakeya hypothesis. A second Codex agent performed the review. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.planar_lower",
+          "module": "Kakeya.Planar"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "odd-almost-construction",
+      "kind": "construction",
+      "location": "§4, p. 8, lines 506–518",
+      "statement": "The odd-field almost Kakeya construction has q((q+1)/2)^(n−1) points. Its relative first-order correction is (n−1)/q, whereas the lower bound has (n−1)/(2q).",
+      "assumptions": "Odd finite fields, n fixed.",
+      "dependencies": [
+        "almost-kakeya",
+        "almost-density"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The independent reviewer checked the translated-square fibers, normalized directions, exact size q((q+1)/2)^(n−1), and the coefficients (n−1) and (n−1)/2 in the two density expansions. Their error estimates hold uniformly on the full interval of reciprocal field orders. A second Codex agent performed the review. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.card_squares",
+          "module": "Kakeya.OddAlmost"
+        },
+        {
+          "name": "Kakeya.oddAlmost_isAlmost",
+          "module": "Kakeya.OddAlmost"
+        },
+        {
+          "name": "Kakeya.oddAlmost_card",
+          "module": "Kakeya.OddAlmost"
+        },
+        {
+          "name": "Kakeya.oddAlmost_density",
+          "module": "Kakeya.OddConstruction"
+        },
+        {
+          "name": "Kakeya.odd_almost_first_order",
+          "module": "Kakeya.SecondOrder"
+        },
+        {
+          "name": "Kakeya.lower_density_first_order",
+          "module": "Kakeya.SecondOrder"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "horizontal-completion",
+      "kind": "construction",
+      "location": "§4, p. 8, lines 519–537",
+      "statement": "Adjoin a translate of a horizontal (n−1)-dimensional Kakeya set to an almost Kakeya set. Every such union is Kakeya. Its mean size under uniform translation is |A|+|B|(1−|A|/q^n).",
+      "assumptions": "Dimension at least two; dimension one is the base.",
+      "dependencies": [
+        "kakeya",
+        "almost-kakeya"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The independent reviewer checked the horizontal embedding, preservation of every nonhorizontal line, inclusion of a line in every horizontal direction after any translation, and the exact sum of union cardinalities over all translations. Dividing by the group order recovers the paper’s expectation. A second Codex agent performed the review. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.horizontal_completion",
+          "module": "Kakeya.Horizontal"
+        },
+        {
+          "name": "Kakeya.translation_mean_mul",
+          "module": "Kakeya.Horizontal"
+        },
+        {
+          "name": "Kakeya.exists_translation_le",
+          "module": "Kakeya.Horizontal"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "odd-construction",
+      "kind": "proposition",
+      "location": "§4, p. 8, Proposition 11, lines 522–537",
+      "statement": "For odd q there is a Kakeya set of size 2^(1−n)q^n(1+(n+1−2^(2−n))/q+O_n(q^(−2))).",
+      "assumptions": "Fixed positive dimension, odd finite fields.",
+      "dependencies": [
+        "odd-almost-construction",
+        "horizontal-completion"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The independent reviewer verified the exact floor realization and the uniform two-sided estimate against Proposition 11. In ambient dimension n+1 the relative 1/q coefficient is n+2−2^(1−n). The error constant depends only on dimension. Padding the constructed set preserves all of its lines. A second Codex agent performed the review. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Kakeya.exists_odd_completion",
+          "module": "Kakeya.OddConstruction"
+        },
+        {
+          "name": "Kakeya.exists_odd_completion_floor",
+          "module": "Kakeya.OddConstruction"
+        },
+        {
+          "name": "Kakeya.proposition_eleven",
+          "module": "Kakeya.OddConstruction"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "second-order-gap",
+      "kind": "open-question",
+      "location": "§4, p. 8, immediately before Proposition 11",
+      "statement": "Determine the sharp second-order term for the size of almost Kakeya sets in odd characteristic.",
+      "assumptions": "Fixed positive dimension and growing odd field size.",
+      "dependencies": [
+        "almost-density",
+        "odd-almost-construction"
+      ],
+      "status": "unstarted",
+      "review": "The versioned paper poses this as an open problem. The two asymptotic expansions are proved in the preceding ledger entries.",
+      "discrepancy": null,
+      "declarations": [],
+      "conditional": false
+    }
+  ]
+}
