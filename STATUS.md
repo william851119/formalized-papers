@@ -8,7 +8,7 @@ This five-page paper was chosen first because its key lemma is self-contained an
 
 The package proves Theorem 1.1 by the paper's entropy argument. From a uniformly chosen rainbow triangle, it draws a blue neighbor of the vertex opposite red. It constructs the second triangle conditionally independently given the same unordered blue edge. The injection preserves the conditional entropy in (2.2). The green pair has at most twice as many values as there are green edges, giving the factor two in the final bound. The proof handles zero triangles before taking logarithms. Restriction to incident vertices permits arbitrarily many isolated vertices. A second proof uses finite counting. [Entropy proof](papers/arxiv-2407-14084/Rainbow/Entropy/SourceProof.lean) · [Counting proof](papers/arxiv-2407-14084/Rainbow/MainBound.lean)
 
-**Coverage** — Main theorem: Yes · Proof strategy: Yes. [Claim ledger](papers/arxiv-2407-14084/coverage.json) · [Proof and fidelity audit](papers/arxiv-2407-14084/AUDIT.md)
+**Coverage** — Done. [Claim ledger](papers/arxiv-2407-14084/coverage.json) · [Proof and fidelity audit](papers/arxiv-2407-14084/AUDIT.md)
 
 A fresh checkout of `9ee0f60` rebuilt and kernel-replayed all 23 paper modules. The audit checked 129 ledger declarations and all transitive axiom dependencies. [Tested revision](https://github.com/william851119/formalized-papers/commit/9ee0f601b8d40de31b175e33e2456455481effec)
 

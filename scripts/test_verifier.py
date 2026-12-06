@@ -33,7 +33,7 @@ def refutation_records():
                   coverage_targets={'main_theorems': ['corrected'], 'proof_strategy': ['corrected']},
                   claims=[refuted, fixed])
     verify.ledger_rows(ledger, 'fixture')
-    assert verify.status_text(ledger) == 'Main theorem: Yes · Proof strategy: Yes'
+    assert verify.status_text(ledger) == 'Done'
     fixed['conditional'] = True
     rejected(lambda: verify.ledger_rows(ledger, 'fixture'), 'Missing checked correction')
     fixed['conditional'] = False
@@ -93,12 +93,12 @@ def fixtures(pin):
         route = {'id': 'route', 'conditional': False, 'status': 'unstarted'}
         source = {'claims': [main, route], 'coverage_targets': {
             'main_theorems': ['main'], 'proof_strategy': ['main', 'route']}}
-        assert verify.status_text(source) == verify.status_text() == 'Main theorem: No · Proof strategy: No'
+        assert verify.status_text(source) == verify.status_text() == 'Queued'
         main['conditional'] = False
-        assert verify.status_text(source) == 'Main theorem: Yes · Proof strategy: No'
+        assert verify.status_text(source) == 'Queued'
         route['status'] = 'fidelity-reviewed'
-        assert verify.status_text(source) == 'Main theorem: Yes · Proof strategy: Yes'
-        print('Main theorem and source strategy checked independently.')
+        assert verify.status_text(source) == 'Done'
+        print('Done requires both the main theorem and the source proof strategy.')
 
 
 if __name__ == '__main__':

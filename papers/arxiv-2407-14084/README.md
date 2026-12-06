@@ -4,7 +4,7 @@ Ting-Wei Chao and Hung-Hsun Hans Yu prove that a graph with $R$ red edges, $G$ g
 
 <!-- coverage:start -->
 
-**Coverage** — Main theorem: Yes · Proof strategy: Yes
+**Coverage** — Done
 
 <!-- coverage:end -->
 

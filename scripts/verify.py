@@ -143,14 +143,12 @@ def load_portfolio(root):
 
 
 def status_text(ledger=None):
-    def formalized(category):
-        if ledger is None:
-            return 'No'
-        reviewed = {row['id'] for row in ledger['claims']
-                    if row['status'] == 'fidelity-reviewed' and not row['conditional']}
-        return 'Yes' if reviewed.issuperset(ledger['coverage_targets'][category]) else 'No'
-
-    return f"Main theorem: {formalized('main_theorems')} · Proof strategy: {formalized('proof_strategy')}"
+    if ledger is None:
+        return 'Queued'
+    reviewed = {row['id'] for row in ledger['claims']
+                if row['status'] == 'fidelity-reviewed' and not row['conditional']}
+    targets = ledger['coverage_targets']
+    return 'Done' if reviewed.issuperset(targets['main_theorems'] + targets['proof_strategy']) else 'Queued'
 
 
 def coverage_blocks(root, records, ledgers):
