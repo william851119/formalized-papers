@@ -12,6 +12,8 @@ The package proves Theorem 1.1 by the paper's entropy argument. From a uniformly
 
 The source contains 25 obligations. Lean verifies 24 as written. For the remaining page-2 membership assertion, Lean proves its negation and verifies the corrected coordinate order used on page 3. Section 3 poses an open research direction. The paper has no appendix. [Claim ledger](papers/arxiv-2407-14084/coverage.json) · [Proof and fidelity audit](papers/arxiv-2407-14084/AUDIT.md)
 
+A fresh checkout of `9ee0f60` rebuilt and kernel-replayed all 23 paper modules. The audit checked 129 ledger declarations and all transitive axiom dependencies. [Tested revision](https://github.com/william851119/formalized-papers/commit/9ee0f601b8d40de31b175e33e2456455481effec)
+
 ## Work queue
 
 1. Develop an independent formalization of the affine-subspace statistics paper. In arXiv:2607.25920v1 §2.1 the restriction-rank count allows an arbitrary surjection. Preserve this generality and record the singleton conjecture as open. A separate external project specializes the restriction-rank calculation to a coordinate projection. [External formalization](https://github.com/google-deepmind/formal-papers-2026/tree/8cd73ceae7ea5b64c09aafdc37ce69971b5175cc/arxiv/2607.25920)

@@ -1,5 +1,11 @@
 # Verification and fidelity record
 
+## Reproduced entropy proof
+
+On December 6, 2026 a fresh Windows clone of code revision `9ee0f601b8d40de31b175e33e2456455481effec` passed `python scripts/verify.py --fetch-cache`. The checkout started without paper build artifacts. It reused the external dependency cache, and the verifier checked all 12 dependency repositories against the Lake manifest. Lake rebuilt all 23 paper modules, the axiom audit checked all their local declarations and reported 129 ledger declarations, and Lean's bundled checker replayed all 23 modules. The checkout remained clean. [Tested code](https://github.com/william851119/formalized-papers/commit/9ee0f601b8d40de31b175e33e2456455481effec)
+
+The working checkout also passed `python scripts/verify.py --inspect --fetch-cache --update-status` and the isolated `python scripts/test_verifier.py arxiv-2407-14084` tests. These accepted an ordinary proof, rejected an admitted proof and a transitive unsupported axiom, and rejected a theorem of the wrong type as a purported refutation. The source proof's compiled dependencies include the constructed experiment and entropy bound. It is independent of the alternative counting proof. The final ledger records 24 claims checked as printed and one documented correction. [Claim ledger](coverage.json) · [Correction and its proof](ERRATA.md)
+
 ## Source and proof correspondence
 
 The formalization targets the five-page preprint arXiv:2407.14084v1. The claim inventory covers the five pages, including the mathematical content of Figures 1–5, both numbered results, the intermediate entropy identities and the concluding research direction. The formalized original and corrected statements for the coordinate-order issue have separate ledger rows. [Versioned paper](https://arxiv.org/pdf/2407.14084v1) · [Claim ledger and PDF checksum](coverage.json) · [Errata](ERRATA.md)
