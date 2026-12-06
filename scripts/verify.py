@@ -132,8 +132,12 @@ def coverage_blocks(root, records, ledgers):
     for paper in records:
         key, title = paper['id'], paper['title'].replace('|', r'\|')
         source = f"[{title}]({paper['source_url']})"
+        links = []
+        for upstream in paper.get('existing_formalizations', []):
+            label = upstream['repository'].rstrip('/').split('/')[-1]
+            links.append(f"[External {label} (unaudited)]({upstream['url']})")
         if key not in ledgers:
-            table.append(f'| {source} | — | Queued |')
+            table.append(f"| {source} | {' · '.join(links) or '—'} | Queued |")
             continue
         ledger, package = ledgers[key], paper['package']
         summary = status_text(ledger)
@@ -141,7 +145,8 @@ def coverage_blocks(root, records, ledgers):
         pending = ('Outstanding listed obligations include ' + ', '.join(f'`{key}`' for key in remaining)
                    if remaining else 'All currently listed obligations are checked')
         blocks[root / package / 'README.md'] = summary + '.\n\n' + pending + '. See [the ledger](coverage.json).'
-        table.append(f'| {source} | [Lean package]({package}/) | {summary} |')
+        links.insert(0, f'[Lean package]({package}/)')
+        table.append(f"| {source} | {' · '.join(links)} | {summary} |")
     blocks[root / 'README.md'] = '\n'.join(table)
     return blocks
 
@@ -165,6 +170,21 @@ def check_lock(package, manifest):
         checkout = package / manifest['packagesDir'] / dep['name']
         require(run(['git', 'rev-parse', 'HEAD'], checkout) == rev, f"Wrong revision for {dep['name']}")
         require(not run(['git', 'status', '--porcelain'], checkout), f"Dirty dependency {dep['name']}")
+
+
+def get_mathlib_cache(package, modules, manifest):
+    if not any(dep['name'] == 'mathlib' for dep in manifest['packages']):
+        return
+    # This set only narrows cache downloads. Lake builds every actual import independently.
+    imports = set()
+    pattern = r'^(?:(?:public|meta)\s+)*import\s+(?:all\s+)?(Mathlib(?:\.[\w\']+)*)\b'
+    for module in modules:
+        path = package / Path(*module.split('.')).with_suffix('.lean')
+        imports.update(re.findall(pattern, path.read_text(encoding='utf-8'), re.MULTILINE))
+    build = package / manifest['packagesDir'] / 'mathlib' / '.lake' / 'build' / 'lib' / 'lean'
+    missing = [m for m in sorted(imports) if not (build / Path(*m.split('.')).with_suffix('.olean')).is_file()]
+    if missing:
+        print(run(['lake', 'exe', 'cache', 'get', *missing], package))
 
 
 def audit(package, modules, decls, inspect=False, theorems=()):
@@ -209,17 +229,20 @@ run_cmd do
     return run(['lake', 'env', 'lean', '--stdin'], package, stdin='\n'.join(commands) + '\n')
 
 
-def verify_package(package, ledger, inspect=False):
+def verify_package(package, ledger, inspect=False, fetch_cache=False):
     pin = (package / 'lean-toolchain').read_text(encoding='utf-8').strip()
     match = re.fullmatch(r'leanprover/lean4:v(\d+\.\d+\.\d+(?:-rc\d+)?)', pin)
     require(match, f'Expected an exact Lean release or release-candidate pin in {package}')
     manifest_path = package / 'lake-manifest.json'
     lock = manifest_path.read_bytes()
+    manifest = json.loads(lock)
     version = run(['lake', 'env', 'lean', '--version'], package)
     require(re.search(r'\bversion ' + re.escape(match[1]) + r'(?=[, )]|$)', version),
             f'Toolchain mismatch: expected {pin}, got {version}')
     modules = modules_in(package)
     require(modules, f'No production modules in {package}')
+    if fetch_cache:
+        get_mathlib_cache(package, modules, manifest)
     decls = set()
     theorems = set()
     for row in ledger['claims']:
@@ -234,9 +257,14 @@ def verify_package(package, ledger, inspect=False):
                 theorems.add(decl['name'])
     print(run(['lake', 'build', *('+' + module for module in modules)], package))
     require(manifest_path.read_bytes() == lock, 'Lake changed the pinned manifest during the build')
-    check_lock(package, json.loads(lock))
+    check_lock(package, manifest)
     print(audit(package, modules, sorted(decls), inspect, theorems))
-    print(run(['lake', 'env', 'leanchecker', '--verbose', *modules], package))
+    # leanchecker replays every imported module matching a prefix. Avoid rescanning Mathlib for each file.
+    roots = [m for m in modules if not any(m.startswith(other + '.') for other in modules)]
+    replay = run(['lake', 'env', 'leanchecker', '--verbose', *roots], package)
+    replayed = {line.removeprefix('replaying ') for line in replay.splitlines() if line.startswith('replaying ')}
+    require(set(modules) <= replayed, f'Kernel replay omitted modules: {sorted(set(modules) - replayed)}')
+    print(replay)
     print(f'{package.name}: {status_text(ledger)}. Built {", ".join(modules)} with {version}.')
     return sum(r['status'] in CHECKED and r['kind'] not in OPEN | {'definition', 'helper'}
                for r in ledger['claims'])
@@ -246,6 +274,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('paper', nargs='?', help='catalogue ID (default: all active packages)')
     parser.add_argument('--inspect', action='store_true', help='print elaborated declarations and bodies')
+    parser.add_argument('--fetch-cache', action='store_true', help='fetch official cache for imported Mathlib modules')
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--update-status', action='store_true', help='build all, then refresh coverage blocks')
     group.add_argument('--status-only', action='store_true', help='check bookkeeping only, without a build')
@@ -259,7 +288,8 @@ def main():
         print('Coverage bookkeeping agrees. No Lean build or proof audit requested.')
         return
     selected = [args.paper] if args.paper else ledgers
-    checked = sum(verify_package(ROOT / 'papers' / key, ledgers[key], args.inspect) for key in selected)
+    checked = sum(verify_package(ROOT / 'papers' / key, ledgers[key], args.inspect, args.fetch_cache)
+                  for key in selected)
     require(checked > 0, 'No verified mathematics in the selected packages')
     sync_blocks(blocks, args.update_status)
 

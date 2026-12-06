@@ -13,16 +13,16 @@ This collection tracks published papers and public research preprints by Ting-We
 | [Uniform Set Systems with Uniform Witnesses](https://arxiv.org/abs/2602.17459v2) | — | Queued |
 | [Vertex-minor universality of a random graph](https://arxiv.org/abs/2603.13600v3) | — | Queued |
 | [A dichotomy for hypergraph Zarankiewicz problems on axis-parallel boxes](https://arxiv.org/abs/2604.20815v1) | — | Queued |
-| [Asymptotically sharp bounds for affine subspace statistics in F₂ⁿ](https://arxiv.org/abs/2607.25920v1) | — | Queued |
+| [Asymptotically sharp bounds for affine subspace statistics in F₂ⁿ](https://arxiv.org/abs/2607.25920v1) | [External formal-papers-2026 (unaudited)](https://github.com/google-deepmind/formal-papers-2026/tree/8cd73ceae7ea5b64c09aafdc37ce69971b5175cc/arxiv/2607.25920) | Queued |
 | [Asymptotics of the Brown–Erdős–Sós problem at integer exponents](https://arxiv.org/abs/2609.38115v1) | — | Queued |
 | [On Colorful Kruskal–Katona Theorems](https://arxiv.org/abs/2610.02165v1) | — | Queued |
 | [A nearly tight bound on the probability G(n,p) is even-degenerate](https://arxiv.org/abs/2611.03444v1) | — | Queued |
-| [The Nikodym Set problem over finite fields](https://arxiv.org/abs/2612.02415v1) | — | Queued |
+| [The Nikodym Set problem over finite fields](https://arxiv.org/abs/2612.02415v1) | [External Nikodym (unaudited)](https://github.com/ShengtongZhang-alt/Nikodym/tree/0cd3550000630f4653fac67db43c2d264a0ca426) | Queued |
 | [Uniform set systems with small VC-dimension](https://doi.org/10.1093/imrn/rnaf269) | — | Queued |
 | [The Oddtown problem modulo a composite number](https://arxiv.org/abs/2509.00586v2) | — | Queued |
 | [Edge inducibility via local directed graphs](https://arxiv.org/abs/2509.24064v1) | — | Queued |
 | [Kruskal–Katona-Type Problems via the Entropy Method](https://doi.org/10.1016/j.jctb.2024.08.003) | — | Queued |
-| [A Purely Entropic Approach to the Rainbow Triangle Problem](https://arxiv.org/abs/2407.14084v1) | [Lean package](papers/arxiv-2407-14084/) | 12/25 listed obligations checked, 12 fidelity-reviewed. Full claim inventory |
+| [A Purely Entropic Approach to the Rainbow Triangle Problem](https://arxiv.org/abs/2407.14084v1) | [Lean package](papers/arxiv-2407-14084/) | 14/25 listed obligations checked, 14 fidelity-reviewed. Full claim inventory |
 | [Empty red-red-blue triangles](https://arxiv.org/abs/2409.17078v3) | — | Queued |
 | [Many cliques with small degree powers](https://arxiv.org/abs/2410.04744v2) | — | Queued |
 | [Tight Bound and Structural Theorem for Joints](https://arxiv.org/abs/2307.15380v3) | — | Queued |
@@ -31,7 +31,7 @@ This collection tracks published papers and public research preprints by Ting-We
 | [Empty axis-parallel boxes](https://doi.org/10.1093/imrn/rnab123) | — | Queued |
 | [Digital almost nets](https://doi.org/10.37236/10791) | — | Queued |
 | [A simple proof of the Gan-Loh-Sudakov conjecture](https://doi.org/10.37236/10972) | — | Queued |
-| [Sharp density bounds on the finite field Kakeya problem](https://doi.org/10.19086/da.30707) | — | Queued |
+| [Sharp density bounds on the finite field Kakeya problem](https://doi.org/10.19086/da.30707) | [External kakeya-finite-lean (unaudited)](https://github.com/yooeonwoo/kakeya-finite-lean/tree/98c3dce17c900edea26a1c29c7747f7aad519b00) | Queued |
 | [1/k-Eulerian Polynomials and k-Inversion Sequences](https://doi.org/10.37236/8466) | — | Queued |
 
 <!-- coverage:end -->
@@ -41,8 +41,8 @@ This collection tracks published papers and public research preprints by Ting-We
 Install Python 3.11 or later, Git and Lean's toolchain manager Elan. Run these commands from the repository root. Each Lake package supplies its own exact compiler pin and dependency lockfile.
 
 ```sh
-python scripts/verify.py arxiv-2407-14084
-python scripts/verify.py
+python scripts/verify.py arxiv-2407-14084 --fetch-cache
+python scripts/verify.py --fetch-cache
 python scripts/test_verifier.py arxiv-2407-14084
 ```
 

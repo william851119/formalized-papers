@@ -3,19 +3,15 @@
 Run `git status --short --branch` and read the current package ledger, audit and latest commits. The project keeps downloaded sources and toolchains outside the tracked tree. Recheck the version and SHA-256 before working from a fresh paper download.
 
 ```sh
-python scripts/verify.py arxiv-2407-14084
+python scripts/verify.py arxiv-2407-14084 --fetch-cache
 python scripts/test_verifier.py arxiv-2407-14084
 python scripts/verify.py arxiv-2407-14084 --inspect
 ```
 
 ## Next mathematical step
 
-In `Rainbow.Counting`, `Rooted g x` is the type of ordered pairs completing a triangle rooted at x, `Neighbors g x c` is the c-colored neighborhood, and `Edges g c` uses unordered endpoint sets. Define their finite cardinalities t(x), b(x), g(x), R, G and B on a finite graph. Use `factor_injection` with the cardinalities of a product, a dependent sum and a disjoint union to derive
+The counting proof of Theorem 1.1 is in `Rainbow.Counting.rainbow_triangle_bound`. Continue with the paper's own proof, starting at §2.1. For T > 0, take Δ uniform on the unordered rainbow triangles. Given its red-opposite vertex x, draw u uniformly from the blue neighbors of x. This generally gives different masses to the pairs (Δ,u). Show that the required neighborhood is nonempty and resample conditioned on the **unordered** blue edge. Handle T = 0 directly.
 
-```text
-t(x) · ∑ {t(x) + t(y) | y a blue neighbor of x} ≤ g(x) · b(x)² · R.
-```
+PFR commit `761a18c8d30f1c0ab88e6b04983d6021c8b24257` pins the same Lean and Mathlib. Its APIs have been source-inspected only. Test a minimal import before adding the dependency. Use `ProbabilityTheory.condIndep_copies'` for the conditional independent copy. Inspect `IdentDistrib.condEntropy_eq`, `chain_rule` and `ent_of_cond_indep` for equation (2.1). [Conditional independence](https://github.com/teorth/pfr/blob/761a18c8d30f1c0ab88e6b04983d6021c8b24257/PFR/ForMathlib/ConditionalIndependence.lean) · [Entropy](https://github.com/teorth/pfr/blob/761a18c8d30f1c0ab88e6b04983d6021c8b24257/PFR/ForMathlib/Entropy/Basic.lean)
 
-Next enumerate each unordered blue edge exactly once. For integer weights w(x), use `Rainbow.Counting.weighted_edge_bound` to bound the squared sum of edge loads. Take w(x) = M / b(x) for positive blue degree, with M a common positive multiple of these degrees. At an isolated blue vertex prove t(x) = 0 from the first blue edge in `Ordered`. Use both endpoint incidences, the green handshaking identity and `Rainbow.exists_unique_orientation` to obtain T² ≤ 2RGB. These graph-to-sum steps still need Lean proofs.
-
-The entropy proof is a separate chain of source claims. Begin with the joint law of (Δ,u) on finite support and its conditional independent copy over the unordered blue edge. Prove equation (2.1) under T > 0. Preserve the p. 2 coordinate discrepancy and the separate proof of the corrected p. 3 statement. [Coverage ledger](papers/arxiv-2407-14084/coverage.json) · [Other independent tasks](STATUS.md)
+For (2.2), package the valid tuple together with its root x. The map sending (x,s) to (x,encode s) is injective on this dependent domain. Apply joint entropy invariance, then subtract the entropy of x by the chain rule. PFR uses natural logarithms. Preserve the source's base-two convention by dividing by log 2. Keep the transposed coordinates on p. 2 distinguished from the correct statement on p. 3. [Ledger](papers/arxiv-2407-14084/coverage.json) · [Independent tasks](STATUS.md)

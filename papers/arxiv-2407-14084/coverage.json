@@ -85,12 +85,31 @@
       "statement": "R,G,B count unordered edges by color. T counts unordered three-vertex cliques whose three edges have three different colors. Each such triangle has uniquely color-labeled vertices v_r,v_g,v_b opposite the respective colored edges.",
       "assumptions": "A simple undirected graph whose present edges each have exactly one of red, green, blue.",
       "dependencies": [
+        "unordered-triangle",
+        "triangle-orientation",
         "graph"
       ],
-      "status": "unstarted",
-      "review": "Source statement recorded; no Lean statement review.",
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent inspected the subtypes for unordered edges/triangles, the rooted enumeration equivalence and cardinal equality against pp. 1–2. Isolated vertices contribute no triangles. No human review.",
       "discrepancy": null,
-      "declarations": [],
+      "declarations": [
+        {
+          "name": "Rainbow.Counting.Edges",
+          "module": "Rainbow.Factors"
+        },
+        {
+          "name": "Rainbow.Counting.UnorderedTriangles",
+          "module": "Rainbow.TriangleCount"
+        },
+        {
+          "name": "Rainbow.Counting.rootedTriangleEquiv",
+          "module": "Rainbow.TriangleCount"
+        },
+        {
+          "name": "Rainbow.Counting.sum_rooted_eq_triangles",
+          "module": "Rainbow.TriangleCount"
+        }
+      ],
       "conditional": false
     },
     {
@@ -101,13 +120,26 @@
       "assumptions": "A simple undirected graph whose present edges each have exactly one of red, green, blue. Finite counts; isolated vertices do not affect them.",
       "dependencies": [
         "counts",
-        "log-bound"
+        "local-count",
+        "incidence",
+        "weight-bound",
+        "finite-support"
       ],
-      "status": "unstarted",
-      "review": "Source statement recorded; no Lean statement review.",
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent compared the elaborated arbitrary-vertex theorem and its unordered edge/triangle counts with Theorem 1.1; the implementing agent also inspected its production type and transitive axioms on 2026-12-06. The final theorem has only finiteness of the three color classes. No human review.",
       "discrepancy": null,
-      "declarations": [],
-      "conditional": false
+      "declarations": [
+        {
+          "name": "Rainbow.Counting.rainbow_triangle_bound_finite",
+          "module": "Rainbow.MainBound"
+        },
+        {
+          "name": "Rainbow.Counting.rainbow_triangle_bound",
+          "module": "Rainbow.MainBound"
+        }
+      ],
+      "conditional": false,
+      "proof_method": "Alternate proof using the paper's Lemma 2.1, the resulting local cardinal inequality, double counting of edge ends and integer Cauchy–Schwarz. The source entropy argument is independently inventoried."
     },
     {
       "id": "sampling",
@@ -283,8 +315,8 @@
         "sampling"
       ],
       "status": "blocked",
-      "review": "Agent review found the two coordinates reversed. The helper row p2-refutation proves the negation and gives a realizable example.",
-      "discrepancy": "With the paper's definitions, {v_r,v_b} is green but the first slot requires blue. Page 3 reverses the first two components. The literal page-2 assertion fails whenever a sample exists.",
+      "review": "Agent review of v1 found the literal statement false. See p2-refutation and ERRATA.md.",
+      "discrepancy": "See ERRATA.md#e1-coordinate-order-on-page-2 for the original order, correction and proof.",
       "declarations": [],
       "conditional": false
     },
@@ -550,10 +582,6 @@
           "module": "Rainbow.Factors"
         },
         {
-          "name": "Rainbow.Counting.Edges",
-          "module": "Rainbow.Factors"
-        },
-        {
           "name": "Rainbow.Counting.SourceFactors",
           "module": "Rainbow.Factors"
         },
@@ -626,6 +654,128 @@
         {
           "name": "Rainbow.Counting.weighted_edge_bound",
           "module": "Rainbow.Weights"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "local-count",
+      "kind": "helper",
+      "location": "Alternative counting derivation toward Theorem 1.1",
+      "statement": "At each vertex x of a finite graph, t(x) times the sum of t(x)+t(y) over its blue neighbors y is at most g(x)b(x)²R, with all counts obtained from the actual graph. A vertex with zero blue neighbors has zero rooted rainbow triangles.",
+      "assumptions": "Finite vertex type, arbitrary symmetric loopless three-color graph, and any vertex x.",
+      "dependencies": [
+        "count-factors",
+        "counts"
+      ],
+      "status": "proof-checked",
+      "review": "Codex agent inspected the elaborated type and axiom dependencies. This auxiliary statement is excluded from source-obligation counts.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Rainbow.Counting.rootedCount",
+          "module": "Rainbow.LocalCount"
+        },
+        {
+          "name": "Rainbow.Counting.degree",
+          "module": "Rainbow.LocalCount"
+        },
+        {
+          "name": "Rainbow.Counting.local_count_bound",
+          "module": "Rainbow.LocalCount"
+        },
+        {
+          "name": "Rainbow.Counting.rooted_eq_zero_of_blueDegree_eq_zero",
+          "module": "Rainbow.TriangleCount"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "incidence",
+      "kind": "helper",
+      "location": "Alternative counting derivation toward Theorem 1.1",
+      "statement": "For a color c, summing f(x,y) over each x and all its c-neighbors y equals summing f(a,b)+f(b,a) over unordered c-edges {a,b}. Hence the c-degrees sum to twice the c-edge count. The weighted load and local terms can be regrouped as vertex sums.",
+      "assumptions": "Finite vertex type for sums. The handshake identity holds in any additive commutative monoid. Edge endpoints are arbitrarily ordered distinct vertices, and both orientations appear in the sum.",
+      "dependencies": [
+        "counts",
+        "weight-bound"
+      ],
+      "status": "proof-checked",
+      "review": "Codex agent inspected the elaborated type and axiom dependencies. This auxiliary statement is excluded from source-obligation counts.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Rainbow.Counting.edgeEnds",
+          "module": "Rainbow.Incidence"
+        },
+        {
+          "name": "Rainbow.Counting.edgeEnds_spec",
+          "module": "Rainbow.Incidence"
+        },
+        {
+          "name": "Rainbow.Counting.edgeEnds_ne",
+          "module": "Rainbow.Incidence"
+        },
+        {
+          "name": "Rainbow.Counting.sum_neighbors_eq_sum_edges",
+          "module": "Rainbow.Incidence"
+        },
+        {
+          "name": "Rainbow.Counting.degree_sum",
+          "module": "Rainbow.Incidence"
+        },
+        {
+          "name": "Rainbow.Counting.sum_load_eq_sum_degrees",
+          "module": "Rainbow.Incidence"
+        },
+        {
+          "name": "Rainbow.Counting.sum_localTerms_eq_sum_neighbors",
+          "module": "Rainbow.Incidence"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "finite-support",
+      "kind": "helper",
+      "location": "Alternative proof of Theorem 1.1; interpretation of the finite edge counts in §1",
+      "statement": "The vertices incident to some colored edge form a finite set when each size R,G,B is finite. Restricting to this support preserves every color-class edge set and the unordered rainbow triangle set up to equivalence, proves the actual triangle set is finite, and transports the result from the finite-vertex case.",
+      "assumptions": "Arbitrary vertex type. Finiteness of each unordered color class is needed for finiteness of the support; the set equivalences hold without this assumption. The transport lemma explicitly takes a finite-vertex bound and the final source theorem supplies its proved instance.",
+      "dependencies": [
+        "counts"
+      ],
+      "status": "proof-checked",
+      "review": "Agents inspected the induced graph, equivalences, proof that the triangle set is finite, and the transfer lemma. Production package built 2026-12-06.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Rainbow.Counting.vertexSupport",
+          "module": "Rainbow.FiniteSupport"
+        },
+        {
+          "name": "Rainbow.Counting.finite_vertexSupport",
+          "module": "Rainbow.FiniteSupport"
+        },
+        {
+          "name": "Rainbow.Counting.supportGraph",
+          "module": "Rainbow.FiniteSupport"
+        },
+        {
+          "name": "Rainbow.Counting.supportEdgeEquiv",
+          "module": "Rainbow.FiniteSupport"
+        },
+        {
+          "name": "Rainbow.Counting.supportTriangleEquiv",
+          "module": "Rainbow.FiniteSupport"
+        },
+        {
+          "name": "Rainbow.Counting.finite_unorderedTriangles",
+          "module": "Rainbow.FiniteSupport"
+        },
+        {
+          "name": "Rainbow.Counting.bound_of_finite_color_classes",
+          "module": "Rainbow.FiniteSupport"
         }
       ],
       "conditional": false

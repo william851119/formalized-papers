@@ -10,6 +10,8 @@ permissions:
 jobs:
   proof-audit:
     runs-on: ubuntu-latest
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
     steps:
       - uses: actions/checkout@v4
       - name: Install toolchain manager
@@ -26,5 +28,19 @@ jobs:
           for pin in papers/*/lean-toolchain; do
             elan toolchain install "$(cat "$pin")"
           done
+      - name: Fetch only the pinned Mathlib revision on cold runners
+        shell: bash
+        run: |
+          for manifest in papers/*/lake-manifest.json; do
+            rev=$(jq -r '.packages[] | select(.name == "mathlib" and .type == "git") | .rev' "$manifest")
+            [[ -n "$rev" ]] || continue
+            destination="$(dirname "$manifest")/$(jq -r '.packagesDir' "$manifest")/mathlib"
+            [[ -d "$destination" ]] && continue
+            url=$(jq -r '.packages[] | select(.name == "mathlib") | .url' "$manifest")
+            git init --quiet "$destination"
+            git -C "$destination" remote add origin "$url"
+            git -C "$destination" fetch --quiet --depth 1 origin "$rev"
+            git -C "$destination" checkout --quiet --detach FETCH_HEAD
+          done
       - run: python3 scripts/test_verifier.py
-      - run: python3 scripts/verify.py
+      - run: python3 scripts/verify.py --fetch-cache
