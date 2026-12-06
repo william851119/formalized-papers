@@ -1,6 +1,6 @@
 # Status at 2026-12-06
 
-The catalogue cross-checks 27 works against the author’s research page, the arXiv author index and independent bibliographic records. It groups preprints with journal versions and records 26 full-text checksums. Exhaustiveness is open. Every catalogue row outside the active package remains in the work queue.
+The catalogue cross-checks 27 works against the author’s research page, the arXiv author index and independent bibliographic records. It groups preprints with journal versions and records 26 full-text checksums. Bibliographic coverage is provisional.
 
 ## Rainbow triangles
 
@@ -12,9 +12,12 @@ The package proves Theorem 1.1 by the paper's entropy argument. From a uniformly
 
 A fresh checkout of `9ee0f60` rebuilt and kernel-replayed all 23 paper modules. The audit checked 129 ledger declarations and all transitive axiom dependencies. [Tested revision](https://github.com/william851119/formalized-papers/commit/9ee0f601b8d40de31b175e33e2456455481effec)
 
+## Affine subspace statistics
+
+The package proves Theorems 1.2 and 1.3 by the paper’s arguments. It derives the restriction-rank formula for arbitrary surjective maps, proves the binary Fourier support bound, counts bad flats in a restriction and gives an absolute error constant for the asymptotic estimate. For singleton intersections it proves that independent random marking attains the limiting optimum and that this optimum tends to $1/e$. [Package](papers/arxiv-2607-25920/) · [Theorem 1.2](papers/arxiv-2607-25920/AffineStats/MainAsymptotic.lean) · [Theorem 1.3](papers/arxiv-2607-25920/AffineStats/Theorem13.lean)
+
 ## Work queue
 
-1. Develop an independent formalization of the affine-subspace statistics paper. In arXiv:2607.25920v1 §2.1 the restriction-rank count allows an arbitrary surjection. Preserve this generality and record the singleton conjecture as open. A separate external project specializes the restriction-rank calculation to a coordinate projection. [External formalization](https://github.com/google-deepmind/formal-papers-2026/tree/8cd73ceae7ea5b64c09aafdc37ce69971b5175cc/arxiv/2607.25920)
-2. Develop independent proofs for the Nikodym and finite-field Kakeya papers at fixed mathematical source versions. Retain the registered external implementations for attribution and later comparison. [External Nikodym formalization](https://github.com/ShengtongZhang-alt/Nikodym/tree/0cd3550000630f4653fac67db43c2d264a0ca426) · [External Kakeya formalization](https://github.com/yooeonwoo/kakeya-finite-lean/tree/98c3dce17c900edea26a1c29c7747f7aad519b00)
-3. Complete the other queued papers, comparing journal and arXiv versions before choosing a target, particularly for the corrected joints and VC-dimension papers. [Catalogue](catalogue.json)
-4. **Last in the portfolio** is the Du–Chao–Yeh graph-polynomial paper, *Several improved asymptotic normality criteria and their applications to graph polynomials*. When the other 26 papers are finished, obtain the full text through the authors or licensed access and check the notice on that version. The publisher preview and Crossref record establish no public ShareAlike grant. [Journal article](https://doi.org/10.1016/j.disc.2022.113303) · [Catalogue and rights review](catalogue.json)
+1. Develop independent proofs for the Nikodym and finite-field Kakeya papers at fixed mathematical source versions. Retain the registered external implementations for attribution and later comparison. [External Nikodym formalization](https://github.com/ShengtongZhang-alt/Nikodym/tree/0cd3550000630f4653fac67db43c2d264a0ca426) · [External Kakeya formalization](https://github.com/yooeonwoo/kakeya-finite-lean/tree/98c3dce17c900edea26a1c29c7747f7aad519b00)
+2. Complete the other queued papers, comparing journal and arXiv versions before choosing a target, particularly for the corrected joints and VC-dimension papers. [Catalogue](catalogue.json)
+3. **Last in the portfolio** is the Du–Chao–Yeh graph-polynomial paper, *Several improved asymptotic normality criteria and their applications to graph polynomials*. When the other 26 papers are finished, obtain the full text through the authors or licensed access and check the notice on that version. The publisher preview and Crossref record establish no public ShareAlike grant. [Journal article](https://doi.org/10.1016/j.disc.2022.113303) · [Catalogue and rights review](catalogue.json)

@@ -1,0 +1,1258 @@
+{
+  "paper_id": "arxiv-2607-25920",
+  "source_version": "arXiv:2607.25920v1",
+  "source_url": "https://arxiv.org/pdf/2607.25920v1",
+  "retrieved": "2026-12-06",
+  "sha256": "e1183390e4aa3871acfde4859f8d3f42daa5a5b52e7a64656a6c16a59f6a8a7f",
+  "inventory_complete": true,
+  "inventory_note": "The full seven-page PDF and its paper-v2.tex were read. There are no appendices. Rows cover definitions, the nine numbered assertions, cited mathematical inputs, and grouped unnumbered claims. One open conjecture and the contextual references below are tracked separately. Locations use the PDF page numbering and line numbers of the TeX member.",
+  "coverage_targets": {
+    "main_theorems": [
+      "main-upper",
+      "singleton"
+    ],
+    "proof_strategy": [
+      "flat-model",
+      "lambda-statistic",
+      "lambda-monotone",
+      "lower-bound",
+      "main-upper",
+      "bernoulli-construction",
+      "singleton",
+      "flat-counts",
+      "surjection-rank",
+      "parallel-construction",
+      "grassmann-rank-limit",
+      "product-expansion",
+      "fourier-model",
+      "fourier-coset",
+      "bose-burton",
+      "fourier-support",
+      "local-density",
+      "finite-upper",
+      "good-ambient-flat",
+      "balanced-fourier",
+      "nice-spaces",
+      "extensions",
+      "unequal-cosets",
+      "forced-part-count",
+      "forced-bad",
+      "nice-count",
+      "bad-numerator",
+      "bad-density-bound",
+      "half-k-error",
+      "cube-average",
+      "gowers-cs",
+      "gowers-special",
+      "direction-degeneracy",
+      "labeled-flat-comparison",
+      "singleton-cube-bound",
+      "singleton-optimization"
+    ]
+  },
+  "source_archive": {
+    "url": "https://arxiv.org/src/2607.25920v1",
+    "sha256": "f4b3408eed3379adb5f2d4449b6198a33cdfc9740b52d3d1a88fe1913b4a8e94",
+    "member": "paper-v2.tex",
+    "member_sha256": "61b480352096e86eaed23ec8635b4b24724cd252ee650cd4c08edb31c4f49fb2"
+  },
+  "contextual_references": [
+    {
+      "location": "§1, p. 1, lines 91–93",
+      "topic": "History of edge statistics and hypercube inducibility.",
+      "note": "The summary of the graph edge-statistics theorem includes an incorrect endpoint and omits the large-host convention. The examples and proposed correction are documented in ERRATA.md. No affine proof invokes this graph result.",
+      "url": "https://www.advancesincombinatorics.com/article/12047-a-completion-of-the-proof-of-the-edge-statistics-conjecture"
+    },
+    {
+      "location": "§1, pp. 1–2, lines 106–126, 145–157",
+      "topic": "Earlier bounds, constructions, and conjectures.",
+      "note": "Xu’s previous upper bound is historical context. The earlier construction is proved here for affine flats in Proposition 1.1. Xu’s affine singleton prediction is settled by Theorem 1.3. The distinct question on coordinate subcubes appears in its own open row.",
+      "references": [
+        "https://arxiv.org/abs/2604.13402",
+        "https://arxiv.org/abs/2410.20498"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "flat-model",
+      "kind": "definition",
+      "location": "§2, p. 2, lines 170–184",
+      "statement": "Gr(n,d) consists of linear d-subspaces of F₂ⁿ and Aff(n,d) of affine d-flats x+U. The direction of x+U is U. The Gaussian coefficient [n choose d]₂ is the product of (2^(n−i)−1)/(2^(d−i)−1) over 0≤i<d.",
+      "assumptions": "0≤d≤n; the product for d=0 is 1.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent examined definitions of nonempty affine flats and linear planes over ZMod 2. The Gaussian coefficient uses the source’s finite product. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.Space",
+          "module": "AffineStats.Basic"
+        },
+        {
+          "name": "AffineStats.Plane",
+          "module": "AffineStats.Basic"
+        },
+        {
+          "name": "AffineStats.Flat",
+          "module": "AffineStats.Basic"
+        },
+        {
+          "name": "AffineStats.gaussian",
+          "module": "AffineStats.Grassmann"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "lambda-statistic",
+      "kind": "definition",
+      "location": "§1, p. 1, lines 96–100",
+      "statement": "λ*(n,d,s,A) is the fraction of affine d-flats meeting A in exactly s points. λ*(n,d,s) is the finite maximum over all subsets. λ*(d,s) is its limit as n→∞.",
+      "assumptions": "n≥d≥1 and 0≤s≤2^d. Both the uniform sampling space and the collection of subsets are finite.",
+      "dependencies": [
+        "flat-model"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent inspected the definitions. The numerator and denominator count geometric affine flats, the supremum is attained over the full power set and the limiting ambient dimension uses atTop. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.flatDensity",
+          "module": "AffineStats.Basic"
+        },
+        {
+          "name": "AffineStats.lambdaFinite",
+          "module": "AffineStats.Basic"
+        },
+        {
+          "name": "AffineStats.lambda",
+          "module": "AffineStats.Basic"
+        },
+        {
+          "name": "AffineStats.flatDensity_le_lambdaFinite",
+          "module": "AffineStats.Basic"
+        },
+        {
+          "name": "AffineStats.lambdaFinite_attained",
+          "module": "AffineStats.Basic"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "lambda-monotone",
+      "kind": "lemma",
+      "location": "§1, p. 1, lines 101–104",
+      "statement": "For fixed d,s the ambient-dimension maxima are nonincreasing and bounded in [0,1], hence converge. In the double sample of a uniform n-flat in F₂ⁿ⁺¹ and a uniform d-flat within it, the latter has the uniform ambient marginal.",
+      "assumptions": "n≥d≥1 and 0≤s≤2^d. An affine bijection from a chosen n-flat to F₂ⁿ identifies its restricted statistic.",
+      "dependencies": [
+        "lambda-statistic"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent compared the compiled all-event marginal, monotonicity for d≤n≤m and the limit at fixed d,s with §1. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.card_containing_flats_eq",
+          "module": "AffineStats.Monotonicity"
+        },
+        {
+          "name": "AffineStats.uniform_flat_marginal",
+          "module": "AffineStats.Monotonicity"
+        },
+        {
+          "name": "AffineStats.flatDensity_eq_average_restrictions",
+          "module": "AffineStats.Monotonicity"
+        },
+        {
+          "name": "AffineStats.lambdaFinite_antitone",
+          "module": "AffineStats.Monotonicity"
+        },
+        {
+          "name": "AffineStats.tendsto_lambdaFinite",
+          "module": "AffineStats.Monotonicity"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "lower-bound",
+      "kind": "proposition",
+      "location": "Proposition 1.1, pp. 1–3; (1), lines 108–116, 189–232",
+      "statement": "λ*(d,j2^k) has the lower bound 1−(1−2^(−(d−k)))2^(−k)−C·2^(−2k) for some absolute C. The construction also gives the exact finite product lower bound and the abstract’s weaker bound 1−2^(−k).",
+      "assumptions": "0≤k≤d; j positive odd, j2^k≤2^d; d≥1 for the stated statistic.",
+      "dependencies": [
+        "grassmann-rank-limit",
+        "product-expansion"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent compared the exact product, the absolute error and the simpler abstract bound with Proposition 1.1. The lower bounds also hold for even admissible j. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.lambda_ge_product",
+          "module": "AffineStats.PropositionOne"
+        },
+        {
+          "name": "AffineStats.proposition_one_one",
+          "module": "AffineStats.PropositionOne"
+        },
+        {
+          "name": "AffineStats.lambda_ge_one_sub_dyadic",
+          "module": "AffineStats.PropositionOne"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "main-upper",
+      "kind": "theorem",
+      "location": "Theorem 1.2, p. 2, lines 129–137; proof p. 6, lines 479–498",
+      "statement": "The upper error in λ*(d,j2^k)−[1−(1−2^(−(d−k)))2^(−k)] is at most C·2^(−3k/2). Together with Proposition 1.1 the absolute error obeys this order.",
+      "assumptions": "Absolute C and k₀ work for every d≥k≥k₀ and each positive odd j with j2^k≤2^d.",
+      "dependencies": [
+        "lower-bound",
+        "finite-upper",
+        "half-k-error",
+        "lambda-monotone"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent inspected the compiled absolute bound with uniform constant 4 for k≥4, odd j and j·2^k≤2^d. The rpow error scale is 2^(−3k/2). No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.theorem_one_two",
+          "module": "AffineStats.MainAsymptotic"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "two-parameter-limit",
+      "kind": "corollary",
+      "location": "§1, p. 2, lines 139–142",
+      "statement": "The ratio (1−λ*(d,j2^k))/2^(−k) tends to 1 whenever both k→∞ and d−k→∞.",
+      "assumptions": "Along arbitrary admissible parameter sequences; j may vary subject to being positive and odd with j2^k≤2^d.",
+      "dependencies": [
+        "main-upper"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the limit along both k→∞ and d−k→∞ with varying eventually admissible odd j. The numerator uses the actual limiting affine statistic. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.deficit_ratio_tendsto",
+          "module": "AffineStats.MainAsymptotic"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "bernoulli-construction",
+      "kind": "construction",
+      "location": "§1, p. 2, lines 145–146",
+      "statement": "Independent inclusion of ambient points with probability 2^(−d) gives expected singleton-flat fraction (1−2^(−d))^(2^d−1). Hence the maximum and its limiting value are at least that large.",
+      "assumptions": "n≥d≥1; the random subset is independent across points; a uniform flat contains exactly 2^d points.",
+      "dependencies": [
+        "lambda-statistic",
+        "flat-counts",
+        "lambda-monotone"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent compared the uniform product coloring with the independent Bernoulli marks of probability 2^(−d). The geometric-flat expectation is exact and bounds both the attained finite maximum and its limit. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.bernoulli_singleton_average",
+          "module": "AffineStats.Bernoulli"
+        },
+        {
+          "name": "AffineStats.bernoulli_flat_average",
+          "module": "AffineStats.Bernoulli"
+        },
+        {
+          "name": "AffineStats.lambdaFinite_singleton_lower",
+          "module": "AffineStats.Bernoulli"
+        },
+        {
+          "name": "AffineStats.lambda_singleton_lower",
+          "module": "AffineStats.Bernoulli"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "singleton",
+      "kind": "theorem",
+      "location": "Theorem 1.3, p. 2, lines 145–154; proof pp. 6–7, lines 541–600",
+      "statement": "λ*(d,1)=(1−2^(−d))^(2^d−1) for every d≥1. Its limit as d→∞ is exp(−1).",
+      "assumptions": "First take n→∞ for fixed d, then take d→∞ for the consequence. The sample space contains all affine flats.",
+      "dependencies": [
+        "bernoulli-construction",
+        "singleton-optimization",
+        "labeled-flat-comparison",
+        "direction-degeneracy",
+        "lambda-monotone"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the equality for every d≥1 and the exp(−1) limit with d→∞ after taking the ambient-dimension limit. Both use the actual extremal statistic. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.theorem_one_three",
+          "module": "AffineStats.Theorem13"
+        },
+        {
+          "name": "AffineStats.lambda_singleton_tendsto_exp_neg_one",
+          "module": "AffineStats.Theorem13"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "open-axis-cubes",
+      "kind": "conjecture",
+      "location": "§1, pp. 1–2, lines 89–93, 156–157",
+      "statement": "For coordinate-aligned d-dimensional subcubes the optimal singleton density is asymptotically 1/e. This is the earlier Alon–Axenovich–Goldwasser problem described as open in the source.",
+      "assumptions": "Use the axis-aligned sampling space and its large-ambient-dimension convention. Theorem 1.3 uses the different space of all affine flats.",
+      "dependencies": [],
+      "status": "unstarted",
+      "review": null,
+      "discrepancy": null,
+      "declarations": [],
+      "conditional": false
+    },
+    {
+      "id": "flat-counts",
+      "kind": "lemma",
+      "location": "§2, p. 2, lines 170–184",
+      "statement": "The Grassmannian has [n choose d]₂ elements. Aff(n,d) has 2^(n−d)[n choose d]₂ elements. A uniform direction followed by a uniform coset gives a uniform affine flat.",
+      "assumptions": "0≤d≤n, ambient vector space F₂ⁿ.",
+      "dependencies": [
+        "flat-model"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent examined the Grassmann count, common number of cosets and affine-flat count. The compiled all-statistics identity gives the uniform affine-flat law from a uniform direction and a conditionally uniform coset. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.grassmann_card",
+          "module": "AffineStats.Grassmann"
+        },
+        {
+          "name": "AffineStats.card_cosets",
+          "module": "AffineStats.Cosets"
+        },
+        {
+          "name": "AffineStats.card_flats",
+          "module": "AffineStats.Cosets"
+        },
+        {
+          "name": "AffineStats.uniform_coset_sampling",
+          "module": "AffineStats.FlatSampling"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "surjection-rank",
+      "kind": "lemma",
+      "location": "§2.1, p. 3, (2), lines 190–205",
+      "statement": "For an arbitrary surjective linear π:F₂ⁿ→F₂^(d−k), the probability for a uniform U∈Gr(n,d) that π|U is surjective is 2^((d−k)(n−d)) [n−d+k choose k]₂ / [n choose d]₂. The rank condition is equivalent to dim(U∩ker π)=k.",
+      "assumptions": "0≤k≤d≤n; quantify over π. Its kernel has dimension n−d+k.",
+      "dependencies": [
+        "flat-counts"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent compared the compiled general surjection, actual full-rank event, kernel dimension and both Gaussian factors with §2.1 (2). Only the permitted axioms appeared. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.surjective_restriction_iff",
+          "module": "AffineStats.Rank"
+        },
+        {
+          "name": "AffineStats.finrank_projection_kernel",
+          "module": "AffineStats.Rank"
+        },
+        {
+          "name": "AffineStats.card_fullRankPlanes",
+          "module": "AffineStats.Rank"
+        },
+        {
+          "name": "AffineStats.uniform_rank_probability",
+          "module": "AffineStats.Rank"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "parallel-construction",
+      "kind": "construction",
+      "location": "§2.1, p. 3, lines 211–225",
+      "statement": "For every j-element target T of a surjection π, π⁻¹(T) is a union of j parallel fibers. Any transverse affine d-flat meets each fiber in 2^k points and therefore meets π⁻¹(T) in j2^k points. This gives the finite probability lower bound.",
+      "assumptions": "0≤k≤d≤n and |T|=j≤2^(d−k). Transverse means the direction maps onto the full target.",
+      "dependencies": [
+        "surjection-rank",
+        "flat-counts",
+        "lambda-statistic"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked arbitrary surjective π, its preimage of arbitrary T, the fiber and finite-density counts through the flat’s direction, and the genuine finite maximum. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.preimage_eq_union_kernel_flats",
+          "module": "AffineStats.Fibers"
+        },
+        {
+          "name": "AffineStats.surjective_flat_projection",
+          "module": "AffineStats.Fibers"
+        },
+        {
+          "name": "AffineStats.flat_fiber_ncard",
+          "module": "AffineStats.Fibers"
+        },
+        {
+          "name": "AffineStats.flat_inter_preimage_ncard",
+          "module": "AffineStats.Fibers"
+        },
+        {
+          "name": "AffineStats.flatDensity_projection_lower",
+          "module": "AffineStats.Lower"
+        },
+        {
+          "name": "AffineStats.lambdaFinite_lower",
+          "module": "AffineStats.Lower"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "grassmann-rank-limit",
+      "kind": "lemma",
+      "location": "§2.1, p. 3, lines 223–226",
+      "statement": "As n→∞ for fixed d,k, the finite rank probability tends to ∏_{i=k+1}^d(1−2^(−i)). The limiting maximum λ*(d,j2^k) is at least this product.",
+      "assumptions": "0≤k≤d, d≥1 and 1≤j≤2^(d−k); the finite product equals 1 for k=d.",
+      "dependencies": [
+        "parallel-construction",
+        "surjection-rank",
+        "lambda-monotone"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent inspected both compiled statements. The shifted index m=n−d tends to infinity with d,k fixed. The exact limiting product uses k<i≤d. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.rank_probability_tendsto",
+          "module": "AffineStats.RankLimit"
+        },
+        {
+          "name": "AffineStats.lambda_ge_product",
+          "module": "AffineStats.PropositionOne"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "product-expansion",
+      "kind": "lemma",
+      "location": "§2.1, p. 3, lines 228–232",
+      "statement": "For a finite family 0≤xᵢ≤1/2, ∏(1−xᵢ)=1−∑xᵢ+O((∑xᵢ)²) with an absolute constant. In particular the dyadic product equals 1−(1−2^(−(d−k)))2^(−k)+O(2^(−2k)), uniformly in d,k.",
+      "assumptions": "Any finite index set; integers d≥k≥0, including the empty product when d=k.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "On 2026-12-06 an independent Codex agent inspected the three elaborated declarations and their axiom outputs against §2.1, lines 228–232, including the interval k<i≤d, the empty case, the main coefficient and the uniform constant. The general estimate also covers xᵢ≤1. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.finite_product_remainder",
+          "module": "AffineStats.ProductBound"
+        },
+        {
+          "name": "AffineStats.dyadic_sum_Ioc",
+          "module": "AffineStats.ProductBound"
+        },
+        {
+          "name": "AffineStats.dyadic_product_error",
+          "module": "AffineStats.ProductBound"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "fourier-model",
+      "kind": "definition",
+      "location": "§2.2, p. 3, lines 235–267",
+      "statement": "On finite H over F₂, the dual is Hom(H,F₂); the Fourier transform is unnormalized, using (−1)^ξ(x). The annihilator contains exactly the functionals vanishing on U. Projective points are nonzero vectors, projective r-flats correspond to linear (r+1)-subspaces, and a blocking set meets each such flat.",
+      "assumptions": "Finite-dimensional H. The 2-adic valuation used later is only applied to positive cardinalities.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent inspected the real unnormalized transform, binary sign convention and finite projective blocking hypothesis on (r+1)-dimensional vector spaces. The dual and annihilator are Mathlib’s algebraic dual and dualAnnihilator. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.binarySign",
+          "module": "AffineStats.Fourier"
+        },
+        {
+          "name": "AffineStats.binarySign_eq_pow",
+          "module": "AffineStats.Fourier"
+        },
+        {
+          "name": "AffineStats.fourier",
+          "module": "AffineStats.Fourier"
+        },
+        {
+          "name": "AffineStats.indicatorFourier",
+          "module": "AffineStats.Fourier"
+        },
+        {
+          "name": "AffineStats.fourierSupport",
+          "module": "AffineStats.Fourier"
+        },
+        {
+          "name": "AffineStats.bose_burton",
+          "module": "AffineStats.Blocking"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "fourier-coset",
+      "kind": "lemma",
+      "location": "§2.2, p. 3, (3), lines 237–253",
+      "statement": "The sum of f over x+U equals 2^(−codim U) times the sum over ξ∈U⊥ of f̂(ξ)(−1)^ξ(x).",
+      "assumptions": "Finite-dimensional H over F₂, real-valued f, subspace U, and x∈H.",
+      "dependencies": [
+        "fourier-model"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent compared the defining character and full compiled identity with (3). The transform is unnormalized, the sum runs over U⊥, and the coefficient is 2^(−codim U). Axiom output contains only the standard three.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.coset_fourier",
+          "module": "AffineStats.Fourier"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "bose-burton",
+      "kind": "theorem",
+      "location": "Cited Theorem 2.1, p. 3, lines 255–265",
+      "statement": "A blocking set for projective r-flats in PG(m−1,2) has at least 2^(m−r)−1 points.",
+      "assumptions": "m≥1, 0≤r<m. Source attributes this theorem to Bose and Burton and uses it in Lemma 2.2.",
+      "dependencies": [
+        "fourier-model"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the compiled theorem against p. 3. The nonzero vectors representing projective points meet every linear subspace of dimension r+1, and the lower cardinality is exactly 2^(m−r)−1. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.bose_burton",
+          "module": "AffineStats.Blocking"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "fourier-support",
+      "kind": "lemma",
+      "location": "Lemma 2.2, pp. 3–4, lines 267–295",
+      "statement": "For nonempty S⊆H, |supp(1̂_S)|≥2^(m−ν₂(|S|)). For r=ν₂(|S|)<m the nonzero support blocks every (r+1)-dimensional subspace of the dual, since otherwise a coset would have nonintegral cardinality |S|/2^(r+1).",
+      "assumptions": "H is m-dimensional over F₂; the support includes the zero frequency. The case r=m is allowed.",
+      "dependencies": [
+        "fourier-coset",
+        "bose-burton"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the nonempty-set hypothesis, inclusion of the zero frequency, the actual 2-adic valuation, the finite-group assumptions and the unnormalized Fourier transform against §§2.2–3. Only the permitted axioms appeared.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.indicatorFourier_zero",
+          "module": "AffineStats.Fourier"
+        },
+        {
+          "name": "AffineStats.cosetCount_transform",
+          "module": "AffineStats.Fourier"
+        },
+        {
+          "name": "AffineStats.fourier_support_lower",
+          "module": "AffineStats.Fourier"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "local-density",
+      "kind": "definition",
+      "location": "§3, p. 4, lines 315–333",
+      "statement": "A d-flat Q is good when |A∩Q|=s and bad otherwise. ρ is the ambient fraction of bad flats. For a (d+1)-flat F, ρ_F is the fraction of bad d-flats inside F.",
+      "assumptions": "n=d+a with 2≤a≤k≤d, 1≤j odd, s=j2^k≤2^d. A is arbitrary.",
+      "dependencies": [
+        "lambda-statistic"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the exact count of the bad event, the denominator of geometric d-flats and the use of affine charts for the same event within a larger flat. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.flatDensity",
+          "module": "AffineStats.Basic"
+        },
+        {
+          "name": "AffineStats.one_sub_flatDensity",
+          "module": "AffineStats.FiniteBound"
+        },
+        {
+          "name": "AffineStats.flatDensity_eq_average_restrictions",
+          "module": "AffineStats.Monotonicity"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "finite-upper",
+      "kind": "proposition",
+      "location": "Proposition 3.1, pp. 4–6, lines 304–313, 468–476",
+      "statement": "λ*(d+a,d,j2^k)≤1−2^(−k)(1−2^(−(d−k)))(1−2^(−a))∏_{i=1}^{a−1}(1−2^(i−k)).",
+      "assumptions": "2≤a≤k≤d, s=j2^k≤2^d, j odd positive. The proof treats d=k and ρ≥2^(−k) directly.",
+      "dependencies": [
+        "bad-density-bound",
+        "local-density"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked that for each original A the proof supplies the numerator in the necessary rare-density branch. Proposition 3.1 applies the normalization, takes the true finite maximum and uses the full range 2≤a≤k≤d with odd j. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.bad_numerator_of_rare",
+          "module": "AffineStats.GoodAmbient"
+        },
+        {
+          "name": "AffineStats.finite_upper_of_count",
+          "module": "AffineStats.FiniteBound"
+        },
+        {
+          "name": "AffineStats.proposition_three_one",
+          "module": "AffineStats.FiniteBound"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "good-ambient-flat",
+      "kind": "lemma",
+      "location": "§3, p. 4, lines 327–335",
+      "statement": "The mean of ρ_F over (d+1)-flats F equals ρ. Hence a W exists with ρ_W≤ρ, and a common translation reduces to a linear W without changing these counts.",
+      "assumptions": "Finite-dimensional F₂ ambient space; for subsequent use ρ<2^(−k).",
+      "dependencies": [
+        "local-density",
+        "flat-counts"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the two-stage sampling identity, existence of a restriction with bad density at most the ambient density, and the common translation that preserves the original integer count. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.flatDensity_eq_average_restrictions",
+          "module": "AffineStats.Monotonicity"
+        },
+        {
+          "name": "AffineStats.bad_count_affine_equiv",
+          "module": "AffineStats.Monotonicity"
+        },
+        {
+          "name": "AffineStats.exists_good_restriction",
+          "module": "AffineStats.Hyperplanes"
+        },
+        {
+          "name": "AffineStats.translate_restriction",
+          "module": "AffineStats.GoodAmbient"
+        },
+        {
+          "name": "AffineStats.exists_good_linear_restriction",
+          "module": "AffineStats.GoodAmbient"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "balanced-fourier",
+      "kind": "lemma",
+      "location": "§3, p. 4, lines 337–359",
+      "statement": "For such W, |S|=2s where S=A∩W. Parallel hyperplanes are both good or both bad. With T=supp(1̂_S), ρ_W=(|T|−1)/(2^(d+1)−1), and 2^(d−k)≤|T|≤2^(d+1−k).",
+      "assumptions": "d>k≥a≥2, ρ_W≤ρ<2^(−k), s=j2^k with j odd and positive.",
+      "dependencies": [
+        "good-ambient-flat",
+        "fourier-support"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the two parallel hyperplanes per nonzero frequency (hyperplaneParameters), their incidence difference, the exceptional zero frequency, and both support bounds for the actual balanced restriction. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.balanced_of_density",
+          "module": "AffineStats.Hyperplanes"
+        },
+        {
+          "name": "AffineStats.fourier_eq_level_difference",
+          "module": "AffineStats.Hyperplanes"
+        },
+        {
+          "name": "AffineStats.local_bad_density",
+          "module": "AffineStats.Hyperplanes"
+        },
+        {
+          "name": "AffineStats.restricted_support_bounds",
+          "module": "AffineStats.Hyperplanes"
+        },
+        {
+          "name": "AffineStats.exists_good_linear_restriction",
+          "module": "AffineStats.GoodAmbient"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "nice-spaces",
+      "kind": "definition",
+      "location": "Definition 3.2, p. 4, lines 362–368",
+      "statement": "A dimension-a subspace L of Ŵ is nice when L∩T={0,γ} with γ≠0. The family 𝒬_L consists of affine d-flats Q such that Q∩W is a coset of L⊥.",
+      "assumptions": "W linear of dimension d+1 in V of dimension d+a; T is the indicated Fourier support.",
+      "dependencies": [
+        "fourier-model",
+        "local-density"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the ordinary set interpretation of nice when the zero frequency belongs to T, and the family of geometric flats whose intersections with W are cosets of the coannihilator. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.IsNice",
+          "module": "AffineStats.Nice"
+        },
+        {
+          "name": "AffineStats.NicePlanes",
+          "module": "AffineStats.Nice"
+        },
+        {
+          "name": "AffineStats.isNice_iff_inter_pair",
+          "module": "AffineStats.Nice"
+        },
+        {
+          "name": "AffineStats.ExtensionFamily",
+          "module": "AffineStats.Extensions"
+        },
+        {
+          "name": "AffineStats.extension_iff_coset",
+          "module": "AffineStats.Extensions"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "extensions",
+      "kind": "claim",
+      "location": "Claim 3.3, p. 5, lines 368–378",
+      "statement": "For every dimension-a L≤Ŵ, |𝒬_L|=2^(a²). Feasible directions number 2^(a(a−1)), each with 2^a cosets meeting W.",
+      "assumptions": "Hypotheses of §3. L need not be nice.",
+      "dependencies": [
+        "nice-spaces"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent compared the quotient graph parameterization and its constant fiber counts with Claim 3.3. The equivalence quotientExtensionEquiv realizes the family of distinct geometric flats by affine sections. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.extension_iff_coset",
+          "module": "AffineStats.Extensions"
+        },
+        {
+          "name": "AffineStats.card_extensionFamily",
+          "module": "AffineStats.Extensions"
+        },
+        {
+          "name": "AffineStats.card_extensions",
+          "module": "AffineStats.Extensions"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "unequal-cosets",
+      "kind": "lemma",
+      "location": "§3, p. 5, (4), lines 386–397",
+      "statement": "Put U=L⊥ for nice L with L∩T={0,γ}. Whenever γ(w)=1, the numbers of A-points in x+U and x+w+U differ for all x∈W.",
+      "assumptions": "x,w∈W, γ≠0 and f̂(γ)≠0. The coset formula involves the zero frequency and γ alone.",
+      "dependencies": [
+        "nice-spaces",
+        "fourier-coset"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the Fourier support restriction, nonzero frequency, sign change under translation with γ(w)=1, and ordinary coset incidence numbers. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.cosetCount_of_nice",
+          "module": "AffineStats.Fourier"
+        },
+        {
+          "name": "AffineStats.nice_coset_counts_ne",
+          "module": "AffineStats.Fourier"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "forced-part-count",
+      "kind": "lemma",
+      "location": "§3, p. 5, lines 399–435",
+      "statement": "Partition 𝒬_L by Q⁺=Q∪(Q+w). Each part has 2^a members and at least two bad members. When |A∩Q⁺|=2s the two incidence sums differ by 2^(a−1)(|A∩C₀|−|A∩C₁|), and complementary members are simultaneously bad.",
+      "assumptions": "L nice, γ(w)=1, a≥2. When |A∩Q⁺|≠2s, each complementary pair has a bad member.",
+      "dependencies": [
+        "extensions",
+        "unequal-cosets",
+        "local-density"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent compared the elaborated geometric partition with Claim 3.4. A part is the union of an affine flat and its translate. Its dimension is d+1, it has 2^a members, and there are 2^(a²−a) distinct parts. The affine-form parameterization, complementary sums, integer incidence difference and two distinct bad members agree with the source. The two central cosets and the 2^(a−1) members through either endpoint lift are also explicit. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.pairedPart_eq_union",
+          "module": "AffineStats.ExtensionParts"
+        },
+        {
+          "name": "AffineStats.pairedPart_finrank",
+          "module": "AffineStats.ExtensionParts"
+        },
+        {
+          "name": "AffineStats.pairedPart_eq_iff_contained",
+          "module": "AffineStats.ExtensionParts"
+        },
+        {
+          "name": "AffineStats.part_hyperplanes_card",
+          "module": "AffineStats.ExtensionParts"
+        },
+        {
+          "name": "AffineStats.pairedParts_count",
+          "module": "AffineStats.ExtensionParts"
+        },
+        {
+          "name": "AffineStats.two_bad_flats_in_geometric_part",
+          "module": "AffineStats.ExtensionParts"
+        },
+        {
+          "name": "AffineStats.pairedPart_central_cosets",
+          "module": "AffineStats.ExtensionParts"
+        },
+        {
+          "name": "AffineStats.part_endpoint_count",
+          "module": "AffineStats.ExtensionParts"
+        },
+        {
+          "name": "AffineStats.partCount_pair",
+          "module": "AffineStats.ForcedBad"
+        },
+        {
+          "name": "AffineStats.partCount_bias",
+          "module": "AffineStats.ForcedBad"
+        },
+        {
+          "name": "AffineStats.section_inter_ncard",
+          "module": "AffineStats.ForcedBad"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "forced-bad",
+      "kind": "claim",
+      "location": "Claim 3.4, p. 5, lines 380–438",
+      "statement": "For every nice L, at least 2^(a²−a+1) flats in 𝒬_L are bad.",
+      "assumptions": "Hypotheses of §3, a≥2.",
+      "dependencies": [
+        "forced-part-count",
+        "extensions"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent compared the compiled claim with the source. It counts distinct bad affine d-flats in the geometric extension family of an actual nice a-plane in the dual of W. Axiom inspection found only propext, Classical.choice and Quot.sound. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.two_bad_in_part",
+          "module": "AffineStats.ForcedBad"
+        },
+        {
+          "name": "AffineStats.section_inter_ncard",
+          "module": "AffineStats.ForcedBad"
+        },
+        {
+          "name": "AffineStats.bad_extension_incidence",
+          "module": "AffineStats.ForcedBad"
+        },
+        {
+          "name": "AffineStats.forced_bad_of_unequal",
+          "module": "AffineStats.ForcedBad"
+        },
+        {
+          "name": "AffineStats.forced_bad",
+          "module": "AffineStats.ForcedBad"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "nice-count",
+      "kind": "lemma",
+      "location": "§3, p. 5, (5), lines 441–448",
+      "statement": "The number of nice L is at least (2^(d−k)−1)∏_{i=1}^{a−1}(2^(d+1)−2^(d−k+i+1))/∏_{i=1}^{a−1}(2^a−2^i), by counting ordered bases starting with the distinguished support point.",
+      "assumptions": "2≤a≤k<d, the support size interval for W holds. Each nice subspace has exactly the displayed denominator of distinguished bases.",
+      "dependencies": [
+        "balanced-fourier",
+        "nice-spaces"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the distinguished first vector, both support bounds, the reindexing to i+1 and the resulting quotient. Under the paper’s assumptions all natural subtractions agree with the displayed factors. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.distinguished_frame_count",
+          "module": "AffineStats.NiceCount"
+        },
+        {
+          "name": "AffineStats.nice_count_mul",
+          "module": "AffineStats.NiceCount"
+        },
+        {
+          "name": "AffineStats.nice_count_nat",
+          "module": "AffineStats.NiceCount"
+        },
+        {
+          "name": "AffineStats.nice_count",
+          "module": "AffineStats.NiceCount"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "bad-numerator",
+      "kind": "lemma",
+      "location": "§3, p. 5, (6), lines 450–459",
+      "statement": "Families 𝒬_L for distinct nice spaces are disjoint because dir(Q∩W)=L⊥ recovers L. The numerator for bad d-flats is at least the nice-space lower bound multiplied by 2^(a²−a+1).",
+      "assumptions": "Hypotheses of the nontrivial case of Proposition 3.1.",
+      "dependencies": [
+        "nice-count",
+        "forced-bad"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the elaborated real quotient, disjointness of distinct nice-plane families, the factor 2^(a²−a+1) and the unrestricted ambient count of bad d-flats against the source display. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.extension_plane_unique",
+          "module": "AffineStats.Numerator"
+        },
+        {
+          "name": "AffineStats.bad_count_nice",
+          "module": "AffineStats.Numerator"
+        },
+        {
+          "name": "AffineStats.bad_numerator_nat",
+          "module": "AffineStats.Numerator"
+        },
+        {
+          "name": "AffineStats.bad_numerator",
+          "module": "AffineStats.Numerator"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "bad-density-bound",
+      "kind": "lemma",
+      "location": "§3, p. 6, (7) and following display, lines 460–476",
+      "statement": "For n=d+a, |Aff(n,d)|=2^(a(d+1))∏_{i=0}^{a−1}(1−2^(i−n))/∏_{i=1}^a(1−2^(−i)). Dividing the bad numerator gives the lower bound in Prop. 3.1 with an extra divisor ∏_{i=0}^{a−1}(1−2^(i−n))≤1 on the bad fraction.",
+      "assumptions": "2≤a≤k<d, n=d+a, and ρ<2^(−k). Denominator is positive.",
+      "dependencies": [
+        "flat-counts",
+        "bad-numerator"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked both exact denominator products, the division of the bad numerator and the retained normalized factor before its bound by one. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.all_flats_gaussian",
+          "module": "AffineStats.FiniteBound"
+        },
+        {
+          "name": "AffineStats.all_flats_normalized",
+          "module": "AffineStats.FiniteBound"
+        },
+        {
+          "name": "AffineStats.all_flats_source",
+          "module": "AffineStats.FiniteBound"
+        },
+        {
+          "name": "AffineStats.bad_fraction_normalization",
+          "module": "AffineStats.FiniteBound"
+        },
+        {
+          "name": "AffineStats.one_sub_flatDensity",
+          "module": "AffineStats.FiniteBound"
+        },
+        {
+          "name": "AffineStats.bad_fraction_of_count",
+          "module": "AffineStats.FiniteBound"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "half-k-error",
+      "kind": "lemma",
+      "location": "§3, p. 6, lines 479–491",
+      "statement": "For a=⌊k/2⌋ the product (1−2^(−a))∏_{i=1}^{a−1}(1−2^(i−k)) differs from 1 by O(2^(−k/2)), with an absolute constant.",
+      "assumptions": "Sufficiently large k, independent of d and j.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the floor choice, the absolute error constant, and the comparison to a finite ambient dimension in the proof of Theorem 1.2. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.half_k_product",
+          "module": "AffineStats.MainAsymptotic"
+        },
+        {
+          "name": "AffineStats.lambda_le_finite",
+          "module": "AffineStats.MainAsymptotic"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "cube-average",
+      "kind": "definition",
+      "location": "§4, p. 6, lines 500–529",
+      "statement": "Λ_d is the average of the product of g_ω(x+∑ωᵢvᵢ) over independent uniform x,v₁,…,v_d. For g≥0, its Uᵈ quantity is Λ_d(g,…,g)^(1/2^d).",
+      "assumptions": "F₂ⁿ, d≥1. Cube vertices are labeled even if the directions are dependent.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked all independent uniform samples, binary cube labels, one-hole input, Gowers norm exponent, and the probability that exactly one labeled point hits the prescribed set. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.CubeLabel",
+          "module": "AffineStats.Cubes"
+        },
+        {
+          "name": "AffineStats.cubeVertex",
+          "module": "AffineStats.Cubes"
+        },
+        {
+          "name": "AffineStats.cubeAverage",
+          "module": "AffineStats.Cubes"
+        },
+        {
+          "name": "AffineStats.gowersNorm",
+          "module": "AffineStats.Cubes"
+        },
+        {
+          "name": "AffineStats.oneHole",
+          "module": "AffineStats.Cubes"
+        },
+        {
+          "name": "AffineStats.singletonCubeProb",
+          "module": "AffineStats.Singleton"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "gowers-cs",
+      "kind": "lemma",
+      "location": "Cited Gowers–Cauchy–Schwarz inequality, p. 6, lines 525–537",
+      "statement": "The absolute multilinear cube average is bounded by the product of the Uᵈ quantities of its inputs, giving 1 for a constant-one factor. Nonnegative inputs suffice for the application.",
+      "assumptions": "Finite binary vector space; d≥1. This is the background inequality invoked to derive Lemma 4.1.",
+      "dependencies": [
+        "cube-average"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent inspected the elaborated Gowers inequality and its explicit finite cube and Uᵈ definitions against p. 6. Arbitrary signed real inputs, d≥1 and the correct reciprocal power appear. The axiom audit reported the three permitted axioms.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.gowers_cs_power",
+          "module": "AffineStats.Cubes"
+        },
+        {
+          "name": "AffineStats.diagonal_nonneg",
+          "module": "AffineStats.Cubes"
+        },
+        {
+          "name": "AffineStats.gowers_cs",
+          "module": "AffineStats.Cubes"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "gowers-special",
+      "kind": "lemma",
+      "location": "Lemma 4.1, p. 6, lines 514–537",
+      "statement": "For any position of the sole constant-one input and a common nonnegative f at all other positions, Λ_d(1,f,…,f)≤Λ_d(f,…,f)^((2^d−1)/2^d).",
+      "assumptions": "f:F₂ⁿ→ℝ≥0, d≥1. d can be fixed independently of n for this inequality.",
+      "dependencies": [
+        "gowers-cs"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent inspected the specialization to any hole label and a nonnegative function on an arbitrary finite abelian group and checked the exponent (2^d−1)/2^d. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.gowers_one_hole",
+          "module": "AffineStats.Cubes"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "direction-degeneracy",
+      "kind": "lemma",
+      "location": "§4, p. 6, (8), lines 543–559",
+      "statement": "For independent uniform choices of directions (as random variables), their probability δ of linear dependence equals 1−∏_{i=0}^{d−1}(1−2^(i−n)) ≤ ∑_{i=0}^{d−1}2^(i−n)<2^(d−n); δ→0 for fixed d.",
+      "assumptions": "n≥d≥1; independent draws need not be linearly independent.",
+      "dependencies": [
+        "flat-model"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent inspected the ordered-frame fraction, the product for 0≤i<d, both displayed inequalities including strictness, and convergence to full rank for fixed d as n→∞. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.frameFraction_product",
+          "module": "AffineStats.LabeledFlats"
+        },
+        {
+          "name": "AffineStats.degenerate_cube_bound",
+          "module": "AffineStats.LabeledFlats"
+        },
+        {
+          "name": "AffineStats.frameFraction_tendsto",
+          "module": "AffineStats.LabeledFlats"
+        },
+        {
+          "name": "AffineStats.degeneracy_sum_and_strict_bound",
+          "module": "AffineStats.FlatSampling"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "labeled-flat-comparison",
+      "kind": "lemma",
+      "location": "§4, p. 7, (9), lines 561–566",
+      "statement": "Conditioning on linear independence makes the span uniform in Gr(n,d) and the corresponding affine flat uniform in Aff(n,d). If p is the probability exactly one labeled cube point lies in A then λ*(n,d,1,A)≤p/(1−δ).",
+      "assumptions": "n≥d≥1; base point and directions are independently uniform; the denominator is strictly positive.",
+      "dependencies": [
+        "direction-degeneracy",
+        "flat-counts",
+        "cube-average",
+        "lambda-statistic"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent verified the span marginal for all statistics, constant multiplicity over every flat event, the label-to-geometric-point equivalence and the quotient bound with positive denominator for d≤n. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.frame_events_card",
+          "module": "AffineStats.LabeledFlats"
+        },
+        {
+          "name": "AffineStats.frame_singleton_iff",
+          "module": "AffineStats.LabeledFlats"
+        },
+        {
+          "name": "AffineStats.frame_flat_comparison",
+          "module": "AffineStats.LabeledFlats"
+        },
+        {
+          "name": "AffineStats.uniform_frame_span",
+          "module": "AffineStats.FlatSampling"
+        },
+        {
+          "name": "AffineStats.flatDensity_le_labeled_div",
+          "module": "AffineStats.FlatSampling"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "singleton-cube-bound",
+      "kind": "lemma",
+      "location": "§4, p. 7, lines 568–587",
+      "statement": "Cube symmetry gives p/2^d=Λ_d(1_A,1_Aᶜ,…,1_Aᶜ). Multilinearity and the one-input inequality imply p/2^d≤u^(2^d−1)(1−u) for u=Λ_d(1_Aᶜ,…,1_Aᶜ)^(1/2^d)∈[0,1].",
+      "assumptions": "A arbitrary; base point and directions independent and uniform. p counts one labeled point.",
+      "dependencies": [
+        "gowers-special",
+        "cube-average"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the uniform law, label symmetry, complement indicator, multilinear difference and Gowers bound for the unique-hit event. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.singletonCubeProb_per_label",
+          "module": "AffineStats.Singleton"
+        },
+        {
+          "name": "AffineStats.singleton_cube_difference",
+          "module": "AffineStats.Singleton"
+        },
+        {
+          "name": "AffineStats.singleton_cube_estimate",
+          "module": "AffineStats.Singleton"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "singleton-optimization",
+      "kind": "lemma",
+      "location": "§4, p. 7, (10), lines 587–596",
+      "statement": "The maximum of u^(2^d−1)(1−u) on [0,1] occurs at u=1−2^(−d), giving p≤(1−2^(−d))^(2^d−1). Passing through the finite maximum and n→∞ gives the matching upper bound for λ*(d,1).",
+      "assumptions": "d≥1; use the uniform finite-n bound over A and δ→0 at fixed d.",
+      "dependencies": [
+        "singleton-cube-bound",
+        "direction-degeneracy",
+        "labeled-flat-comparison",
+        "lambda-monotone"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent compared the scalar maximum on [0,1], its substitution into the labeled probability, and the finite maximum and ambient limit with the end of §4. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "AffineStats.singleton_scalar_max",
+          "module": "AffineStats.Singleton"
+        },
+        {
+          "name": "AffineStats.labeled_singleton_upper",
+          "module": "AffineStats.Singleton"
+        },
+        {
+          "name": "AffineStats.lambda_singleton_upper",
+          "module": "AffineStats.Theorem13"
+        }
+      ],
+      "conditional": false
+    }
+  ]
+}

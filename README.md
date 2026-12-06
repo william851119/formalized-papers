@@ -15,7 +15,7 @@ This collection tracks published papers and public research preprints by Ting-We
 | [Uniform Set Systems with Uniform Witnesses](https://arxiv.org/abs/2602.17459v2) | — | Queued |
 | [Vertex-minor universality of a random graph](https://arxiv.org/abs/2603.13600v3) | — | Queued |
 | [A dichotomy for hypergraph Zarankiewicz problems on axis-parallel boxes](https://arxiv.org/abs/2604.20815v1) | — | Queued |
-| [Asymptotically sharp bounds for affine subspace statistics in F₂ⁿ](https://arxiv.org/abs/2607.25920v1) | [External formal-papers-2026 (unaudited)](https://github.com/google-deepmind/formal-papers-2026/tree/8cd73ceae7ea5b64c09aafdc37ce69971b5175cc/arxiv/2607.25920) | Queued |
+| [Asymptotically sharp bounds for affine subspace statistics in F₂ⁿ](https://arxiv.org/abs/2607.25920v1) | [Lean package](papers/arxiv-2607-25920/) · [External formal-papers-2026 (unaudited)](https://github.com/google-deepmind/formal-papers-2026/tree/8cd73ceae7ea5b64c09aafdc37ce69971b5175cc/arxiv/2607.25920) | Done |
 | [Asymptotics of the Brown–Erdős–Sós problem at integer exponents](https://arxiv.org/abs/2609.38115v1) | — | Queued |
 | [On Colorful Kruskal–Katona Theorems](https://arxiv.org/abs/2610.02165v1) | — | Queued |
 | [A nearly tight bound on the probability G(n,p) is even-degenerate](https://arxiv.org/abs/2611.03444v1) | — | Queued |
@@ -50,4 +50,4 @@ python scripts/test_verifier.py arxiv-2407-14084
 
 The verifier checks the declared subset. A paper's ledger also retains unproved claims, source discrepancies and the status of statement review. The permitted transitive axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-New original code is licensed under [Apache-2.0](LICENSE). Paper authorship and Lean implementation credits are recorded separately. [Attribution](ATTRIBUTION.md)
+Original Lean source in the paper packages is copyright 2026 Ting-Wei Chao and licensed under Creative Commons Attribution–NonCommercial–ShareAlike 4.0 International (`CC-BY-NC-SA-4.0`). Repository tooling uses Apache-2.0. The catalogue and attribution record identify the authors of the papers and the licenses of external implementations and dependencies. [Lean code license](papers/LICENSE) · [Tooling license](LICENSE) · [Attribution](ATTRIBUTION.md)

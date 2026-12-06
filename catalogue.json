@@ -400,7 +400,7 @@
         "retrieved_on": "2026-12-06",
         "sha256": "e1183390e4aa3871acfde4859f8d3f42daa5a5b52e7a64656a6c16a59f6a8a7f"
       },
-      "formalization_target": null,
+      "formalization_target": "arXiv:2607.25920v1",
       "existing_formalizations": [
         {
           "kind": "external-formalization",
@@ -414,8 +414,8 @@
           "portfolio_verification": "unaudited"
         }
       ],
-      "package": null,
-      "coverage": null
+      "package": "papers/arxiv-2607-25920",
+      "coverage": "papers/arxiv-2607-25920/coverage.json"
     },
     {
       "id": "arxiv-2609-38115",
