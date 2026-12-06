@@ -24,8 +24,16 @@ The Lean package proves both conclusions of Theorem 1.1, the matching bounds in 
 
 A clean checkout built the Nikodym proofs and replayed all 107 modules with Lean 4.28.0. The axiom audit checked 168 ledger declarations and their dependencies. [Tested revision](https://github.com/william851119/formalized-papers/commit/910930baa4fc2b272dc55c2c15a60ab0a0c1949b) · [Reproduction commands](papers/arxiv-2612-02415/AUDIT.md#reproduced-verification)
 
+## Finite-field Kakeya sets
+
+The package proves the density bounds for Kakeya and almost Kakeya sets over every finite field, the separate three-dimensional argument, and the odd-field construction. A clean build replayed 42 modules and audited 101 declarations. [Proof index](papers/arxiv-2108-00074/README.md) · [Verification](papers/arxiv-2108-00074/AUDIT.md#reproduced-verification)
+
+## Gan–Loh–Sudakov clique bound
+
+The package proves the sharp bound for all clique sizes $t\ge3$ by the paper’s neighborhood-deletion and ordered-tuple argument. A clean build replayed 16 modules and audited 44 declarations. [Proof index](papers/arxiv-2201-05181/README.md) · [Verification](papers/arxiv-2201-05181/AUDIT.md#verification)
+
 ## Work queue
 
-1. Formalize the finite-field Kakeya paper independently, including the three-dimensional proof and the all-dimensional bound for almost Kakeya sets. [Versioned source](https://arxiv.org/abs/2108.00074v2) · [Registered external formalization](https://github.com/yooeonwoo/kakeya-finite-lean/tree/98c3dce17c900edea26a1c29c7747f7aad519b00)
+1. Formalize the Nikodym result under the algebraically spread line hypothesis. It shares the Hasse-derivative methods of the Kakeya package. [Versioned source](https://arxiv.org/abs/2601.20851v2)
 2. Complete the other queued papers, comparing journal and arXiv versions before choosing a target, particularly for the corrected joints and VC-dimension papers. [Catalogue](catalogue.json)
 3. **Last in the portfolio** is the Du–Chao–Yeh graph-polynomial paper, *Several improved asymptotic normality criteria and their applications to graph polynomials*. When the other 26 papers are finished, obtain the full text through the authors or licensed access and check the notice on that version. The publisher preview and Crossref record establish no public ShareAlike grant. [Journal article](https://doi.org/10.1016/j.disc.2022.113303) · [Catalogue and rights review](catalogue.json)

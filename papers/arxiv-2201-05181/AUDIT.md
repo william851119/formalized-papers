@@ -19,3 +19,9 @@ The historical triangle reduction and the account of Chase’s earlier proof bel
 ## Verification
 
 The package pins Lean 4.28.0 and Mathlib commit `8f9d9cff6bd728b17a24e163c9402775d9e6a365`. The kernel checked the main theorem, integer-parameter form, extremizing graph, incidence lemma, support and label counts, and the counterexample and correction. Independent Codex agents compared the elaborated statements with the source. Their axiom audits found only `propext`, `Classical.choice` and `Quot.sound` or subsets thereof. Human review has not taken place. [Ledger and review notes](coverage.json) · [Theorem 1](GLS/TheoremOne.lean#L13) · [Lemma 2](GLS/LemmaTwo.lean#L74) · [Erratum](ERRATA.md)
+
+On 6 December 2026, a clean local checkout at `9ac6234` started with the pinned third-party dependencies and an empty paper build directory. The command below built all 16 production modules, audited 44 declarations and the remaining local helpers, checked the type of the refutation, and completed kernel replay of all 16 modules. The ledger accounts for 16 reviewed results or definitions, including the corrected leaf list, and one refuted intermediate equality. [Tested revision](https://github.com/william851119/formalized-papers/commit/9ac62347395488cb16d3f79b1004d7d65fa65c05)
+
+```sh
+python scripts/verify.py arxiv-2201-05181
+```

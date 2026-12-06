@@ -17,3 +17,11 @@ Section 4 uses the square construction over odd fields and averages the size of 
 Independent Codex agents compared the Lean definitions and statements to the versioned paper, including the quantifiers in the asymptotic estimates, the three-variable proof, the general-dimensional proof, the polytope, and the odd-field construction. The inventory covers 30 mathematical obligations and one open question. Of the obligations, 29 have reviewed proofs or definitions and one printed remark has a verified refutation. The correction is included in the 29. Human and author review remain outstanding. [Proof index](README.md) · [Claim-by-claim reviews](coverage.json) · [Source corrections](ERRATA.md)
 
 The package was developed independently from the mathematical source. Palomar lists a separate formalization in the GitHub repository `yooeonwoo/kakeya-finite-lean` at revision `98c3dce17c900edea26a1c29c7747f7aad519b00`, which has its own Apache-2.0 license. The portfolio’s independent Lean source carries the notice in the paper-package license. Dependencies keep their own notices. [Registered implementation](https://github.com/yooeonwoo/kakeya-finite-lean/tree/98c3dce17c900edea26a1c29c7747f7aad519b00) · [Registration](https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000035&version=1) · [Portfolio code license](../LICENSE)
+
+## Reproduced verification
+
+On 6 December 2026, a clean local checkout at `129c41e` started with the pinned third-party dependencies and an empty paper build directory. The command below built all 42 production modules using Lean 4.28.0 and Mathlib `8f9d9cff6bd728b17a24e163c9402775d9e6a365`. It audited 101 declarations, checked the remaining local helpers and the refutation’s type, and completed kernel replay of all 42 modules. [Tested revision](https://github.com/william851119/formalized-papers/commit/129c41ea382d2485983df84ba45b595f40d02c0c)
+
+```sh
+python scripts/verify.py arxiv-2108-00074
+```

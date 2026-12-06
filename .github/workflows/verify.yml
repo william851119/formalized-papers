@@ -21,8 +21,8 @@ jobs:
         with:
           path: |
             ~/.elan/toolchains
-            papers/*/.lake/packages
-          key: lean-${{ runner.os }}-${{ hashFiles('papers/*/lean-toolchain', 'papers/*/lake-manifest.json') }}
+            ~/.cache/formalized-papers/dependencies
+          key: lean-deps-${{ runner.os }}-${{ hashFiles('papers/*/lean-toolchain', 'papers/*/lake-manifest.json') }}
       - name: Ensure pinned Lean versions are available
         run: |
           for pin in papers/*/lean-toolchain; do
@@ -32,13 +32,20 @@ jobs:
               elan run "$toolchain" lean --version
             fi
           done
-      - name: Fetch only the pinned Mathlib revision on cold runners
+      - name: Share identical locked dependencies and fetch pinned Mathlib
         shell: bash
         run: |
           for manifest in papers/*/lake-manifest.json; do
+            package=$(dirname "$manifest")
+            deps="$package/$(jq -r '.packagesDir' "$manifest")"
+            # Compiled dependencies can be shared when the toolchain and the full lock graph agree.
+            lock=$( { cat "$package/lean-toolchain"; jq -cS '.packages | sort_by(.name)' "$manifest"; } | sha256sum | cut -d' ' -f1)
+            shared="$HOME/.cache/formalized-papers/dependencies/$lock"
+            mkdir -p "$shared" "$(dirname "$deps")"
+            ln -s "$shared" "$deps"
             rev=$(jq -r '.packages[] | select(.name == "mathlib" and .type == "git") | .rev' "$manifest")
             [[ -n "$rev" ]] || continue
-            destination="$(dirname "$manifest")/$(jq -r '.packagesDir' "$manifest")/mathlib"
+            destination="$deps/mathlib"
             [[ -d "$destination" ]] && continue
             url=$(jq -r '.packages[] | select(.name == "mathlib") | .url' "$manifest")
             git init --quiet "$destination"
