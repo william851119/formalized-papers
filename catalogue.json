@@ -69,7 +69,7 @@
       "arxiv": "2410.06498",
       "doi": "10.1007/s00454-026-00874-2",
       "arxiv_doi": "10.48550/arXiv.2410.06498",
-      "source_url": "https://doi.org/10.1007/s00454-026-00874-2",
+      "source_url": "https://arxiv.org/abs/2410.06498v1",
       "journal": {
         "name": "Discrete & Computational Geometry",
         "status": "published",
@@ -117,7 +117,7 @@
       "arxiv": "2412.08075",
       "doi": "10.1112/jlms.70473",
       "arxiv_doi": "10.48550/arXiv.2412.08075",
-      "source_url": "https://doi.org/10.1112/jlms.70473",
+      "source_url": "https://arxiv.org/abs/2412.08075v3",
       "journal": {
         "name": "Journal of the London Mathematical Society",
         "status": "published",
@@ -166,7 +166,7 @@
       "arxiv": "2506.01021",
       "doi": "10.1002/rsa.70064",
       "arxiv_doi": "10.48550/arXiv.2506.01021",
-      "source_url": "https://doi.org/10.1002/rsa.70064",
+      "source_url": "https://arxiv.org/abs/2506.01021v2",
       "journal": {
         "name": "Random Structures & Algorithms",
         "status": "published",
@@ -600,7 +600,7 @@
       "arxiv": "2501.13850",
       "doi": "10.1093/imrn/rnaf269",
       "arxiv_doi": "10.48550/arXiv.2501.13850",
-      "source_url": "https://doi.org/10.1093/imrn/rnaf269",
+      "source_url": "https://arxiv.org/abs/2501.13850v2",
       "journal": {
         "name": "International Mathematics Research Notices",
         "status": "published",
@@ -731,7 +731,7 @@
       "arxiv": "2307.15379",
       "doi": "10.1016/j.jctb.2024.08.003",
       "arxiv_doi": "10.48550/arXiv.2307.15379",
-      "source_url": "https://doi.org/10.1016/j.jctb.2024.08.003",
+      "source_url": "https://arxiv.org/abs/2307.15379v3",
       "journal": {
         "name": "Journal of Combinatorial Theory, Series B",
         "status": "published",
@@ -942,7 +942,7 @@
       "arxiv": "2007.08972",
       "doi": "10.1017/s0963548321000195",
       "arxiv_doi": "10.48550/arXiv.2007.08972",
-      "source_url": "https://doi.org/10.1017/s0963548321000195",
+      "source_url": "https://arxiv.org/abs/2007.08972v2",
       "journal": {
         "name": "Combinatorics, Probability and Computing",
         "status": "published",
@@ -990,7 +990,7 @@
       "arxiv": "2009.05820",
       "doi": "10.1093/imrn/rnab123",
       "arxiv_doi": "10.48550/arXiv.2009.05820",
-      "source_url": "https://doi.org/10.1093/imrn/rnab123",
+      "source_url": "https://arxiv.org/abs/2009.05820v3",
       "journal": {
         "name": "International Mathematics Research Notices",
         "status": "published",
@@ -1038,7 +1038,7 @@
       "arxiv": "2102.12872",
       "doi": "10.37236/10791",
       "arxiv_doi": "10.48550/arXiv.2102.12872",
-      "source_url": "https://doi.org/10.37236/10791",
+      "source_url": "https://arxiv.org/abs/2102.12872v3",
       "journal": {
         "name": "The Electronic Journal of Combinatorics",
         "status": "published",
@@ -1086,7 +1086,7 @@
       "arxiv": "2201.05181",
       "doi": "10.37236/10972",
       "arxiv_doi": "10.48550/arXiv.2201.05181",
-      "source_url": "https://doi.org/10.37236/10972",
+      "source_url": "https://arxiv.org/abs/2201.05181v2",
       "journal": {
         "name": "The Electronic Journal of Combinatorics",
         "status": "published",
@@ -1134,7 +1134,7 @@
       "arxiv": "2108.00074",
       "doi": "10.19086/da.30707",
       "arxiv_doi": "10.48550/arXiv.2108.00074",
-      "source_url": "https://doi.org/10.19086/da.30707",
+      "source_url": "https://arxiv.org/abs/2108.00074v2",
       "journal": {
         "name": "Discrete Analysis",
         "status": "published",

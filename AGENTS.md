@@ -11,3 +11,4 @@
 9. Keep unfinished paper work local. Publish the paper after its full source coverage, corrections, proof checks and fidelity review have been reconciled. The initial partial commits predate this publication rule.
 10. While working on a paper, give occasional progress updates as a short done/total count of source obligations. Label an estimated total until the full claim inventory is ready. Count a checked correction separately from claims proved as printed.
 11. For published coverage, use one field containing the yes/no status of the main theorem and of the paper's proof strategy. Keep minor typos in the separate errata file and technical audit. Link completed claims to the corresponding declarations in the detailed ledger.
+12. Use a versioned arXiv abstract page as the catalogue and collection title link whenever the paper has an arXiv version. Retain its DOI and journal record. Use the journal link when no arXiv version is known.
