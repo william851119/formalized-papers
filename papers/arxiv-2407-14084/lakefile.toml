@@ -1,0 +1,6 @@
+name = "rainbow"
+version = "0.1.0"
+defaultTargets = ["Rainbow"]
+
+[[lean_lib]]
+name = "Rainbow"

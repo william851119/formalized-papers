@@ -1,0 +1,30 @@
+name: Verified Lean subset
+on:
+  push:
+    paths-ignore: ['**/*.md', 'LICENSE', 'NOTICE']
+  pull_request:
+    paths-ignore: ['**/*.md', 'LICENSE', 'NOTICE']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain manager
+        run: sudo apt-get update && sudo apt-get install -y elan
+      - name: Cache pinned toolchains and dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan/toolchains
+            papers/*/.lake/packages
+          key: lean-${{ runner.os }}-${{ hashFiles('papers/*/lean-toolchain', 'papers/*/lake-manifest.json') }}
+      - name: Install pinned Lean versions
+        run: |
+          for pin in papers/*/lean-toolchain; do
+            elan toolchain install "$(cat "$pin")"
+          done
+      - run: python3 scripts/test_verifier.py
+      - run: python3 scripts/verify.py

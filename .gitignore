@@ -1,0 +1,14 @@
+.lake/
+.work/
+.tools/
+.cache/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.pdf
+*.tex
+*.synctex.gz
+*.tar
+*.tar.gz
+*.zip

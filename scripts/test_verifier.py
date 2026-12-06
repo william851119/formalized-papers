@@ -1,0 +1,79 @@
+"""Exercise the production audit using isolated, intentionally unsound Lean fixtures."""
+
+from pathlib import Path
+import shutil
+import sys
+from tempfile import TemporaryDirectory
+
+import verify
+
+
+def rejected(call, reason):
+    try:
+        call()
+    except verify.VerificationError as exc:
+        if reason not in str(exc):
+            raise AssertionError(f'Expected {reason!r}, got {exc}') from exc
+        print(f'Rejected as expected: {reason}')
+        return
+    raise AssertionError(f'Expected rejection for {reason}')
+
+
+def fixtures(pin):
+    with TemporaryDirectory() as directory:
+        package = Path(directory)
+        (package / 'lean-toolchain').write_text(pin, encoding='utf-8')
+        (package / 'lakefile.toml').write_text('name = "fixtures"\n[[lean_lib]]\nname = "Fixture"\n')
+        cases = [
+            ('Good', 'def aStatement : Prop := True\n'
+             'theorem good (p q : Prop) (h : p ↔ q) : p = q := propext h', 'good', None),
+            ('Hole', 'theorem hole : True := by sorry', 'hole', 'forbidden axiom sorryAx'),
+            ('Indirect', 'axiom unsupported : False\ntheorem middle : False := unsupported\n'
+             'theorem indirect : True := middle.elim', 'indirect', 'indirect uses forbidden axiom unsupported'),
+        ]
+        for prefix, source, name, error in cases:
+            # Unique modules keep previous results out of the import closure of each new case.
+            module = 'Fixture.' + prefix
+            (package / 'Fixture').mkdir(exist_ok=True)
+            (package / 'Fixture' / (prefix + '.lean')).write_text(source + '\n', encoding='utf-8')
+            verify.run(['lake', 'build', '+' + module], package)
+            def check():
+                return verify.audit(package, [module], [(name, module)])
+            if error:
+                rejected(check, error)
+            else:
+                print(check())
+                rejected(lambda: verify.audit(package, [module], [('missing', module)]), 'Missing declaration')
+                rejected(lambda: verify.audit(package, [module], [('True.intro', module)]),
+                         'Missing declaration True.intro in Fixture.Good')
+                rejected(lambda: verify.audit(package, [module], [('aStatement', module)],
+                                              theorems={'aStatement'}), 'Expected theorem aStatement')
+        path = package / 'README.md'
+        path.write_text(verify.BEGIN + '\nUnsubstantiated completion claim\n' + verify.END)
+        rejected(lambda: verify.sync_blocks({path: '0/1 checked'}), 'Stale status')
+        verify.sync_blocks({path: '0/1 checked'}, write=True)
+        verify.sync_blocks({path: '0/1 checked'})
+        (package / 'catalogue.json').write_text('{"papers": []}')
+        (package / 'papers' / 'omitted').mkdir(parents=True)
+        rejected(lambda: verify.load_portfolio(package), 'Catalogue/package mismatch')
+        (package / 'papers' / 'omitted').rmdir()
+        (package / 'scripts').mkdir()
+        shutil.copyfile(verify.__file__, package / 'scripts' / 'verify.py')
+        rejected(lambda: verify.run([sys.executable, 'scripts/verify.py'], package), 'No verified mathematics')
+        source = {'claims': [{'kind': 'theorem', 'conditional': True, 'status': 'fidelity-reviewed'},
+                             {'kind': 'lemma', 'conditional': False, 'status': 'unstarted'},
+                             {'kind': 'conjecture', 'conditional': False, 'status': 'unstarted'}],
+                  'inventory_complete': False}
+        assert verify.status_text(source).startswith('0/2 listed obligations checked, 0 fidelity-reviewed.')
+        print('Conditional reductions and open questions counted correctly.')
+
+
+if __name__ == '__main__':
+    papers = sys.argv[1:] or verify.load_portfolio(verify.ROOT)[1]
+    pins = {(verify.ROOT / 'papers' / key / 'lean-toolchain').read_text(encoding='utf-8').strip()
+            for key in papers}
+    if not pins:
+        sys.exit('No active toolchain pins to test')
+    for toolchain in sorted(pins):
+        print(f'Testing {toolchain}', flush=True)
+        fixtures(toolchain)

@@ -1,0 +1,634 @@
+{
+  "paper_id": "arxiv-2407-14084",
+  "source_version": "arXiv:2407.14084v1",
+  "source_url": "https://arxiv.org/pdf/2407.14084v1",
+  "retrieved": "2026-12-06",
+  "sha256": "9af94ceff38fe18fad3373b7f59ce9731f05cf081569a9335c104fff25a15e99",
+  "inventory_complete": true,
+  "inventory_note": "Read all five pages including figures, the concluding research direction and references. There are no mathematical appendices. Coverage of proofs remains partial; the sentence with transposed coordinates is tracked separately.",
+  "claims": [
+    {
+      "id": "graph",
+      "kind": "definition",
+      "location": "§1, p. 1",
+      "statement": "Each unordered pair of distinct vertices is absent or has one of the three colors. The diagonal is absent.",
+      "assumptions": "A simple undirected graph whose present edges each have exactly one of red, green, blue.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent inspected the elaborated graph assumptions, tuple fields, exact encoder branches and injectivity conclusion against arXiv v1 pp. 2–4 on 2026-12-06. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Rainbow.Color",
+          "module": "Rainbow"
+        },
+        {
+          "name": "Rainbow.Graph",
+          "module": "Rainbow"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "unordered-triangle",
+      "kind": "definition",
+      "location": "Theorem 1.1, p. 1; §2.1, p. 1",
+      "statement": "An unordered rainbow triangle is a three-vertex set presented by three edges of pairwise different colors. No vertex labels by opposite colors are part of this definition.",
+      "assumptions": "A three-colored simple undirected graph; looplessness rules out repeated vertices.",
+      "dependencies": [
+        "graph"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent compared elaborated IsRainbow, vertices, ordered_isRainbow, and exists_unique_orientation to the unordered count on p. 1 and opposite-color labeling in §2.1 on 2026-12-06. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Rainbow.vertices",
+          "module": "Rainbow.Triangles"
+        },
+        {
+          "name": "Rainbow.IsRainbow",
+          "module": "Rainbow.Triangles"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "triangle-orientation",
+      "kind": "other",
+      "location": "§2.1, p. 1, definition of the opposite-color vertices of Δ; §2.2, p. 2",
+      "statement": "Every unordered rainbow triangle has exactly one listing (v_r,v_g,v_b) with the first edge blue, the second red and the outside edge green. Conversely, every such ordered triple yields an unordered rainbow triangle.",
+      "assumptions": "Three-colored simple undirected graph; coloring the three present edges requires pairwise distinct colors.",
+      "dependencies": [
+        "unordered-triangle",
+        "ordered"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent compared elaborated IsRainbow, vertices, ordered_isRainbow, and exists_unique_orientation to the unordered count on p. 1 and opposite-color labeling in §2.1 on 2026-12-06. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Rainbow.ordered_isRainbow",
+          "module": "Rainbow.Triangles"
+        },
+        {
+          "name": "Rainbow.exists_unique_orientation",
+          "module": "Rainbow.Triangles"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "counts",
+      "kind": "definition",
+      "location": "§1, Theorem 1.1, p. 1",
+      "statement": "R,G,B count unordered edges by color. T counts unordered three-vertex cliques whose three edges have three different colors. Each such triangle has uniquely color-labeled vertices v_r,v_g,v_b opposite the respective colored edges.",
+      "assumptions": "A simple undirected graph whose present edges each have exactly one of red, green, blue.",
+      "dependencies": [
+        "graph"
+      ],
+      "status": "unstarted",
+      "review": "Source statement recorded; no Lean statement review.",
+      "discrepancy": null,
+      "declarations": [],
+      "conditional": false
+    },
+    {
+      "id": "main",
+      "kind": "theorem",
+      "location": "Theorem 1.1, p. 1",
+      "statement": "T² ≤ 2·R·G·B for the actual edge and triangle counts.",
+      "assumptions": "A simple undirected graph whose present edges each have exactly one of red, green, blue. Finite counts; isolated vertices do not affect them.",
+      "dependencies": [
+        "counts",
+        "log-bound"
+      ],
+      "status": "unstarted",
+      "review": "Source statement recorded; no Lean statement review.",
+      "discrepancy": null,
+      "declarations": [],
+      "conditional": false
+    },
+    {
+      "id": "sampling",
+      "kind": "construction",
+      "location": "§2.1, pp. 1–2, Figure 1",
+      "statement": "Choose Δ uniformly among rainbow triangles; given its red-opposite vertex v_r, sample u uniformly from its blue neighbors independently of the red edge of Δ. Write L_b={v_r,u}. Draw (Δ′,L′_b) from the conditional law of (Δ,L_b) given that same unordered edge, independently of the first draw conditional on L_b.",
+      "assumptions": "A simple undirected graph whose present edges each have exactly one of red, green, blue. Finite graph; T>0 so each sampled triangle exists and its root has a blue neighbor.",
+      "dependencies": [
+        "counts"
+      ],
+      "status": "unstarted",
+      "review": "Source statement recorded; no Lean statement review.",
+      "discrepancy": null,
+      "declarations": [],
+      "conditional": false
+    },
+    {
+      "id": "resample-anchor",
+      "kind": "other",
+      "location": "§2.1, p. 2, above Figure 1",
+      "statement": "The red-opposite vertex v′_r belongs to {v_r,u}, since the second blue edge is the same unordered edge.",
+      "assumptions": "Finite graph; T>0. All entropies are discrete, base two. The joint law is the experiment in sampling: conditionally independent resampling given the unordered blue edge.",
+      "dependencies": [
+        "sampling"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the elaborated type, definitions and concrete coordinates against arXiv v1 pp. 1–3 on 2026-12-06. This is a pointwise support statement; the probability law is pending. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Rainbow.resample_anchor",
+          "module": "Rainbow.Membership"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "conditional-copies",
+      "kind": "other",
+      "location": "§2.1, p. 2, after Figure 1",
+      "statement": "Δ and Δ′ have equal conditional laws and are conditionally independent given L_b; their conditional entropies given L_b agree.",
+      "assumptions": "Finite graph; T>0. All entropies are discrete, base two. The joint law is the experiment in sampling: conditionally independent resampling given the unordered blue edge.",
+      "dependencies": [
+        "sampling"
+      ],
+      "status": "unstarted",
+      "review": "Source statement recorded; no Lean statement review.",
+      "discrepancy": null,
+      "declarations": [],
+      "conditional": false
+    },
+    {
+      "id": "joint-chain",
+      "kind": "other",
+      "location": "§2.1, p. 2, first two displays after Figure 1",
+      "statement": "H(Δ,u)=H(L_b)+H(Δ|L_b)=H(Δ)+H(u|Δ). The first equality uses the mutual determination of (Δ,u) and (Δ,L_b).",
+      "assumptions": "Finite graph; T>0. All entropies are discrete, base two. The joint law is the experiment in sampling: conditionally independent resampling given the unordered blue edge.",
+      "dependencies": [
+        "sampling"
+      ],
+      "status": "unstarted",
+      "review": "Source statement recorded; no Lean statement review.",
+      "discrepancy": null,
+      "declarations": [],
+      "conditional": false
+    },
+    {
+      "id": "uniform-neighbor",
+      "kind": "other",
+      "location": "§2.1, p. 2",
+      "statement": "H(u|Δ)=H(u|v_r), hence H(Δ)=H(Δ|L_b)+H(L_b)−H(u|v_r)=H(Δ′|L_b)+H(L_b)−H(u|v_r).",
+      "assumptions": "Finite graph; T>0. All entropies are discrete, base two. The joint law is the experiment in sampling: conditionally independent resampling given the unordered blue edge.",
+      "dependencies": [
+        "sampling",
+        "conditional-copies",
+        "joint-chain"
+      ],
+      "status": "unstarted",
+      "review": "Source statement recorded; no Lean statement review.",
+      "discrepancy": null,
+      "declarations": [],
+      "conditional": false
+    },
+    {
+      "id": "eq-2.1",
+      "kind": "other",
+      "location": "§2.1, p. 2, (2.1)",
+      "statement": "2H(Δ)=H(Δ,Δ′|L_b)+2H(L_b)−2H(u|v_r)=H(Δ,u,Δ′)+H(L_b)−2H(u|v_r).",
+      "assumptions": "Finite graph; T>0. All entropies are discrete, base two. The joint law is the experiment in sampling: conditionally independent resampling given the unordered blue edge.",
+      "dependencies": [
+        "conditional-copies",
+        "uniform-neighbor",
+        "joint-chain"
+      ],
+      "status": "unstarted",
+      "review": "Source statement recorded; no Lean statement review.",
+      "discrepancy": null,
+      "declarations": [],
+      "conditional": false
+    },
+    {
+      "id": "ordered",
+      "kind": "definition",
+      "location": "§2.2, p. 2",
+      "statement": "A triple (x,y,z) has edges xy blue, yz red, xz green, in that order.",
+      "assumptions": "A simple undirected graph whose present edges each have exactly one of red, green, blue.",
+      "dependencies": [
+        "graph"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent inspected the elaborated graph assumptions, tuple fields, exact encoder branches and injectivity conclusion against arXiv v1 pp. 2–4 on 2026-12-06. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Rainbow.Ordered",
+          "module": "Rainbow"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "source",
+      "kind": "definition",
+      "location": "§2.2, p. 2, display defining S_x",
+      "statement": "S_x consists of labeled sextuples (x₁,x₂,y,z,z₁,z₂) with (x,x₁,x₂) and (z,z₁,z₂) ordered rainbow triangles, xy blue, and z=x or z=y. No additional distinctness between the triangles is required.",
+      "assumptions": "A simple undirected graph whose present edges each have exactly one of red, green, blue. x is any vertex.",
+      "dependencies": [
+        "ordered"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent inspected the elaborated graph assumptions, tuple fields, exact encoder branches and injectivity conclusion against arXiv v1 pp. 2–4 on 2026-12-06. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Rainbow.Source",
+          "module": "Rainbow"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "target",
+      "kind": "definition",
+      "location": "§2.2, p. 2, display defining T_x",
+      "statement": "T_x consists of (a,b₁,b₂,ℓ) where xa is green, xb₁ and xb₂ are blue, and ℓ is an unordered red edge. The two blue-neighbor slots are ordered and may agree.",
+      "assumptions": "A simple undirected graph whose present edges each have exactly one of red, green, blue. x is any vertex.",
+      "dependencies": [
+        "graph"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent inspected the elaborated graph assumptions, tuple fields, exact encoder branches and injectivity conclusion against arXiv v1 pp. 2–4 on 2026-12-06. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Rainbow.endpoints",
+          "module": "Rainbow"
+        },
+        {
+          "name": "Rainbow.Target",
+          "module": "Rainbow"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "swapped-membership",
+      "kind": "other",
+      "location": "§2.2, p. 2, sentence immediately below T_x",
+      "statement": "The displayed component order in this sentence puts v_b then v_g in S_(v_r), followed by u,v′_r,v′_g,v′_b.",
+      "assumptions": "Finite graph; T>0. All entropies are discrete, base two. The joint law is the experiment in sampling: conditionally independent resampling given the unordered blue edge.",
+      "dependencies": [
+        "source",
+        "sampling"
+      ],
+      "status": "blocked",
+      "review": "Agent review found the two coordinates reversed. The helper row p2-refutation proves the negation and gives a realizable example.",
+      "discrepancy": "With the paper's definitions, {v_r,v_b} is green but the first slot requires blue. Page 3 reverses the first two components. The literal page-2 assertion fails whenever a sample exists.",
+      "declarations": [],
+      "conditional": false
+    },
+    {
+      "id": "p2-refutation",
+      "kind": "helper",
+      "location": "§2.2, p. 2, after T_x; portfolio counterexample to the literal order",
+      "statement": "For any ordered rainbow triangle (v_r,v_g,v_b), no source tuple can start with (v_b,v_g). A loopless symmetric graph on three vertices realizes the corrected sample as well as the failure of the displayed order.",
+      "assumptions": "For the general result, a single ordered triangle suffices. The explicit example has three different-colored edges on three vertices.",
+      "dependencies": [
+        "graph",
+        "source",
+        "sample-membership"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the elaborated type, definitions and concrete coordinates against arXiv v1 pp. 1–3 on 2026-12-06. This is a pointwise support statement; the probability law is pending. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Rainbow.printedOrder_impossible",
+          "module": "Rainbow.Membership"
+        },
+        {
+          "name": "Rainbow.Example.Vertex",
+          "module": "Rainbow.Membership"
+        },
+        {
+          "name": "Rainbow.Example.triangleColor",
+          "module": "Rainbow.Membership"
+        },
+        {
+          "name": "Rainbow.Example.triangle",
+          "module": "Rainbow.Membership"
+        },
+        {
+          "name": "Rainbow.threeVertex_counterexample",
+          "module": "Rainbow.Membership"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "sample-membership",
+      "kind": "other",
+      "location": "§2.2, p. 3, first line of proof assuming Lemma 2.1",
+      "statement": "With v_g then v_b in the first two positions the sampled tuple belongs to S_(v_r).",
+      "assumptions": "Finite graph; T>0. All entropies are discrete, base two. The joint law is the experiment in sampling: conditionally independent resampling given the unordered blue edge.",
+      "dependencies": [
+        "source",
+        "resample-anchor"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent checked the elaborated type, definitions and concrete coordinates against arXiv v1 pp. 1–3 on 2026-12-06. This is a pointwise support statement; the probability law is pending. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Rainbow.sampledSource",
+          "module": "Rainbow.Membership"
+        },
+        {
+          "name": "Rainbow.sampledSource_coordinates",
+          "module": "Rainbow.Membership"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "encode",
+      "kind": "construction",
+      "location": "§2.3, pp. 3–4, Figures 3–5",
+      "statement": "For z=y and an ordered triangle (x,z₁,z₂), return (z₂,z,z₁,{x₁,x₂}). For z=y and the reversed order at x, return (z₁,z,z₂,{x₁,x₂}). Otherwise return (x₂,x₁,y,{z₁,z₂}). Each output belongs to T_x.",
+      "assumptions": "A simple undirected graph whose present edges each have exactly one of red, green, blue. Input in S_x.",
+      "dependencies": [
+        "source",
+        "target"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent inspected the elaborated graph assumptions, tuple fields, exact encoder branches and injectivity conclusion against arXiv v1 pp. 2–4 on 2026-12-06. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Rainbow.encode",
+          "module": "Rainbow"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "color-branch",
+      "kind": "other",
+      "location": "§2.3, p. 4, after Figure 5",
+      "statement": "The color of {a,b₁} after encoding is green exactly in Figure 3, blue exactly in Figure 4, and red exactly in the remaining case.",
+      "assumptions": "A simple undirected graph whose present edges each have exactly one of red, green, blue. Input in S_x.",
+      "dependencies": [
+        "encode"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent inspected the elaborated graph assumptions, tuple fields, exact encoder branches and injectivity conclusion against arXiv v1 pp. 2–4 on 2026-12-06. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Rainbow.color_identifies_branch",
+          "module": "Rainbow"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "decode",
+      "kind": "other",
+      "location": "§2.3, p. 4, final paragraph of proof",
+      "statement": "Equal output data force all six input coordinates equal. In the first two cases the red edge is uniquely oriented by x. In the third case feasibility at x determines whether z=x or z=y, after which z determines the orientation.",
+      "assumptions": "A simple undirected graph whose present edges each have exactly one of red, green, blue. Both inputs in S_x. The coordinate formulas in Figures 3–5 fix the encoder.",
+      "dependencies": [
+        "encode",
+        "color-branch"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent inspected the elaborated graph assumptions, tuple fields, exact encoder branches and injectivity conclusion against arXiv v1 pp. 2–4 on 2026-12-06. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Rainbow.encode_injective",
+          "module": "Rainbow"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "lemma-2.1",
+      "kind": "lemma",
+      "location": "Lemma 2.1, p. 2; proof §2.3, pp. 3–4",
+      "statement": "For every vertex x there exists an injective function S_x → T_x.",
+      "assumptions": "A simple undirected graph whose present edges each have exactly one of red, green, blue.",
+      "dependencies": [
+        "decode"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A second Codex agent inspected the elaborated graph assumptions, tuple fields, exact encoder branches and injectivity conclusion against arXiv v1 pp. 2–4 on 2026-12-06. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Rainbow.key_injection",
+          "module": "Rainbow"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "eq-2.2",
+      "kind": "other",
+      "location": "§2.2, p. 3, (2.2)",
+      "statement": "Write (w,s₁,s₂,L_r) for the encoded sample using the corrected order on page 3. H(v_g,v_b,u,Δ′|v_r)=H(w,s₁,s₂,L_r|v_r).",
+      "assumptions": "Finite graph; T>0. All entropies are discrete, base two. The joint law is the experiment in sampling: conditionally independent resampling given the unordered blue edge.",
+      "dependencies": [
+        "lemma-2.1",
+        "sample-membership"
+      ],
+      "status": "unstarted",
+      "review": "Source statement recorded; no Lean statement review.",
+      "discrepancy": null,
+      "declarations": [],
+      "conditional": false
+    },
+    {
+      "id": "entropy-split",
+      "kind": "other",
+      "location": "§2.2, p. 3, after (2.2)",
+      "statement": "2H(Δ)=H(v_b,v_g,u,Δ′|v_r)+H(v_r)+H(L_b)−2H(u|v_r)=H(w,s₁,s₂,L_r|v_r)+H(v_r)+H(L_b)−2H(u|v_r).",
+      "assumptions": "Finite graph; T>0. All entropies are discrete, base two. The joint law is the experiment in sampling: conditionally independent resampling given the unordered blue edge.",
+      "dependencies": [
+        "eq-2.1",
+        "eq-2.2"
+      ],
+      "status": "unstarted",
+      "review": "Source statement recorded; no Lean statement review.",
+      "discrepancy": null,
+      "declarations": [],
+      "conditional": false
+    },
+    {
+      "id": "entropy-domination",
+      "kind": "other",
+      "location": "§2.2, p. 3, conditional subadditivity and uniform-neighbor bounds",
+      "statement": "The encoded four-tuple's conditional entropy given v_r is at most the sum of its four marginal conditional entropies, in turn at most H(w|v_r)+2H(u|v_r)+H(L_r).",
+      "assumptions": "Finite graph; T>0. All entropies are discrete, base two. The joint law is the experiment in sampling: conditionally independent resampling given the unordered blue edge.",
+      "dependencies": [
+        "target",
+        "sampling",
+        "eq-2.2"
+      ],
+      "status": "unstarted",
+      "review": "Source statement recorded; no Lean statement review.",
+      "discrepancy": null,
+      "declarations": [],
+      "conditional": false
+    },
+    {
+      "id": "entropy-edges",
+      "kind": "other",
+      "location": "§2.2, p. 3, penultimate display before §2.3",
+      "statement": "2H(Δ)≤H(w|v_r)+H(v_r)+H(L_r)+H(L_b)=H(v_r,w)+H(L_r)+H(L_b).",
+      "assumptions": "Finite graph; T>0. All entropies are discrete, base two. The joint law is the experiment in sampling: conditionally independent resampling given the unordered blue edge.",
+      "dependencies": [
+        "entropy-split",
+        "entropy-domination"
+      ],
+      "status": "unstarted",
+      "review": "Source statement recorded; no Lean statement review.",
+      "discrepancy": null,
+      "declarations": [],
+      "conditional": false
+    },
+    {
+      "id": "log-bound",
+      "kind": "other",
+      "location": "§2.2, p. 3, final display before §2.3",
+      "statement": "log₂(T²)=2H(Δ)≤log₂(2G)+log₂ R+log₂ B=log₂(2RGB), using at most 2G oriented green edges and R,B unoriented edges. For T=0 the main inequality follows directly.",
+      "assumptions": "Finite graph; T>0. All entropies are discrete, base two. The joint law is the experiment in sampling: conditionally independent resampling given the unordered blue edge.",
+      "dependencies": [
+        "entropy-edges",
+        "counts"
+      ],
+      "status": "unstarted",
+      "review": "Source statement recorded; no Lean statement review.",
+      "discrepancy": null,
+      "declarations": [],
+      "conditional": false
+    },
+    {
+      "id": "search-direction",
+      "kind": "open-question",
+      "location": "§3, pp. 4–5",
+      "statement": "Could a systematic enumeration of configurations and their entropy relations discover injections of this kind? The authors pose a research direction without prescribing an algorithm or claiming a guarantee.",
+      "assumptions": "Informal research direction; outside the proof obligations.",
+      "dependencies": [],
+      "status": "unstarted",
+      "review": "Classified by agent from the concluding remarks.",
+      "discrepancy": null,
+      "declarations": [],
+      "conditional": false
+    },
+    {
+      "id": "count-factors",
+      "kind": "helper",
+      "location": "Alternative counting route from Lemma 2.1",
+      "statement": "S_x is bijective to the product of rooted triangles at x and the sum, over blue neighbors y, of the disjoint sum of rooted triangles at x and y. T_x is bijective to the product of one green neighborhood, two blue neighborhoods and the unordered red edges. The conjugated encoder is injective.",
+      "assumptions": "See the declaration's explicit arguments. No finite-cardinality hypotheses or probability laws are assumed.",
+      "dependencies": [
+        "lemma-2.1",
+        "triangle-orientation"
+      ],
+      "status": "proof-checked",
+      "review": "The elaborated type and definitions were inspected by a Codex agent on 2026-12-06. This is an auxiliary derivation, excluded from counts of source obligations.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Rainbow.Counting.Neighbors",
+          "module": "Rainbow.Factors"
+        },
+        {
+          "name": "Rainbow.Counting.Rooted",
+          "module": "Rainbow.Factors"
+        },
+        {
+          "name": "Rainbow.Counting.Edges",
+          "module": "Rainbow.Factors"
+        },
+        {
+          "name": "Rainbow.Counting.SourceFactors",
+          "module": "Rainbow.Factors"
+        },
+        {
+          "name": "Rainbow.Counting.TargetFactors",
+          "module": "Rainbow.Factors"
+        },
+        {
+          "name": "Rainbow.Counting.assembleSource",
+          "module": "Rainbow.Factors"
+        },
+        {
+          "name": "Rainbow.Counting.factorSource",
+          "module": "Rainbow.Factors"
+        },
+        {
+          "name": "Rainbow.Counting.assemble_factor_source",
+          "module": "Rainbow.Factors"
+        },
+        {
+          "name": "Rainbow.Counting.factor_assemble_source",
+          "module": "Rainbow.Factors"
+        },
+        {
+          "name": "Rainbow.Counting.factorTarget",
+          "module": "Rainbow.Factors"
+        },
+        {
+          "name": "Rainbow.Counting.assembleTarget",
+          "module": "Rainbow.Factors"
+        },
+        {
+          "name": "Rainbow.Counting.assemble_factor_target",
+          "module": "Rainbow.Factors"
+        },
+        {
+          "name": "Rainbow.Counting.factor_assemble_target",
+          "module": "Rainbow.Factors"
+        },
+        {
+          "name": "Rainbow.Counting.factor_injection",
+          "module": "Rainbow.Factors"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "weight-bound",
+      "kind": "helper",
+      "location": "Alternative arithmetic route to Theorem 1.1",
+      "statement": "For any finite list of edges, natural numbers t at the endpoints, and integer weights w, the square of the sum of the loads w(x)t(x)+w(y)t(y) is at most the length times the sum of (t(x)+t(y))(w(x)²t(x)+w(y)²t(y)). The proof includes finite Cauchy–Schwarz for arbitrary integers. Identification with actual graph counts remains open.",
+      "assumptions": "See the declaration's explicit arguments. No finite-cardinality hypotheses or probability laws are assumed.",
+      "dependencies": [],
+      "status": "proof-checked",
+      "review": "The elaborated type and definitions were inspected by a Codex agent on 2026-12-06. This is an auxiliary derivation, excluded from counts of source obligations.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "Rainbow.Counting.load",
+          "module": "Rainbow.Weights"
+        },
+        {
+          "name": "Rainbow.Counting.localTerms",
+          "module": "Rainbow.Weights"
+        },
+        {
+          "name": "Rainbow.Counting.sum_sq_le_length_mul",
+          "module": "Rainbow.Weights"
+        },
+        {
+          "name": "Rainbow.Counting.weighted_edge_bound",
+          "module": "Rainbow.Weights"
+        }
+      ],
+      "conditional": false
+    }
+  ]
+}

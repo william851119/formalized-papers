@@ -1,0 +1,10 @@
+name: Coverage records
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  records:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/verify.py --status-only
