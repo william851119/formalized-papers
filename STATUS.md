@@ -22,6 +22,8 @@ A fresh checkout of `4eb1d0b` rebuilt and kernel-replayed all 30 paper modules a
 
 The Lean package proves both conclusions of Theorem 1.1, the matching bounds in Theorems 1.2 and 1.3, and the sharp exponent for prime fields. The upper bound for weak sets holds over every finite field. The proof uses polynomial cuts of irreducible varieties and a multiquadratic construction over sufficiently large primes. [Combined theorem](papers/arxiv-2612-02415/Nikodym/MainTheorem.lean) · [Claim ledger](papers/arxiv-2612-02415/coverage.json) · [Proof audit](papers/arxiv-2612-02415/AUDIT.md)
 
+A clean checkout built the Nikodym proofs and replayed all 107 modules with Lean 4.28.0. The axiom audit checked 168 ledger declarations and their dependencies. [Tested revision](https://github.com/william851119/formalized-papers/commit/910930baa4fc2b272dc55c2c15a60ab0a0c1949b) · [Reproduction commands](papers/arxiv-2612-02415/AUDIT.md#reproduced-verification)
+
 ## Work queue
 
 1. Formalize the finite-field Kakeya paper independently, including the three-dimensional proof and the all-dimensional bound for almost Kakeya sets. [Versioned source](https://arxiv.org/abs/2108.00074v2) · [Registered external formalization](https://github.com/yooeonwoo/kakeya-finite-lean/tree/98c3dce17c900edea26a1c29c7747f7aad519b00)

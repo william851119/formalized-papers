@@ -29,3 +29,14 @@ The local package pins Lean 4.28.0 and Mathlib `8f9d9cff6bd728b17a24e163c9402775
 The same review checked the full-grid jet correction, its degree reduction, the line-multiplicity criterion, and normalized Hilbert-function growth in §2.4. Lemma 2.7 derives a component of the requisite dimension in the actual tangent cone by Krull’s height theorem. The tangent-cone dimension is exact, and equality in the local jet bound holds at regular points. Lemma 2.8 establishes Sombra’s all-degree estimate by projection and a Veronese embedding. Both estimates feed the dense branch of the unconditional cutting-polynomial lemma. [Tangent cone](Nikodym/TangentExact.lean) · [Regular points](Nikodym/RegularPoint.lean) · [Sombra’s bound](Nikodym/Sombra.lean) · [Cutting polynomial](Nikodym/CuttingPolynomial.lean)
 
 Independent reviewers also checked dimension induction and the combined main theorem against the pinned text, including the arbitrary finite-field quantifier for weak sets and the large-prime quantifier for the strong construction. The compiled combined statement and the sharp-exponent corollaries have the same three standard axioms. The proof of Lemma 2.6 uses the corrected interpolation identity recorded in the source notes. The false printed intermediate claim has its own checked refutation. Human and author review are outstanding. [Combined theorem](Nikodym/MainTheorem.lean) · [Asymptotic corollaries](Nikodym/SharpExponent.lean) · [Claim-by-claim record](coverage.json) · [Source notes](ERRATA.md)
+
+## Reproduced verification
+
+On 6 December 2026 a clean checkout built the paper modules from source at `9eff1fe`, using the locked third-party dependencies. The checkout then advanced to `910930b`, which contains the same Lean sources and emits a separate kernel replay command for each module. Running the verifier at that revision rebuilt the declared targets, checked the transitive axioms of all 168 listed declarations and all local helpers, checked the type of the refutation, and replayed all 107 modules with the Lean 4.28.0 kernel. The 48 ledger entries comprise 47 reviewed results or definitions, including the corrected selector, and one refutation. [Tested revision](https://github.com/william851119/formalized-papers/commit/910930baa4fc2b272dc55c2c15a60ab0a0c1949b) · [Dependency lock](lake-manifest.json)
+
+```sh
+python scripts/verify.py arxiv-2612-02415
+python scripts/test_verifier.py arxiv-2612-02415
+```
+
+The verifier fixtures accepted a proof using `propext` and rejected an admitted proof, a transitive unsupported axiom, an incorrectly typed refutation, and a claim with a missing correction.
