@@ -16,6 +16,8 @@ A fresh checkout of `9ee0f60` rebuilt and kernel-replayed all 23 paper modules. 
 
 The package proves Theorems 1.2 and 1.3 by the paper’s arguments. It derives the restriction-rank formula for arbitrary surjective maps, proves the binary Fourier support bound, counts bad flats in a restriction and gives an absolute error constant for the asymptotic estimate. For singleton intersections it proves that independent random marking attains the limiting optimum and that this optimum tends to $1/e$. [Package](papers/arxiv-2607-25920/) · [Theorem 1.2](papers/arxiv-2607-25920/AffineStats/MainAsymptotic.lean) · [Theorem 1.3](papers/arxiv-2607-25920/AffineStats/Theorem13.lean)
 
+A fresh checkout of `4eb1d0b` rebuilt and kernel-replayed all 30 paper modules and checked all 129 listed declarations for transitive axiom dependencies. The semantic audit covers 37 source obligations. [Tested revision](https://github.com/william851119/formalized-papers/commit/4eb1d0ba89200167b8e1ae2066058c7849636d88) · [Paper audit](papers/arxiv-2607-25920/AUDIT.md)
+
 ## Work queue
 
 1. Develop independent proofs for the Nikodym and finite-field Kakeya papers at fixed mathematical source versions. Retain the registered external implementations for attribution and later comparison. [External Nikodym formalization](https://github.com/ShengtongZhang-alt/Nikodym/tree/0cd3550000630f4653fac67db43c2d264a0ca426) · [External Kakeya formalization](https://github.com/yooeonwoo/kakeya-finite-lean/tree/98c3dce17c900edea26a1c29c7747f7aad519b00)
