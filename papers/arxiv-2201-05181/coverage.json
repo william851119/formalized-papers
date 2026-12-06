@@ -1,0 +1,505 @@
+{
+  "paper_id": "arxiv-2201-05181",
+  "source_version": "arXiv:2201.05181v2",
+  "source_url": "https://arxiv.org/pdf/2201.05181v2",
+  "retrieved": "2026-12-06",
+  "sha256": "7e7b1f46d9a86d78329b0b3816cc5e88dcfdc19cf6dd4e24700a3d674e43563a",
+  "journal": {
+    "reference": "Electronic Journal of Combinatorics 29(3), P3.59 (2022), 4 pp.",
+    "publication_date": "2022-09-23",
+    "doi": "10.37236/10972",
+    "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v29i3p59",
+    "pdf_url": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i3p59/pdf",
+    "sha256": "c0e9af8ec0f01c1bc5a92aedbc267a8fd1b6174a857185afd3cff35315d4039a",
+    "comparison": "Both four-page PDFs contain Theorem 1, Lemma 2, equations (1)–(4), and the same three cases. Both give the same short leaf list in the middle case, documented in ERRATA.md. Page breaks differ."
+  },
+  "inventory_complete": true,
+  "inventory_note": "Covers both numbered results, all four numbered counts, the deletion argument, the extremizing construction and the correction in the middle case. The paper has no appendices.",
+  "coverage_targets": {
+    "main_theorems": [
+      "main-clique-bound"
+    ],
+    "proof_strategy": [
+      "clique-count",
+      "extremal-example",
+      "main-clique-bound",
+      "good-vertex",
+      "closed-deletion",
+      "binomial-convexity",
+      "deletion-induction",
+      "tuple-labels",
+      "tuple-partition",
+      "bad-count",
+      "omega-count",
+      "induced-support",
+      "fiber-cases",
+      "middle-leaves",
+      "good-comparison",
+      "average-incidence"
+    ]
+  },
+  "contextual_references": [
+    {
+      "location": "§1, p. 1, references [1]–[3]",
+      "topic": "The earlier implication from triangles to larger cliques via Lovász’s Kruskal–Katona theorem, and Chase’s triangle theorem.",
+      "note": "Historical comparisons. The present proof establishes the theorem for every t≥3 directly."
+    }
+  ],
+  "claims": [
+    {
+      "id": "clique-count",
+      "kind": "definition",
+      "location": "§1, p. 1",
+      "statement": "k_t(G) counts the t-element subsets whose distinct vertices are pairwise adjacent. The closed neighborhood contains the center and its adjacent vertices, and T_v is the family of t-cliques meeting it.",
+      "assumptions": "Finite simple graph.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "Mathlib cliqueFinset counts unordered, pairwise-adjacent t-element finsets; touching tests nonempty intersection with the center and its neighbors. Reviewed against arXiv v2 by a second Codex agent. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "GLS.closed",
+          "module": "GLS.Basic"
+        },
+        {
+          "name": "GLS.touching",
+          "module": "GLS.Basic"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "extremal-example",
+      "kind": "construction",
+      "location": "§1, p. 1",
+      "statement": "The disjoint union of a complete graphs on Δ+1 vertices and one on b vertices has a(Δ+1)+b vertices, maximum degree at most Δ, and exactly a·choose(Δ+1,t)+choose(b,t) cliques of size t.",
+      "assumptions": "0≤b≤Δ and t≥3.",
+      "dependencies": [
+        "clique-count"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The sigma type has the declared block sizes. Adjacency stays in each complete component, and every nonempty clique contributes to exactly one binomial summand, including for b=0. Reviewed against arXiv v2 by a second Codex agent. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "GLS.block_degree",
+          "module": "GLS.Blocks"
+        },
+        {
+          "name": "GLS.block_clique_count",
+          "module": "GLS.Blocks"
+        },
+        {
+          "name": "GLS.extremal_example",
+          "module": "GLS.Blocks"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "main-clique-bound",
+      "kind": "theorem",
+      "location": "§1, Theorem 1, pp. 1–2",
+      "statement": "Every n-vertex simple graph with maximum degree at most Δ has at most a·choose(Δ+1,t)+choose(b,t) cliques of size t when n=a(Δ+1)+b.",
+      "assumptions": "t≥3 and 0≤b≤Δ.",
+      "dependencies": [
+        "deletion-induction"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The theorem quantifies over arbitrary finite simple graphs, t≥3, and a maximum-degree upper bound. The integer corollary uses the paper’s a,b∈ℤ and proves the required nonnegativity from the remainder bounds. The explicit disjoint union attains equality. A second Codex agent compared the elaborated statements with the pinned four-page paper. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "GLS.theorem_one",
+          "module": "GLS.TheoremOne"
+        },
+        {
+          "name": "GLS.theorem_one_integer",
+          "module": "GLS.TheoremOne"
+        },
+        {
+          "name": "GLS.theorem_one_sharp",
+          "module": "GLS.TheoremOne"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "good-vertex",
+      "kind": "lemma",
+      "location": "§1, proof of Theorem 1, p. 2",
+      "statement": "The sum bound in Lemma 2 gives a vertex v with |T_v|≤choose(deg(v)+1,t).",
+      "assumptions": "Nonempty vertex type.",
+      "dependencies": [
+        "average-incidence"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The finite sum comparison selects a vertex with the pointwise inequality on a nonempty graph. The empty graph is handled in the main induction. Reviewed against arXiv v2 by a second Codex agent. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "GLS.exists_good_vertex",
+          "module": "GLS.Induction"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "closed-deletion",
+      "kind": "lemma",
+      "location": "§1, proof of Theorem 1, p. 2",
+      "statement": "Deleting the closed neighborhood of v removes exactly the cliques in T_v and exactly deg(v)+1 vertices. Degrees of the surviving vertices do not increase.",
+      "assumptions": "A finite simple graph and a vertex v.",
+      "dependencies": [
+        "clique-count"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The induced graph uses exactly the vertices outside the closed neighborhood. The clique-count partition, vertex-count subtraction and inherited degree bound all use this same induced graph. Reviewed against arXiv v2 by a second Codex agent. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "GLS.card_closed",
+          "module": "GLS.Deletion"
+        },
+        {
+          "name": "GLS.card_deletion",
+          "module": "GLS.Deletion"
+        },
+        {
+          "name": "GLS.degree_induce_le",
+          "module": "GLS.Deletion"
+        },
+        {
+          "name": "GLS.clique_deletion",
+          "module": "GLS.Deletion"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "binomial-convexity",
+      "kind": "lemma",
+      "location": "§1, proof of Theorem 1, p. 2",
+      "statement": "Discrete convexity of the binomial coefficient gives both remainder inequalities, including the case where deleting a neighborhood crosses one block boundary.",
+      "assumptions": "The removed block has size c≤Δ+1; b<c in the carry case.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "The discrete transfer inequality follows from Pascal’s identity. Substitution gives both inequalities at the manuscript’s carry threshold c=b+1 and the equality endpoint c=b. Reviewed against arXiv v2 by a second Codex agent. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "GLS.choose_transfer",
+          "module": "GLS.Convexity"
+        },
+        {
+          "name": "GLS.choose_without_carry",
+          "module": "GLS.Convexity"
+        },
+        {
+          "name": "GLS.choose_with_carry",
+          "module": "GLS.Convexity"
+        },
+        {
+          "name": "GLS.extremalCount_add_piece",
+          "module": "GLS.Convexity"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "deletion-induction",
+      "kind": "lemma",
+      "location": "§1, proof of Theorem 1, p. 2",
+      "statement": "The bound follows by induction on the number of vertices, applying the incidence inequality to a suitable center, deleting its neighborhood, and comparing the two possible block decompositions.",
+      "assumptions": "Degree bound at most Δ and positive clique size; Lemma 2 supplies the averaging premise for t≥3.",
+      "dependencies": [
+        "good-vertex",
+        "closed-deletion",
+        "binomial-convexity"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Strong induction uses the smaller induced graph, obtains its degree bound by restricting the original graph, and accounts for both possible remainders after removing deg(v)+1 vertices. Lemma 2 discharges the averaging premise of the induction. A second Codex agent compared the elaborated statements with the pinned four-page paper. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "GLS.bound_from_average",
+          "module": "GLS.Induction"
+        },
+        {
+          "name": "GLS.deletion_cases",
+          "module": "GLS.DeletionCases"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "tuple-labels",
+      "kind": "lemma",
+      "location": "§2, equation (1), p. 2",
+      "statement": "A tuple in Φ labels a t-clique meeting the closed neighborhood of its first entry. Each such pair has exactly t! labelings, so |Φ|=t!∑ᵥ|T_v|.",
+      "assumptions": "t≥3; a clique containing v has another vertex adjacent to v.",
+      "dependencies": [
+        "clique-count"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The last t entries form a genuine injection of Fin t. There are exactly t! such orderings of any t-element leaf set. The closed-neighborhood condition is equivalent to adjacency to at least one entry when t≥2. A second Codex agent compared the elaborated statements with the pinned four-page paper. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "GLS.label_count",
+          "module": "GLS.Labels"
+        },
+        {
+          "name": "GLS.labelled_tuples_card",
+          "module": "GLS.Labels"
+        },
+        {
+          "name": "GLS.touching_iff_adj",
+          "module": "GLS.Incidences"
+        },
+        {
+          "name": "GLS.mem_phi_tuples",
+          "module": "GLS.LemmaTwo"
+        },
+        {
+          "name": "GLS.phi_tuple_count",
+          "module": "GLS.LemmaTwo"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "tuple-partition",
+      "kind": "lemma",
+      "location": "§2, pp. 2–3",
+      "statement": "The good and bad classes partition Φ according as its first vertex lies outside or inside the clique. Bad tuples repeat the center exactly once among the distinct leaves.",
+      "assumptions": "The last t entries label a clique of size t.",
+      "dependencies": [
+        "tuple-labels"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A filter splits the actual tuples into a disjoint union according to membership of the first entry among the pairwise-distinct leaves. The unique repeated position in the bad class follows from injectivity of the leaf tuple. A second Codex agent compared the elaborated statements with the pinned four-page paper. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "GLS.phi_tuple_partition",
+          "module": "GLS.LemmaTwo"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "bad-count",
+      "kind": "lemma",
+      "location": "§2, equation (2), p. 3",
+      "statement": "At a repeated center v, erasing that vertex gives a (t−1)-subset of its neighbors. Thus |Φ_bad|≤t!∑ᵥ choose(deg(v),t−1).",
+      "assumptions": "t≥3.",
+      "dependencies": [
+        "tuple-partition"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Erasing v from its clique gives an injectively encoded (t−1)-subset of the open neighborhood. Ordering the original t leaves supplies the t! coefficient in equation (2). A second Codex agent compared the elaborated statements with the pinned four-page paper. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "GLS.bad_centers_bound",
+          "module": "GLS.Bad"
+        },
+        {
+          "name": "GLS.phi_bad_bound",
+          "module": "GLS.LemmaTwo"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "omega-count",
+      "kind": "lemma",
+      "location": "§2, equation (3), p. 3",
+      "statement": "A good Ω tuple consists of a center and t distinct neighbors containing a (t−1)-clique. Its count is at most t!∑ᵥ choose(deg(v),t).",
+      "assumptions": "Finite simple graph.",
+      "dependencies": [
+        "tuple-labels"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "All leaves are distinct neighbors of the center, and deleting one leaf gives the required (t−1)-clique. The remaining family is bounded by the number of all t-subsets of the open neighborhood, with t! orderings each. A second Codex agent compared the elaborated statements with the pinned four-page paper. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "GLS.omega_leaf_iff",
+          "module": "GLS.Incidences"
+        },
+        {
+          "name": "GLS.omega_leaves_bound",
+          "module": "GLS.Incidences"
+        },
+        {
+          "name": "GLS.mem_omega_good_tuples",
+          "module": "GLS.LemmaTwo"
+        },
+        {
+          "name": "GLS.omega_good_bound",
+          "module": "GLS.LemmaTwo"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "induced-support",
+      "kind": "lemma",
+      "location": "§2, proof of (4), pp. 3–4",
+      "statement": "The induced supports of the good tuples are exactly the connected (t+1)-vertex subgraphs containing a t-clique. Choose such a clique S and let u be its one extra vertex.",
+      "assumptions": "t≥3.",
+      "dependencies": [
+        "clique-count"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Both predicates are equivalent to actual induced connectedness and existence of a t-clique on the support. For a supporting clique plus an extra vertex, one neighbor links the vertex to the whole clique. Reviewed against arXiv v2 by a second Codex agent. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "GLS.phi_support_iff",
+          "module": "GLS.Support"
+        },
+        {
+          "name": "GLS.omega_support_iff",
+          "module": "GLS.Support"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "fiber-cases",
+      "kind": "lemma",
+      "location": "§2, proof of (4), p. 4",
+      "statement": "Write k for the number of neighbors of u in S. The two numbers of admissible centers are (1,k) if 1≤k≤t−2, (2,t−1) if k=t−1, and (t+1,t+1) if k=t. Labeling the other t vertices multiplies both counts by t!.",
+      "assumptions": "|S|=t≥3, S is a clique, u is outside S and adjacent to at least one vertex of S.",
+      "dependencies": [
+        "induced-support",
+        "tuple-labels"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The exact per-support counts in each of the three k cases include the t! orderings. In the middle case there are precisely two first vertices on the Φ side and t−1 on the Ω side. In the complete case both counts are (t+1)!. A second Codex agent compared the elaborated statements with the pinned four-page paper. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "GLS.support_cases",
+          "module": "GLS.Fibers"
+        },
+        {
+          "name": "GLS.labelled_support_cases",
+          "module": "GLS.SupportLabels"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "printed-middle-leaves",
+      "kind": "claim",
+      "location": "§2, middle case in the proof of (4), p. 4",
+      "statement": "The middle-case list printed for the Ω leaves excludes both the center and the missed clique vertex z_t.",
+      "assumptions": "k=t−1.",
+      "dependencies": [
+        "induced-support"
+      ],
+      "status": "refuted",
+      "review": "Two rendered source PDFs and the compiled four-vertex counterexample were independently checked. The graph K₄ minus the edge 0–3 meets the middle-case assumptions. Taking center 1 gives a leaf 0 missing from the printed list. Both the counterexample and the correction have only standard axioms. No human review.",
+      "discrepancy": "The displayed list omits z_t. See ERRATA.md.",
+      "declarations": [],
+      "conditional": false,
+      "refutation": {
+        "proposition": {
+          "name": "GLS.printedMiddleLeaves",
+          "module": "GLS.MiddleLeaves"
+        },
+        "theorem": {
+          "name": "GLS.refute_printedMiddleLeaves",
+          "module": "GLS.MiddleLeaves"
+        },
+        "corrected_claim": "middle-leaves",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "middle-leaves",
+      "kind": "lemma",
+      "location": "§2, middle case in the proof of (4), p. 4; corrected",
+      "statement": "The leaf set equals V(H) minus its center. It has t elements and includes z_t, the clique vertex missed by the extra vertex.",
+      "assumptions": "w is an eligible neighbor center; z_t≠w lies in S.",
+      "dependencies": [
+        "induced-support"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The corrected t-element residual set contains the neighbor center’s missed clique vertex. Its cardinal and distinction from the printed list are both proved for arbitrary finite supports. Reviewed against arXiv v2 by a second Codex agent. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "GLS.middle_leaves",
+          "module": "GLS.MiddleLeaves"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "good-comparison",
+      "kind": "lemma",
+      "location": "§2, equation (4), pp. 3–4",
+      "statement": "For every induced support the good Φ count is at most the good Ω count. Summing over supports gives |Φ_good|≤|Ω_good|.",
+      "assumptions": "t≥3, so 2≤t−1 in the middle case.",
+      "dependencies": [
+        "fiber-cases",
+        "middle-leaves"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The support sums are linked by the pointwise center inequality. Ordering leaves multiplies both sides by t!, giving equation (4). The argument uses t≥3 to compare 2 with t−1. A second Codex agent compared the elaborated statements with the pinned four-page paper. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "GLS.centers_le",
+          "module": "GLS.Fibers"
+        },
+        {
+          "name": "GLS.phi_good_support_sum",
+          "module": "GLS.Incidences"
+        },
+        {
+          "name": "GLS.omega_support_sum",
+          "module": "GLS.Incidences"
+        },
+        {
+          "name": "GLS.good_leaves_le",
+          "module": "GLS.Incidences"
+        },
+        {
+          "name": "GLS.phi_good_le_omega",
+          "module": "GLS.LemmaTwo"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "average-incidence",
+      "kind": "lemma",
+      "location": "§1, Lemma 2, p. 2; §2, pp. 2–4",
+      "statement": "The sum over v of the numbers of t-cliques meeting the closed neighborhoods is at most ∑ᵥ choose(deg(v)+1,t). Combine (1)–(4), apply Pascal’s identity and cancel t!.",
+      "assumptions": "Finite simple graph, t≥3.",
+      "dependencies": [
+        "tuple-labels",
+        "tuple-partition",
+        "bad-count",
+        "omega-count",
+        "good-comparison"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The global proof follows equations (1)–(4) on the actual ordered classes, applies Pascal’s identity at every vertex, and cancels the positive t!. The resulting sum ranges over all vertices of every finite simple graph. A second Codex agent compared the elaborated statements with the pinned four-page paper. No human review.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "GLS.lemma_two",
+          "module": "GLS.LemmaTwo"
+        }
+      ],
+      "conditional": false
+    }
+  ]
+}
