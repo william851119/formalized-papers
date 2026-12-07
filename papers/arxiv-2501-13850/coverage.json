@@ -1,0 +1,1072 @@
+{
+  "paper_id": "arxiv-2501-13850",
+  "source_version": "arXiv:2501.13850v2",
+  "source_url": "https://arxiv.org/pdf/2501.13850v2",
+  "retrieved": "2026-12-06",
+  "sha256": "84eac35915967ece70d3c9a924ab11f417bf794fa0ab48563cafe6438c609b9a",
+  "source_license": "https://creativecommons.org/licenses/by/4.0/",
+  "inventory_complete": true,
+  "inventory_note": "The versioned 25-page preprint contains 21 numbered results proved in the paper, seven numbered background results, one question and one conjecture. The ledger includes the source constructions and the uses of cited results. The background Sauer–Shelah–Perles lemma supplies context. Section 6 includes an additional conditional conjecture. Codex contributors cross-checked the source and formal proofs.",
+  "coverage_targets": {
+    "main_theorems": [
+      "theorem-1-4",
+      "theorem-1-6",
+      "theorem-4-1",
+      "theorem-5-1",
+      "theorem-5-2"
+    ],
+    "proof_strategy": [
+      "claim-3-1",
+      "claim-3-2",
+      "claim-3-3",
+      "claim-3-4",
+      "lemma-3-5",
+      "fact-3-6",
+      "claim-3-7",
+      "claim-3-8",
+      "claim-3-9",
+      "claim-3-10",
+      "claim-4-2",
+      "claim-4-3",
+      "lemma-5-3",
+      "claim-5-4",
+      "claim-5-5",
+      "claim-5-6",
+      "partition",
+      "links-sum",
+      "equation-3",
+      "greedy",
+      "endpoints",
+      "mz",
+      "mz-parts",
+      "nonstar"
+    ]
+  },
+  "contextual_references": [
+    {
+      "location": "§1.1, Lemma 1.1",
+      "topic": "Sauer–Shelah–Perles and the Hamming ball give background on unrestricted families.",
+      "source": "https://arxiv.org/html/2501.13850v2#S1.Thmtheorem1"
+    },
+    {
+      "location": "§6, reference [22]",
+      "topic": "The proof uses the four source row types. The isomorphism-count attribution is contextual.",
+      "source": "https://doi.org/10.1007/s10801-006-0025-4"
+    },
+    {
+      "location": "Conjecture 1.5, subsequent work",
+      "topic": "Xu gives counterexamples to the unrestricted conjecture.",
+      "source": "https://arxiv.org/abs/2606.24776"
+    },
+    {
+      "location": "Question 1.2, subsequent work",
+      "topic": "Tran and Xu exceed the value proposed by Mubayi and Zhao for d≥3.",
+      "source": "https://arxiv.org/abs/2606.23469"
+    }
+  ],
+  "claims": [
+    {
+      "id": "missing",
+      "kind": "definition",
+      "location": "§1.1, missing traces",
+      "statement": "A uniform family of (d+1)-sets has VC-dimension at most d exactly when each member has a missing trace.",
+      "assumptions": "Finite uniform family. Each proposed trace is a subset of its member.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "A missing trace lies inside its member and differs from its intersection with every family member. Lean also selects a missing trace of maximum cardinality.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.Basic",
+          "name": "SmallVC.Missing"
+        },
+        {
+          "module": "SmallVC.Basic",
+          "name": "SmallVC.Uniform"
+        },
+        {
+          "module": "SmallVC.Basic",
+          "name": "SmallVC.vcDim_le_iff"
+        },
+        {
+          "module": "SmallVC.Basic",
+          "name": "SmallVC.exists_witnesses"
+        },
+        {
+          "module": "SmallVC.UniformWitness",
+          "name": "SmallVC.UniformWitness"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "question",
+      "kind": "open-question",
+      "location": "Question 1.2",
+      "statement": "Determine the maximum cardinality of a (d+1)-uniform family on n vertices of VC-dimension at most d.",
+      "assumptions": "Natural numbers n and d. The maximum is over all eligible families on Fin n.",
+      "dependencies": [
+        "missing"
+      ],
+      "status": "statement-only",
+      "review": "The finite supremum defines the extremal function. The later constructions of Tran and Xu exceed the value suggested in §6 for d≥3.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.StarObservations",
+          "name": "SmallVC.maxUniformVC"
+        },
+        {
+          "module": "SmallVC.StarObservations",
+          "name": "SmallVC.suggestedMaximum"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "star",
+      "kind": "proposition",
+      "location": "§1.1 and §1.3, full stars",
+      "statement": "The full star has C(n−1,d) members, has VC-dimension d for n≥2d+1, and admits every missing-trace size from 0 to d.",
+      "assumptions": "A fixed center in Fin n. VC-dimension uses n≥2d+1. Witness sizes satisfy 0≤s≤d.",
+      "dependencies": [
+        "missing"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A d-set avoiding the center is shattered by completing each trace off that set. Omitting the center from a proposed trace ensures it is missing.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.PolynomialStar",
+          "name": "SmallVC.Polynomial.fullStar_card"
+        },
+        {
+          "module": "SmallVC.StarObservations",
+          "name": "SmallVC.star_vcDim"
+        },
+        {
+          "module": "SmallVC.StarObservations",
+          "name": "SmallVC.star_witness"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "printed-maximum",
+      "kind": "claim",
+      "location": "§1.1, printed EKR threshold",
+      "statement": "The full star maximizes the size of an intersecting family of (d+1)-sets for every n≥2d+1.",
+      "assumptions": "The printed threshold is n≥2d+1, with a fixed center and an arbitrary intersecting (d+1)-uniform family.",
+      "dependencies": [
+        "star"
+      ],
+      "status": "refuted",
+      "review": "At the boundary every pair of (d+1)-sets intersects. The full layer strictly exceeds a full star whenever d is positive.",
+      "discrepancy": "The EKR part of the introductory remark needs n≥2(d+1). See ERRATA.md.",
+      "declarations": [],
+      "conditional": false,
+      "refutation": {
+        "proposition": {
+          "module": "SmallVC.StarObservations",
+          "name": "SmallVC.printedStarMaximum"
+        },
+        "theorem": {
+          "module": "SmallVC.StarObservations",
+          "name": "SmallVC.not_printedStarMaximum"
+        },
+        "corrected_claim": "star-maximum",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "star-maximum",
+      "kind": "proposition",
+      "location": "§1.1, corrected EKR threshold",
+      "statement": "The full star maximizes the size of an intersecting family of (d+1)-sets for n≥2(d+1).",
+      "assumptions": "An intersecting (d+1)-uniform family, a fixed center and n≥2(d+1).",
+      "dependencies": [
+        "star",
+        "endpoints"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The zero-witness case of Theorem 1.6 gives the upper bound. The full star attains it. The adjacent boundary is checked separately.",
+      "discrepancy": "This is the corrected threshold for maximality in §1.1.",
+      "declarations": [
+        {
+          "module": "SmallVC.StarObservations",
+          "name": "SmallVC.star_maximum"
+        },
+        {
+          "module": "SmallVC.StarObservations",
+          "name": "SmallVC.star_ekr_boundary"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "frankl-pach",
+      "kind": "theorem",
+      "location": "Theorem 1.3, used in §3 and §5",
+      "statement": "With VC-dimension at most d, a family of (d+1)-sets on n vertices has at most C(n,d) members.",
+      "assumptions": "A finite ground set and a (d+1)-uniform family with a missing trace in every member.",
+      "dependencies": [
+        "missing",
+        "claim-4-3"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "In the independent polynomial rank proof the auxiliary family is empty. Relabeling restricts the ground set to the vertices available in a link.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.PolynomialRank",
+          "name": "SmallVC.franklPach"
+        },
+        {
+          "module": "SmallVC.LinkVC",
+          "name": "SmallVC.franklPach_on"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "theorem-1-4",
+      "kind": "theorem",
+      "location": "Theorem 1.4",
+      "statement": "For fixed d≥2 and large n the upper bound is C(n−1,d)+O_d(n^(d−1−1/(4d−2))).",
+      "assumptions": "d≥2 is fixed, n exceeds a threshold depending only on d, and the (d+1)-uniform family has VC-dimension at most d.",
+      "dependencies": [
+        "equation-3",
+        "claim-3-7",
+        "claim-3-8",
+        "claim-3-9",
+        "claim-3-10"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Lean chooses the constant and threshold before n and the family. The proof combines the near-transversal, the six classes and the optimized parameter.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.UpperTheorem",
+          "name": "SmallVC.theorem1_4"
+        },
+        {
+          "module": "SmallVC.UpperConclusion",
+          "name": "SmallVC.upper_of_partition_estimates"
+        },
+        {
+          "module": "SmallVC.UpperOptimization",
+          "name": "SmallVC.upper_parameter"
+        },
+        {
+          "module": "SmallVC.UpperOptimization",
+          "name": "SmallVC.upper_error"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "conjecture",
+      "kind": "conjecture",
+      "location": "Conjecture 1.5",
+      "statement": "At n≥2(d+1), any uniform witness size s≤d would imply the star upper bound.",
+      "assumptions": "n≥2(d+1), 0≤s≤d. Every member of the (d+1)-uniform family admits a missing s-trace.",
+      "dependencies": [
+        "missing"
+      ],
+      "status": "statement-only",
+      "review": "The conjecture is recorded as posed in 2025. Xu subsequently disproved the unrestricted statement for the parameter ranges linked below.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.StarObservations",
+          "name": "SmallVC.uniformWitnessConjecture"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "theorem-1-6",
+      "kind": "theorem",
+      "location": "Theorem 1.6",
+      "statement": "The star upper bound holds for s=0,d at every n≥2(d+1) and for s=1 once n is sufficiently large in terms of d.",
+      "assumptions": "n≥2(d+1), 0≤s≤d and a missing s-trace per member. The extra large-n condition applies only to s=1.",
+      "dependencies": [
+        "endpoints",
+        "theorem-5-2"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The large-n threshold applies only to the singleton clause. The statement includes d=0,1 through the unconditional endpoints. For d=2 these cases exhaust all witness sizes.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.MainWitness",
+          "name": "SmallVC.theorem1_6"
+        },
+        {
+          "module": "SmallVC.MainWitness",
+          "name": "SmallVC.theorem1_6_two"
+        },
+        {
+          "module": "SmallVC.MainWitness",
+          "name": "SmallVC.singleton_extremizers"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "claim-3-1",
+      "kind": "claim",
+      "location": "Claim 3.1",
+      "statement": "A subset map injective on the exceptional subfamily stays injective after adjoining rows mapped to private d-faces.",
+      "assumptions": "Uniformity, a map choosing a subset of each member, injectivity on the exceptional subfamily and a private missing d-witness on the remaining members.",
+      "dependencies": [
+        "missing"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A missing d-face is contained in exactly one family member. Any colliding assigned subset would lie in both members.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.Basic",
+          "name": "SmallVC.claim3_1"
+        },
+        {
+          "module": "SmallVC.Basic",
+          "name": "SmallVC.Missing.unique_superset"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "claim-3-2",
+      "kind": "claim",
+      "location": "Claim 3.2",
+      "statement": "Every fiber of the maximum missing-trace map has bounded cardinality depending only on d.",
+      "assumptions": "A (d+1)-uniform family on n vertices with VC-dimension at most d. The source fixes d≥2 and chooses a largest missing trace in each member.",
+      "dependencies": [
+        "missing"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A fixed-rank sunflower extraction yields the required d-dependent constant. Maximum witnesses exclude d+3 petals with the same witness. Summation also bounds all fibers of a fixed size.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.Sunflower",
+          "name": "SmallVC.claim3_2"
+        },
+        {
+          "module": "SmallVC.Sunflower",
+          "name": "SmallVC.claim3_2_sizes"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "claim-3-3",
+      "kind": "claim",
+      "location": "Claim 3.3",
+      "statement": "The witness side of the link at v has VC-dimension at most d−1 and at most C(n−1,d−1) members.",
+      "assumptions": "A (d+1)-uniform family on n vertices with VC-dimension at most d. The source fixes d≥2 and chooses a largest missing trace in each member.",
+      "dependencies": [
+        "missing",
+        "frankl-pach"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Erasing v carries the missing witness to the link. Frankl–Pach applies on the ground set with v removed.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.Links",
+          "name": "SmallVC.linkX"
+        },
+        {
+          "module": "SmallVC.Links",
+          "name": "SmallVC.linkY"
+        },
+        {
+          "module": "SmallVC.Links",
+          "name": "SmallVC.claim3_3_vc"
+        },
+        {
+          "module": "SmallVC.LinkVC",
+          "name": "SmallVC.claim3_3_card"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "claim-3-4",
+      "kind": "claim",
+      "location": "Claim 3.4",
+      "statement": "The complementary link is bounded by the d/(d−1) power of the witness-link deficit, plus an error of order n^(d(d−2)/(d−1)).",
+      "assumptions": "A (d+1)-uniform family on n vertices with VC-dimension at most d. The source fixes d≥2 and chooses a largest missing trace in each member. A uniform fiber bound M is supplied by Claim 3.2.",
+      "dependencies": [
+        "claim-3-2",
+        "claim-3-3"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Full-size witnesses through v are private and disjoint from the shadow of the complementary link. The fiber estimate controls shorter witnesses. The integer shadow inequality gives the power bound.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.LinkEstimate",
+          "name": "SmallVC.claim3_4"
+        },
+        {
+          "module": "SmallVC.LinkCounts",
+          "name": "SmallVC.shadow_plus_linkX"
+        },
+        {
+          "module": "SmallVC.ShadowPower",
+          "name": "SmallVC.shadow_power"
+        },
+        {
+          "module": "SmallVC.ShadowCompression",
+          "name": "SmallVC.integer_shadow_lower"
+        },
+        {
+          "module": "SmallVC.ShadowCompression",
+          "name": "SmallVC.colex_shadow_le"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "links-sum",
+      "kind": "lemma",
+      "location": "§3.3, equations (1) and (2)",
+      "statement": "Summing the link deficits costs O_d(n^(d−1)), and the complementary links together account for at least one incidence per family member.",
+      "assumptions": "A (d+1)-uniform family on n vertices with VC-dimension at most d. The source fixes d≥2 and chooses a largest missing trace in each member. The density reduction is card(F)≥C(n−1,d).",
+      "dependencies": [
+        "claim-3-2",
+        "claim-3-3",
+        "claim-3-4"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Double counting gives the deficit estimate under the standing density reduction. Splitting at the deficit threshold gives the second displayed estimate in the deduction of Lemma 3.5.",
+      "discrepancy": "The final constant in equation (1) absorbs an additional binomial term.",
+      "declarations": [
+        {
+          "module": "SmallVC.LinkCounts",
+          "name": "SmallVC.sum_linkX"
+        },
+        {
+          "module": "SmallVC.LinkCounts",
+          "name": "SmallVC.sum_link_deficit"
+        },
+        {
+          "module": "SmallVC.LinkCounts",
+          "name": "SmallVC.card_le_sum_linkY"
+        },
+        {
+          "module": "SmallVC.NearTransversal",
+          "name": "SmallVC.lemma3_5"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "lemma-3-5",
+      "kind": "lemma",
+      "location": "Lemma 3.5",
+      "statement": "For 1≤s≤n a set J of size O_d(s) captures all but O_d(n^d/s^(1/(d−1))+n^(d−1/(d−1))) of the required link mass.",
+      "assumptions": "A (d+1)-uniform family on n vertices with VC-dimension at most d. The source fixes d≥2 and chooses a largest missing trace in each member. The standing reduction is card(F)≥C(n−1,d), and 1≤s≤n.",
+      "dependencies": [
+        "links-sum"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The standing reduction is C(n−1,d)≤card(F). The formal proof permits adding one vertex to J so that it is nonempty.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.NearTransversal",
+          "name": "SmallVC.lemma3_5"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "equation-3",
+      "kind": "lemma",
+      "location": "§3.4, equation (3)",
+      "statement": "The outside d-graph formed by erasing the unique vertex in J has at most Kn missing edges at the paper’s stated scale.",
+      "assumptions": "A (d+1)-uniform family on n vertices with VC-dimension at most d. The source fixes d≥2 and chooses a largest missing trace in each member. Assume card(F)≥C(n−1,d) and 1≤s≤n.",
+      "dependencies": [
+        "lemma-3-5",
+        "claim-3-2"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Only full-size private witnesses outside J are retained when distinct projected edges are needed. Other contributions are charged separately as in arXiv v2.",
+      "discrepancy": "Use the lower inequality from Lemma 3.5. The retained families for distinct vertices are disjoint.",
+      "declarations": [
+        {
+          "module": "SmallVC.DenseTransversal",
+          "name": "SmallVC.dense_transversal"
+        },
+        {
+          "module": "SmallVC.DenseLinks",
+          "name": "SmallVC.sum_linkY_on"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "partition",
+      "kind": "definition",
+      "location": "§3.4, six classes",
+      "statement": "The six families defined from J and the selected witnesses partition F.",
+      "assumptions": "Finite family, witness assignment, specified d and a set J of vertices.",
+      "dependencies": [
+        "missing"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The first five classes use the member and witness intersections with J. The sixth is their complement in F.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.Partition",
+          "name": "SmallVC.card_partition"
+        },
+        {
+          "module": "SmallVC.Partition",
+          "name": "SmallVC.partOne"
+        },
+        {
+          "module": "SmallVC.Partition",
+          "name": "SmallVC.partTwo"
+        },
+        {
+          "module": "SmallVC.Partition",
+          "name": "SmallVC.partThree"
+        },
+        {
+          "module": "SmallVC.Partition",
+          "name": "SmallVC.partFour"
+        },
+        {
+          "module": "SmallVC.Partition",
+          "name": "SmallVC.partFive"
+        },
+        {
+          "module": "SmallVC.Partition",
+          "name": "SmallVC.partSix"
+        },
+        {
+          "module": "SmallVC.Partition",
+          "name": "SmallVC.outsideEdges"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "fact-3-6",
+      "kind": "lemma",
+      "location": "Fact 3.6",
+      "statement": "At most 4dK outside (d−1)-faces have degree at most 100d+card(J).",
+      "assumptions": "Outside ground size n−card(J), at most Kn missing d-edges, 404d≤n, and 4 card(J)≤n.",
+      "dependencies": [
+        "equation-3"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Counting incidences with missing edges proves the bound whenever n≥404d and 4 card(J)≤n. The optimized parameter satisfies both conditions eventually.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.LowDegree",
+          "name": "SmallVC.fact3_6"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "claim-3-7",
+      "kind": "claim",
+      "location": "Claim 3.7",
+      "statement": "The first class has O_d(K) members.",
+      "assumptions": "A (d+1)-uniform family on n vertices with VC-dimension at most d. The source fixes d≥2 and chooses a largest missing trace in each member. The chosen J gives the density premise of Fact 3.6.",
+      "dependencies": [
+        "partition",
+        "fact-3-6",
+        "claim-3-2"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Every witness in the first class has low degree. The fiber bound controls how many members it represents.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.FirstPart",
+          "name": "SmallVC.claim3_7"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "claim-3-8",
+      "kind": "claim",
+      "location": "Claim 3.8",
+      "statement": "The second and third classes map to outside d-sets with excess O_d(K+√(Kn^(d−1))+n^(d−2)).",
+      "assumptions": "A (d+1)-uniform family on n vertices with VC-dimension at most d. The source fixes d≥2 and chooses a largest missing trace in each member. K≥0, at most Kn outside edges missing, 404d≤n and 4 card(J)≤n.",
+      "dependencies": [
+        "partition",
+        "fact-3-6",
+        "claim-3-1",
+        "claim-3-2"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Equal-witness collisions force low degree. Other collisions yield pairs about a common (d−2)-core. Cross pairs force missing edges. Summation and Cauchy–Schwarz give the square-root term.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.UpperPartThree",
+          "name": "SmallVC.claim3_8"
+        },
+        {
+          "module": "SmallVC.UpperCores",
+          "name": "SmallVC.CorePair.cross_missing"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "claim-3-9",
+      "kind": "claim",
+      "location": "Claim 3.9",
+      "statement": "Classes four and five together have at most (card(J)−1) C(n−card(J),d−1)+O_d(K) members.",
+      "assumptions": "A (d+1)-uniform family on n vertices with VC-dimension at most d. The source fixes d≥2 and chooses a largest missing trace in each member. J is nonempty and satisfies the density and size hypotheses of Fact 3.6.",
+      "dependencies": [
+        "partition",
+        "fact-3-6",
+        "claim-3-1"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "For every outside core the inside graph is an intersecting graph of pairs. The star, triangle and empty cases control endpoint assignments. A full fiber forces low degree.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.FourthFifth",
+          "name": "SmallVC.claim3_9"
+        },
+        {
+          "module": "SmallVC.InsideCounts",
+          "name": "SmallVC.coreGroup_bound"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "claim-3-10",
+      "kind": "claim",
+      "location": "Claim 3.10",
+      "statement": "Class six has O_d(card(J)² n^(d−2)) members.",
+      "assumptions": "A (d+1)-uniform family on n vertices with VC-dimension at most d. The source fixes d≥2 and chooses a largest missing trace in each member. J is nonempty.",
+      "dependencies": [
+        "partition",
+        "claim-3-2"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "J is nonempty. For a witness with at least two vertices in J, mark two and choose the rest anywhere. The cases with zero or one have at most d−2 vertices outside J.",
+      "discrepancy": "Separate witnesses with fewer than two vertices inside J. After marking two inside vertices, the remaining choices can come from the whole ground set.",
+      "declarations": [
+        {
+          "module": "SmallVC.UpperRemainder",
+          "name": "SmallVC.claim3_10"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "theorem-4-1",
+      "kind": "theorem",
+      "location": "Theorem 4.1",
+      "statement": "For d≥4 and sufficiently large n the polynomial bound is C(n,d)−Ω_d(n^(d−4)).",
+      "assumptions": "Fixed d≥4, large n depending only on d, (d+1)-uniformity and VC-dimension at most d.",
+      "dependencies": [
+        "claim-4-2",
+        "claim-4-3",
+        "greedy"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Each greedy step produces another independent column. Counting deletions and bounding the terminal shadow yields a positive saving with a d-dependent constant.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.Polynomial",
+          "name": "SmallVC.theorem4_1"
+        },
+        {
+          "module": "SmallVC.Polynomial",
+          "name": "SmallVC.polynomial_deficit"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "claim-4-2",
+      "kind": "claim",
+      "location": "Claim 4.2 and equation (4)",
+      "statement": "The number of selected d-witnesses is at most C(n−1,d). Equality holds exactly when their rows form a full star.",
+      "assumptions": "Finite ground of size n≥d+1, uniformity, and a missing trace selected in each row.",
+      "dependencies": [
+        "missing"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Counting absent cofaces gives the upper bound before division. Saturation forces the complete-layer equality case by single-vertex exchanges.",
+      "discrepancy": "Count the pair consisting of the index and the absent coface. The multiplied inequality also covers n=d+1.",
+      "declarations": [
+        {
+          "module": "SmallVC.PolynomialFaces",
+          "name": "SmallVC.Polynomial.topRows_bound"
+        },
+        {
+          "module": "SmallVC.PolynomialFaces",
+          "name": "SmallVC.Polynomial.topRows_incidence"
+        },
+        {
+          "module": "SmallVC.PolynomialStar",
+          "name": "SmallVC.Polynomial.topRows_eq_iff_star"
+        },
+        {
+          "module": "SmallVC.PolynomialSaturation",
+          "name": "SmallVC.Polynomial.topRows_saturated"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "claim-4-3",
+      "kind": "claim",
+      "location": "Claim 4.3",
+      "statement": "Each of s auxiliary rows satisfying the three admissibility conditions saves one from the Frankl–Pach bound.",
+      "assumptions": "The auxiliary (d+1)-sets are outside the family with chosen d-faces. Their faces avoid all selected witnesses, pairwise overlaps have size at most d−1, and the ordered obstruction in condition (3) is absent.",
+      "dependencies": [
+        "missing"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Evaluate the witness polynomials, the extra monomials and low-degree polynomials on indicator vectors. Elimination makes the interaction block triangular. Dimension counting finishes the proof.",
+      "discrepancy": "In the off-diagonal test, compare the intersection itself to the distinguished set.",
+      "declarations": [
+        {
+          "module": "SmallVC.PolynomialRank",
+          "name": "SmallVC.claim_four_three"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "greedy",
+      "kind": "lemma",
+      "location": "§4.4, greedy selection and estimates (5)–(10)",
+      "statement": "The greedy selection retains enough admissible auxiliary sets to yield the polynomial saving.",
+      "assumptions": "Fixed d≥4, a (d+1)-uniform family with VC-dimension at most d, and the chosen frequency threshold.",
+      "dependencies": [
+        "claim-3-2",
+        "claim-4-2",
+        "claim-4-3"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The deletion costs and terminal shadow are bounded explicitly. Interpolation across adjacent complete colex layers supplies the shadow estimate needed for the final deficit.",
+      "discrepancy": "In the source's real-binomial derivation use the increasing branch and retain the constant from (9) in (10).",
+      "declarations": [
+        {
+          "module": "SmallVC.PolynomialGreedy",
+          "name": "SmallVC.Polynomial.greedy_run"
+        },
+        {
+          "module": "SmallVC.PolynomialRemnant",
+          "name": "SmallVC.Polynomial.remnant_bounds"
+        },
+        {
+          "module": "SmallVC.PolynomialShadow",
+          "name": "SmallVC.Polynomial.shadow_slope"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "endpoints",
+      "kind": "lemma",
+      "location": "§5, endpoint cases",
+      "statement": "The star bound holds for empty and full-size missing witnesses.",
+      "assumptions": "n≥2(d+1), uniformity and a missing witness in every row, all of size 0 or all of size d.",
+      "dependencies": [
+        "theorem-5-1"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Empty witnesses mean the family is intersecting, which yields EKR on n≥2(d+1). Full-size witnesses give the private-face bound.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.WitnessEndpoints",
+          "name": "SmallVC.theorem1_6_endpoints"
+        },
+        {
+          "module": "SmallVC.KatonaCircle",
+          "name": "SmallVC.Katona.intersecting_bound"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "theorem-5-1",
+      "kind": "theorem",
+      "location": "Theorem 5.1",
+      "statement": "A missing d-face per member gives at most C(n−1,d) members, with equality exactly at a full star.",
+      "assumptions": "n≥d+1≥3 in the paper. Each (d+1)-set has a missing d-face. The direct Lean theorem also covers smaller d when n≥d+1.",
+      "dependencies": [
+        "claim-4-2"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The first proof is the equality case of Claim 4.2. For the second count the incidences of the d faces other than the chosen private face in each row against the n−d possible cofaces of a d-face.",
+      "discrepancy": "The selected faces in Theorem 2.4 are distinct.",
+      "declarations": [
+        {
+          "module": "SmallVC.FullWitness",
+          "name": "SmallVC.theorem5_1"
+        },
+        {
+          "module": "SmallVC.FullWitness",
+          "name": "SmallVC.theorem5_1_partial"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "theorem-5-2",
+      "kind": "theorem",
+      "location": "Theorem 5.2",
+      "statement": "For d≥2 and large n, singleton witnesses force a common vertex or a deficit of at least c_d n^(d−1) below C(n−1,d).",
+      "assumptions": "Fixed d≥2, sufficiently large n depending only on d, and a missing singleton in each (d+1)-set.",
+      "dependencies": [
+        "claim-5-4",
+        "claim-5-5",
+        "claim-5-6"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The common-vertex alternative also proves the star upper bound. In the other branch the positive constant and threshold depend only on d.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.UpperSingletonTheorem",
+          "name": "SmallVC.theorem5_2"
+        },
+        {
+          "module": "SmallVC.UpperStability",
+          "name": "SmallVC.stability_arithmetic"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "lemma-5-3",
+      "kind": "lemma",
+      "location": "Lemma 5.3",
+      "statement": "For d≥2 and n≥2d, an intersecting d-family of size at least 6n^(d−2) has a common center and d+1 pairwise disjoint petals there.",
+      "assumptions": "d≥2, n≥2d, a d-uniform intersecting family of at least 6 n^(d−2) members.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "Bounding families without a small transversal proves the needed common-center consequence including n=2d. A greedy matching then constructs the disjoint petals.",
+      "discrepancy": "The cited common-center theorem excludes n=2d. The independent covering argument includes the boundary.",
+      "declarations": [
+        {
+          "module": "SmallVC.SingletonPetals",
+          "name": "SmallVC.lemma5_3"
+        },
+        {
+          "module": "SmallVC.SingletonCenter",
+          "name": "SmallVC.common_of_large_intersecting"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "claim-5-4",
+      "kind": "claim",
+      "location": "Claim 5.4",
+      "statement": "A good singleton-witness vertex forces its successor into every member containing it.",
+      "assumptions": "d≥2, n≥2d, (d+1)-uniformity and a chosen missing singleton in each row.",
+      "dependencies": [
+        "lemma-5-3"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The tagged link is intersecting. A row missing its forced center needs d+1 distinct points among its d vertices different from the tag. Summing bad tags bounds the exceptional rows.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.SingletonForcing",
+          "name": "SmallVC.claim5_4"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "claim-5-5",
+      "kind": "claim",
+      "location": "Claim 5.5",
+      "statement": "A cycle of good successors forces a deficit of order n^(d−1).",
+      "assumptions": "Fixed d≥2, sufficiently large n, missing traces, a good successor relation forcing co-membership, and a finite positive return of that relation inside the good set.",
+      "dependencies": [
+        "claim-5-4",
+        "theorem-1-4"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Pairs use Theorem 1.4 off the cycle. Longer cycles use the Frankl–Pach bound off three forced vertices. Both give a uniform positive deficit.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.UpperCycle",
+          "name": "SmallVC.claim5_5"
+        },
+        {
+          "module": "SmallVC.UpperGround",
+          "name": "SmallVC.theorem1_4_on"
+        },
+        {
+          "module": "SmallVC.UpperLongCycle",
+          "name": "SmallVC.three_vertices_stability"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "claim-5-6",
+      "kind": "claim",
+      "location": "Claim 5.6, all three parts",
+      "statement": "Counting rows meeting good vertices gives a binomial bound and further savings with two terminal values or an exceptional row.",
+      "assumptions": "Every good vertex forces a bad terminal in every row containing it. Parts (2) and (3) assume d≥2. Part (2) has two terminal values. Part (3) has one terminal, singleton witnesses and a row avoiding the good vertices and that terminal.",
+      "dependencies": [
+        "claim-5-4"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Encode each row as a d-subset avoiding a fixed bad vertex and recover it from its good part. Mixed-terminal subsets or an exceptional row’s missing singleton exclude additional codes. Vandermonde gives the displayed sum.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.SingletonCountEncoding",
+          "name": "SmallVC.SingletonCount.claim5_6_one"
+        },
+        {
+          "module": "SmallVC.SingletonCountMixed",
+          "name": "SmallVC.SingletonCount.claim5_6_two"
+        },
+        {
+          "module": "SmallVC.SingletonCount",
+          "name": "SmallVC.SingletonCount.claim5_6_three"
+        },
+        {
+          "module": "SmallVC.SingletonCount",
+          "name": "SmallVC.SingletonCount.claim5_6_vandermonde"
+        },
+        {
+          "module": "SmallVC.UpperTerminals",
+          "name": "SmallVC.terminal_map"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "mz",
+      "kind": "construction",
+      "location": "§6, Mubayi–Zhao family",
+      "statement": "The four source types yield a family of size C(n−1,d)+C(n−4,d−2) with VC-dimension exactly d.",
+      "assumptions": "d≥2 and n≥2(d+1). The two base families cover their ground layer and have the marked overlap in §6.",
+      "dependencies": [
+        "missing"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The construction permits the two base families in the paper. Explicit maximum missing traces, an explicit shattered set and transport to Fin n give the stated example for every n≥2(d+1), d≥2.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.MubayiZhaoConstruction",
+          "name": "SmallVC.MubayiZhao.exists_family"
+        },
+        {
+          "module": "SmallVC.MubayiZhaoWitness",
+          "name": "SmallVC.MubayiZhao.largest"
+        },
+        {
+          "module": "SmallVC.MubayiZhaoCounts",
+          "name": "SmallVC.MubayiZhao.family_card"
+        },
+        {
+          "module": "SmallVC.MubayiZhaoCounts",
+          "name": "SmallVC.MubayiZhao.vcDim_eq"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "mz-parts",
+      "kind": "example",
+      "location": "§6, six class sizes and sharpness",
+      "statement": "On the Mubayi–Zhao family the outside graph is complete and the second/third and fourth/fifth class counts attain the displayed values.",
+      "assumptions": "The source construction, its designated maximum witnesses and the distinguished two-vertex set J.",
+      "dependencies": [
+        "mz",
+        "partition"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Lean identifies the individual classes, evaluates both combined counts and verifies K=0. The excess in the second and third classes is C(n−4,d−2).",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.MubayiZhaoPartition",
+          "name": "SmallVC.MubayiZhao.partition"
+        },
+        {
+          "module": "SmallVC.MubayiZhaoCounts",
+          "name": "SmallVC.MubayiZhao.partition_counts"
+        },
+        {
+          "module": "SmallVC.MubayiZhaoCounts",
+          "name": "SmallVC.MubayiZhao.outside_complete"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "nonstar",
+      "kind": "construction",
+      "location": "§6, near-maximal nonstar family",
+      "statement": "Replacing the d+1 affected members of a star by a single exceptional member produces a family of size C(n−1,d)−d.",
+      "assumptions": "d≥1 and n≥d+3 for the explicit example.",
+      "dependencies": [
+        "theorem-5-1"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Each member has a missing d-face and the members have no common vertex. The formal statement gives a uniform construction for n≥d+3 and d≥1.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.Nonstar",
+          "name": "SmallVC.replacementFamily"
+        },
+        {
+          "module": "SmallVC.Nonstar",
+          "name": "SmallVC.exists_nonstar"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "stability-conjecture",
+      "kind": "conjecture",
+      "location": "§6, proposed stability estimate",
+      "statement": "For fixed d,s in the proposed valid range, a nontrivially intersecting or nonintersecting family with s-witnesses would lose order n^(d−s) from the star size.",
+      "assumptions": "Fixed 0≤s≤d, a size bound as in Conjecture 1.5 for these parameters, sufficiently large n and no common vertex.",
+      "dependencies": [
+        "conjecture"
+      ],
+      "status": "statement-only",
+      "review": "The proposition records the proposed gap for families with no common vertex, conditional on the corresponding fixed-parameter size bound. Section 5 proves the singleton case.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "SmallVC.StarObservations",
+          "name": "SmallVC.proposedWitnessStability"
+        }
+      ],
+      "conditional": false
+    }
+  ]
+}

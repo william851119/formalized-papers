@@ -1,0 +1,26 @@
+# Verification of Uniform set systems with small VC-dimension
+
+The target is the 25-page arXiv v2 by Ting-Wei Chao, Zixiang Xu, Chi Hoi Yip and Shengtong Zhang, filed on 7 March 2025. Its PDF has SHA-256 digest `84eac35915967ece70d3c9a924ab11f417bf794fa0ab48563cafe6438c609b9a`. The arXiv record identifies the preprint license as CC BY 4.0. The original Lean code carries this collection’s CC BY-NC-SA 4.0 license. [Version record](https://arxiv.org/abs/2501.13850v2) · [Preprint license](https://creativecommons.org/licenses/by/4.0/) · [Code license](../LICENSE)
+
+The March revision repairs the proof of equation (3). Oxford University Press published the article on 5 September 2025 and records a revision on 9 June. Its abstract confirms the main bound. The accessible full text used for theorem numbering and proof comparison was the March preprint. The journal proof text could not be compared independently. [Revision history](https://arxiv.org/abs/2501.13850) · [Publisher record](https://doi.org/10.1093/imrn/rnaf269)
+
+## Mathematical scope
+
+The package proves the 21 numbered results established by the authors. In Section 3 these comprise ten statements labeled claim, lemma or fact. Sections 4 and 5 contain nine more, and Theorems 1.4 and 1.6 give the two introductory conclusions. The links in the package guide also cover the cited results actually used, the key formulas, the Section 6 constructions and the source’s conjectural statements. The ledger has 37 entries, including an exact refutation of the introductory maximum-intersecting assertion at the printed boundary. [Paper-to-Lean index](README.md) · [Ledger](coverage.json) · [Errata](ERRATA.md)
+
+* **Theorem 1.4.** A maximum-cardinality missing witness in each row yields the sunflower fiber bound. Link deficits produce a small set of vertices. The revised restricted links control the number of missing edges outside that set. The six source classes and their collision counts yield the optimized exponent $d-1-1/(4d-2)$. The positive constant and the threshold are chosen before the ground size and the family. [Formal theorem](SmallVC/UpperTheorem.lean) · [Optimization](SmallVC/UpperOptimization.lean)
+* **Theorem 4.1.** The proof uses the three types of columns from the source polynomial argument. Rank bounds control the number of greedy steps. Saturation determines the full-star equality case. Discrete interpolation between neighboring complete colex layers supplies the final estimate in place of the source’s real-binomial interpolation. The argument proves a saving of order $n^{d-4}$ independently of Theorem 1.4. [Polynomial rank](SmallVC/PolynomialRank.lean) · [Greedy selection](SmallVC/PolynomialGreedy.lean) · [Shadow estimate](SmallVC/PolynomialShadow.lean) · [Theorem](SmallVC/Polynomial.lean)
+* **Theorems 1.6, 5.1 and 5.2.** The empty-witness case has an independent Katona cycle proof of EKR. Both source proofs for full-size witnesses are covered, including the full-star equality characterization. For singleton witnesses, disjoint petals give a forcing map. Its cycles or its terminal values yield the required size gap. In the common-center alternative a subfamily of a star is allowed, as in the conclusion of the source proof. Equality fills the star. [Endpoints](SmallVC/WitnessEndpoints.lean) · [Full-size witnesses](SmallVC/FullWitness.lean) · [Singleton stability](SmallVC/UpperSingletonTheorem.lean) · [Theorem 1.6](SmallVC/MainWitness.lean)
+* **Section 6.** The construction permits the two base families described by Mubayi and Zhao. Its maximum witnesses, exact VC-dimension, six classes and complete outside layer are checked. Replacing part of a star by one exceptional set gives the second example with deficit exactly $d$. The cited enumeration of nonisomorphic examples is contextual. [Four-type construction](SmallVC/MubayiZhaoConstruction.lean) · [Counts](SmallVC/MubayiZhaoCounts.lean) · [Replacement example](SmallVC/Nonstar.lean)
+
+Codex contributors cross-reviewed the combinatorial bound, the polynomial proof, the stability argument and both constructions against arXiv v2. Review included the quantifiers on constants and thresholds, the exact meaning of a missing witness, finite ground-set cardinalities and the difference between a common vertex and a full star. The shadow and EKR arguments are independently formalized and use Mathlib’s lower-level finite set and compression operations. These were agent reviews. [Independent shadow proof](SmallVC/ShadowCompression.lean) · [Independent EKR proof](SmallVC/KatonaCircle.lean)
+
+## Reproduction
+
+On 7 December 2026 a fresh copy with an empty local build directory passed all 72 module replays and the audit of 95 named ledger declarations. The allowed axioms were `propext`, `Classical.choice` and `Quot.sound`.
+
+The package pins Lean 4.31.0 and Mathlib commit `fabf563a7c95a166b8d7b6efca11c8b4dc9d911f`. The repository verifier builds the package, inspects the elaborated statements, audits the transitive axioms of every declaration in all local modules and replays the proofs in the kernel. It also checks that the boundary counterexample proves the negation of the recorded proposition. [Dependency lock](lake-manifest.json) · [Verifier](../../scripts/verify.py)
+
+```sh
+python scripts/verify.py arxiv-2501-13850 --fetch-cache --inspect
+```

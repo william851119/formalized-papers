@@ -1,9 +1,9 @@
 # Resume the formalization
 
-The most recently completed paper is *Empty red-red-blue triangles*. Its package guide maps the three numbered results and the proof steps to their Lean declarations. [Triangle package](papers/arxiv-2409-17078/README.md) · [Proof audit](papers/arxiv-2409-17078/AUDIT.md)
+The most recently completed paper is *Uniform set systems with small VC-dimension*. Its guide links the 21 numbered results and the Section 6 constructions to Lean. [Paper guide](papers/arxiv-2501-13850/README.md) · [Proof audit](papers/arxiv-2501-13850/AUDIT.md)
 
 ```sh
-python scripts/verify.py arxiv-2409-17078 --fetch-cache
+python scripts/verify.py arxiv-2501-13850 --fetch-cache
 ```
 
-Continue with *Uniform set systems with small VC-dimension*. Check the selected version against the published article and keep unpublished proof work local through verification. The Du–Chao–Yeh graph-polynomial paper is last in the queue. [Next paper](https://arxiv.org/abs/2501.13850v2) · [Work queue](STATUS.md#work-queue) · [Catalogue](catalogue.json)
+Continue with *The Oddtown problem modulo a composite number*. The second arXiv version adds the lower-bound construction and includes both upper bounds. The Du–Chao–Yeh graph-polynomial paper is last in the queue. [Next paper](https://arxiv.org/abs/2509.00586v2) · [Work queue](STATUS.md#work-queue) · [Catalogue](catalogue.json)
