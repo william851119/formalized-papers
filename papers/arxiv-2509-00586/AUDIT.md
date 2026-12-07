@@ -18,3 +18,5 @@ python scripts/verify.py arxiv-2509-00586 --fetch-cache --inspect
 ```
 
 A fresh build on 7 December 2026 replayed all 58 local modules and verified the transitive axioms of the entire package. The ledger lists 90 distinct declarations. The only axioms allowed by the check were `propext`, `Classical.choice` and `Quot.sound`.
+
+The repository verifier also passed on the committed source with `python scripts/verify.py arxiv-2509-00586 --inspect`. It inspected the declarations and replayed all 58 modules. [Tested revision](https://github.com/william851119/formalized-papers/commit/83b4cf73f9a69bd7d89f82001d142ae2bb082871)
