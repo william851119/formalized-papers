@@ -67,3 +67,5 @@ python scripts/verify.py --update-status
 ## Section 3 general-position verification
 
 The December 7, 2026 local verification built the package entry point and the new theorem with Lean 4.31.0 and checked all 11 dependency pins. The axiom audit checked every declaration in the 27 new modules. LeanChecker replayed all 27. The concluding theorem depends on `propext`, `Classical.choice` and `Quot.sound`. An explicit type check confirmed that the threshold precedes both the word length and the choice of subset, and that emptiness is measured against the entire input. [Theorem](ConvexHoles/ChartHole/StageInduction.lean#L86) · [Stronger closed-hull result](ConvexHoles/ChartHole/StageInduction.lean#L36)
+
+Run `python scripts/verify.py arxiv-2007-08972` from the repository root to build the package, audit its declarations and replay its proofs. [Tested revision](https://github.com/william851119/formalized-papers/commit/24f2aeb11af74eb17069f87ebf023568482a54d8)
