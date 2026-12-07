@@ -25,7 +25,7 @@ This collection tracks published papers and public research preprints by Ting-We
 | [Edge inducibility via local directed graphs](https://arxiv.org/abs/2509.24064v1) | — | — | Queued |
 | [Kruskal–Katona-Type Problems via the Entropy Method](https://arxiv.org/abs/2307.15379v3) | — | — | Queued |
 | [A Purely Entropic Approach to the Rainbow Triangle Problem](https://arxiv.org/abs/2407.14084v1) | [Lean package](papers/arxiv-2407-14084/) | — | Done |
-| [Empty red-red-blue triangles](https://arxiv.org/abs/2409.17078v3) | — | — | Queued |
+| [Empty red-red-blue triangles](https://arxiv.org/abs/2409.17078v3) | [Lean package](papers/arxiv-2409-17078/) | — | Done |
 | [Many cliques with small degree powers](https://arxiv.org/abs/2410.04744v2) | — | — | Queued |
 | [Tight Bound and Structural Theorem for Joints](https://arxiv.org/abs/2307.15380v3) | — | — | Queued |
 | [On convex holes in d-dimensional point sets](https://arxiv.org/abs/2007.08972v2) | [Lean package](papers/arxiv-2007-08972/) | — | Done |

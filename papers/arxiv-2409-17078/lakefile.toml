@@ -1,0 +1,15 @@
+name = "redblue"
+version = "0.1.0"
+license = "CC-BY-NC-SA-4.0"
+licenseFiles = ["../LICENSE"]
+defaultTargets = ["RedBlue"]
+
+[[require]]
+name = "convexholes"
+git = "https://github.com/william851119/formalized-papers.git"
+rev = "4a34e737bb73fc9ca9834965d90e202cdd0ba2b5"
+subDir = "papers/arxiv-2007-08972"
+
+[[lean_lib]]
+name = "RedBlue"
+globs = ["RedBlue", "RedBlue.+"]

@@ -1,4 +1,4 @@
-# Status at 2026-12-06
+# Status at 2026-12-07
 
 The catalogue cross-checks 27 works against the author’s research page, the arXiv author index and independent bibliographic records. It groups preprints with journal versions and records 26 full-text checksums. Bibliographic coverage is provisional.
 
@@ -44,7 +44,13 @@ Theorem 1 constructs a finite digital almost net with the stated error at every 
 
 All twelve numbered results are mapped to Lean. The proof of Theorem 1 passes from digital nets to a binary construction, then perturbs the points into general position. For the Section 3 remark, every sufficiently large subset of the unperturbed construction in general position in dimension $d\ge2$ contains a $2^d$-hole. The Section 3 counting bounds use independently checked planar five-hole and six-hole proofs. [Paper](https://arxiv.org/abs/2007.08972v2) · [Proof of the chart remark](papers/arxiv-2007-08972/CHART-HOLE.md) · [Proof index](papers/arxiv-2007-08972/README.md) · [Verification](papers/arxiv-2007-08972/AUDIT.md)
 
+## Empty red-red-blue triangles
+
+Theorem 1 and Lemmas 2 and 3 are proved using the paper’s discrepancy and two-direction sweep argument. A separate counting argument verifies the concluding remark for every balanced coloring of a Horton set. Lean rebuilt and replayed all 42 modules. [Statement index](papers/arxiv-2409-17078/README.md) · [Audit](papers/arxiv-2409-17078/AUDIT.md)
+
 ## Work queue
+
+The collection has nine completed papers and eighteen queued papers.
 
 1. Complete the other queued papers, comparing journal and arXiv versions before choosing a target, particularly for the corrected joints and VC-dimension papers. [Catalogue](catalogue.json)
 2. **Last in the portfolio** is the Du–Chao–Yeh graph-polynomial paper, *Several improved asymptotic normality criteria and their applications to graph polynomials*. When the other 26 papers are finished, obtain the full text through the authors or licensed access and check the notice on that version. The publisher preview and Crossref record establish no public ShareAlike grant. [Journal article](https://doi.org/10.1016/j.disc.2022.113303) · [Catalogue and rights review](catalogue.json)

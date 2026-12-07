@@ -854,10 +854,10 @@
         "retrieved_on": "2026-12-06",
         "sha256": "4781640a57722bbdcfafebf93009a82555eb15678c4ef6c3e0c5af1b9bbab7f2"
       },
-      "formalization_target": null,
+      "formalization_target": "arXiv:2409.17078v3",
       "existing_formalizations": [],
-      "package": null,
-      "coverage": null
+      "package": "papers/arxiv-2409-17078",
+      "coverage": "papers/arxiv-2409-17078/coverage.json"
     },
     {
       "id": "arxiv-2410-04744",

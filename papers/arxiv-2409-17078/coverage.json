@@ -1,0 +1,700 @@
+{
+  "paper_id": "arxiv-2409-17078",
+  "source_version": "arXiv:2409.17078v3",
+  "source_url": "https://arxiv.org/pdf/2409.17078v3",
+  "retrieved": "2026-12-06",
+  "sha256": "4781640a57722bbdcfafebf93009a82555eb15678c4ef6c3e0c5af1b9bbab7f2",
+  "source_license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "inventory_complete": true,
+  "inventory_note": "The nine-page preprint contains one numbered theorem, two numbered lemmas, two questions and one conjecture. The ledger includes the introductory observations, the order-of-growth bound used from [4], Section 2 and the Section 3 Horton-set remark. There is no appendix. Codex contributors compared the Lean statements and source proof with the versioned PDF. This was an agent review.",
+  "coverage_targets": {
+    "main_theorems": [
+      "theorem-one"
+    ],
+    "proof_strategy": [
+      "discrepancy",
+      "blue-apex",
+      "lemma-two",
+      "sectors",
+      "lemma-three",
+      "bisector",
+      "sweep",
+      "eq-one",
+      "eq-two",
+      "eq-three",
+      "theorem-one"
+    ]
+  },
+  "contextual_references": [
+    {
+      "location": "§1, pp. 1–3, [1]–[15]",
+      "topic": "Historical empty-polygon results, sharper published constants, other coloring problems and surveys. The introduction uses only the order O(N²) from [4] for its two minima.",
+      "source": "https://www.renyi.hu/~barany/cikkek/97.pdf"
+    },
+    {
+      "location": "Acknowledgments, p. 8, [7]",
+      "topic": "Díaz-Báñez, Fabila-Monroy and Urrutia independently proved the main result. The present formalization follows Chao, Dong and Wu’s discrepancy argument.",
+      "source": "https://arxiv.org/abs/2002.10646"
+    }
+  ],
+  "claims": [
+    {
+      "id": "triangles",
+      "kind": "definition",
+      "location": "§1, pp. 1–2",
+      "statement": "An unordered three-point subset is empty if its closed convex hull contains no other input point. Red-red-blue specifies exactly two red vertices and one blue vertex.",
+      "assumptions": "Finite disjoint red and blue subsets of the real plane whose union has no three collinear points.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "The formalization counts finsets of distinct points. All input points test emptiness. General position makes each triple a nondegenerate triangle.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.CleanIn",
+          "module": "RedBlue.Basic"
+        },
+        {
+          "name": "RedBlue.triangles",
+          "module": "RedBlue.Basic"
+        },
+        {
+          "name": "RedBlue.mem_triangles",
+          "module": "RedBlue.Basic"
+        },
+        {
+          "name": "RedBlue.monochromatic",
+          "module": "RedBlue.Questions"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "no-red-hole",
+      "kind": "construction",
+      "location": "§1, p. 2, first observation",
+      "statement": "For every n there exist two disjoint n-point color classes in general position such that every all-red triple contains a blue point in its strict interior.",
+      "assumptions": "n is any natural number.",
+      "dependencies": [
+        "triangles"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The regular outer polygon and its contraction supply interior witnesses simultaneously. A finite perturbation preserves the witnesses and gives general position.",
+      "discrepancy": "The even regular polygons alone have collinear antipodal points. See ERRATA.md.",
+      "declarations": [
+        {
+          "name": "RedBlue.Monochrome.inward_triple",
+          "module": "RedBlue.MonochromeGeometry"
+        },
+        {
+          "name": "RedBlue.Monochrome.vertex",
+          "module": "RedBlue.Monochrome"
+        },
+        {
+          "name": "RedBlue.Monochrome.no_empty_red_triangle",
+          "module": "RedBlue.Monochrome"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "mixed-pair",
+      "kind": "lemma",
+      "location": "§1, p. 2, second observation",
+      "statement": "Every red-blue pair extends to an empty triangle of one of the two mixed color types.",
+      "assumptions": "Finite disjoint red and blue subsets of the real plane whose union has no three collinear points. At least three points in total.",
+      "dependencies": [
+        "triangles"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The third vertex minimizes the absolute determinant for the fixed base. Every different input point inside the triangle would give a smaller positive determinant.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.empty_triangle_through_pair",
+          "module": "RedBlue.IntroMixed"
+        },
+        {
+          "name": "RedBlue.mixed_triangle_through_pair",
+          "module": "RedBlue.IntroMixed"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "mixed-lower",
+      "kind": "corollary",
+      "location": "§1, p. 2, second observation",
+      "statement": "The number of red-blue pairs is at most twice the combined number of empty red-red-blue and red-blue-blue triangles.",
+      "assumptions": "Finite disjoint red and blue subsets of the real plane whose union has no three collinear points. At least three points in total.",
+      "dependencies": [
+        "mixed-pair"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Every mixed triangle contains two bichromatic pairs. In a balanced coloring this gives at least n²/2 mixed triangles.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.mixed_triangle_lower",
+          "module": "RedBlue.IntroMixed"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "pointwise-reading",
+      "kind": "claim",
+      "location": "§1, p. 2, possible pointwise reading of the second observation",
+      "statement": "There are absolute constants K,N such that every balanced general-position configuration with n≥N points of each color has at most Kn² empty mixed triangles.",
+      "assumptions": "Finite disjoint red and blue subsets of the real plane whose union has no three collinear points.",
+      "dependencies": [],
+      "status": "refuted",
+      "review": "The pair argument gives a lower bound. A balanced convex configuration can have n²(n−1) mixed empty triangles. This rejects the pointwise upper-bound reading.",
+      "discrepancy": "Read the individual lower bound as at least quadratic. A matching order for the minimum follows from the sparse construction. See ERRATA.md.",
+      "declarations": [],
+      "conditional": false,
+      "refutation": {
+        "proposition": {
+          "name": "RedBlue.pointwiseMixedUpper",
+          "module": "RedBlue.IntroMixedConvex"
+        },
+        "theorem": {
+          "name": "RedBlue.not_pointwiseMixedUpper",
+          "module": "RedBlue.IntroMixedConvex"
+        },
+        "corrected_claim": "mixed-lower",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "convex-count",
+      "kind": "counterexample",
+      "location": "§1, p. 2, check on the second observation",
+      "statement": "For each n some balanced disjoint sets in general position have exactly n²(n−1) mixed empty triangles.",
+      "assumptions": "Both colors have n points. All 2n points can be put in convex position.",
+      "dependencies": [
+        "triangles"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The count chooses two vertices of one color and one of the other. Each triple in convex position is empty.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.convex_rrb_count",
+          "module": "RedBlue.IntroMixedConvex"
+        },
+        {
+          "name": "RedBlue.balanced_convex_mixed_count",
+          "module": "RedBlue.IntroMixedConvex"
+        },
+        {
+          "name": "RedBlue.no_pointwise_quadratic_bound",
+          "module": "RedBlue.IntroMixedConvex"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "question-one",
+      "kind": "open-question",
+      "location": "§1, Question 1, p. 2",
+      "statement": "Determine the minimum number of empty monochromatic triangles among all balanced configurations.",
+      "assumptions": "Finite disjoint red and blue subsets of the real plane whose union has no three collinear points.",
+      "dependencies": [
+        "triangles"
+      ],
+      "status": "statement-only",
+      "review": "The minimum ranges over both color classes, with n points in each. Both possible monochromatic colors count.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.balancedMinimum",
+          "module": "RedBlue.Questions"
+        },
+        {
+          "name": "RedBlue.leastMonochromatic",
+          "module": "RedBlue.Questions"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "question-two",
+      "kind": "open-question",
+      "location": "§1, Question 2, p. 2",
+      "statement": "Determine the minimum number of empty red-red-blue triangles among all balanced configurations.",
+      "assumptions": "Finite disjoint red and blue subsets of the real plane whose union has no three collinear points.",
+      "dependencies": [
+        "triangles"
+      ],
+      "status": "statement-only",
+      "review": "The infimum is over natural counts. The parameter is the size of each color class.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.leastRedRedBlue",
+          "module": "RedBlue.Questions"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "horton-existence",
+      "kind": "construction",
+      "location": "§1, pp. 2–3, prerequisite for the cited quadratic upper bound",
+      "statement": "For every finite size a recursive Horton set exists in general position. Its first coordinates may be prescribed in strictly increasing order.",
+      "assumptions": "A strictly increasing list of real abscissae.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "Interleave the even and odd subfamilies at the prescribed coordinates. A sufficiently large vertical translation supplies strict two-sided separation.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.horton_at_abscissae",
+          "module": "RedBlue.HortonExistence"
+        },
+        {
+          "name": "RedBlue.exists_planar_horton",
+          "module": "RedBlue.HortonExistence"
+        },
+        {
+          "name": "RedBlue.horton_generalPosition",
+          "module": "RedBlue.HortonExistencePosition"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "sparse-triangles",
+      "kind": "lemma",
+      "location": "§1, pp. 2–3, order-of-growth consequence of [4]",
+      "statement": "A recursive N-point Horton set contains at most 2N² empty triangles in all colors.",
+      "assumptions": "A planar Horton set ordered by its distinct x coordinates.",
+      "dependencies": [
+        "horton-existence",
+        "triangles"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Induction bounds visible pairs from either side by 2N. Splitting triangles by the children containing their vertices gives the quadratic recurrence. The sharper coefficient reported from [4] is historical.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.HortonUpper.visible_bound",
+          "module": "RedBlue.HortonVisibility"
+        },
+        {
+          "name": "RedBlue.HortonUpper.allTriangles_bound",
+          "module": "RedBlue.HortonTriangleUpper"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "minimum-upper",
+      "kind": "corollary",
+      "location": "§1, pp. 2–3, paragraph after Questions 1 and 2",
+      "statement": "Both balanced minima are at most 8n² for every n. A single balanced configuration also gives at most 8n² mixed triangles in total.",
+      "assumptions": "n points of each color.",
+      "dependencies": [
+        "sparse-triangles",
+        "question-one",
+        "question-two"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Partition an actual 2n-point sparse Horton set into two n-sets. Each coloring-specific family belongs to the full set of empty triangles. The two mixed families are disjoint.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.sparse_balanced_coloring",
+          "module": "RedBlue.MinimumUpper"
+        },
+        {
+          "name": "RedBlue.minimum_quadratic_upper",
+          "module": "RedBlue.MinimumUpper"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "discrepancy",
+      "kind": "definition",
+      "location": "§2, p. 3",
+      "statement": "The discrepancy of C is the number of red points in C minus the number of blue points in C.",
+      "assumptions": "Finite color classes and any plane region.",
+      "dependencies": [
+        "triangles"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Subtraction is in the integers, including for regions with negative discrepancy.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.inRegion",
+          "module": "RedBlue.Basic"
+        },
+        {
+          "name": "RedBlue.discrepancy",
+          "module": "RedBlue.Basic"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "blue-apex",
+      "kind": "lemma",
+      "location": "§2, p. 4, proof of Lemma 2",
+      "statement": "Each blue apex in C belongs to at least disc(C) empty red-red-blue triangles in C.",
+      "assumptions": "Finite disjoint red and blue subsets of the real plane whose union has no three collinear points. C is convex.",
+      "dependencies": [
+        "discrepancy"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Cutting the cyclic order discards at most one large gap. Each remaining adjacent pair of red rays supplies a distinct clean triangle. Convexity allows a count restricted to C.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.exists_short_cut",
+          "module": "RedBlue.RadialOrder"
+        },
+        {
+          "name": "RedBlue.RadialPath.edge_clean",
+          "module": "RedBlue.RadialEdges"
+        },
+        {
+          "name": "RedBlue.blue_pivot_bound",
+          "module": "RedBlue.Sectors"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "lemma-two",
+      "kind": "lemma",
+      "location": "§2, Lemma 2, p. 4",
+      "statement": "The number of empty red-red-blue triangles in any convex region C is at least |B(C)|·disc(C).",
+      "assumptions": "Finite disjoint red and blue subsets of the real plane whose union has no three collinear points. C is any convex set.",
+      "dependencies": [
+        "blue-apex"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Summing at blue vertices counts each empty red-red-blue triangle once.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.count_at_blue_vertices",
+          "module": "RedBlue.Counting"
+        },
+        {
+          "name": "RedBlue.lemma_two",
+          "module": "RedBlue.Lemmas"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "sectors",
+      "kind": "definition",
+      "location": "§2, p. 4",
+      "statement": "p(r) counts blue-occupied gaps between consecutive red rays from r. The parameter p is the minimum p(r) over red vertices.",
+      "assumptions": "Finite disjoint red and blue subsets of the real plane whose union has no three collinear points. The red class is nonempty, with n≥2 in the paper.",
+      "dependencies": [
+        "triangles"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "In circular angular order each occupied gap begins with one red-to-blue transition. The final-to-first transition is included.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.RadialPath.occupied",
+          "module": "RedBlue.SectorsAtRed"
+        },
+        {
+          "name": "RedBlue.blueSectorCount",
+          "module": "RedBlue.SectorsAtRed"
+        },
+        {
+          "name": "RedBlue.minBlueSectors",
+          "module": "RedBlue.Lemmas"
+        },
+        {
+          "name": "RedBlue.minBlueSectors_attained",
+          "module": "RedBlue.Lemmas"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "lemma-three",
+      "kind": "lemma",
+      "location": "§2, Lemma 3, p. 5",
+      "statement": "There are at least pn/2 empty red-red-blue triangles.",
+      "assumptions": "Finite disjoint red and blue subsets of the real plane whose union has no three collinear points. Nonempty red class.",
+      "dependencies": [
+        "sectors"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Each occupied sector supplies a triangle at its red apex. The incidence sum counts a triangle at its two red vertices.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.red_pivot_bound",
+          "module": "RedBlue.SectorsAtRed"
+        },
+        {
+          "name": "RedBlue.count_at_red_vertices",
+          "module": "RedBlue.Counting"
+        },
+        {
+          "name": "RedBlue.lemma_three",
+          "module": "RedBlue.Lemmas"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "bisector",
+      "kind": "lemma",
+      "location": "§2, p. 5, line through a minimizing red point",
+      "statement": "Each closed half-plane at the bisector through the selected red vertex contains ceil((n+1)/2) red points. No blue point is on the line. One side contains at least half the blue points.",
+      "assumptions": "Finite disjoint red and blue subsets of the real plane whose union has no three collinear points. n≥2.",
+      "dependencies": [
+        "sectors"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The linear functional is nonzero. The proof treats both parities, and orients the positive side to contain at least half the blue points.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.bisect_at_red",
+          "module": "RedBlue.Bisect"
+        },
+        {
+          "name": "RedBlue.halfplane_cut_angle",
+          "module": "RedBlue.BisectAngle"
+        },
+        {
+          "name": "RedBlue.balanced_window",
+          "module": "RedBlue.HalfplaneScan"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "sweep",
+      "kind": "construction",
+      "location": "§2, pp. 5–7, the good-sector algorithm and its reflected scan",
+      "statement": "Starting at the next red ray and stopping at the first blue ray meeting the one-third threshold gives disjoint angular intervals. One direction covers at least half the nonapex red points of the chosen side.",
+      "assumptions": "A closed half-plane as in the proof, with at least two nonapex red points and at least as many blue points as nonapex red points.",
+      "dependencies": [
+        "bisector"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The stopping rule includes the apex in the threshold. Unsuccessful suffixes of the two orders cannot overlap away from the apex under the color balance.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.windowOfCut",
+          "module": "RedBlue.Window"
+        },
+        {
+          "name": "RedBlue.Sweep.Good",
+          "module": "RedBlue.Sweep"
+        },
+        {
+          "name": "RedBlue.Sweep.balanced_sweep",
+          "module": "RedBlue.Sweep"
+        },
+        {
+          "name": "RedBlue.Sweep.balanced_sweep_real",
+          "module": "RedBlue.SweepReflect"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "eq-one",
+      "kind": "lemma",
+      "location": "§2, equation (1), p. 6",
+      "statement": "The number k of good sectors from either direction is at most p(r) at the red apex r.",
+      "assumptions": "Finite disjoint red and blue subsets of the real plane whose union has no three collinear points. A cover from a half-plane scan at r.",
+      "dependencies": [
+        "sectors",
+        "sweep"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Distinct good sectors yield distinct occupied cyclic gaps. Reversing the scan exchanges the transitions. At a minimizing vertex p(r)=p.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.forward_blocks_le",
+          "module": "RedBlue.SectorsSweep"
+        },
+        {
+          "name": "RedBlue.reverse_blocks_le",
+          "module": "RedBlue.SectorsSweep"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "eq-two",
+      "kind": "lemma",
+      "location": "§2, equation (2), p. 6",
+      "statement": "A generated good sector with r red points, including its apex, contains at least 2r²/9 empty red-red-blue triangles.",
+      "assumptions": "Finite disjoint red and blue subsets of the real plane whose union has no three collinear points. Each generated good sector has r≥2 and exactly ceil(r/3) blue points.",
+      "dependencies": [
+        "lemma-two",
+        "sweep"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Lean computes the actual traces and the integer ceiling before applying Lemma 2.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.AngularWindow.sector_card",
+          "module": "RedBlue.WindowCounts"
+        },
+        {
+          "name": "RedBlue.good_sector_product",
+          "module": "RedBlue.SectorBounds"
+        },
+        {
+          "name": "RedBlue.AngularWindow.good_sector_count",
+          "module": "RedBlue.Aggregation"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "eq-three",
+      "kind": "lemma",
+      "location": "§2, equation (3) and summation, p. 7",
+      "statement": "In one scan direction the sum of the sector red counts is at least n/4. Summing their triangle counts gives n²≤72kNrrb.",
+      "assumptions": "Finite disjoint red and blue subsets of the real plane whose union has no three collinear points. The chosen half-plane has at least two red points besides the apex.",
+      "dependencies": [
+        "sweep",
+        "eq-two"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Each sector includes its apex. Distinct sectors have disjoint triangle families. Half-plane coverage, the square-sum bound and Cauchy–Schwarz give the printed constant.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.AngularWindow.block_triangles_disjoint",
+          "module": "RedBlue.WindowTriangles"
+        },
+        {
+          "name": "RedBlue.sector_sum_bound",
+          "module": "RedBlue.SectorBounds"
+        },
+        {
+          "name": "RedBlue.AngularWindow.cover_square",
+          "module": "RedBlue.Aggregation"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "theorem-one",
+      "kind": "theorem",
+      "location": "§1, Theorem 1, p. 3, and its proof in §2, pp. 3–7",
+      "statement": "Every disjoint configuration with n red points and m≥n blue points has Ω(n^(3/2)) empty red-red-blue triangles. For n≥5 the count is at least n√n/72.",
+      "assumptions": "Finite disjoint red and blue subsets of the real plane whose union has no three collinear points. The threshold and positive constant are independent of m.",
+      "dependencies": [
+        "lemma-three",
+        "bisector",
+        "eq-one",
+        "eq-two",
+        "eq-three"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proof splits at p=√n and chooses a vertex attaining p. It discharges all geometric and scan hypotheses from the original point sets.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.theorem_one_arithmetic",
+          "module": "RedBlue.SectorBounds"
+        },
+        {
+          "name": "RedBlue.theorem_one_explicit",
+          "module": "RedBlue.Main"
+        },
+        {
+          "name": "RedBlue.theorem_one",
+          "module": "RedBlue.Main"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "balanced-main",
+      "kind": "corollary",
+      "location": "Abstract and §1, p. 3, consequence for Question 2",
+      "statement": "For n≥5 the balanced minimum in Question 2 is at least n√n/72.",
+      "assumptions": "Finite disjoint red and blue subsets of the real plane whose union has no three collinear points. Exactly n points of each color.",
+      "dependencies": [
+        "theorem-one",
+        "question-two",
+        "no-red-hole"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A general-position configuration exists for every n. The natural-valued minimum is attained, so the uniform geometric bound applies to it.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.leastRedRedBlue_lower",
+          "module": "RedBlue.Minimum"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "horton-lower",
+      "kind": "claim",
+      "location": "§3, p. 7, balanced Horton colorings",
+      "statement": "Every balanced coloring of a 2n-point planar Horton set has at least n²/32 empty red-red-blue triangles for n≥8.",
+      "assumptions": "A recursively alternating Horton set and any disjoint coloring with n red and n blue points.",
+      "dependencies": [
+        "triangles",
+        "horton-existence"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The source states the asymptotic count without proof. Consecutive points in one child and an arbitrary point in the other form a clean triangle. Counting color patterns gives the result for every balanced coloring, equivalent to at least N²/128 with N total points.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.consecutive_horton_clean",
+          "module": "RedBlue.HortonGeometry"
+        },
+        {
+          "name": "RedBlue.HortonPair.count_from_red_half",
+          "module": "RedBlue.HortonCount"
+        },
+        {
+          "name": "RedBlue.horton_quadratic",
+          "module": "RedBlue.Horton"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "conjecture-one",
+      "kind": "conjecture",
+      "location": "§3, Conjecture 1, p. 7",
+      "statement": "For m≥n, every sufficiently large configuration has Ω(n²) empty red-red-blue triangles.",
+      "assumptions": "The standing assumption is m≥n, with n the red count, and general position.",
+      "dependencies": [
+        "triangles"
+      ],
+      "status": "statement-only",
+      "review": "Recorded as a proposition. Theorem 1 gives exponent 3/2 for arbitrary configurations. The quadratic lower bound in §3 is proved for Horton sets.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "name": "RedBlue.quadraticConjecture",
+          "module": "RedBlue.Questions"
+        }
+      ],
+      "conditional": false
+    }
+  ]
+}
