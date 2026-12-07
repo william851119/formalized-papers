@@ -1,0 +1,757 @@
+{
+  "paper_id": "ejc-2019-k-inversion-sequences",
+  "source_version": "EJC 26(3), P3.35 (2019-08-16)",
+  "source_url": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v26i3p35/pdf/",
+  "retrieved": "2026-12-06",
+  "sha256": "50463bf46348f932d2e34e460a0c587294c18ed292bd5a63166a21fbe1dde507",
+  "source_license": "https://creativecommons.org/licenses/by-nd/4.0/",
+  "inventory_complete": true,
+  "inventory_note": "The 18-page journal version contains Proposition 1, Question 2 answered by (1), Lemmas 3, 5, 7, 8, 2.1, 10 and 12, Theorem 14 and Corollary 15. Examples 4, 6, 9, 11 and 13 illustrate these constructions. The proof inventory includes the cycle transformation, two rank algorithms, blockwise relabeling, maximum-run insertion, and the word cardinality product.",
+  "coverage_note": "Theorem 14 uses the corrected ascent-plateau index range.",
+  "coverage_targets": {
+    "main_theorems": [
+      "eq1",
+      "eq2",
+      "theorem14",
+      "corollary15"
+    ],
+    "proof_strategy": [
+      "statistics",
+      "foata",
+      "theta",
+      "prop1",
+      "lemma3",
+      "lemma5",
+      "lemma7",
+      "inverse",
+      "lemma8",
+      "lemma2-1",
+      "lemma10",
+      "words",
+      "blocks",
+      "runs",
+      "slots",
+      "recurrence",
+      "lemma12",
+      "card"
+    ]
+  },
+  "claims": [
+    {
+      "id": "statistics",
+      "kind": "definition",
+      "location": "§1, pp. 2–3, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "An inversion sequence has $0\\le e_i\\le(i-1)k$. Ascents compare adjacent entries after division by their respective denominators $s_i=(i-1)k+1$.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [],
+      "conditional": false,
+      "review": "The Lean ascent predicate cross-multiplies positive denominators. The first entry is zero, so the source's initial zero adds no ascent.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.Basic",
+          "name": "KInversions.InvSeq"
+        },
+        {
+          "module": "KInversions.Basic",
+          "name": "KInversions.invAscSet"
+        },
+        {
+          "module": "KInversions.Basic",
+          "name": "KInversions.permAscSet"
+        },
+        {
+          "module": "KInversions.Basic",
+          "name": "KInversions.leftMinSet"
+        },
+        {
+          "module": "KInversions.Foata",
+          "name": "KInversions.excedanceSet"
+        },
+        {
+          "module": "KInversions.Foata",
+          "name": "KInversions.cycleCount"
+        }
+      ]
+    },
+    {
+      "id": "foata",
+      "kind": "lemma",
+      "location": "§1, fundamental transformation, p. 3, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "Opening the cycles of a permutation gives a word whose ascent count is the excedance count and whose record count is the cycle count.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [
+        "statistics"
+      ],
+      "conditional": false,
+      "review": "Order each cycle from its minimum and order the cycles by decreasing minimum. Closing each resulting record block recovers the permutation.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.Foata",
+          "name": "KInversions.foata_inverse_step"
+        },
+        {
+          "module": "KInversions.Foata",
+          "name": "KInversions.foata_asc_card"
+        },
+        {
+          "module": "KInversions.Foata",
+          "name": "KInversions.foata_leftMin_card"
+        },
+        {
+          "module": "KInversions.Foata",
+          "name": "KInversions.foata_weighted_sum"
+        }
+      ]
+    },
+    {
+      "id": "eq1",
+      "kind": "theorem",
+      "location": "Equation (1), p. 3, and Question 2, p. 4, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "The $k$-inversion-sequence ascent polynomial equals $\\sum_{\\pi\\in S_n}x^{\\mathrm{exc}(\\pi)}k^{n-\\mathrm{cyc}(\\pi)}$.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [
+        "eq2",
+        "foata"
+      ],
+      "conditional": false,
+      "review": "The three bijections prove (2). Foata–Schützenberger's fundamental transformation then proves (1) and answers Savage's question bijectively.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.Polynomial",
+          "name": "KInversions.equation1"
+        }
+      ]
+    },
+    {
+      "id": "eq2",
+      "kind": "theorem",
+      "location": "Equation (2), pp. 3 and 15, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "The same polynomial equals $\\sum_{\\pi\\in S_n}x^{\\mathrm{asc}(\\pi)}k^{n-\\mathrm{lrmin}(\\pi)}$.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [
+        "lemma5",
+        "lemma8",
+        "lemma2-1",
+        "lemma10"
+      ],
+      "conditional": false,
+      "review": "The array encoding, rank insertion, and blockwise relabeling transfer the ascent statistic. Each nonrecord has exactly k choices of color.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.Polynomial",
+          "name": "KInversions.equation2"
+        }
+      ]
+    },
+    {
+      "id": "theta",
+      "kind": "lemma",
+      "location": "§1, ordinary inversion tables, pp. 3–4, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "The ordinary inversion table counts earlier larger letters. Its maximal coordinates mark records, and its ascents complement permutation ascents.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [
+        "statistics"
+      ],
+      "conditional": false,
+      "review": "Invert the prefix-rank permutation code and subtract each insertion rank from the number of earlier entries.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.InversionTable",
+          "name": "KInversions.theta_countGreater"
+        },
+        {
+          "module": "KInversions.InversionTable",
+          "name": "KInversions.theta_maxEntrySet"
+        },
+        {
+          "module": "KInversions.InversionTable",
+          "name": "KInversions.theta_rise"
+        },
+        {
+          "module": "KInversions.InversionTable",
+          "name": "KInversions.theta_complement_ascents"
+        }
+      ]
+    },
+    {
+      "id": "prop1",
+      "kind": "proposition",
+      "location": "Proposition 1, pp. 3–4, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "Sum $x^{n-1-\\mathrm{asc}(e)}k^{n-\\mathrm{max}(e)}$ over ordinary inversion sequences to obtain the $k$-inversion-sequence ascent polynomial.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [
+        "eq2",
+        "theta"
+      ],
+      "conditional": false,
+      "review": "Substitute the ordinary inversion-table bijection into (2). The exponent max counts coordinates attaining their upper bound.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.InversionTable",
+          "name": "KInversions.proposition1"
+        }
+      ]
+    },
+    {
+      "id": "lemma3",
+      "kind": "lemma",
+      "location": "Lemma 3, pp. 4–5, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "Encoding an inversion entry gives an admissible color and rank. The smallest rank forces the smallest color.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [],
+      "conditional": false,
+      "review": "The codomain of writeColumn includes both bounds and the required implication. The inverse column formula recovers the entry.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.Arrays",
+          "name": "KInversions.read_write"
+        }
+      ]
+    },
+    {
+      "id": "lemma5",
+      "kind": "lemma",
+      "location": "Lemma 5, pp. 5–7, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "The column map $\\phi_n$ is a bijection that preserves every ascent position and hence the ascent polynomial.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [
+        "lemma3"
+      ],
+      "conditional": false,
+      "review": "Read each column back and compare successive normalized entries by cross-multiplication against lexicographic order on the columns.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.Arrays",
+          "name": "KInversions.readColumn_injective"
+        },
+        {
+          "module": "KInversions.Arrays",
+          "name": "KInversions.phi_ascSet"
+        },
+        {
+          "module": "KInversions.Arrays",
+          "name": "KInversions.lemma5_sum"
+        }
+      ]
+    },
+    {
+      "id": "lemma7",
+      "kind": "lemma",
+      "location": "Algorithm B and Lemma 7, pp. 7–9, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "Inserting the ranks and attaching the colors by value produces a permissible block-colored permutation.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [
+        "lemma3"
+      ],
+      "conditional": false,
+      "review": "Each newly inserted rank shifts larger old ranks. Rank zero is exactly a new record at insertion. Its prescribed color is zero in Lean.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.RankInsertion",
+          "name": "KInversions.rankPerm_leftMin"
+        },
+        {
+          "module": "KInversions.BlockEncoding",
+          "name": "KInversions.arrayToBlock_color_at"
+        }
+      ]
+    },
+    {
+      "id": "inverse",
+      "kind": "construction",
+      "location": "Algorithm B*, pp. 9–11, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "Removing successive last positions recovers the original rank array. Each rank counts earlier smaller entries in zero-based notation.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [
+        "lemma7"
+      ],
+      "conditional": false,
+      "review": "The permutations of the smaller ranks before and after a deletion are inverse to reinsertion.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.RankInsertion",
+          "name": "KInversions.removeRank"
+        },
+        {
+          "module": "KInversions.RankInsertion",
+          "name": "KInversions.permutationRanks"
+        },
+        {
+          "module": "KInversions.RankCounts",
+          "name": "KInversions.permutationRank_countLess"
+        },
+        {
+          "module": "KInversions.BlockEncoding",
+          "name": "KInversions.blockToArray"
+        }
+      ]
+    },
+    {
+      "id": "lemma8",
+      "kind": "lemma",
+      "location": "Lemma 8, pp. 9–11, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "The array-to-permutation bijection $\\alpha_n$ preserves the colored ascent positions and their enumerator.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [
+        "lemma7",
+        "inverse"
+      ],
+      "conditional": false,
+      "review": "Rank insertion and deletion are inverse algorithms. At a fixed color an adjacent rise in the insertion ranks gives an adjacent rise in the final word.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.BlockEncoding",
+          "name": "KInversions.blockToArray_arrayToBlock"
+        },
+        {
+          "module": "KInversions.BlockEncoding",
+          "name": "KInversions.arrayToBlock_blockToArray"
+        },
+        {
+          "module": "KInversions.RankInsertion",
+          "name": "KInversions.rankPerm_adjacent"
+        },
+        {
+          "module": "KInversions.BlockEncoding",
+          "name": "KInversions.alpha_ascSet"
+        },
+        {
+          "module": "KInversions.BlockEncoding",
+          "name": "KInversions.lemma8_sum"
+        }
+      ]
+    },
+    {
+      "id": "lemma2-1",
+      "kind": "lemma",
+      "location": "Lemma 2.1, pp. 11–12, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "The blockwise relabeling $\\beta_n$ preserves record positions and colors by value. It sends colored ascent positions to permutation ascent positions.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [
+        "lemma7"
+      ],
+      "conditional": false,
+      "review": "Within each record block, rank pairs consisting of color and value. The record value remains the block minimum.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.Lex",
+          "name": "KInversions.BlockPerm.ranked_adjacent"
+        },
+        {
+          "module": "KInversions.Lex",
+          "name": "KInversions.lemma2_1"
+        }
+      ]
+    },
+    {
+      "id": "lemma10",
+      "kind": "lemma",
+      "location": "Lemma 10, pp. 14–15, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "The map $\\beta_n$ is bijective on block-colored permutations.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [
+        "lemma2-1"
+      ],
+      "conditional": false,
+      "review": "Reverse each block's rank assignment using its own ordered set of values and the color of each value. Both compositions recover the input.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.Lex",
+          "name": "KInversions.BlockPerm.beta_unbeta"
+        },
+        {
+          "module": "KInversions.Lex",
+          "name": "KInversions.BlockPerm.unbeta_beta"
+        },
+        {
+          "module": "KInversions.Lex",
+          "name": "KInversions.lemma10"
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "kind": "definition",
+      "location": "§3, word and statistic definitions, pp. 15–16, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "Each letter occurs k times. No smaller letter separates equal letters. An ascent plateau is a full run of k copies immediately after a smaller letter.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [],
+      "conditional": false,
+      "review": "The word structure bounds values, counts their multiplicities, and forbids a smaller letter between two equal ones. Records and plateaus are sets of values.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.StirlingWord",
+          "name": "KInversions.Stirling"
+        },
+        {
+          "module": "KInversions.StirlingWord",
+          "name": "KInversions.WordRecord"
+        },
+        {
+          "module": "KInversions.StirlingWord",
+          "name": "KInversions.WordPlateau"
+        },
+        {
+          "module": "KInversions.StirlingWord",
+          "name": "KInversions.stirRecordValues"
+        },
+        {
+          "module": "KInversions.StirlingWord",
+          "name": "KInversions.stirAscPlateauValues"
+        },
+        {
+          "module": "KInversions.ColoredInsertion",
+          "name": "KInversions.permRecordValues"
+        },
+        {
+          "module": "KInversions.ColoredInsertion",
+          "name": "KInversions.permAscValues"
+        }
+      ]
+    },
+    {
+      "id": "blocks",
+      "kind": "proposition",
+      "location": "§3, unique block decomposition, p. 15, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "Each position belongs to exactly one block starting at a left-to-right minimum.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [
+        "words"
+      ],
+      "conditional": false,
+      "review": "The last record at or before the position is the unique possible start. Ordering equal letters by occurrence preserves the strict word record test.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.StirlingSlotsWords",
+          "name": "KInversions.Stirling.record_iff"
+        },
+        {
+          "module": "KInversions.StirlingBlocks",
+          "name": "KInversions.Stirling.unique_block_start"
+        }
+      ]
+    },
+    {
+      "id": "runs",
+      "kind": "construction",
+      "location": "Proof of Lemma 12, removal of the maximum, p. 16, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "Deleting the run of maximum letters recovers the smaller word and its insertion gap.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [
+        "words"
+      ],
+      "conditional": false,
+      "review": "Any smaller intervening letter would violate the Stirling condition. Filtering out the maximum and locating its first occurrence invert run insertion.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.StirlingInsert",
+          "name": "KInversions.stirInsert"
+        },
+        {
+          "module": "KInversions.StirlingInsert",
+          "name": "KInversions.recover_stirInsert"
+        },
+        {
+          "module": "KInversions.StirlingInsert",
+          "name": "KInversions.position_stirInsert"
+        },
+        {
+          "module": "KInversions.StirlingInsert",
+          "name": "KInversions.insert_surj"
+        },
+        {
+          "module": "KInversions.StirlingInsert",
+          "name": "KInversions.stirGapGrowth"
+        }
+      ]
+    },
+    {
+      "id": "slots",
+      "kind": "construction",
+      "location": "Proof of Lemma 12, front and three block cases, pp. 16–17, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "The front gap creates a new record. Every other gap is determined by the block, the letter, and the occurrence that fixes the color of the new maximum.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [
+        "runs",
+        "blocks",
+        "lemma7"
+      ],
+      "conditional": false,
+      "review": "At the end of a block use the highest color. Internal occurrences of its record use reversed occurrence order. Other letters use occurrence order.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.StirlingSlots",
+          "name": "KInversions.sourceSlots"
+        },
+        {
+          "module": "KInversions.StirlingSlots",
+          "name": "KInversions.sourceSlots_zero"
+        },
+        {
+          "module": "KInversions.StirlingSlots",
+          "name": "KInversions.sourceSlots_end"
+        },
+        {
+          "module": "KInversions.StirlingSlots",
+          "name": "KInversions.sourceSlots_inner_root"
+        },
+        {
+          "module": "KInversions.StirlingSlots",
+          "name": "KInversions.sourceSlots_inner_other"
+        },
+        {
+          "module": "KInversions.BlockGaps",
+          "name": "KInversions.blockGapPerm_next"
+        },
+        {
+          "module": "KInversions.ColoredGrowth",
+          "name": "KInversions.coloredGrowth"
+        }
+      ]
+    },
+    {
+      "id": "recurrence",
+      "kind": "lemma",
+      "location": "Proof of Lemma 12, record and plateau updates, pp. 16–17, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "An old plateau disappears exactly when insertion targets that letter. The new maximum is an ascent plateau in every nonfront gap.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [
+        "slots"
+      ],
+      "conditional": false,
+      "review": "Check the record and plateau predicates on the actual word before and after inserting a maximum. Compare them with ascent values on the colored permutation.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.StirlingSlots",
+          "name": "KInversions.sourceSlots_plateau"
+        },
+        {
+          "module": "KInversions.StirlingStatistics",
+          "name": "KInversions.insert_old_record"
+        },
+        {
+          "module": "KInversions.StirlingStatistics",
+          "name": "KInversions.insert_max_record"
+        },
+        {
+          "module": "KInversions.StirlingStatistics",
+          "name": "KInversions.insert_old_plateau"
+        },
+        {
+          "module": "KInversions.StirlingStatistics",
+          "name": "KInversions.insert_max_plateau"
+        },
+        {
+          "module": "KInversions.ColoredGrowth",
+          "name": "KInversions.coloredGrowth_asc_old"
+        },
+        {
+          "module": "KInversions.ColoredGrowth",
+          "name": "KInversions.coloredGrowth_asc_new"
+        }
+      ]
+    },
+    {
+      "id": "lemma12",
+      "kind": "lemma",
+      "location": "Lemma 12, pp. 16–17, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "The recursive bijection $\\Phi_n^{(k)}$ preserves record values and identifies plateau values with the values ending permutation ascents.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [
+        "recurrence"
+      ],
+      "conditional": false,
+      "review": "Delete the maximum, recurse on the smaller word, then reinsert using the same slot. Induction and the four growth recurrences give both set equalities.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.StirlingBijection",
+          "name": "KInversions.stirlingPhi_insert"
+        },
+        {
+          "module": "KInversions.StirlingBijection",
+          "name": "KInversions.lemma12"
+        }
+      ]
+    },
+    {
+      "id": "theorem14",
+      "kind": "theorem",
+      "location": "Theorem 14, p. 18, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "The bijection $\\Psi_n=\\phi_n^{-1}\\circ\\alpha_n^{-1}\\circ\\beta_n^{-1}\\circ\\Phi_n^{(k)}$ sends the ascent-plateau count to the inversion-sequence ascent count.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [
+        "lemma5",
+        "lemma8",
+        "lemma10",
+        "lemma12"
+      ],
+      "conditional": false,
+      "review": "Convert the permutation ascent values to ascent positions by their cardinality, then apply each inverse's statistic identity.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.ColoredInsertion",
+          "name": "KInversions.card_permAscValues"
+        },
+        {
+          "module": "KInversions.StirlingBijection",
+          "name": "KInversions.theorem14"
+        }
+      ]
+    },
+    {
+      "id": "corollary15",
+      "kind": "corollary",
+      "location": "Corollary 15, p. 18, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "The two enumerators $\\sum_{\\sigma}x^{\\mathrm{ap}(\\sigma)}$ and $\\sum_e x^{\\mathrm{asc}(e)}$ agree.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [
+        "theorem14"
+      ],
+      "conditional": false,
+      "review": "Transport each summand along the bijection from Theorem 14. The commutative semiring formulation includes polynomials.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.StirlingBijection",
+          "name": "KInversions.corollary15"
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "kind": "proposition",
+      "location": "§3, cardinality product, p. 15, EJC 26(3), P3.35 (2019-08-16)",
+      "statement": "There are $\\prod_{i=1}^n((i-1)k+1)$ Stirling words, the same number as inversion sequences.",
+      "assumptions": "A positive integer k and a finite order n.",
+      "dependencies": [
+        "theorem14"
+      ],
+      "conditional": false,
+      "review": "Transport the cardinality across the bijection. Each coordinate of the inversion sequence can be chosen independently.",
+      "discrepancy": null,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "KInversions.StirlingBijection",
+          "name": "KInversions.stirling_card"
+        }
+      ]
+    },
+    {
+      "id": "printed-lemma12",
+      "kind": "lemma",
+      "location": "Lemma 12 with the printed plateau range on p. 15",
+      "statement": "There is a bijection preserving record values and matching printed plateau values to ascent values.",
+      "assumptions": "Positive n and k. The preceding letter must exist, and the first equal letter has one-based index at most (n−1)k.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "refuted",
+      "declarations": [],
+      "review": "At n=k=2, the printed range omits the final 22 of 1122. It strictly lowers the total plateau count. Evaluation at x=2 also distinguishes the enumerators.",
+      "discrepancy": "Include the terminal run by allowing first-letter indices from 2 through (n−1)k+1.",
+      "refutation": {
+        "proposition": {
+          "module": "KInversions.PlateauBoundary",
+          "name": "KInversions.PrintedLemma12"
+        },
+        "theorem": {
+          "module": "KInversions.PlateauBoundary",
+          "name": "KInversions.not_printedLemma12"
+        },
+        "corrected_claim": "lemma12",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "printed-theorem14",
+      "kind": "theorem",
+      "location": "Theorem 14 with the printed plateau range on p. 15",
+      "statement": "There is a bijection matching printed plateau counts to inversion-sequence ascent counts.",
+      "assumptions": "Positive n and k. The preceding letter must exist, and the first equal letter has one-based index at most (n−1)k.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "refuted",
+      "declarations": [],
+      "review": "At n=k=2, the printed range omits the final 22 of 1122. It strictly lowers the total plateau count. Evaluation at x=2 also distinguishes the enumerators.",
+      "discrepancy": "Include the terminal run by allowing first-letter indices from 2 through (n−1)k+1.",
+      "refutation": {
+        "proposition": {
+          "module": "KInversions.PlateauBoundary",
+          "name": "KInversions.PrintedTheorem14"
+        },
+        "theorem": {
+          "module": "KInversions.PlateauBoundary",
+          "name": "KInversions.not_printedTheorem14"
+        },
+        "corrected_claim": "theorem14",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "printed-corollary15",
+      "kind": "corollary",
+      "location": "Corollary 15 with the printed plateau range on p. 15",
+      "statement": "The printed plateau enumerator agrees with the inversion-sequence ascent enumerator.",
+      "assumptions": "Positive n and k. The preceding letter must exist, and the first equal letter has one-based index at most (n−1)k.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "refuted",
+      "declarations": [],
+      "review": "At n=k=2, the printed range omits the final 22 of 1122. It strictly lowers the total plateau count. Evaluation at x=2 also distinguishes the enumerators.",
+      "discrepancy": "Include the terminal run by allowing first-letter indices from 2 through (n−1)k+1.",
+      "refutation": {
+        "proposition": {
+          "module": "KInversions.PlateauBoundary",
+          "name": "KInversions.PrintedCorollary15"
+        },
+        "theorem": {
+          "module": "KInversions.PlateauBoundary",
+          "name": "KInversions.not_printedCorollary15"
+        },
+        "corrected_claim": "corollary15",
+        "erratum": "ERRATA.md"
+      }
+    }
+  ]
+}
