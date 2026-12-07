@@ -1,0 +1,912 @@
+{
+  "paper_id": "arxiv-2509-00586",
+  "source_version": "arXiv:2509.00586v2",
+  "source_url": "https://arxiv.org/pdf/2509.00586v2",
+  "retrieved": "2026-12-06",
+  "sha256": "feab9799b3907feaff237f77cd35ec62765e60702e8ce6c1322531fe06f69350",
+  "source_license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "inventory_complete": true,
+  "inventory_note": "The arXiv v2 inventory covers the three numbered main theorems, all fourteen numbered supporting results and Definition 2.1. It includes the leading coefficient limit and the modulus-six estimate.",
+  "coverage_targets": {
+    "main_theorems": [
+      "theorem-1-1",
+      "theorem-1-2",
+      "theorem-1-3"
+    ],
+    "proof_strategy": [
+      "leading-coefficient",
+      "prime-power-cap",
+      "proposition-2-2",
+      "lemma-2-3",
+      "proposition-2-4",
+      "proposition-2-5",
+      "proposition-2-6",
+      "lemma-2-7",
+      "lemma-2-8",
+      "superimposition",
+      "lemma-3-1",
+      "lemma-3-2",
+      "component-logarithmic-bound",
+      "lemma-3-3",
+      "lemma-3-4",
+      "lemma-3-5",
+      "proposition-3-6",
+      "lemma-3-7"
+    ]
+  },
+  "claims": [
+    {
+      "id": "oddtown-family",
+      "kind": "definition",
+      "location": "§1, the extremal function",
+      "statement": "A family has nonzero set sizes and zero pairwise intersection sizes modulo ℓ. The maximum on n points is fℓ(n).",
+      "assumptions": "Finite family on an n-element labeled ground set.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "The intersection condition applies to distinct members. The finite supremum is attained.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.Basic",
+          "name": "Oddtown.IsOddtown"
+        },
+        {
+          "module": "Oddtown.Basic",
+          "name": "Oddtown.maxSize"
+        },
+        {
+          "module": "Oddtown.Basic",
+          "name": "Oddtown.exists_maxSize"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "theorem-1-1",
+      "kind": "theorem",
+      "location": "Theorem 1.1",
+      "statement": "The deficit from ωn is Oℓ(n^((ω−2)/(ω−1)) (log₂ n)^C), with C depending only on ℓ.",
+      "assumptions": "Fixed positive ℓ with ω≥2 distinct prime factors and sufficiently large n.",
+      "dependencies": [
+        "proposition-2-6",
+        "superimposition"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The constants and logarithmic exponent are fixed before n. The modulus may include prime powers.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.LowerTheorem",
+          "name": "Oddtown.theorem1_1"
+        },
+        {
+          "module": "Oddtown.LowerMain",
+          "name": "Oddtown.lower_from_prescribed"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "leading-coefficient",
+      "kind": "corollary",
+      "location": "Theorem 1.1, leading coefficient",
+      "statement": "The ratio fℓ(n)/n tends to ω.",
+      "assumptions": "Fixed positive ℓ with at least two distinct prime factors.",
+      "dependencies": [
+        "theorem-1-1",
+        "prime-power-cap"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The power of n in the correction is strictly less than one. The prime-power upper bound supplies the opposite inequality.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.LowerTheorem",
+          "name": "Oddtown.theorem1_1_limit"
+        },
+        {
+          "module": "Oddtown.LowerAsymptotic",
+          "name": "Oddtown.blockCost_div_tendsto"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "theorem-1-2",
+      "kind": "theorem",
+      "location": "Theorem 1.2",
+      "statement": "The upper bound is ωn−2ω log₂ n+11 for every n≥4.",
+      "assumptions": "Positive ℓ with at least two distinct prime divisors.",
+      "dependencies": [
+        "lemma-3-1",
+        "lemma-3-2",
+        "component-logarithmic-bound"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The additive constant 11 and the endpoint n=4 are included. The component families are taken at the full powers of the primes.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.UpperTheorem",
+          "name": "Oddtown.theorem1_2"
+        },
+        {
+          "module": "Oddtown.UpperTheorem",
+          "name": "Oddtown.theorem1_2_family"
+        },
+        {
+          "module": "Oddtown.UpperConstants",
+          "name": "Oddtown.theorem1_2_constants"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "theorem-1-3",
+      "kind": "theorem",
+      "location": "Theorem 1.3",
+      "statement": "The upper bound improves to ωn−(2ω+ε) log₂ n for sufficiently large n.",
+      "assumptions": "Fixed ℓ with at least two distinct odd prime factors. The logarithmic constant ε is one twentieth of the sum of p⁻² over all odd prime divisors after the smallest.",
+      "dependencies": [
+        "lemma-3-3",
+        "lemma-3-4",
+        "component-logarithmic-bound"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The prime 2 contributes to ω when it divides ℓ. The ε sum omits the smallest odd prime. The threshold depends only on ℓ.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.MatrixMain",
+          "name": "Oddtown.theorem1_3"
+        },
+        {
+          "module": "Oddtown.SharpDefinitions",
+          "name": "Oddtown.epsilon_pos"
+        },
+        {
+          "module": "Oddtown.SharpUpper",
+          "name": "Oddtown.theorem1_3_of_component_rank"
+        },
+        {
+          "module": "Oddtown.SharpComponent",
+          "name": "Oddtown.good_component_estimate"
+        },
+        {
+          "module": "Oddtown.SharpPrimes",
+          "name": "Oddtown.good_prime_weight"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "prime-power-cap",
+      "kind": "proposition",
+      "location": "§1, prime-power and trivial bounds",
+      "statement": "Partitioning by nonzero prime-power residues gives fℓ(n)≤ωn.",
+      "assumptions": "Positive ℓ and a finite Oddtown.",
+      "dependencies": [
+        "oddtown-family",
+        "lemma-3-1"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The prime-power cap is derived from the independent modular linear-algebra argument. The active component families cover the original family.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.UpperComponents",
+          "name": "Oddtown.component_bound"
+        },
+        {
+          "module": "Oddtown.UpperComponents",
+          "name": "Oddtown.active_cover"
+        },
+        {
+          "module": "Oddtown.UpperComponents",
+          "name": "Oddtown.trivial_bound"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "definition-2-1",
+      "kind": "definition",
+      "location": "Definition 2.1",
+      "statement": "Inner rank is the least width of a matrix factorization over the specified ring.",
+      "assumptions": "Commutative ring and finite column set.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "All prime-power rank calculations use the full residue ring.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.InnerRank",
+          "name": "Oddtown.FactorsThrough"
+        },
+        {
+          "module": "Oddtown.InnerRank",
+          "name": "Oddtown.innerRank"
+        },
+        {
+          "module": "Oddtown.InnerRank",
+          "name": "Oddtown.factorsThrough_iff"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "proposition-2-2",
+      "kind": "proposition",
+      "location": "Proposition 2.2(i)–(iv)",
+      "statement": "Transpose preserves inner rank. Products, Kronecker products and block-diagonal sums satisfy the stated rank bounds.",
+      "assumptions": "Commutative ring and finite index types for the matrix products and dimensions.",
+      "dependencies": [
+        "definition-2-1"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proofs transpose, multiply, tensor or place witnesses for the minimizing factorizations on the diagonal.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.InnerRank",
+          "name": "Oddtown.innerRank_transpose"
+        },
+        {
+          "module": "Oddtown.InnerRank",
+          "name": "Oddtown.innerRank_mul"
+        },
+        {
+          "module": "Oddtown.InnerRank",
+          "name": "Oddtown.innerRank_kronecker"
+        },
+        {
+          "module": "Oddtown.InnerRank",
+          "name": "Oddtown.innerRank_blockDiagonal"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "lemma-2-3",
+      "kind": "lemma",
+      "location": "Lemma 2.3",
+      "statement": "A projective hyperplane complement has q^(s−1) points. Two distinct complements meet in (q−1)q^(s−2) points.",
+      "assumptions": "s≥2 coordinates over a field of q elements.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "The matrix uses nonorthogonality of projective representatives. Surjectivity and rank–nullity count the one- and two-coordinate fibers.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.Projective",
+          "name": "Oddtown.Projective.card_points"
+        },
+        {
+          "module": "Oddtown.Projective",
+          "name": "Oddtown.Projective.card_support"
+        },
+        {
+          "module": "Oddtown.Projective",
+          "name": "Oddtown.Projective.card_inter_support"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "proposition-2-4",
+      "kind": "proposition",
+      "location": "Proposition 2.4 and (2)",
+      "statement": "Over ℤ/p^αℤ the complement incidence matrix for q=p^e has inner rank at most C₀ s^(eφ(p^α)).",
+      "assumptions": "Prime p, e, α≥1 and s≥2.",
+      "dependencies": [
+        "definition-2-1",
+        "lemma-2-3"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The norm determinant detects a nonzero dot product. Euler’s exponent yields the binary entries in the full residue ring. Ordered coordinate monomials give a factorization of the required degree.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.ProjectiveRank",
+          "name": "Oddtown.Projective.proposition2_4"
+        },
+        {
+          "module": "Oddtown.ProjectiveRank",
+          "name": "Oddtown.Projective.rank_from_basis"
+        },
+        {
+          "module": "Oddtown.ProjectiveFactor",
+          "name": "Oddtown.Projective.power_indicator"
+        },
+        {
+          "module": "Oddtown.ProjectiveFactor",
+          "name": "Oddtown.Projective.factored_det_power"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "proposition-2-5",
+      "kind": "proposition",
+      "location": "Proposition 2.5 and (3)–(6)",
+      "statement": "At each sufficiently large real scale R there is a square Oddtown block with order in [cR,R] and the stated low ranks at all other prime powers.",
+      "assumptions": "Fixed composite modulus with ω≥2, any distinguished prime divisor and R≥R₀.",
+      "dependencies": [
+        "proposition-2-2",
+        "lemma-2-3",
+        "proposition-2-4"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The extension degrees are the multiplicative orders in the paper. A tensor factor supplies divisibility at its own prime power. A differing factor supplies orthogonality at the distinguished prime power.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.LowerProjective",
+          "name": "Oddtown.proposition2_5"
+        },
+        {
+          "module": "Oddtown.LowerProjectiveScale",
+          "name": "Oddtown.ProjectiveBlock.choose_dimensions"
+        },
+        {
+          "module": "Oddtown.LowerProjectiveTensor",
+          "name": "Oddtown.ProjectiveBlock.block_odd"
+        },
+        {
+          "module": "Oddtown.LowerProjectiveBounds",
+          "name": "Oddtown.ProjectiveBlock.block_rank_bound"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "proposition-2-6",
+      "kind": "proposition",
+      "location": "Proposition 2.6 and (7)",
+      "statement": "A square Oddtown block of prescribed integer order m has all the required small ranks away from the distinguished prime.",
+      "assumptions": "Fixed modulus with ω≥2. Increasing the constant gives the conclusion for all m≥2.",
+      "dependencies": [
+        "proposition-2-5"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The identity fills the bounded remainder. Each greedy extraction decreases log₂(R+1) by a fixed positive amount. The resulting logarithmic exponent is 1+max over distinct ordered primes of eᵢₜφ(pₜ^αₜ).",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.LowerTheorem",
+          "name": "Oddtown.proposition2_6"
+        },
+        {
+          "module": "Oddtown.LowerPrescribed",
+          "name": "Oddtown.fill_prescribed_order"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "lemma-2-7",
+      "kind": "lemma",
+      "location": "Lemma 2.7",
+      "statement": "Inner rank modulo ℓ is the maximum inner rank over its prime-power components.",
+      "assumptions": "Positive modulus. Integer matrices enter through their residue matrices.",
+      "dependencies": [
+        "definition-2-1"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "All component factorizations are padded to a common width. The Chinese remainder isomorphism lifts them entrywise.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.ComponentRank",
+          "name": "Oddtown.lemma2_7"
+        },
+        {
+          "module": "Oddtown.ComponentRank",
+          "name": "Oddtown.factorsThrough_components"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "lemma-2-8",
+      "kind": "lemma",
+      "location": "Lemma 2.8 and (8)",
+      "statement": "At most (2ℓ−1)(ℓ−1)²r binary columns cancel a mixed Gram block of inner rank r, while adding zero to the two diagonal Gram blocks.",
+      "assumptions": "Positive modulus and any residue matrix, including a rank-zero matrix.",
+      "dependencies": [
+        "definition-2-1"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Threshold indicators of residues split the rank factorization into binary outer products. Repeating the individual columns cancels their diagonal contributions.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.Correction",
+          "name": "Oddtown.lemma2_8"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "superimposition",
+      "kind": "construction",
+      "location": "§2.4, equations (9)–(11)",
+      "statement": "Superimposing ω equal-order blocks gives ωm distinct sets on a ground set of n elements.",
+      "assumptions": "The common base columns and one correction block per unordered pair fit into n elements.",
+      "dependencies": [
+        "proposition-2-2",
+        "lemma-2-7",
+        "lemma-2-8"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Within each pair, the mixed contribution cancels exactly. The nonzero self dot products force distinct row supports. Embedding the columns into Fin n supplies padding.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.LowerGluing",
+          "name": "Oddtown.superimpose"
+        },
+        {
+          "module": "Oddtown.LowerTensor",
+          "name": "Oddtown.OddRows.realize"
+        },
+        {
+          "module": "Oddtown.LowerGluing",
+          "name": "Oddtown.OddRows.le_maxSize"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "two-prime-factors",
+      "kind": "corollary",
+      "location": "§2.4, two prime factors and modulus 6",
+      "statement": "For ω=2 the power of n in the deficit vanishes. For ℓ=6 the lower error is O((log₂ n)³), and the upper bound is 2n−4 log₂ n+11.",
+      "assumptions": "Fixed ℓ with exactly two prime divisors, or ℓ=6 for the two-sided estimate. The lower bound holds for sufficiently large n.",
+      "dependencies": [
+        "theorem-1-1",
+        "theorem-1-2"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Both off-diagonal multiplicative-order products equal 2 at modulus 6. The extra power of log₂ comes from the block-diagonal sum.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.LowerTheorem",
+          "name": "Oddtown.two_prime_factors_lower"
+        },
+        {
+          "module": "Oddtown.LowerDegree",
+          "name": "Oddtown.degree_six"
+        },
+        {
+          "module": "Oddtown.LowerTheorem",
+          "name": "Oddtown.modulus_six"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "lemma-3-1",
+      "kind": "lemma",
+      "location": "Lemma 3.1",
+      "statement": "Twice the mod-p span dimension of the isotropic vectors plus the number of anisotropic vectors is at most n.",
+      "assumptions": "A prime power p^α, integer vectors and the stated pairwise orthogonality modulo p^α.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "A mod-p right inverse lifts to the prime-power ring. Pairing a primitive relation with the dual and anisotropic vectors proves the dimension bound.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.UpperComponents",
+          "name": "Oddtown.lemma3_1"
+        },
+        {
+          "module": "Oddtown.UpperDual",
+          "name": "Oddtown.primePower_right_inverse"
+        },
+        {
+          "module": "Oddtown.UpperGram",
+          "name": "Oddtown.independent_gram_bound"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "lemma-3-2",
+      "kind": "lemma",
+      "location": "Lemma 3.2",
+      "statement": "A d-dimensional subspace over a field contains at most 2^d binary vectors.",
+      "assumptions": "Any field and a finite coordinate set.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "An independent proof finds coordinates that distinguish the entire subspace. Each binary vector then maps to a subset of at most d coordinates.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.Cube",
+          "name": "Oddtown.cube_bound_of_mem"
+        },
+        {
+          "module": "Oddtown.Cube",
+          "name": "Oddtown.pivot_coordinates"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "component-logarithmic-bound",
+      "kind": "proposition",
+      "location": "§3.1, equations (12)–(14)",
+      "statement": "The size of an active family plus twice the rank of the complementary incidence family is at most n, giving the logarithmic saving.",
+      "assumptions": "Positive modulus, a prime divisor and a nonempty complement when taking the logarithm.",
+      "dependencies": [
+        "lemma-3-1",
+        "lemma-3-2"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The mod-p dot products are computed from integer intersection counts. Projecting binary rows to pivot coordinates bounds the size of the complementary family.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.UpperComponents",
+          "name": "Oddtown.component_rank_bound"
+        },
+        {
+          "module": "Oddtown.UpperTheorem",
+          "name": "Oddtown.component_log_bound"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "lemma-3-3",
+      "kind": "lemma",
+      "location": "Lemma 3.3",
+      "statement": "A binary matrix with k distinct rows and c distinct columns has rank at least (1+1/(36p²))(log₂ k−2).",
+      "assumptions": "Odd prime p and rank d in the range 36 log₂ p≤d≤3 log₂ c.",
+      "dependencies": [
+        "lemma-3-5"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Pivot columns normalize the row space while preserving column distinctness. Uniform binary coefficients then recover all original rows.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.MatrixMain",
+          "name": "Oddtown.lemma3_3"
+        },
+        {
+          "module": "Oddtown.Normalize",
+          "name": "Oddtown.normalize_binary_rows"
+        },
+        {
+          "module": "Oddtown.Normalize",
+          "name": "Oddtown.pivot_normalization"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "lemma-3-4",
+      "kind": "lemma",
+      "location": "Lemma 3.4",
+      "statement": "At most one odd prime divisor is bad, or the family has size at most ωn−n^(1/5)+ωℓ.",
+      "assumptions": "A finite Oddtown, positive n and positive ℓ. A bad prime has fewer than n^(2/5) distinct columns in its complementary family.",
+      "dependencies": [
+        "prime-power-cap"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "Two bad primes force a large overlap or many repeated columns. Removing a multiple of ℓ identical columns preserves both the residues and the size of the family.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.BadPrimes",
+          "name": "Oddtown.lemma3_4"
+        },
+        {
+          "module": "Oddtown.RepeatedColumns",
+          "name": "Oddtown.common_columns"
+        },
+        {
+          "module": "Oddtown.RepeatedColumns",
+          "name": "Oddtown.erase_columns"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "lemma-3-5",
+      "kind": "lemma",
+      "location": "Lemma 3.5",
+      "statement": "For a uniform binary input, the probability that every output coordinate is binary is at most 3·2^(−d/(36p²)).",
+      "assumptions": "Odd prime p, distinct columns and positive dimensions satisfying 36 log₂ p≤d≤3 log₂ c.",
+      "dependencies": [
+        "proposition-3-6",
+        "lemma-3-7"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proof restricts to sufficiently many admissible columns. Fourier inversion and the nonzero-frequency decay estimate control the binary output probability.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.MatrixMain",
+          "name": "Oddtown.lemma3_5"
+        },
+        {
+          "module": "Oddtown.Cover",
+          "name": "Oddtown.admissible_selection"
+        },
+        {
+          "module": "Oddtown.Inversion",
+          "name": "Oddtown.inversion"
+        },
+        {
+          "module": "Oddtown.Inversion",
+          "name": "Oddtown.binaryMass_le"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "proposition-3-6",
+      "kind": "proposition",
+      "location": "Proposition 3.6",
+      "statement": "The Fourier magnitude is bounded by exp(−π²σ(ξ)/(2p²)), where σ(ξ) sums the squared centered row dot products.",
+      "assumptions": "Prime p and uniform binary inputs. The proof also permits repeated columns.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "The transform factors into one term per input coordinate. A cosine estimate applies to centered residues, including the half-turn at p=2.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.FourierLaw",
+          "name": "Oddtown.proposition3_6"
+        },
+        {
+          "module": "Oddtown.FourierLaw",
+          "name": "Oddtown.transform_binaryMass"
+        },
+        {
+          "module": "Oddtown.CharacterBounds",
+          "name": "Oddtown.character_factor_bound"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "lemma-3-7",
+      "kind": "lemma",
+      "location": "Lemma 3.7 and (16)–(17)",
+      "statement": "A maximal σ-admissible column submatrix satisfies the source’s binary-entropy lower bound on its column count.",
+      "assumptions": "Odd prime p, positive real σ and at least one column, as required by log₂ c.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "The proof counts centered residuals using integral magnitudes and signs. A finite generating-function estimate gives the entropy bound for each real σ.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.Cover",
+          "name": "Oddtown.lemma3_7"
+        },
+        {
+          "module": "Oddtown.CoverSelection",
+          "name": "Oddtown.maximal_cover"
+        },
+        {
+          "module": "Oddtown.CoverEntropy",
+          "name": "Oddtown.short_vector_entropy"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "prime-power-equality",
+      "kind": "proposition",
+      "location": "§1, prime-power equality",
+      "statement": "For every prime power ℓ, the exact maximum on n ground elements is n.",
+      "assumptions": "The exponent of the prime is positive. The ground set may be empty.",
+      "dependencies": [
+        "prime-power-cap"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "All singletons form an eligible family, and the independent prime-power cap gives the opposite inequality.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.RankRemarks",
+          "name": "Oddtown.prime_power_max"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "babai-frankl-question",
+      "kind": "corollary",
+      "location": "§1, question of Babai and Frankl",
+      "statement": "For every positive modulus with at least two distinct prime factors, the maximum eventually exceeds n, including for modulus six.",
+      "assumptions": "Fixed positive modulus and sufficiently large n.",
+      "dependencies": [
+        "leading-coefficient"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The ratio tends to the number of distinct prime factors, which is greater than one.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.LowerTheorem",
+          "name": "Oddtown.eventually_exceeds_ground"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "uniform-rank-conjecture",
+      "kind": "conjecture",
+      "location": "§1, conjectured uniform improvement",
+      "statement": "An absolute positive improvement in the binary-matrix rank bound may hold simultaneously at every odd prime.",
+      "assumptions": "The matrices and rank range are those of Lemma 3.3.",
+      "dependencies": [],
+      "status": "statement-only",
+      "review": "The statement is open. The positive improvement parameter is independent of the prime.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.FigureUniformMatrix",
+          "name": "Oddtown.UniformMatrixImprovement"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "conditional-uniform-saving",
+      "kind": "proposition",
+      "location": "§1, implication following Figure 1",
+      "statement": "The conjectured matrix improvement would imply a positive saving in Theorem 1.3 independent of the modulus.",
+      "assumptions": "Assume that the matrix improvement holds with some absolute positive coefficient.",
+      "dependencies": [
+        "uniform-rank-conjecture",
+        "theorem-1-3"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The consequent chooses one logarithmic coefficient for every admissible modulus. The ground-size threshold may depend on the modulus.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.FigureUniform",
+          "name": "Oddtown.uniform_saving_of_uniform_rank"
+        }
+      ],
+      "conditional": true
+    },
+    {
+      "id": "rank-over-fields-and-prime-powers",
+      "kind": "proposition",
+      "location": "§2.1, field rank and the prime-power example",
+      "statement": "Over a field inner rank equals matrix rank. The matrix pI vanishes modulo p but has inner rank at least m/2 modulo p².",
+      "assumptions": "Any finite matrix over a field. For the second claim p is prime and I is the m-dimensional identity matrix.",
+      "dependencies": [
+        "definition-2-1"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "A basis for the column span supplies the field factorization. Distinct p-ary coordinate vectors have distinct p-multiples modulo p², so a factorization of pI through r coordinates implies m≤2r.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.RankRemarks",
+          "name": "Oddtown.innerRank_eq_rank"
+        },
+        {
+          "module": "Oddtown.RankRemarks",
+          "name": "Oddtown.scaled_identity_mod_p"
+        },
+        {
+          "module": "Oddtown.RankRemarks",
+          "name": "Oddtown.scaled_identity_rank"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "projective-plane-six",
+      "kind": "example",
+      "location": "§2.2, the projective plane of order three",
+      "statement": "The thirteen line complements on thirteen projective points form a 6-Oddtown. Each has size nine and two distinct complements meet in six points.",
+      "assumptions": "Three homogeneous coordinates over the field of three elements.",
+      "dependencies": [
+        "lemma-2-3",
+        "oddtown-family"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The row supports and intersections are those of the actual projective plane. Their counts imply the thirteen supports are distinct.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.ProjectivePlane",
+          "name": "Oddtown.Projective.plane_three"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "figure-one",
+      "kind": "construction",
+      "location": "§1, Figure 1 and its construction",
+      "statement": "The binary block matrix has 2^a+b rows, a+2^b columns, distinct rows and columns, and rank a+b.",
+      "assumptions": "Nonnegative a and b. The construction works over any field.",
+      "dependencies": [
+        "lemma-3-2"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The source construction uses a transposed all-binary-columns block and a second untransposed block. The logarithmic bounds compare rank with both dimensions.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.Figure",
+          "name": "Oddtown.figure_dimensions"
+        },
+        {
+          "module": "Oddtown.Figure",
+          "name": "Oddtown.figure_binary"
+        },
+        {
+          "module": "Oddtown.Figure",
+          "name": "Oddtown.figure_distinct_rows"
+        },
+        {
+          "module": "Oddtown.Figure",
+          "name": "Oddtown.figure_distinct_columns"
+        },
+        {
+          "module": "Oddtown.Figure",
+          "name": "Oddtown.figure_rank"
+        },
+        {
+          "module": "Oddtown.FigureBounds",
+          "name": "Oddtown.figure_trivial_bound"
+        },
+        {
+          "module": "Oddtown.FigureBounds",
+          "name": "Oddtown.figure_log_dimension"
+        },
+        {
+          "module": "Oddtown.FigureBounds",
+          "name": "Oddtown.figure_log_dimension_asymptotic"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "id": "prime-parameters",
+      "kind": "definition",
+      "location": "§§2–3, exponents and prime divisors",
+      "statement": "The construction exponent comes from ordered prime pairs. The upper-bound improvement omits the smallest odd prime factor.",
+      "assumptions": "The extension degree for two distinct primes is the multiplicative order in the distinguished prime-power residue ring.",
+      "dependencies": [
+        "oddtown-family"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The finite prime sums and the maximum are fixed by the modulus.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "Oddtown.LowerProjectiveParameters",
+          "name": "Oddtown.blockDegree"
+        },
+        {
+          "module": "Oddtown.LowerDegree",
+          "name": "Oddtown.maxBlockDegree"
+        },
+        {
+          "module": "Oddtown.BadPrimes",
+          "name": "Oddtown.badPrimes"
+        },
+        {
+          "module": "Oddtown.SharpDefinitions",
+          "name": "Oddtown.epsilon"
+        }
+      ],
+      "conditional": false
+    }
+  ]
+}

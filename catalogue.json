@@ -682,10 +682,10 @@
         "retrieved_on": "2026-12-06",
         "sha256": "feab9799b3907feaff237f77cd35ec62765e60702e8ce6c1322531fe06f69350"
       },
-      "formalization_target": null,
+      "formalization_target": "arXiv:2509.00586v2",
       "existing_formalizations": [],
-      "package": null,
-      "coverage": null
+      "package": "papers/arxiv-2509-00586",
+      "coverage": "papers/arxiv-2509-00586/coverage.json"
     },
     {
       "id": "arxiv-2509-24064",

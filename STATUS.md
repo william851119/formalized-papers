@@ -52,9 +52,13 @@ Theorem 1 and Lemmas 2 and 3 are proved using the paper’s discrepancy and two-
 
 The package proves all 21 numbered results established in arXiv v2. It includes the combinatorial and polynomial bounds, the stability theorem for singleton witnesses, both proofs for full-size witnesses and the Section 6 constructions. A clean build replayed all 72 modules. [Statement index](papers/arxiv-2501-13850/README.md) · [Verification](papers/arxiv-2501-13850/AUDIT.md)
 
+## The Oddtown problem modulo a composite number
+
+The package proves all 17 numbered results in arXiv v2. It includes the prime-power construction, the leading-coefficient limit and both logarithmic upper bounds. All 58 modules passed kernel replay. [Statement index](papers/arxiv-2509-00586/README.md) · [Verification](papers/arxiv-2509-00586/AUDIT.md)
+
 ## Work queue
 
-The collection has ten completed papers and seventeen queued papers.
+The collection has eleven completed papers and sixteen queued papers.
 
 1. Complete the other queued papers, comparing journal and arXiv versions before choosing a target, particularly for the corrected joints and VC-dimension papers. [Catalogue](catalogue.json)
 2. **Last in the portfolio** is the Du–Chao–Yeh graph-polynomial paper, *Several improved asymptotic normality criteria and their applications to graph polynomials*. When the other 26 papers are finished, obtain the full text through the authors or licensed access and check the notice on that version. The publisher preview and Crossref record establish no public ShareAlike grant. [Journal article](https://doi.org/10.1016/j.disc.2022.113303) · [Catalogue and rights review](catalogue.json)

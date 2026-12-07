@@ -1,9 +1,9 @@
 # Resume the formalization
 
-The most recently completed paper is *Uniform set systems with small VC-dimension*. Its guide links the 21 numbered results and the Section 6 constructions to Lean. [Paper guide](papers/arxiv-2501-13850/README.md) · [Proof audit](papers/arxiv-2501-13850/AUDIT.md)
+The most recently completed paper is *The Oddtown problem modulo a composite number*. The package guide links the three main theorems, the fourteen supporting results and the constructions to Lean. [Paper guide](papers/arxiv-2509-00586/README.md) · [Proof audit](papers/arxiv-2509-00586/AUDIT.md)
 
 ```sh
-python scripts/verify.py arxiv-2501-13850 --fetch-cache
+python scripts/verify.py arxiv-2509-00586 --fetch-cache
 ```
 
-Continue with *The Oddtown problem modulo a composite number*. The second arXiv version adds the lower-bound construction and includes both upper bounds. The Du–Chao–Yeh graph-polynomial paper is last in the queue. [Next paper](https://arxiv.org/abs/2509.00586v2) · [Work queue](STATUS.md#work-queue) · [Catalogue](catalogue.json)
+Continue with *Empty axis-parallel boxes*. The Du–Chao–Yeh graph-polynomial paper is last in the queue. [Next paper](https://arxiv.org/abs/2009.05820v3) · [Work queue](STATUS.md#work-queue) · [Catalogue](catalogue.json)
