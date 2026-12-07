@@ -27,3 +27,5 @@ The repository verifier builds the package, checks its ledger declarations and n
 ```sh
 python scripts/verify.py arxiv-2602-17459 --fetch-cache --inspect
 ```
+
+The [verified source revision](https://github.com/william851119/formalized-papers/commit/1b8b9d7e44772c1c6644914e9157149615a1a537) passed kernel replay for all 35 modules, the declaration and refutation checks, and the transitive axiom audit.
