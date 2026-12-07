@@ -40,8 +40,11 @@ Theorem 1.2 holds under the spreadness hypothesis, with constant $2d$. The sourc
 
 Theorem 1 constructs a finite digital almost net with the stated error at every positive level. Theorem 2 follows from the paper’s digit-character rank argument under the hypotheses in the proof index. The errata give the counterexamples and the small-level repair. [Proof index](papers/arxiv-2102-12872/README.md) · [Errata](papers/arxiv-2102-12872/ERRATA.md)
 
+## On convex holes in d-dimensional point sets
+
+All twelve numbered results are mapped to Lean. The proof of Theorem 1 passes from digital nets to a binary construction, then perturbs the points into general position. The Section 3 counting bounds use independently checked planar five-hole and six-hole proofs. [Paper](https://arxiv.org/abs/2007.08972v2) · [Proof index](papers/arxiv-2007-08972/README.md) · [Verification](papers/arxiv-2007-08972/AUDIT.md)
+
 ## Work queue
 
-1. Formalize Bukh, Chao and Holzman’s *On convex holes in d-dimensional point sets*. [Versioned source](https://arxiv.org/abs/2007.08972v2)
-2. Complete the other queued papers, comparing journal and arXiv versions before choosing a target, particularly for the corrected joints and VC-dimension papers. [Catalogue](catalogue.json)
-3. **Last in the portfolio** is the Du–Chao–Yeh graph-polynomial paper, *Several improved asymptotic normality criteria and their applications to graph polynomials*. When the other 26 papers are finished, obtain the full text through the authors or licensed access and check the notice on that version. The publisher preview and Crossref record establish no public ShareAlike grant. [Journal article](https://doi.org/10.1016/j.disc.2022.113303) · [Catalogue and rights review](catalogue.json)
+1. Complete the other queued papers, comparing journal and arXiv versions before choosing a target, particularly for the corrected joints and VC-dimension papers. [Catalogue](catalogue.json)
+2. **Last in the portfolio** is the Du–Chao–Yeh graph-polynomial paper, *Several improved asymptotic normality criteria and their applications to graph polynomials*. When the other 26 papers are finished, obtain the full text through the authors or licensed access and check the notice on that version. The publisher preview and Crossref record establish no public ShareAlike grant. [Journal article](https://doi.org/10.1016/j.disc.2022.113303) · [Catalogue and rights review](catalogue.json)

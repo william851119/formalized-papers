@@ -28,7 +28,7 @@ This collection tracks published papers and public research preprints by Ting-We
 | [Empty red-red-blue triangles](https://arxiv.org/abs/2409.17078v3) | — | Queued |
 | [Many cliques with small degree powers](https://arxiv.org/abs/2410.04744v2) | — | Queued |
 | [Tight Bound and Structural Theorem for Joints](https://arxiv.org/abs/2307.15380v3) | — | Queued |
-| [On convex holes in d-dimensional point sets](https://arxiv.org/abs/2007.08972v2) | — | Queued |
+| [On convex holes in d-dimensional point sets](https://arxiv.org/abs/2007.08972v2) | [Lean package](papers/arxiv-2007-08972/) | Done · Theorem 1 holds as stated. The Section 3 remark that every sufficiently large set of the constructed points contains a $2^d$-hole fails for collinear sets. [Errata](papers/arxiv-2007-08972/ERRATA.md) |
 | [Empty axis-parallel boxes](https://arxiv.org/abs/2009.05820v3) | — | Queued |
 | [Digital almost nets](https://arxiv.org/abs/2102.12872v3) | [Lean package](papers/arxiv-2102-12872/) | Done · Theorem 1 holds as stated, using a separate proof for $n<2dt$. Theorem 2 is proved for $n\ge d$, with $\varepsilon<1/4$ for its first lower bound. [Errata](papers/arxiv-2102-12872/ERRATA.md) |
 | [A simple proof of the Gan-Loh-Sudakov conjecture](https://arxiv.org/abs/2201.05181v2) | [Lean package](papers/arxiv-2201-05181/) | Done |

@@ -8,10 +8,45 @@ on:
 permissions:
   contents: read
 jobs:
+  toolchains:
+    runs-on: ubuntu-latest
+    outputs:
+      groups: ${{ steps.pins.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Group packages by their pinned Lean version
+        id: pins
+        shell: python
+        run: |
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          packages = {}
+          for pin in sorted(Path("papers").glob("*/lean-toolchain")):
+              packages.setdefault(pin.read_text().strip(), []).append(pin.parent)
+          groups = []
+          for pin, paths in packages.items():
+              digest = hashlib.sha256()
+              for path in paths:
+                  digest.update((path / "lake-manifest.json").read_bytes())
+              groups.append({"pin": pin, "version": pin.rsplit(":", 1)[-1],
+                             "packages": [p.name for p in paths], "locks": digest.hexdigest()})
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("groups=" + json.dumps(groups), file=output)
   proof-audit:
+    name: proof-audit (${{ matrix.group.version }})
+    needs: toolchains
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.toolchains.outputs.groups) }}
     runs-on: ubuntu-latest
     env:
       MATHLIB_NO_CACHE_ON_UPDATE: '1'
+      LEAN_PIN: ${{ matrix.group.pin }}
+      PACKAGE_IDS: ${{ toJSON(matrix.group.packages) }}
     steps:
       - uses: actions/checkout@v4
       - name: Install toolchain manager
@@ -22,21 +57,20 @@ jobs:
           path: |
             ~/.elan/toolchains
             ~/.cache/formalized-papers/dependencies
-          key: lean-deps-${{ runner.os }}-${{ hashFiles('papers/*/lean-toolchain', 'papers/*/lake-manifest.json') }}
-      - name: Ensure pinned Lean versions are available
+          key: lean-deps-${{ runner.os }}-${{ matrix.group.version }}-${{ matrix.group.locks }}
+      - name: Install the pinned Lean version
         run: |
-          for pin in papers/*/lean-toolchain; do
-            toolchain=$(cat "$pin")
-            if ! elan run "$toolchain" lean --version; then
-              elan toolchain install "$toolchain"
-              elan run "$toolchain" lean --version
-            fi
-          done
+          if ! elan run "$LEAN_PIN" lean --version; then
+            elan toolchain install "$LEAN_PIN"
+            elan run "$LEAN_PIN" lean --version
+          fi
       - name: Share identical locked dependencies and fetch pinned Mathlib
         shell: bash
         run: |
-          for manifest in papers/*/lake-manifest.json; do
-            package=$(dirname "$manifest")
+          mapfile -t packages < <(jq -r '.[]' <<< "$PACKAGE_IDS")
+          for id in "${packages[@]}"; do
+            package="papers/$id"
+            manifest="$package/lake-manifest.json"
             deps="$package/$(jq -r '.packagesDir' "$manifest")"
             # Compiled dependencies can be shared when the toolchain and the full lock graph agree.
             lock=$( { cat "$package/lean-toolchain"; jq -cS '.packages | sort_by(.name)' "$manifest"; } | sha256sum | cut -d' ' -f1)
@@ -53,9 +87,16 @@ jobs:
             git -C "$destination" fetch --quiet --depth 1 origin "$rev"
             git -C "$destination" checkout --quiet --detach FETCH_HEAD
           done
-      - run: python3 scripts/test_verifier.py
-      - run: python3 scripts/verify.py --fetch-cache
+      - name: Test the verifier and verify all packages on this pin
+        shell: bash
+        run: |
+          mapfile -t packages < <(jq -r '.[]' <<< "$PACKAGE_IDS")
+          python3 scripts/test_verifier.py "${packages[@]}"
+          for id in "${packages[@]}"; do
+            python3 scripts/verify.py "$id" --fetch-cache
+          done
       - name: Verify the cross-paper Nikodym refutation
+        if: contains(matrix.group.packages, 'arxiv-2601-20851')
         working-directory: comparisons/nikodym
         run: |
           mkdir -p .lake

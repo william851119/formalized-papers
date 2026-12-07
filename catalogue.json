@@ -985,10 +985,10 @@
         "retrieved_on": "2026-12-06",
         "sha256": "fdc0f457223f5b39a879501f827514926027a9399c0d7dd8b85faf10300cdef6"
       },
-      "formalization_target": null,
+      "formalization_target": "arXiv:2007.08972v2",
       "existing_formalizations": [],
-      "package": null,
-      "coverage": null
+      "package": "papers/arxiv-2007-08972",
+      "coverage": "papers/arxiv-2007-08972/coverage.json"
     },
     {
       "id": "arxiv-2009-05820",

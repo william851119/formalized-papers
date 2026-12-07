@@ -1,0 +1,15 @@
+# Source notes on On convex holes in d-dimensional point sets
+
+## The dimension-five substitution
+
+Both editions list $h(5)\le 988$. They attribute the four low-dimensional numbers to Proposition 4 and the displayed quality parameters from Niederreiter and Xing’s Table III. The dimension-five entry uses a binary $(1,4)$-sequence, giving a $(1,m,5)$-net. Substituting $d=5$ and $t=1$ into Proposition 4 gives $2^5(2^{1+5-1}-2^1+1)=992$. The same substitution gives the printed 32, 240 and 8000 in dimensions three, four and six. [Preprint, pp. 2–3](https://arxiv.org/pdf/2007.08972v2#page=2) · [Journal, pp. 102–103](https://holzman.technion.ac.il/files/2022/02/on-convex-holes-in-d-dimensional-point-sets.pdf#page=2)
+
+In the list of bounds obtained from Proposition 4, replace $h(5)\le 988$ with $h(5)\le 992$. A separate argument could still establish the stronger bound. [Printed substitution](ConvexHoles/DimensionFive.lean#L7) · [Exact substitution](ConvexHoles/DimensionFive.lean#L9) · [Check of the printed derivation](ConvexHoles/DimensionFive.lean#L12)
+
+## The summation in Lemma 7(b)
+
+In the formula for the auxiliary projected point, arXiv v2 indexes the second sum over $U'$ again. The journal changes that index to $V'$. Both terms in both editions have coefficient $\varepsilon/(|U'|+|V'|)$. The Lean proof selects one point of $V'$ with positive weight and carries out the projected lift directly. [Preprint, p. 8](https://arxiv.org/pdf/2007.08972v2#page=8) · [Journal, p. 107](https://holzman.technion.ac.il/files/2022/02/on-convex-holes-in-d-dimensional-point-sets.pdf#page=7) · [Projected lift](ConvexHoles/ProjectedLift.lean#L99)
+
+## The unqualified chart-point claim in Section 3
+
+Both versions say that any sufficiently large set of points of the constructed form $P(a)$ contains a hole of size $2^d$. Fixing all but one coordinate gives $2^m$ collinear points of that exact form. Their convex-position subsets have size at most two, which refutes the unrestricted wording already in dimension two. The preceding sentence discusses general-position constructions, and the axis example leaves a general-position interpretation open. A separate theorem gives a sufficient geometric condition by proving that the corners of the lowest adjacent dyadic cell form a $2^d$-hole whenever they are all present. [Preprint, pp. 8–9](https://arxiv.org/pdf/2007.08972v2#page=8) · [Journal, p. 108](https://holzman.technion.ac.il/files/2022/02/on-convex-holes-in-d-dimensional-point-sets.pdf#page=8) · [Axis slices](ConvexHoles/OmittedRemark.lean#L54) · [Refutation](ConvexHoles/OmittedRemark.lean#L76) · [Corner-cell condition](ConvexHoles/CornerHole.lean#L49)

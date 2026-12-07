@@ -19,6 +19,16 @@ def rejected(call, reason):
     raise AssertionError(f'Expected rejection for {reason}')
 
 
+def prebuild_order():
+    modules = ['Fixture.First', 'Fixture.Second', 'Fixture.Third']
+    assert verify.build_groups(modules, []) == [modules]
+    assert verify.build_groups(modules, [modules[2], modules[0]]) == [
+        [modules[2]], [modules[0]], modules,
+    ]
+    rejected(lambda: verify.build_groups(modules, 'Fixture.First'), 'must be a list')
+    rejected(lambda: verify.build_groups(modules, ['Fixture.Omitted']), 'Unknown production module')
+
+
 def refutation_records():
     fields = dict(kind='lemma', location='fixture', assumptions=[], dependencies=[],
                   conditional=False, review='test reviewer', discrepancy=None)
@@ -48,6 +58,25 @@ def refutation_records():
     fixed['conditional'] = False
     refuted['declarations'] = [proof]
     rejected(lambda: verify.ledger_rows(ledger, 'fixture'), 'Incomplete refutation record')
+
+
+def replay_batches(package):
+    modules = [f'Fixture.Batch{idx}' for idx in range(9)]
+    for idx, module in enumerate(modules):
+        source = f'theorem checkedBatch{idx} : True := trivial\n'
+        path = package / 'Fixture' / f'Batch{idx}.lean'
+        path.write_text(source, encoding='utf-8')
+    verify.run(['lake', 'build', *('+' + module for module in modules)], package)
+    verify.replay_modules(package, modules)
+    # The first eight pass before the missing target is requested in the next process.
+    rejected(lambda: verify.replay_modules(package, modules[:8] + ['Fixture.Absent']), 'Fixture.Absent')
+    # Replay accepts axiom declarations. The separate all-local audit must reject
+    # an unlisted axiom in the final module even when no ledger row mentions it.
+    source = package / 'Fixture' / 'Batch8.lean'
+    source.write_text('axiom badBatchAxiom : False\ntheorem unlistedBatch8 : False := badBatchAxiom\n',
+                      encoding='utf-8')
+    verify.run(['lake', 'build', '+' + modules[-1]], package)
+    rejected(lambda: verify.audit(package, modules, []), 'forbidden axiom badBatchAxiom')
 
 
 def fixtures(pin):
@@ -86,6 +115,7 @@ def fixtures(pin):
                                               theorems={'trueClaim'}, refutations=[('falseClaim', 'trueClaim')]),
                          'Type mismatch')
                 refutation_records()
+        replay_batches(package)
         path = package / 'README.md'
         path.write_text(verify.BEGIN + '\nUnsubstantiated completion claim\n' + verify.END)
         rejected(lambda: verify.sync_blocks({path: '0/1 checked'}), 'Stale status')
@@ -111,6 +141,7 @@ def fixtures(pin):
 
 
 if __name__ == '__main__':
+    prebuild_order()
     papers = sys.argv[1:] or verify.load_portfolio(verify.ROOT)[1]
     pins = {(verify.ROOT / 'papers' / key / 'lean-toolchain').read_text(encoding='utf-8').strip()
             for key in papers}

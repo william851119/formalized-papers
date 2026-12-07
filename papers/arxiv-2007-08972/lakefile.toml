@@ -1,0 +1,25 @@
+name = "convexholes"
+version = "0.1.0"
+license = "CC-BY-NC-SA-4.0"
+licenseFiles = ["../LICENSE"]
+defaultTargets = ["ConvexHoles"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f"
+
+[[require]]
+name = "almostnets"
+git = "https://github.com/william851119/formalized-papers.git"
+rev = "77c9442ae3e8e27e20e98b04117110ec3e3d78f7"
+subDir = "papers/arxiv-2102-12872"
+
+[[require]]
+name = "RiemannRoch"
+git = "https://github.com/vaca22/riemann-roch-function-fields.git"
+rev = "dbca5beed1da77e2ecd1eec207d0451fa57e8aa6"
+
+[[lean_lib]]
+name = "ConvexHoles"
+globs = ["ConvexHoles", "ConvexHoles.+"]

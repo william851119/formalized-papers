@@ -1,0 +1,1510 @@
+{
+  "paper_id": "arxiv-2007-08972",
+  "prebuild_modules": [
+    "ConvexHoles.VerifiedSigns.L16S6R5.Part44",
+    "ConvexHoles.VerifiedSigns.L14S5R6.Part07",
+    "ConvexHoles.VerifiedSigns.L15S5R5.Part11",
+    "ConvexHoles.VerifiedSigns.L17S6R4.Part09",
+    "ConvexHoles.VerifiedSigns.L15S5R4.Part03",
+    "ConvexHoles.HarborthDivided"
+  ],
+  "coverage_note": "Theorem 1 holds as stated. The Section 3 remark that every sufficiently large set of the constructed points contains a $2^d$-hole fails for collinear sets.",
+  "source_version": "arXiv:2007.08972v2",
+  "source_url": "https://arxiv.org/pdf/2007.08972v2",
+  "sha256": "fdc0f457223f5b39a879501f827514926027a9399c0d7dd8b85faf10300cdef6",
+  "source_archive": {
+    "url": "https://arxiv.org/src/2007.08972v2",
+    "sha256": "5e749fb2f4961e7ee9cb8afec5eb5f9d736617a3dd1a6fd560cc0104cfbe17fd",
+    "member": "holes.tex",
+    "member_sha256": "1867ca2f28ff1e12b755a8db21dbb70799ad3ffe8d0fda613e5ddba11f4dc74a",
+    "license": "CC BY-SA 4.0"
+  },
+  "journal": {
+    "doi": "10.1017/S0963548321000195",
+    "pdf_url": "https://holzman.technion.ac.il/files/2022/02/on-convex-holes-in-d-dimensional-point-sets.pdf",
+    "sha256": "9f9f97ed12d8936baa31a7754c7ca5901ec4fe99e8b868339565bdbd7cd69bfc",
+    "online_publication": "2021-06-18",
+    "volume": 31,
+    "pages": "101–108",
+    "year": 2022,
+    "rights": "© The Author(s), 2021. Published by Cambridge University Press."
+  },
+  "inventory_complete": true,
+  "inventory_note": "Both PDFs and the versioned TeX have been compared. Primary proofs, external prerequisites, arithmetic corrections and open questions are tracked separately.",
+  "contextual_references": [
+    {
+      "topic": "Planar convex position and empty polygons",
+      "arxiv_pages": "1–2",
+      "journal_pdf_pages": "1–2",
+      "statement": "The paper cites Erdős–Szekeres, Harborth, Horton, Nicolás and Gerken for convex-position subsets and the planar extremal value h(2)=6."
+    },
+    {
+      "topic": "Past extremal counts",
+      "arxiv_pages": "1–2, 9",
+      "journal_pdf_pages": "1–2, 8",
+      "statement": "Katchalski–Meir and Bárány–Füredi give quadratic planar triangle and quadrilateral counts. Aichholzer et al. supply the five-hole logarithmic gain. The paper reports the planar orders for five and six holes as open at publication."
+    },
+    {
+      "topic": "Valtr and the Chinese remainder theorem",
+      "arxiv_pages": "1–2",
+      "journal_pdf_pages": "1–2",
+      "statement": "Valtr extends the convex-position theorem by projection and proves 2d+1≤h(d)≤2^(d−1)(P(d−1)+1), with h(3)≤22. P is the product of the first d−1 primes, of order d^(d+o(d)). The source explains equidistribution of two coprime residue classes in intervals of product length."
+    },
+    {
+      "topic": "Earlier discrepancy bounds",
+      "arxiv_pages": "2–3",
+      "journal_pdf_pages": "2–3",
+      "statement": "Sobol’ supplies Definition 2. Xing and Niederreiter supply Theorem 3, and Niederreiter and Xing supply the cited Table III. Schürer’s cited lower bound is t>s−(1+o(1))log₂s."
+    }
+  ],
+  "coverage_targets": {
+    "main_theorems": [
+      "theorem-one",
+      "exact-construction",
+      "almost-construction",
+      "main",
+      "eleven",
+      "twelve"
+    ],
+    "proof_strategy": [
+      "exact-net",
+      "exact-sequence",
+      "add-coordinate",
+      "tower",
+      "tower-subsequence",
+      "almost-supply",
+      "geometric-seven",
+      "geometric-eight",
+      "chart",
+      "good",
+      "hole-free",
+      "perturb",
+      "pruning",
+      "binary"
+    ]
+  },
+  "claims": [
+    {
+      "id": "objects",
+      "kind": "definition",
+      "location": "Extremal problem. arXiv pp. 1–2, journal PDF pp. 1–2.",
+      "statement": "General position bounds the number of points on every proper affine flat. A hole has vertices in convex position and no ambient point in its interior. The largest universally guaranteed size is h(d).",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.GeneralPosition",
+          "module": "ConvexHoles.Basic"
+        },
+        {
+          "name": "ConvexHoles.ConvexPosition",
+          "module": "ConvexHoles.Basic"
+        },
+        {
+          "name": "ConvexHoles.convInterior",
+          "module": "ConvexHoles.Basic"
+        },
+        {
+          "name": "ConvexHoles.IsHole",
+          "module": "ConvexHoles.Basic"
+        },
+        {
+          "name": "ConvexHoles.GuaranteedHole",
+          "module": "ConvexHoles.Basic"
+        },
+        {
+          "name": "ConvexHoles.guaranteedSize",
+          "module": "ConvexHoles.Basic"
+        }
+      ],
+      "review": "Agent source comparison. General position bounds the number of points on every proper affine flat. A hole has vertices in convex position and no ambient point in its interior. The largest universally guaranteed size is h(d).",
+      "discrepancy": ""
+    },
+    {
+      "id": "theorem-one",
+      "kind": "theorem",
+      "location": "Theorem 1. arXiv pp. 2, journal PDF pp. 2.",
+      "statement": "For every integer d≥3, h(d)<2^(7d).",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "exact-construction",
+        "tower"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.theorem_one_via_xing_niederreiter",
+          "module": "ConvexHoles.XingNiederreiterConsequences"
+        }
+      ],
+      "review": "Agent source comparison. For every integer d≥3, h(d)<2^(7d).",
+      "discrepancy": ""
+    },
+    {
+      "id": "sharpened",
+      "kind": "corollary",
+      "location": "Exponent following Theorem 1. arXiv pp. 2–3, journal PDF pp. 2–3.",
+      "statement": "The exact-net argument gives an exponent strictly smaller than 7d−8√((d−2)/3).",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "exact-construction",
+        "tower"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.refined_holes_via_xing_niederreiter",
+          "module": "ConvexHoles.XingNiederreiterConsequences"
+        }
+      ],
+      "review": "Agent source comparison. The exact-net argument gives an exponent strictly smaller than 7d−8√((d−2)/3).",
+      "discrepancy": ""
+    },
+    {
+      "id": "infinitely-many",
+      "kind": "corollary",
+      "location": "Improvement in infinitely many dimensions. arXiv pp. 3, journal PDF pp. 3.",
+      "statement": "For arbitrarily large dimensions d, h(d)<2^(5d−4).",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "exact-construction",
+        "tower-subsequence"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.infinitely_many_holes_via_xing_niederreiter",
+          "module": "ConvexHoles.XingNiederreiterConsequences"
+        }
+      ],
+      "review": "Agent source comparison. For arbitrarily large dimensions d, h(d)<2^(5d−4).",
+      "discrepancy": ""
+    },
+    {
+      "id": "low-examples",
+      "kind": "construction",
+      "location": "Low-dimensional input sequences. arXiv pp. 3, journal PDF pp. 3.",
+      "statement": "The cited Table III gives binary sequences with (t,s)=(0,2),(1,3),(1,4),(2,5).",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.rational_zero_sequence",
+          "module": "ConvexHoles.RationalExamples"
+        },
+        {
+          "name": "ConvexHoles.rational_three_sequence",
+          "module": "ConvexHoles.RationalExamples"
+        },
+        {
+          "name": "ConvexHoles.elliptic_four_sequence",
+          "module": "ConvexHoles.EllipticExample"
+        },
+        {
+          "name": "ConvexHoles.genus_two_five_sequence",
+          "module": "ConvexHoles.GenusTwoExample"
+        }
+      ],
+      "review": "Agent source comparison. The cited Table III gives binary sequences with (t,s)=(0,2),(1,3),(1,4),(2,5).",
+      "discrepancy": "The four sequence-existence statements are unconditional. Their binary blocks and distinct truncations were compared independently to Definition 2 and Table III."
+    },
+    {
+      "id": "low-numbers",
+      "kind": "corollary",
+      "location": "Dimensions three, four and six. arXiv pp. 2–3, journal PDF pp. 2–3.",
+      "statement": "The quoted sequence parameters give h(3)≤32, h(4)≤240 and h(6)≤8000.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.dimension_three",
+          "module": "ConvexHoles.SequenceBounds"
+        },
+        {
+          "name": "ConvexHoles.dimension_four",
+          "module": "ConvexHoles.SequenceBounds"
+        },
+        {
+          "name": "ConvexHoles.dimension_six",
+          "module": "ConvexHoles.SequenceBounds"
+        }
+      ],
+      "review": "Agent source comparison. The quoted sequence parameters give h(3)≤32, h(4)≤240 and h(6)≤8000.",
+      "discrepancy": "All three geometric bounds follow from the corresponding sequence existence statements and Proposition 4."
+    },
+    {
+      "id": "five-literal",
+      "kind": "claim",
+      "location": "Dimension-five substitution. arXiv pp. 2–3, journal PDF pp. 2–3.",
+      "statement": "The stated substitution in Proposition 4 gives a bound at most 988.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "five-correct"
+      ],
+      "conditional": false,
+      "status": "refuted",
+      "declarations": [],
+      "review": "Agent source comparison. The stated substitution in Proposition 4 gives a bound at most 988.",
+      "discrepancy": "The stated substitution gives 992 in both editions. This arithmetic discrepancy leaves the geometric claim h(5)≤988 unresolved.",
+      "refutation": {
+        "proposition": {
+          "name": "ConvexHoles.printedFiveSubstitution",
+          "module": "ConvexHoles.DimensionFive"
+        },
+        "theorem": {
+          "name": "ConvexHoles.refute_printedFiveSubstitution",
+          "module": "ConvexHoles.DimensionFive"
+        },
+        "corrected_claim": "five-correct",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "five-correct",
+      "kind": "claim",
+      "location": "Corrected substitution. arXiv pp. 2–3, journal PDF pp. 2–3.",
+      "statement": "At d=5 and t=1 the stated formula equals 992.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.five_substitution",
+          "module": "ConvexHoles.DimensionFive"
+        },
+        {
+          "name": "ConvexHoles.dimension_five",
+          "module": "ConvexHoles.SequenceBounds"
+        }
+      ],
+      "review": "Agent source comparison. At d=5 and t=1 the stated formula equals 992.",
+      "discrepancy": ""
+    },
+    {
+      "id": "five-numerical",
+      "kind": "claim",
+      "location": "Dimension-five numerical assertion. arXiv pp. 2, journal PDF pp. 2.",
+      "statement": "The paper separately asserts h(5)≤988. Its stated calculation yields 992.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "five-correct"
+      ],
+      "conditional": false,
+      "status": "statement-only",
+      "declarations": [
+        {
+          "name": "ConvexHoles.printedDimensionFiveBound",
+          "module": "ConvexHoles.Questions"
+        }
+      ],
+      "review": "Reviewed against both editions. The printed substitution gives 992. The independent proposition that the dimension-five bound is at most 988 remains undecided.",
+      "discrepancy": "The two PDFs give the same stated derivation, with no independent proof of 988."
+    },
+    {
+      "id": "exact-net",
+      "kind": "definition",
+      "location": "Definition 2, exact nets. arXiv pp. 2, journal PDF pp. 2.",
+      "statement": "A finite subset of the half-open cube has 2^m points and exactly 2^t points in every dyadic cell of total depth m−t.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.ExactNet",
+          "module": "ConvexHoles.ExactSequences"
+        },
+        {
+          "name": "ConvexHoles.Prefix.Contains",
+          "module": "ConvexHoles.ExactSequences"
+        }
+      ],
+      "review": "Agent source comparison. A finite subset of the half-open cube has 2^m points and exactly 2^t points in every dyadic cell of total depth m−t.",
+      "discrepancy": ""
+    },
+    {
+      "id": "exact-sequence",
+      "kind": "definition",
+      "location": "Definition 2, binary sequences. arXiv pp. 2, journal PDF pp. 2.",
+      "statement": "Each prescribed binary expansion is coherent at all depths. Each aligned block of 2^m truncated points is a set forming an exact net whenever m>t.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.BinaryExpansion",
+          "module": "ConvexHoles.ExactSequences"
+        },
+        {
+          "name": "ConvexHoles.BinaryExpansion.trunc",
+          "module": "ConvexHoles.ExactSequences"
+        },
+        {
+          "name": "ConvexHoles.ExactSequence",
+          "module": "ConvexHoles.ExactSequences"
+        }
+      ],
+      "review": "Agent source comparison. Each prescribed binary expansion is coherent at all depths. Each aligned block of 2^m truncated points is a set forming an exact net whenever m>t.",
+      "discrepancy": ""
+    },
+    {
+      "id": "add-coordinate",
+      "kind": "lemma",
+      "location": "Sequence-to-net implication. arXiv pp. 3, journal PDF pp. 3.",
+      "statement": "Adjoining a coordinate determined by the index turns an exact (t,s)-sequence into exact (t,m,s+1)-nets at each m>t.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "exact-sequence"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.sequence_to_net",
+          "module": "ConvexHoles.ExactSequences"
+        }
+      ],
+      "review": "Agent source comparison. Adjoining a coordinate determined by the index turns an exact (t,s)-sequence into exact (t,m,s+1)-nets at each m>t.",
+      "discrepancy": ""
+    },
+    {
+      "id": "tower-definitions",
+      "kind": "definition",
+      "location": "Supporting constructions in the independent proof of Theorem 3 (arXiv p. 3, journal PDF p. 3).",
+      "statement": "At each level of the function-field tower, the earlier coordinates and Artin–Schreier roots form a trajectory in the field at that level. For a discrete valuation ring, primes of its integral closure over its maximal ideal correspond to extending valuation rings.",
+      "assumptions": "The trajectory uses the specified recursive tower. For the correspondence, the integral closure is a Dedekind domain with fraction field the extension field.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.Tower.pathAt",
+          "module": "ConvexHoles.TowerPath"
+        },
+        {
+          "name": "ConvexHoles.Tower.primePlaceEquiv",
+          "module": "ConvexHoles.TowerPlaceFiber"
+        }
+      ],
+      "review": "The trajectory tracks valuations of earlier coordinates along tower branches. The equivalence indexes the sum over places above a given place. Both supply data used in the proof of Theorem 3.",
+      "discrepancy": ""
+    },
+    {
+      "id": "tower",
+      "kind": "theorem",
+      "location": "Theorem 3, all dimensions. arXiv pp. 3, journal PDF pp. 3.",
+      "statement": "Every positive s admits a binary (t,s)-sequence with t≤5s−8√((s−1)/3)−3.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "tower-definitions"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.Tower.xing_niederreiter",
+          "module": "ConvexHoles.XingNiederreiter"
+        },
+        {
+          "name": "ConvexHoles.Tower.concrete_sequence_bounds",
+          "module": "ConvexHoles.XingNiederreiter"
+        },
+        {
+          "name": "ConvexHoles.Tower.concrete_tower_genus",
+          "module": "ConvexHoles.XingNiederreiter"
+        },
+        {
+          "name": "ConvexHoles.Tower.concrete_pole_partition",
+          "module": "ConvexHoles.ConcretePlaceModel"
+        },
+        {
+          "name": "ConvexHoles.Tower.level_full_constants",
+          "module": "ConvexHoles.BinaryTower"
+        },
+        {
+          "name": "ConvexHoles.Tower.infinity_residue_card",
+          "module": "ConvexHoles.BinaryTower"
+        },
+        {
+          "name": "ConvexHoles.Tower.normalized_quadratic_places",
+          "module": "ConvexHoles.BinaryPlaces"
+        },
+        {
+          "name": "ConvexHoles.Tower.distinct_zero_children",
+          "module": "ConvexHoles.TowerZeroBranches"
+        },
+        {
+          "name": "ConvexHoles.Tower.escape_becomes_simple",
+          "module": "ConvexHoles.TowerTrajectory"
+        },
+        {
+          "name": "ConvexHoles.Tower.step_fiber_sum",
+          "module": "ConvexHoles.TowerFibers"
+        },
+        {
+          "name": "ConvexHoles.artin_integral_different",
+          "module": "ConvexHoles.TowerDifferent"
+        },
+        {
+          "name": "ConvexHoles.quadratic_genus_upper",
+          "module": "ConvexHoles.GenusStep"
+        },
+        {
+          "name": "ConvexHoles.binary_genus_bound_of_le",
+          "module": "ConvexHoles.TowerGenusArithmetic"
+        },
+        {
+          "name": "ConvexHoles.binary_sequence_of_places",
+          "module": "ConvexHoles.RiemannJets"
+        },
+        {
+          "name": "ConvexHoles.mixed_digital_sequence",
+          "module": "ConvexHoles.MixedDigital"
+        }
+      ],
+      "review": "Agent source comparison. Every positive s admits a binary (t,s)-sequence with t≤5s−8√((s−1)/3)−3.",
+      "discrepancy": ""
+    },
+    {
+      "id": "tower-subsequence",
+      "kind": "theorem",
+      "location": "Theorem 3, infinitely many dimensions. arXiv pp. 3, journal PDF pp. 3.",
+      "statement": "For infinitely many s there is a (t,s)-sequence with t<3s.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.Tower.xing_niederreiter_infinitely_many",
+          "module": "ConvexHoles.XingNiederreiter"
+        }
+      ],
+      "review": "Agent source comparison. For infinitely many s there is a (t,s)-sequence with t<3s.",
+      "discrepancy": ""
+    },
+    {
+      "id": "exact-good",
+      "kind": "corollary",
+      "location": "Exact nets give good binary sets. arXiv pp. 5, journal PDF pp. 5.",
+      "statement": "The zero-error specialization of the binary construction has parameter 2^(t+d)−2^(t+1)+2.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "binary",
+        "twelve",
+        "exact-net"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.exact_good_parameter",
+          "module": "ConvexHoles.ExactGood"
+        },
+        {
+          "name": "ConvexHoles.exact_net_good",
+          "module": "ConvexHoles.ExactGood"
+        }
+      ],
+      "review": "Agent source comparison. The zero-error specialization of the binary construction has parameter 2^(t+d)−2^(t+1)+2.",
+      "discrepancy": ""
+    },
+    {
+      "id": "exact-construction",
+      "kind": "proposition",
+      "location": "Proposition 4. arXiv pp. 3, journal PDF pp. 3.",
+      "statement": "An exact (t,m,d)-net with d≥2 gives 2^m points in general position whose holes have size at most 2^d(2^(t+d−1)−2^t+1).",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "almost-construction",
+        "exact-net"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.proposition_four",
+          "module": "ConvexHoles.MainBounds"
+        },
+        {
+          "name": "ConvexHoles.bound_from_sequence",
+          "module": "ConvexHoles.MainBounds"
+        }
+      ],
+      "review": "Agent source comparison. An exact (t,m,d)-net with d≥2 gives 2^m points in general position whose holes have size at most 2^d(2^(t+d−1)−2^t+1).",
+      "discrepancy": ""
+    },
+    {
+      "id": "almost-net",
+      "kind": "definition",
+      "location": "Almost nets preceding Proposition 5. arXiv pp. 3, journal PDF pp. 3.",
+      "statement": "A half-open dyadic cell of depth n contains between (1−ε)T and (1+ε)T points. The total size is 2^nT and 0≤ε<1.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.ExactNet.toAlmostNet",
+          "module": "ConvexHoles.NetInputs"
+        }
+      ],
+      "review": "Agent source comparison. A half-open dyadic cell of depth n contains between (1−ε)T and (1+ε)T points. The total size is 2^nT and 0≤ε<1.",
+      "discrepancy": ""
+    },
+    {
+      "id": "almost-construction",
+      "kind": "proposition",
+      "location": "Proposition 5. arXiv pp. 3, journal PDF pp. 3.",
+      "statement": "Every indicated dyadic almost net yields a general-position set of identical size with every hole of size at most 2^d(2^(d−1)(1+ε)T−(1−ε)T+1).",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "twelve",
+        "eleven",
+        "binary",
+        "perturb"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.proposition_five",
+          "module": "ConvexHoles.MainBounds"
+        }
+      ],
+      "review": "Agent source comparison. Every indicated dyadic almost net yields a general-position set of identical size with every hole of size at most 2^d(2^(d−1)(1+ε)T−(1−ε)T+1).",
+      "discrepancy": ""
+    },
+    {
+      "id": "almost-supply",
+      "kind": "lemma",
+      "location": "One-third-error nets. arXiv pp. 3, journal PDF pp. 3.",
+      "statement": "In each dimension d≥2 there are one-third-error nets at every level with a common positive multiplicity T≤900d log(2d).",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.exists_third_error",
+          "module": "ConvexHoles.NetInputs"
+        }
+      ],
+      "review": "Agent source comparison. In each dimension d≥2 there are one-third-error nets at every level with a common positive multiplicity T≤900d log(2d).",
+      "discrepancy": ""
+    },
+    {
+      "id": "main",
+      "kind": "theorem",
+      "location": "Theorem 6 and abstract. arXiv pp. 1, 3, journal PDF pp. 1, 3.",
+      "statement": "Arbitrarily large general-position sets give h(d)=O(4^d d log d). A finite bound with an explicit constant holds for d≥2.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "almost-construction",
+        "almost-supply"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.sixth_bound",
+          "module": "ConvexHoles.MainBounds"
+        },
+        {
+          "name": "ConvexHoles.theorem_six",
+          "module": "ConvexHoles.MainBounds"
+        },
+        {
+          "name": "ConvexHoles.arbitrarily_large_bounded_holes",
+          "module": "ConvexHoles.Abstract"
+        }
+      ],
+      "review": "Agent source comparison. Arbitrarily large general-position sets give h(d)=O(4^d d log d). A finite bound with an explicit constant holds for d≥2.",
+      "discrepancy": ""
+    },
+    {
+      "id": "geometric-seven",
+      "kind": "lemma",
+      "location": "Lemma 7(a,b). arXiv pp. 4, 7–8, journal PDF pp. 4, 7.",
+      "statement": "One finite height threshold works for all subsets and test points. Far lifts capture interior points of the upward cone and cast a downward cone over projected interior points.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.cone_approximation",
+          "module": "ConvexHoles.ConeApproximation"
+        },
+        {
+          "name": "ConvexHoles.projected_lift",
+          "module": "ConvexHoles.ProjectedLift"
+        },
+        {
+          "name": "ConvexHoles.lemma_seven",
+          "module": "ConvexHoles.GeometricLemmas"
+        },
+        {
+          "name": "ConvexHoles.farHeight_spec",
+          "module": "ConvexHoles.GeometricLemmas"
+        }
+      ],
+      "review": "Agent source comparison. One finite height threshold works for all subsets and test points. Far lifts capture interior points of the upward cone and cast a downward cone over projected interior points.",
+      "discrepancy": "The second projected sum in the proof of (b) is indexed by U′ instead of V′ in the preprint. The journal corrects this index. The proof uses a positive weight on one chosen point of V′."
+    },
+    {
+      "id": "positive-weights",
+      "kind": "lemma",
+      "location": "All-positive projected coefficients. arXiv pp. 8, journal PDF pp. 7.",
+      "statement": "An interior point of the convex hull of any nonempty finite indexed family has a convex representation with a strictly positive weight on every index, including coincident projected vertices.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "geometric-seven"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.positive_barycentric_weights",
+          "module": "ConvexHoles.PositiveWeights"
+        }
+      ],
+      "review": "Agent source comparison. An interior point of the convex hull of any nonempty finite indexed family has a convex representation with a strictly positive weight on every index, including coincident projected vertices.",
+      "discrepancy": ""
+    },
+    {
+      "id": "geometric-eight",
+      "kind": "lemma",
+      "location": "Lemma 8. arXiv pp. 4, 8, journal PDF pp. 4, 7–8.",
+      "statement": "Two sufficiently large shifts in opposite directions promote an interior point of the projected hull to an interior point of the lifted hull.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "geometric-seven"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.lift_half_of_goodHeight",
+          "module": "ConvexHoles.GeometricLemmas"
+        },
+        {
+          "name": "ConvexHoles.lemma_eight",
+          "module": "ConvexHoles.GeometricLemmas"
+        }
+      ],
+      "review": "Agent source comparison. Two sufficiently large shifts in opposite directions promote an interior point of the projected hull to an interior point of the lifted hull.",
+      "discrepancy": ""
+    },
+    {
+      "id": "chart",
+      "kind": "construction",
+      "location": "Separated binary coordinates. arXiv pp. 4–6, journal PDF pp. 4–6.",
+      "statement": "Each real coordinate is a weighted sum of its bits. The recursively chosen weights separate the two children at every prefix and preserve strict lexicographic order.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.bitHeight_eq_sum",
+          "module": "ConvexHoles.ChartFormula"
+        },
+        {
+          "name": "ConvexHoles.hortonPoint_coordinate",
+          "module": "ConvexHoles.ChartFormula"
+        },
+        {
+          "name": "ConvexHoles.coordinateWeight_far",
+          "module": "ConvexHoles.ChartFormula"
+        },
+        {
+          "name": "ConvexHoles.coordinateWeight_double",
+          "module": "ConvexHoles.ChartFormula"
+        },
+        {
+          "name": "ConvexHoles.bitHeight_strictMono",
+          "module": "ConvexHoles.HeightOrder"
+        },
+        {
+          "name": "ConvexHoles.prefixHalves_separated",
+          "module": "ConvexHoles.HeightSchedule"
+        },
+        {
+          "name": "ConvexHoles.hortonPoint_injective",
+          "module": "ConvexHoles.HortonChart"
+        }
+      ],
+      "review": "Agent source comparison. Each real coordinate is a weighted sum of its bits. The recursively chosen weights separate the two children at every prefix and preserve strict lexicographic order.",
+      "discrepancy": ""
+    },
+    {
+      "id": "good",
+      "kind": "definition",
+      "location": "Definition 9. arXiv pp. 5, journal PDF pp. 5.",
+      "statement": "Distinct words differ in every coordinate. Each sufficiently large compatible collection admits a witness with the specified suffix prefixes and first coordinate strictly between two selected values.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.CoordinateInjective",
+          "module": "ConvexHoles.BinaryNet"
+        },
+        {
+          "name": "ConvexHoles.IsGood",
+          "module": "ConvexHoles.BinaryNet"
+        }
+      ],
+      "review": "Agent source comparison. Distinct words differ in every coordinate. Each sufficiently large compatible collection admits a witness with the specified suffix prefixes and first coordinate strictly between two selected values.",
+      "discrepancy": ""
+    },
+    {
+      "id": "hole-free",
+      "kind": "definition",
+      "location": "Definition 10. arXiv pp. 5, journal PDF pp. 5.",
+      "statement": "Every l-subset has some point of the full configuration in the ambient interior of its convex hull. This formulation also applies before perturbing into general position.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.HoleFree",
+          "module": "ConvexHoles.Basic"
+        },
+        {
+          "name": "ConvexHoles.HoleFree.no_hole",
+          "module": "ConvexHoles.Perturbation"
+        }
+      ],
+      "review": "Agent source comparison. Every l-subset has some point of the full configuration in the ambient interior of its convex hull. This formulation also applies before perturbing into general position.",
+      "discrepancy": ""
+    },
+    {
+      "id": "hole-free-gp",
+      "kind": "lemma",
+      "location": "Equivalence in general position. arXiv pp. 5, journal PDF pp. 5.",
+      "statement": "In a general-position configuration Definition 10 is equivalent to the absence of an ordinary l-hole.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "hole-free"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.interior_of_redundant_vertex",
+          "module": "ConvexHoles.HoleFreeEquivalence"
+        },
+        {
+          "name": "ConvexHoles.holeFree_iff_no_hole",
+          "module": "ConvexHoles.HoleFreeEquivalence"
+        }
+      ],
+      "review": "Agent source comparison. In a general-position configuration Definition 10 is equivalent to the absence of an ordinary l-hole.",
+      "discrepancy": ""
+    },
+    {
+      "id": "perturb",
+      "kind": "lemma",
+      "location": "Stability under perturbation. arXiv pp. 5, journal PDF pp. 5.",
+      "statement": "A sufficiently small perturbation preserves all the existing interior witnesses. It can be chosen injectively in general position while preserving the cardinality and hole-free levels.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "hole-free"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.eventually_preservesInterior",
+          "module": "ConvexHoles.Perturbation"
+        },
+        {
+          "name": "ConvexHoles.general_position_approximation",
+          "module": "ConvexHoles.GeneralPosition"
+        },
+        {
+          "name": "ConvexHoles.general_position_perturb",
+          "module": "ConvexHoles.Perturbation"
+        }
+      ],
+      "review": "Agent source comparison. A sufficiently small perturbation preserves all the existing interior witnesses. It can be chosen injectively in general position while preserving the cardinality and hole-free levels.",
+      "discrepancy": ""
+    },
+    {
+      "id": "pruning",
+      "kind": "lemma",
+      "location": "Nested longest-prefix splits. arXiv pp. 5–6, journal PDF pp. 5–6.",
+      "statement": "Two nested binary splits specify the relevant siblings and retain at least half the candidates at each coordinate. The final q+1 candidates admit the required sandwich witness.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.horton_prune",
+          "module": "ConvexHoles.HortonSelection"
+        },
+        {
+          "name": "ConvexHoles.good_interior",
+          "module": "ConvexHoles.HortonSelection"
+        }
+      ],
+      "review": "Agent source comparison. Two nested binary splits specify the relevant siblings and retain at least half the candidates at each coordinate. The final q+1 candidates admit the required sandwich witness.",
+      "discrepancy": ""
+    },
+    {
+      "id": "eleven",
+      "kind": "theorem",
+      "location": "Theorem 11. arXiv pp. 5–6, journal PDF pp. 5–6.",
+      "statement": "In dimension d, the actual image of a q-good binary set is (2^(d−1)q+1)-hole-free and has the original cardinality.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "chart",
+        "pruning",
+        "good",
+        "geometric-eight"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.weighted_horton_lift",
+          "module": "ConvexHoles.HortonChart"
+        },
+        {
+          "name": "ConvexHoles.theorem_eleven",
+          "module": "ConvexHoles.TheoremEleven"
+        },
+        {
+          "name": "ConvexHoles.hortonPoint_image_card",
+          "module": "ConvexHoles.TheoremEleven"
+        }
+      ],
+      "review": "Agent source comparison. In dimension d, the actual image of a q-good binary set is (2^(d−1)q+1)-hole-free and has the original cardinality.",
+      "discrepancy": ""
+    },
+    {
+      "id": "binary",
+      "kind": "construction",
+      "location": "Real-to-binary conversion. arXiv pp. 6–7, journal PDF pp. 6.",
+      "statement": "Changing only the suffixes preserves all prefixes through depth n and makes each coordinate injective at word length n+ceil(log₂T)+1. Coarser cells retain both count bounds.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.dyadicBin_prefix",
+          "module": "ConvexHoles.BinaryReindex"
+        },
+        {
+          "name": "ConvexHoles.extend_prefixes",
+          "module": "ConvexHoles.BinaryReindex"
+        },
+        {
+          "name": "ConvexHoles.almostNet_one_le",
+          "module": "ConvexHoles.BinaryReindex"
+        },
+        {
+          "name": "ConvexHoles.binary_reindex",
+          "module": "ConvexHoles.BinaryReindex"
+        },
+        {
+          "name": "ConvexHoles.BinaryAlmostNet",
+          "module": "ConvexHoles.BinaryNet"
+        }
+      ],
+      "review": "Agent source comparison. Changing only the suffixes preserves all prefixes through depth n and makes each coordinate injective at word length n+ceil(log₂T)+1. Coarser cells retain both count bounds.",
+      "discrepancy": ""
+    },
+    {
+      "id": "twelve",
+      "kind": "proposition",
+      "location": "Proposition 12. arXiv pp. 7, journal PDF pp. 6–7.",
+      "statement": "A binary (T,ε)-almost net in d dimensions is floor(2^d(1+ε)T−2(1−ε)T+2)-good. The proof covers both the middle occupied bin and exactly two occupied bins.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "good",
+        "binary"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.cell_upper_all",
+          "module": "ConvexHoles.PrefixCounts"
+        },
+        {
+          "name": "ConvexHoles.sandwich_bins",
+          "module": "ConvexHoles.Sandwich"
+        },
+        {
+          "name": "ConvexHoles.proposition_twelve",
+          "module": "ConvexHoles.GoodNet"
+        }
+      ],
+      "review": "Agent source comparison. A binary (T,ε)-almost net in d dimensions is floor(2^d(1+ε)T−2(1−ε)T+2)-good. The proof covers both the middle occupied bin and exactly two occupied bins.",
+      "discrepancy": ""
+    },
+    {
+      "id": "weaker-horton",
+      "kind": "claim",
+      "location": "Unqualified claim for points of the form P(a). arXiv pp. 8–9, journal PDF pp. 8.",
+      "statement": "Every sufficiently large subset of the constructed chart points contains a 2^d-hole.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "refuted",
+      "declarations": [],
+      "review": "Agent source comparison. Every sufficiently large subset of the constructed chart points contains a 2^d-hole.",
+      "discrepancy": "Axis slices of the actual chart give arbitrarily large collinear counterexamples to the unrestricted wording. The contextual general-position interpretation is recorded separately.",
+      "refutation": {
+        "proposition": {
+          "name": "ConvexHoles.printedUniversalHortonClaim",
+          "module": "ConvexHoles.OmittedRemark"
+        },
+        "theorem": {
+          "name": "ConvexHoles.refute_printedUniversalHortonClaim",
+          "module": "ConvexHoles.OmittedRemark"
+        },
+        "corrected_claim": "axis-obstruction",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "axis-obstruction",
+      "kind": "counterexample",
+      "location": "Axis slices of the explicit chart. arXiv pp. 8–9, journal PDF pp. 8.",
+      "statement": "In dimension at least two, chart points with all but one coordinate fixed give cardinality 2^m and contain no hole with more than two vertices.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.axisSlice_card",
+          "module": "ConvexHoles.OmittedRemark"
+        },
+        {
+          "name": "ConvexHoles.axisSlice_no_hole",
+          "module": "ConvexHoles.OmittedRemark"
+        },
+        {
+          "name": "ConvexHoles.refute_unrestrictedHortonHole",
+          "module": "ConvexHoles.OmittedRemark"
+        }
+      ],
+      "review": "Agent source comparison. In dimension at least two, chart points with all but one coordinate fixed give cardinality 2^m and contain no hole with more than two vertices.",
+      "discrepancy": ""
+    },
+    {
+      "id": "corners",
+      "kind": "claim",
+      "location": "A sufficient chart condition for a 2^d-hole. arXiv pp. 8–9, journal PDF pp. 8.",
+      "statement": "A configuration containing all corners of the indicated adjacent-bit cell contains a 2^d-hole.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.corner_hole",
+          "module": "ConvexHoles.CornerHole"
+        }
+      ],
+      "review": "Agent source comparison. A configuration containing all corners of the indicated adjacent-bit cell contains a 2^d-hole.",
+      "discrepancy": ""
+    },
+    {
+      "id": "gp-chart",
+      "kind": "claim",
+      "location": "General-position interpretation of the omitted argument. arXiv pp. 8–9, journal PDF pp. 8.",
+      "statement": "The general-position reading of the omitted claim asserts a 2^d-hole in all sufficiently large chart sets in general position. Dimension two is proved.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "statement-only",
+      "declarations": [
+        {
+          "name": "ConvexHoles.generalPositionChartHole",
+          "module": "ConvexHoles.Questions"
+        }
+      ],
+      "review": "Reviewed against the omitted Section 3 argument. The collinear counterexample refutes the unrestricted claim. The interpretation restricted to general position remains undecided, and the source gives no separate proof for it.",
+      "discrepancy": "The paper omits its argument and does not specify a distribution hypothesis in the last sentence."
+    },
+    {
+      "id": "gp-chart-plane",
+      "kind": "corollary",
+      "location": "General-position chart sets in the plane. arXiv pp. 8–9, journal PDF pp. 8.",
+      "statement": "Every sufficiently large general-position planar set has a four-hole. This proves the planar case of the contextual interpretation for all charts.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.horton_planar_hole_of_generalPosition",
+          "module": "ConvexHoles.PlanarQuadrilaterals"
+        }
+      ],
+      "review": "Agent source comparison. Every sufficiently large general-position planar set has a four-hole. This proves the planar case of the contextual interpretation for all charts.",
+      "discrepancy": ""
+    },
+    {
+      "id": "exponential-open",
+      "kind": "conjecture",
+      "location": "Exponential lower-bound problem. arXiv pp. 8, journal PDF pp. 8.",
+      "statement": "The authors suspect every sufficiently large general-position set in dimension d has a hole of size exponential in d.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "statement-only",
+      "declarations": [
+        {
+          "name": "ConvexHoles.exponentialGuaranteedHoles",
+          "module": "ConvexHoles.Questions"
+        }
+      ],
+      "review": "Statement reviewed as an open problem in Section 3. The proposition records the proposed exponential lower bound for the guaranteed hole size.",
+      "discrepancy": ""
+    },
+    {
+      "id": "hole-count",
+      "kind": "definition",
+      "location": "Minimum number of l-holes. arXiv pp. 8, journal PDF pp. 8.",
+      "statement": "The extremal count f(d,l,n) minimizes the number of l-holes over all n-point sets in general position.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.holes",
+          "module": "ConvexHoles.HoleCount"
+        },
+        {
+          "name": "ConvexHoles.leastHoleCount",
+          "module": "ConvexHoles.HoleCount"
+        },
+        {
+          "name": "ConvexHoles.leastHoleCount_attained",
+          "module": "ConvexHoles.HoleCount"
+        }
+      ],
+      "review": "Agent source comparison. The extremal count f(d,l,n) minimizes the number of l-holes over all n-point sets in general position.",
+      "discrepancy": ""
+    },
+    {
+      "id": "slabs",
+      "kind": "lemma",
+      "location": "Parallel-hyperplane decomposition. arXiv pp. 8, journal PDF pp. 8.",
+      "statement": "For positive l≤h(d), separating equal-sized pieces with parallel hyperplanes gives f(d,l,n)=Ω(n).",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "hole-count"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.slab_count",
+          "module": "ConvexHoles.SlabCount"
+        },
+        {
+          "name": "ConvexHoles.linear_hole_count",
+          "module": "ConvexHoles.SlabCount"
+        }
+      ],
+      "review": "Agent source comparison. For positive l≤h(d), separating equal-sized pieces with parallel hyperplanes gives f(d,l,n)=Ω(n).",
+      "discrepancy": ""
+    },
+    {
+      "id": "recurrence",
+      "kind": "theorem",
+      "location": "Central projection and double count. arXiv pp. 8–9, journal PDF pp. 8.",
+      "statement": "The paper states (l+1) f(d+1,l+1,n+1)≥(n+1) f(d,l,ceil(n/2)). Each marked pivot gives projected holes and each lifted hole can be counted at most l+1 times.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "hole-count"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.projection_chart",
+          "module": "ConvexHoles.PivotChart"
+        },
+        {
+          "name": "ConvexHoles.lift_projected_hole",
+          "module": "ConvexHoles.PerspectiveLift"
+        },
+        {
+          "name": "ConvexHoles.sum_marked_holes",
+          "module": "ConvexHoles.ProjectionCount"
+        },
+        {
+          "name": "ConvexHoles.marked_holes_of_chart",
+          "module": "ConvexHoles.ProjectionCount"
+        },
+        {
+          "name": "ConvexHoles.hole_count_recurrence",
+          "module": "ConvexHoles.Recurrence"
+        }
+      ],
+      "review": "Agent source comparison. The paper states (l+1) f(d+1,l+1,n+1)≥(n+1) f(d,l,ceil(n/2)). Each marked pivot gives projected holes and each lifted hole can be counted at most l+1 times.",
+      "discrepancy": ""
+    },
+    {
+      "id": "count-step",
+      "kind": "lemma",
+      "location": "Induction on the dimension. arXiv pp. 9, journal PDF pp. 8.",
+      "statement": "Each dimension step raises the polynomial exponent of a hole-count lower bound by one and preserves its logarithmic exponent.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "recurrence"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.holeCountLower_step",
+          "module": "ConvexHoles.CountGrowth"
+        },
+        {
+          "name": "ConvexHoles.holeCountLower_iterate",
+          "module": "ConvexHoles.CountGrowth"
+        }
+      ],
+      "review": "Agent source comparison. Each dimension step raises the polynomial exponent of a hole-count lower bound by one and preserves its logarithmic exponent.",
+      "discrepancy": ""
+    },
+    {
+      "id": "count-simplex",
+      "kind": "corollary",
+      "location": "Counts for d+1 vertices. arXiv pp. 9, journal PDF pp. 8.",
+      "statement": "For each d≥2 the minimum number of holes with d+1 vertices is Ω(n^d), using the unconditional planar triangle base.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "count-step"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.least_segment_count",
+          "module": "ConvexHoles.PlanarTriangles"
+        },
+        {
+          "name": "ConvexHoles.planar_triangle_count",
+          "module": "ConvexHoles.PlanarTriangles"
+        },
+        {
+          "name": "ConvexHoles.simplex_hole_count",
+          "module": "ConvexHoles.HoleCountEstimates"
+        }
+      ],
+      "review": "Agent source comparison. For each d≥2 the minimum number of holes with d+1 vertices is Ω(n^d), using the unconditional planar triangle base.",
+      "discrepancy": ""
+    },
+    {
+      "id": "count-quads",
+      "kind": "corollary",
+      "location": "Counts for d+2 vertices. arXiv pp. 9, journal PDF pp. 8.",
+      "statement": "For each d≥2 the minimum number of holes with d+2 vertices is Ω(n^d). Explicit planar sampling and a crossing-diagonal construction give the base bound.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "count-step"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.consecutive_triples",
+          "module": "ConvexHoles.OrderedCrossing"
+        },
+        {
+          "name": "ConvexHoles.seventeen_crossing",
+          "module": "ConvexHoles.PlanarCrossing"
+        },
+        {
+          "name": "ConvexHoles.crossing_hole",
+          "module": "ConvexHoles.CrossingHole"
+        },
+        {
+          "name": "ConvexHoles.hole_pair_count",
+          "module": "ConvexHoles.HolePairCount"
+        },
+        {
+          "name": "ConvexHoles.planar_quad_pair_bound",
+          "module": "ConvexHoles.PlanarQuadrilaterals"
+        },
+        {
+          "name": "ConvexHoles.planar_quadrilateral_count",
+          "module": "ConvexHoles.PlanarQuadrilaterals"
+        },
+        {
+          "name": "ConvexHoles.d_plus_two_hole_count",
+          "module": "ConvexHoles.HoleCountEstimates"
+        }
+      ],
+      "review": "Agent source comparison. For each d≥2 the minimum number of holes with d+2 vertices is Ω(n^d). Explicit planar sampling and a crossing-diagonal construction give the base bound.",
+      "discrepancy": ""
+    },
+    {
+      "id": "count-pentagons",
+      "kind": "corollary",
+      "location": "Counts for d+3 vertices. arXiv pp. 9, journal PDF pp. 8.",
+      "statement": "For every d≥2, every sufficiently large n-point set in general position in ℝᵈ has Ω(n^(d−1)(log n)^(4/5)) empty convex polytopes with d+3 vertices.",
+      "assumptions": "The dimension d is fixed and at least two. The threshold and positive constant may depend on d. Points are in general position.",
+      "dependencies": [
+        "count-step"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.divided_sector_empty",
+          "module": "ConvexHoles.PolygonSector"
+        },
+        {
+          "name": "ConvexHoles.monochrome_sector_empty",
+          "module": "ConvexHoles.PolygonSector"
+        },
+        {
+          "name": "ConvexHoles.extend_hole",
+          "module": "ConvexHoles.HoleExtension"
+        },
+        {
+          "name": "ConvexHoles.leftmost_wedge_quadrilateral",
+          "module": "ConvexHoles.WedgeGeometry"
+        },
+        {
+          "name": "ConvexHoles.wedge_triangle_of_no_pentagon",
+          "module": "ConvexHoles.WedgeComparison"
+        },
+        {
+          "name": "ConvexHoles.sum_wedge_occupants",
+          "module": "ConvexHoles.WedgeOrder"
+        },
+        {
+          "name": "ConvexHoles.upper_wedge_boundary",
+          "module": "ConvexHoles.WedgeEnds"
+        },
+        {
+          "name": "ConvexHoles.lower_wedge_boundary",
+          "module": "ConvexHoles.WedgeBoundary"
+        },
+        {
+          "name": "ConvexHoles.wedge_run_sum",
+          "module": "ConvexHoles.WedgeRuns"
+        },
+        {
+          "name": "ConvexHoles.geometric_wedge_from_finite",
+          "module": "ConvexHoles.SignatureWedgeBounds"
+        },
+        {
+          "name": "ConvexHoles.pentagon_source_lower",
+          "module": "ConvexHoles.PentagonGrowth"
+        },
+        {
+          "name": "ConvexHoles.d_plus_three_from_pentagons",
+          "module": "ConvexHoles.HoleCountEstimates"
+        },
+        {
+          "name": "ConvexHoles.critical_no_double_run",
+          "module": "ConvexHoles.SourceDoubleRun"
+        },
+        {
+          "name": "ConvexHoles.critical_left_count",
+          "module": "ConvexHoles.CriticalLeftCount"
+        },
+        {
+          "name": "ConvexHoles.critical_right_count",
+          "module": "ConvexHoles.PropositionTwentyTwo"
+        },
+        {
+          "name": "ConvexHoles.large_critical_divided",
+          "module": "ConvexHoles.PentagonStructure"
+        },
+        {
+          "name": "ConvexHoles.divided_pentagon",
+          "module": "ConvexHoles.PentagonGuaranteed"
+        },
+        {
+          "name": "ConvexHoles.planar_pentagon_lower",
+          "module": "ConvexHoles.PentagonGuaranteed"
+        },
+        {
+          "name": "ConvexHoles.d_plus_three_hole_count",
+          "module": "ConvexHoles.PentagonGuaranteed"
+        }
+      ],
+      "review": "Agent source comparison with Bukh–Chao–Holzman §3 and Aichholzer et al., Theorems 1 and 2. Lean checks the critical-island proof with the finite configurations, the planar recursion and the iterated dimensional count. The asymptotic statement quantifies over all sufficiently large n, with real logarithmic exponent 4/5.",
+      "discrepancy": ""
+    },
+    {
+      "id": "count-hexagons",
+      "kind": "corollary",
+      "location": "Counts for d+4 vertices. arXiv pp. 9, journal PDF pp. 8.",
+      "statement": "For every d≥2, every sufficiently large n-point set in general position has Ω(n^(d−1)) holes with d+4 vertices. The proof establishes the needed planar six-hole theorem.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "count-step",
+        "slabs"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.Hexagon.deep_minimal_shell",
+          "module": "ConvexHoles.HexagonLayers"
+        },
+        {
+          "name": "ConvexHoles.Hexagon.three_beyond_support",
+          "module": "ConvexHoles.HexagonFacets"
+        },
+        {
+          "name": "ConvexHoles.Hexagon.six_hole_of_pentagon_sector",
+          "module": "ConvexHoles.HexagonSector"
+        },
+        {
+          "name": "ConvexHoles.Hexagon.layer_apex",
+          "module": "ConvexHoles.HexagonLayerApex"
+        },
+        {
+          "name": "ConvexHoles.Hexagon.adjacent_occupied",
+          "module": "ConvexHoles.HexagonAdjacent"
+        },
+        {
+          "name": "ConvexHoles.Hexagon.LayeredFan.cover",
+          "module": "ConvexHoles.HexagonCoverage"
+        },
+        {
+          "name": "ConvexHoles.Hexagon.LayeredFan.first_end_triangle",
+          "module": "ConvexHoles.HexagonFanEnd"
+        },
+        {
+          "name": "ConvexHoles.Hexagon.LayeredFan.last_end_triangle",
+          "module": "ConvexHoles.HexagonFanLast"
+        },
+        {
+          "name": "ConvexHoles.Hexagon.LayeredFan.run_chain_convex",
+          "module": "ConvexHoles.HexagonRunPolygon"
+        },
+        {
+          "name": "ConvexHoles.Hexagon.minimal_run_bound",
+          "module": "ConvexHoles.HexagonGuaranteed"
+        },
+        {
+          "name": "ConvexHoles.Hexagon.FiveBlock.replacement_convex",
+          "module": "ConvexHoles.HexagonTrial"
+        },
+        {
+          "name": "ConvexHoles.Hexagon.impossible_shell",
+          "module": "ConvexHoles.HexagonEndgame"
+        },
+        {
+          "name": "ConvexHoles.Hexagon.guaranteed_hexagon",
+          "module": "ConvexHoles.HexagonGuaranteed"
+        },
+        {
+          "name": "ConvexHoles.Hexagon.d_plus_four_hole_count",
+          "module": "ConvexHoles.HexagonGuaranteed"
+        }
+      ],
+      "review": "Agent source comparison. For every d≥2, every sufficiently large n-point set in general position has Ω(n^(d−1)) holes with d+4 vertices. The proof establishes the needed planar six-hole theorem.",
+      "discrepancy": ""
+    },
+    {
+      "id": "count-valtr",
+      "kind": "corollary",
+      "location": "Counts for d+k vertices. arXiv pp. 9, journal PDF pp. 8.",
+      "statement": "For 5≤k≤d+1, Valtr’s (2k−1)-hole guarantee in dimension k−1 yields Ω(n^(d−k+2)) holes with d+k vertices.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [
+        "count-step",
+        "slabs"
+      ],
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "name": "ConvexHoles.homogeneous_triples",
+          "module": "ConvexHoles.ValtrRamsey"
+        },
+        {
+          "name": "ConvexHoles.large_convex_subset",
+          "module": "ConvexHoles.ValtrProjection"
+        },
+        {
+          "name": "ConvexHoles.supporting_facet",
+          "module": "ConvexHoles.FacetSupport"
+        },
+        {
+          "name": "ConvexHoles.Valtr.minimal_shell",
+          "module": "ConvexHoles.ValtrShell"
+        },
+        {
+          "name": "ConvexHoles.Valtr.hole_of_convex_subset",
+          "module": "ConvexHoles.ValtrCut"
+        },
+        {
+          "name": "ConvexHoles.valtr_lower_bound",
+          "module": "ConvexHoles.ValtrConsequences"
+        },
+        {
+          "name": "ConvexHoles.counts_for_extra_vertices",
+          "module": "ConvexHoles.ValtrConsequences"
+        }
+      ],
+      "review": "Agent source comparison. For 5≤k≤d+1, Valtr’s (2k−1)-hole guarantee in dimension k−1 yields Ω(n^(d−k+2)) holes with d+k vertices.",
+      "discrepancy": ""
+    },
+    {
+      "id": "planar-conjecture",
+      "kind": "conjecture",
+      "location": "Planar order-type problem. arXiv pp. 9, journal PDF pp. 8.",
+      "statement": "For each n,l the paper conjectures that sufficiently large l-hole-free planar sets in general position contain n points of the same order type as an n-point Horton set.",
+      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "statement-only",
+      "declarations": [
+        {
+          "name": "ConvexHoles.planarOrientation",
+          "module": "ConvexHoles.PlanarConjecture"
+        },
+        {
+          "name": "ConvexHoles.DeepBelow",
+          "module": "ConvexHoles.PlanarConjecture"
+        },
+        {
+          "name": "ConvexHoles.PlanarHorton",
+          "module": "ConvexHoles.PlanarConjecture"
+        },
+        {
+          "name": "ConvexHoles.planarHortonOrderConjecture",
+          "module": "ConvexHoles.PlanarConjecture"
+        }
+      ],
+      "review": "Statement reviewed as the final conjecture in Section 3. The proposition records the size threshold, hole-free assumption and prescribed planar Horton order type.",
+      "discrepancy": ""
+    }
+  ]
+}

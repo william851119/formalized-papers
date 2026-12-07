@@ -59,6 +59,15 @@ def lean_name(name):
                                          for part in name.split('.'))
 
 
+def build_groups(modules, prebuild):
+    """Build memory-intensive module families sequentially before the full package."""
+    require(isinstance(prebuild, list), 'prebuild_modules must be a list of local module names')
+    for module in prebuild:
+        require(isinstance(module, str) and module in modules,
+                f'Unknown production module in prebuild_modules: {module!r}')
+    return [[module] for module in prebuild] + [modules]
+
+
 def ledger_rows(ledger, paper_id):
     require(ledger['paper_id'] == paper_id, f"Wrong paper in ledger for {paper_id}")
     require(isinstance(ledger['inventory_complete'], bool) and ledger['source_version'],
@@ -272,6 +281,23 @@ run_cmd do
     return run(['lake', 'env', 'lean', '--stdin'], package, stdin='\n'.join(commands) + '\n')
 
 
+def replay_modules(package, modules):
+    # replayFromImports frees its imported environment. Restart Lean periodically to
+    # release the target .olean regions retained by the pinned LeanChecker versions.
+    for start in range(0, len(modules), 8):
+        batch = modules[start:start + 8]
+        script = ['import LeanChecker']
+        for module in batch:
+            script.extend(['#eval show IO Unit from do', f'  replayFromImports `{module}',
+                           f'  IO.println "replaying {module}"'])
+        replay = run(['lake', 'env', 'lean', '--stdin'], package, stdin='\n'.join(script) + '\n')
+        replayed = {line.removeprefix('replaying ') for line in replay.splitlines()
+                    if line.startswith('replaying ')}
+        missing = set(batch) - replayed
+        require(not missing, f'Kernel replay omitted modules: {sorted(missing)}')
+        print(replay, flush=True)
+
+
 def verify_package(package, ledger, inspect=False, fetch_cache=False):
     pin = (package / 'lean-toolchain').read_text(encoding='utf-8').strip()
     match = re.fullmatch(r'leanprover/lean4:v(\d+\.\d+\.\d+(?:-rc\d+)?)', pin)
@@ -305,19 +331,12 @@ def verify_package(package, ledger, inspect=False, fetch_cache=False):
             decls.add((decl['name'], decl['module']))
             if row['kind'] in THEOREM_KINDS and row['status'] in CHECKED:
                 theorems.add(decl['name'])
-    print(run(['lake', 'build', *('+' + module for module in modules)], package))
+    for group in build_groups(modules, ledger.get('prebuild_modules', [])):
+        print(run(['lake', 'build', *('+' + module for module in group)], package))
     require(manifest_path.read_bytes() == lock, 'Lake changed the pinned manifest during the build')
     check_lock(package, manifest)
     print(audit(package, modules, sorted(decls), inspect, theorems, refutations))
-    # Use the bundled leanchecker's replay routine one file at a time. Entropy modules have large imports.
-    replay_script = ['import LeanChecker']
-    for m in modules:
-        replay_script.extend(['#eval show IO Unit from do',
-                              f'  replayFromImports `{m}', f'  IO.println "replaying {m}"'])
-    replay = run(['lake', 'env', 'lean', '--stdin'], package, stdin='\n'.join(replay_script) + '\n')
-    replayed = {line.removeprefix('replaying ') for line in replay.splitlines() if line.startswith('replaying ')}
-    require(set(modules) <= replayed, f'Kernel replay omitted modules: {sorted(set(modules) - replayed)}')
-    print(replay)
+    replay_modules(package, modules)
     print(f'{package.name}: {status_text(ledger)}. Built {", ".join(modules)} with {version}.')
     return sum(r['status'] in CHECKED and r['kind'] not in OPEN | {'definition', 'helper'}
                for r in ledger['claims'])
