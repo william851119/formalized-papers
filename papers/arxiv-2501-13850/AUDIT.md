@@ -19,6 +19,8 @@ Codex contributors cross-reviewed the combinatorial bound, the polynomial proof,
 
 On 7 December 2026 a fresh copy with an empty local build directory passed all 72 module replays and the audit of 95 named ledger declarations. The allowed axioms were `propext`, `Classical.choice` and `Quot.sound`.
 
+The verifier also passed on the committed package with `python scripts/verify.py arxiv-2501-13850 --inspect`. It inspected the elaborated declarations and replayed all 72 modules. [Tested revision](https://github.com/william851119/formalized-papers/commit/501a75dcd30f9f5c1c708539ddc892ab58218a3a)
+
 The package pins Lean 4.31.0 and Mathlib commit `fabf563a7c95a166b8d7b6efca11c8b4dc9d911f`. The repository verifier builds the package, inspects the elaborated statements, audits the transitive axioms of every declaration in all local modules and replays the proofs in the kernel. It also checks that the boundary counterexample proves the negation of the recorded proposition. [Dependency lock](lake-manifest.json) · [Verifier](../../scripts/verify.py)
 
 ```sh
