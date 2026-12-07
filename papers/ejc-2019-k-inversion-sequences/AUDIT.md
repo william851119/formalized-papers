@@ -20,3 +20,5 @@ The package pins Lean 4.31.0 and Mathlib commit `fabf563a7c95a166b8d7b6efca11c8b
 ```sh
 python scripts/verify.py ejc-2019-k-inversion-sequences --fetch-cache --inspect
 ```
+
+All 29 modules passed kernel replay at the [verified journal-package revision](https://github.com/william851119/formalized-papers/commit/dd601cbc10f9c1b69b27813561b8927c756a11e8). The verifier also checked the statement ledger, the refutations of the printed index range and transitive axiom dependencies.
