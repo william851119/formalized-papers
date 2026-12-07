@@ -65,7 +65,7 @@ private theorem exp_neg_quadratic (x : ℝ) (hx : 0<x) : Real.exp (-x) < 1-x+x^2
     dsimp [f]
     convert ((((hasDerivAt_const t (1:ℝ)).sub (hasDerivAt_id t)).add (((hasDerivAt_id t).pow 2).div_const 2)).sub
       (Real.hasDerivAt_exp (-t) |>.comp t (hasDerivAt_id t).neg)) using 1
-    simp
+    all_goals first | rfl | simp
   have mono : StrictMonoOn f (Set.Ici 0) := by
     apply strictMonoOn_of_deriv_pos (convex_Ici 0) (fun t _ ↦ (der t).continuousAt.continuousWithinAt)
     intro t ht

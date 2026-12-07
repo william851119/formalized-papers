@@ -25,7 +25,9 @@ theorem highPart_eq_window {l w : ℕ} (f : Poly q) (cap : f.degree < (l+w:ℕ))
     by_cases big : i<l+w
     · let j : Fin w := ⟨i-l,by omega⟩
       have h := congrFun ((degreeLTEquiv (ZMod q) w).apply_symm_apply (coefficientWindow l w f)) j
-      simpa only [degreeLTEquiv,coefficientWindow,j,Nat.add_sub_of_le hli] using h.symm
+      change ((degreeLTEquiv (ZMod q) w).symm (coefficientWindow l w f) : Poly q).coeff j.val = coefficientWindow l w f j at h
+      rw [h]
+      simp only [coefficientWindow,j,Nat.add_sub_of_le hli]
     · have z := (degree_lt_iff_coeff_zero _ _).mp cap i (by omega)
       have z' := (degree_lt_iff_coeff_zero _ _).mp
         (mem_degreeLT.mp ((degreeLTEquiv (ZMod q) w).symm (coefficientWindow l w f)).property)
