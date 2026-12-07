@@ -161,15 +161,16 @@ def status_text(ledger=None):
 
 
 def coverage_blocks(root, records, ledgers):
-    table = ['| Paper | Formalization | Coverage |', '| --- | --- | --- |']
+    table = ['| Paper | Our formalization | External formalizations | Coverage |', '| --- | --- | --- | --- |']
     blocks = {}
     for paper in records:
         key, title = paper['id'], paper['title'].replace('|', r'\|')
         source = f"[{title}]({paper['source_url']})"
-        links = []
+        local_link = '—'
+        external_links = []
         for upstream in paper.get('existing_formalizations', []):
             label = upstream['repository'].rstrip('/').split('/')[-1]
-            links.append(f"[External {label} (unaudited)]({upstream['url']})")
+            external_links.append(f"[{label} (unaudited)]({upstream['url']})")
         summary = status_text(ledgers.get(key))
         if key in ledgers:
             package = paper['package']
@@ -180,8 +181,8 @@ def coverage_blocks(root, records, ledgers):
                 package_summary = annotated + ' [Errata](ERRATA.md)'
                 summary = annotated + f' [Errata]({package}/ERRATA.md)'
             blocks[root / package / 'README.md'] = '**Coverage** — ' + package_summary
-            links.insert(0, f'[Lean package]({package}/)')
-        table.append(f"| {source} | {'<br>'.join(links) or '—'} | {summary} |")
+            local_link = f'[Lean package]({package}/)'
+        table.append(f"| {source} | {local_link} | {'<br>'.join(external_links) or '—'} | {summary} |")
     blocks[root / 'README.md'] = '\n'.join(table)
     return blocks
 

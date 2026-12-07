@@ -43,9 +43,9 @@ The following checksums were recomputed from the package files. Together the fil
 
 ## Scope of the correction
 
-Theorem 1 holds as stated. The Section 3 remark that every sufficiently large set of the constructed points contains a $2^d$-hole fails for collinear sets.
+Theorem 1 holds as stated. The Section 3 guarantee of a $2^d$-hole holds for the constructed points in general position. Collinear subsets show why a hypothesis is needed. [Section 3, arXiv v2](https://arxiv.org/pdf/2007.08972v2#page=8) · [General-position theorem](ConvexHoles/ChartHole/StageInduction.lean#L86) · [Collinear counterexample](ConvexHoles/OmittedRemark.lean#L76) · [Errata](ERRATA.md)
 
-Fixing all but one coordinate gives arbitrarily large collinear subsets of the very chart used in the paper. The ledger distinguishes the interpretation restricted to general position and the planar order-type conjecture. The source notes give the edition-specific corrections and their supporting declarations. [Chart counterexample](ConvexHoles/OmittedRemark.lean) · [Planar conjecture](ConvexHoles/PlanarConjecture.lean) · [Errata](ERRATA.md)
+The paper omits the argument for the constructed points. The independent proof applies Lemma 7(b) to the binary coordinate grid, then inducts on dimension. At a split with two sufficiently large children it lifts a hole from each horizontal projection. If every split has a small child, it uses the order of the discarded children to find a convex chain whose hull is empty relative to the input. The resulting size threshold depends only on the dimension under general position. The separate exponential-hole question for arbitrary general-position sets remains a conjecture in the ledger. [Height estimate](ConvexHoles/ChartHole/Scale.lean#L12) · [Lifting from two children](ConvexHoles/ChartHole/GridForkVerified.lean#L13) · [Convex chain](ConvexHoles/ChartHole/CombChain.lean#L11) · [Proof](CHART-HOLE.md) · [Conjecture](ConvexHoles/Questions.lean#L13)
 
 ## Verification
 
@@ -63,3 +63,7 @@ python scripts/test_verifier.py arxiv-2007-08972
 python scripts/verify.py arxiv-2007-08972 --fetch-cache
 python scripts/verify.py --update-status
 ```
+
+## Section 3 general-position verification
+
+The December 7, 2026 local verification built the package entry point and the new theorem with Lean 4.31.0 and checked all 11 dependency pins. The axiom audit checked every declaration in the 27 new modules. LeanChecker replayed all 27. The concluding theorem depends on `propext`, `Classical.choice` and `Quot.sound`. An explicit type check confirmed that the threshold precedes both the word length and the choice of subset, and that emptiness is measured against the entire input. [Theorem](ConvexHoles/ChartHole/StageInduction.lean#L86) · [Stronger closed-hull result](ConvexHoles/ChartHole/StageInduction.lean#L36)

@@ -6,35 +6,35 @@ This collection tracks published papers and public research preprints by Ting-We
 
 <!-- coverage:start -->
 
-| Paper | Formalization | Coverage |
-| --- | --- | --- |
-| [When Joints Meet Extremal Graph Theory: Hypergraph Joints](https://arxiv.org/abs/2410.06498v1) | — | Queued |
-| [When entropy meets Turán: new proofs and hypergraph Turán results](https://arxiv.org/abs/2412.08075v3) | — | Queued |
-| [Even-degeneracy of a random graph](https://arxiv.org/abs/2506.01021v2) | — | Queued |
-| [Finite field Nikodym problem for spread line sets](https://arxiv.org/abs/2601.20851v2) | [Lean package](papers/arxiv-2601-20851/)<br>[External open-math-agents (unaudited)](https://github.com/lefttosolve2/open-math-agents/blob/7e5c5c525a8585a53714dc1ad2841354f7368218/proofs/arxiv-2601.20851.lean) | Done |
-| [Uniform Set Systems with Uniform Witnesses](https://arxiv.org/abs/2602.17459v2) | — | Queued |
-| [Vertex-minor universality of a random graph](https://arxiv.org/abs/2603.13600v3) | — | Queued |
-| [A dichotomy for hypergraph Zarankiewicz problems on axis-parallel boxes](https://arxiv.org/abs/2604.20815v1) | — | Queued |
-| [Asymptotically sharp bounds for affine subspace statistics in F₂ⁿ](https://arxiv.org/abs/2607.25920v1) | [Lean package](papers/arxiv-2607-25920/)<br>[External formal-papers-2026 (unaudited)](https://github.com/google-deepmind/formal-papers-2026/tree/8cd73ceae7ea5b64c09aafdc37ce69971b5175cc/arxiv/2607.25920) | Done |
-| [Asymptotics of the Brown–Erdős–Sós problem at integer exponents](https://arxiv.org/abs/2609.38115v1) | — | Queued |
-| [On Colorful Kruskal–Katona Theorems](https://arxiv.org/abs/2610.02165v1) | — | Queued |
-| [A nearly tight bound on the probability G(n,p) is even-degenerate](https://arxiv.org/abs/2611.03444v1) | — | Queued |
-| [The Nikodym Set problem over finite fields](https://arxiv.org/abs/2612.02415v1) | [Lean package](papers/arxiv-2612-02415/)<br>[External Nikodym (unaudited)](https://github.com/ShengtongZhang-alt/Nikodym/tree/0cd3550000630f4653fac67db43c2d264a0ca426) | Done |
-| [Uniform set systems with small VC-dimension](https://arxiv.org/abs/2501.13850v2) | — | Queued |
-| [The Oddtown problem modulo a composite number](https://arxiv.org/abs/2509.00586v2) | — | Queued |
-| [Edge inducibility via local directed graphs](https://arxiv.org/abs/2509.24064v1) | — | Queued |
-| [Kruskal–Katona-Type Problems via the Entropy Method](https://arxiv.org/abs/2307.15379v3) | — | Queued |
-| [A Purely Entropic Approach to the Rainbow Triangle Problem](https://arxiv.org/abs/2407.14084v1) | [Lean package](papers/arxiv-2407-14084/) | Done |
-| [Empty red-red-blue triangles](https://arxiv.org/abs/2409.17078v3) | — | Queued |
-| [Many cliques with small degree powers](https://arxiv.org/abs/2410.04744v2) | — | Queued |
-| [Tight Bound and Structural Theorem for Joints](https://arxiv.org/abs/2307.15380v3) | — | Queued |
-| [On convex holes in d-dimensional point sets](https://arxiv.org/abs/2007.08972v2) | [Lean package](papers/arxiv-2007-08972/) | Done · Theorem 1 holds as stated. The Section 3 remark that every sufficiently large set of the constructed points contains a $2^d$-hole fails for collinear sets. [Errata](papers/arxiv-2007-08972/ERRATA.md) |
-| [Empty axis-parallel boxes](https://arxiv.org/abs/2009.05820v3) | — | Queued |
-| [Digital almost nets](https://arxiv.org/abs/2102.12872v3) | [Lean package](papers/arxiv-2102-12872/) | Done · Theorem 1 holds as stated, using a separate proof for $n<2dt$. Theorem 2 is proved for $n\ge d$, with $\varepsilon<1/4$ for its first lower bound. [Errata](papers/arxiv-2102-12872/ERRATA.md) |
-| [A simple proof of the Gan-Loh-Sudakov conjecture](https://arxiv.org/abs/2201.05181v2) | [Lean package](papers/arxiv-2201-05181/) | Done |
-| [Sharp density bounds on the finite field Kakeya problem](https://arxiv.org/abs/2108.00074v2) | [Lean package](papers/arxiv-2108-00074/)<br>[External kakeya-finite-lean (unaudited)](https://github.com/yooeonwoo/kakeya-finite-lean/tree/98c3dce17c900edea26a1c29c7747f7aad519b00) | Done |
-| [1/k-Eulerian Polynomials and k-Inversion Sequences](https://doi.org/10.37236/8466) | — | Queued |
-| [Several improved asymptotic normality criteria and their applications to graph polynomials](https://doi.org/10.1016/j.disc.2022.113303) | — | Queued |
+| Paper | Our formalization | External formalizations | Coverage |
+| --- | --- | --- | --- |
+| [When Joints Meet Extremal Graph Theory: Hypergraph Joints](https://arxiv.org/abs/2410.06498v1) | — | — | Queued |
+| [When entropy meets Turán: new proofs and hypergraph Turán results](https://arxiv.org/abs/2412.08075v3) | — | — | Queued |
+| [Even-degeneracy of a random graph](https://arxiv.org/abs/2506.01021v2) | — | — | Queued |
+| [Finite field Nikodym problem for spread line sets](https://arxiv.org/abs/2601.20851v2) | [Lean package](papers/arxiv-2601-20851/) | [open-math-agents (unaudited)](https://github.com/lefttosolve2/open-math-agents/blob/7e5c5c525a8585a53714dc1ad2841354f7368218/proofs/arxiv-2601.20851.lean) | Done |
+| [Uniform Set Systems with Uniform Witnesses](https://arxiv.org/abs/2602.17459v2) | — | — | Queued |
+| [Vertex-minor universality of a random graph](https://arxiv.org/abs/2603.13600v3) | — | — | Queued |
+| [A dichotomy for hypergraph Zarankiewicz problems on axis-parallel boxes](https://arxiv.org/abs/2604.20815v1) | — | — | Queued |
+| [Asymptotically sharp bounds for affine subspace statistics in F₂ⁿ](https://arxiv.org/abs/2607.25920v1) | [Lean package](papers/arxiv-2607-25920/) | [formal-papers-2026 (unaudited)](https://github.com/google-deepmind/formal-papers-2026/tree/8cd73ceae7ea5b64c09aafdc37ce69971b5175cc/arxiv/2607.25920) | Done |
+| [Asymptotics of the Brown–Erdős–Sós problem at integer exponents](https://arxiv.org/abs/2609.38115v1) | — | — | Queued |
+| [On Colorful Kruskal–Katona Theorems](https://arxiv.org/abs/2610.02165v1) | — | — | Queued |
+| [A nearly tight bound on the probability G(n,p) is even-degenerate](https://arxiv.org/abs/2611.03444v1) | — | — | Queued |
+| [The Nikodym Set problem over finite fields](https://arxiv.org/abs/2612.02415v1) | [Lean package](papers/arxiv-2612-02415/) | [Nikodym (unaudited)](https://github.com/ShengtongZhang-alt/Nikodym/tree/0cd3550000630f4653fac67db43c2d264a0ca426) | Done |
+| [Uniform set systems with small VC-dimension](https://arxiv.org/abs/2501.13850v2) | — | — | Queued |
+| [The Oddtown problem modulo a composite number](https://arxiv.org/abs/2509.00586v2) | — | — | Queued |
+| [Edge inducibility via local directed graphs](https://arxiv.org/abs/2509.24064v1) | — | — | Queued |
+| [Kruskal–Katona-Type Problems via the Entropy Method](https://arxiv.org/abs/2307.15379v3) | — | — | Queued |
+| [A Purely Entropic Approach to the Rainbow Triangle Problem](https://arxiv.org/abs/2407.14084v1) | [Lean package](papers/arxiv-2407-14084/) | — | Done |
+| [Empty red-red-blue triangles](https://arxiv.org/abs/2409.17078v3) | — | — | Queued |
+| [Many cliques with small degree powers](https://arxiv.org/abs/2410.04744v2) | — | — | Queued |
+| [Tight Bound and Structural Theorem for Joints](https://arxiv.org/abs/2307.15380v3) | — | — | Queued |
+| [On convex holes in d-dimensional point sets](https://arxiv.org/abs/2007.08972v2) | [Lean package](papers/arxiv-2007-08972/) | — | Done |
+| [Empty axis-parallel boxes](https://arxiv.org/abs/2009.05820v3) | — | — | Queued |
+| [Digital almost nets](https://arxiv.org/abs/2102.12872v3) | [Lean package](papers/arxiv-2102-12872/) | — | Done · Theorem 1 holds as stated, using a separate proof for $n<2dt$. Theorem 2 is proved for $n\ge d$, with $\varepsilon<1/4$ for its first lower bound. [Errata](papers/arxiv-2102-12872/ERRATA.md) |
+| [A simple proof of the Gan-Loh-Sudakov conjecture](https://arxiv.org/abs/2201.05181v2) | [Lean package](papers/arxiv-2201-05181/) | — | Done |
+| [Sharp density bounds on the finite field Kakeya problem](https://arxiv.org/abs/2108.00074v2) | [Lean package](papers/arxiv-2108-00074/) | [kakeya-finite-lean (unaudited)](https://github.com/yooeonwoo/kakeya-finite-lean/tree/98c3dce17c900edea26a1c29c7747f7aad519b00) | Done |
+| [1/k-Eulerian Polynomials and k-Inversion Sequences](https://doi.org/10.37236/8466) | — | — | Queued |
+| [Several improved asymptotic normality criteria and their applications to graph polynomials](https://doi.org/10.1016/j.disc.2022.113303) | — | — | Queued |
 
 <!-- coverage:end -->
 

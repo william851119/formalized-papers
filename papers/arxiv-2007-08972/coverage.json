@@ -8,7 +8,6 @@
     "ConvexHoles.VerifiedSigns.L15S5R4.Part03",
     "ConvexHoles.HarborthDivided"
   ],
-  "coverage_note": "Theorem 1 holds as stated. The Section 3 remark that every sufficiently large set of the constructed points contains a $2^d$-hole fails for collinear sets.",
   "source_version": "arXiv:2007.08972v2",
   "source_url": "https://arxiv.org/pdf/2007.08972v2",
   "sha256": "fdc0f457223f5b39a879501f827514926027a9399c0d7dd8b85faf10300cdef6",
@@ -972,7 +971,7 @@
       "status": "refuted",
       "declarations": [],
       "review": "Agent source comparison. Every sufficiently large subset of the constructed chart points contains a 2^d-hole.",
-      "discrepancy": "Axis slices of the actual chart give arbitrarily large collinear counterexamples to the unrestricted wording. The contextual general-position interpretation is recorded separately.",
+      "discrepancy": "Fixing all but one coordinate gives arbitrarily large collinear counterexamples to the unrestricted wording. The corrected claim assumes the constructed points are in general position.",
       "refutation": {
         "proposition": {
           "name": "ConvexHoles.printedUniversalHortonClaim",
@@ -982,7 +981,7 @@
           "name": "ConvexHoles.refute_printedUniversalHortonClaim",
           "module": "ConvexHoles.OmittedRemark"
         },
-        "corrected_claim": "axis-obstruction",
+        "corrected_claim": "gp-chart",
         "erratum": "ERRATA.md"
       }
     },
@@ -1033,20 +1032,27 @@
     {
       "id": "gp-chart",
       "kind": "claim",
-      "location": "General-position interpretation of the omitted argument. arXiv pp. 8–9, journal PDF pp. 8.",
-      "statement": "The general-position reading of the omitted claim asserts a 2^d-hole in all sufficiently large chart sets in general position. Dimension two is proved.",
-      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
-      "dependencies": [],
+      "location": "General-position interpretation of the first Section 3 remark. arXiv p. 8, journal PDF p. 8.",
+      "statement": "For every fixed d≥2, every sufficiently large general-position subset of points of the form P(a) contains a hole with exactly 2^d vertices.",
+      "assumptions": "The input is a subset of the unperturbed binary construction in dimension d. The size threshold depends only on d, uniformly in the word length and the choice of subset. Emptiness is tested against the entire input.",
+      "dependencies": [
+        "geometric-seven",
+        "chart"
+      ],
       "conditional": false,
-      "status": "statement-only",
+      "status": "fidelity-reviewed",
       "declarations": [
         {
-          "name": "ConvexHoles.generalPositionChartHole",
-          "module": "ConvexHoles.Questions"
+          "name": "ConvexHoles.generalPositionChartHole_verified",
+          "module": "ConvexHoles.ChartHole.StageInduction"
+        },
+        {
+          "name": "ConvexHoles.stage_clean",
+          "module": "ConvexHoles.ChartHole.StageInduction"
         }
       ],
-      "review": "Reviewed against the omitted Section 3 argument. The collinear counterexample refutes the unrestricted claim. The interpretation restricted to general position remains undecided, and the source gives no separate proof for it.",
-      "discrepancy": "The paper omits its argument and does not specify a distribution hypothesis in the last sentence."
+      "review": "Codex source-fidelity review compared both editions with the quantified Lean statement and the definition of a hole. The independent proof uses Lemma 7(b) and induction on the dimension. Two large children of a prefix yield a hole by lifting holes from their projections. If every split has a small child, a long convex chain yields the required hole. Its closed convex hull contains exactly the selected input points.",
+      "discrepancy": "The final sentence omits the general-position hypothesis and the paper omits the proof. The axis-obstruction entry records the counterexample to the unrestricted statement."
     },
     {
       "id": "gp-chart-plane",

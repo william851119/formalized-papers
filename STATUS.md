@@ -42,7 +42,7 @@ Theorem 1 constructs a finite digital almost net with the stated error at every 
 
 ## On convex holes in d-dimensional point sets
 
-All twelve numbered results are mapped to Lean. The proof of Theorem 1 passes from digital nets to a binary construction, then perturbs the points into general position. The Section 3 counting bounds use independently checked planar five-hole and six-hole proofs. [Paper](https://arxiv.org/abs/2007.08972v2) · [Proof index](papers/arxiv-2007-08972/README.md) · [Verification](papers/arxiv-2007-08972/AUDIT.md)
+All twelve numbered results are mapped to Lean. The proof of Theorem 1 passes from digital nets to a binary construction, then perturbs the points into general position. For the Section 3 remark, every sufficiently large subset of the unperturbed construction in general position in dimension $d\ge2$ contains a $2^d$-hole. The Section 3 counting bounds use independently checked planar five-hole and six-hole proofs. [Paper](https://arxiv.org/abs/2007.08972v2) · [Proof of the chart remark](papers/arxiv-2007-08972/CHART-HOLE.md) · [Proof index](papers/arxiv-2007-08972/README.md) · [Verification](papers/arxiv-2007-08972/AUDIT.md)
 
 ## Work queue
 

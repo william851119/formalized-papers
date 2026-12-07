@@ -45,14 +45,32 @@ def refutation_records():
     verify.ledger_rows(ledger, 'fixture')
     assert verify.status_text(ledger) == 'Done'
     root = Path('portfolio')
+    upstream = [
+        {'repository': 'https://example.org/first', 'url': 'https://example.org/ref-1'},
+        {'repository': 'https://example.org/second', 'url': 'https://example.org/ref-2'},
+    ]
     record = dict(id='fixture', title='Fixture', source_url='https://example.org', package='papers/fixture',
-                  existing_formalizations=[{'repository': 'https://example.org/external', 'url': 'https://example.org/ref'}])
+                  existing_formalizations=upstream)
+    local_only = dict(record, id='local', package='papers/local', existing_formalizations=[])
+    external_only = dict(record, id='external', package=None)
+    local_ledger = dict(ledger, paper_id='local')
     ledger['coverage_note'] = 'The lower bound assumes a positive level.'
-    blocks = verify.coverage_blocks(root, [record], {'fixture': ledger})
-    assert 'Done · The lower bound assumes a positive level.' in blocks[root / 'README.md']
-    assert '[Errata](papers/fixture/ERRATA.md)' in blocks[root / 'README.md']
-    assert '[Lean package](papers/fixture/)<br>[External external (unaudited)]' in blocks[root / 'README.md']
+    blocks = verify.coverage_blocks(root, [record, local_only, external_only],
+                                    {'fixture': ledger, 'local': local_ledger})
+    header, divider, both, local, external = blocks[root / 'README.md'].splitlines()
+    assert header == '| Paper | Our formalization | External formalizations | Coverage |'
+    assert divider == '| --- | --- | --- | --- |'
+    paper, local_link, external_links, coverage = both.strip('| ').split(' | ')
+    assert paper == '[Fixture](https://example.org)'
+    assert local_link == '[Lean package](papers/fixture/)'
+    first, second = external_links.split('<br>')
+    assert first.endswith('first (unaudited)](https://example.org/ref-1)')
+    assert second.endswith('second (unaudited)](https://example.org/ref-2)')
+    assert coverage == 'Done · The lower bound assumes a positive level. [Errata](papers/fixture/ERRATA.md)'
+    assert local.strip('| ').split(' | ') == [paper, '[Lean package](papers/local/)', '—', 'Done']
+    assert external.strip('| ').split(' | ') == [paper, '—', external_links, 'Queued']
     assert blocks[root / 'papers/fixture/README.md'].endswith(ledger['coverage_note'] + ' [Errata](ERRATA.md)')
+    assert blocks[root / 'papers/local/README.md'] == '**Coverage** — Done'
     fixed['conditional'] = True
     rejected(lambda: verify.ledger_rows(ledger, 'fixture'), 'Missing checked correction')
     fixed['conditional'] = False
