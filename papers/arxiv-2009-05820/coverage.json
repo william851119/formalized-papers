@@ -1,0 +1,1322 @@
+{
+  "paper_id": "arxiv-2009-05820",
+  "source_version": "arXiv:2009.05820v3",
+  "source_url": "https://arxiv.org/pdf/2009.05820v3",
+  "retrieved": "2026-12-06",
+  "sha256": "3df851ef9814f5af2a34cef1ab552f0ab6de3536e41de086c52181fd3fe24422",
+  "source_license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "inventory_complete": true,
+  "inventory_note": "The 14-page arXiv v3 contains Theorems 1–3, Lemma 4, Claims 1–10, Proposition 8 and Definitions 5–7. The inventory also covers the strict-open geometry, deterministic algorithm, operation estimate, cited slab comparison, asymptotic consequences and final conjecture.",
+  "coverage_note": "Proposition 8 holds for $d \\ge 2$.",
+  "coverage_targets": {
+    "main_theorems": [
+      "theorem-1",
+      "theorem-2",
+      "theorem-3"
+    ],
+    "proof_strategy": [
+      "dispersion",
+      "limit",
+      "radial",
+      "eq-2",
+      "lemma-4",
+      "weights",
+      "bases",
+      "canonical",
+      "def-5",
+      "claim-1",
+      "claim-2",
+      "claim-3",
+      "claim-4",
+      "claim-5",
+      "first-stage",
+      "claim-6",
+      "claim-7",
+      "claim-8",
+      "second-stage",
+      "slabs",
+      "def-6",
+      "def-7",
+      "claim-9",
+      "claim-10",
+      "preprocessing",
+      "digits",
+      "algorithm",
+      "torus",
+      "eq-8",
+      "torus-shifts",
+      "prop-8",
+      "circle",
+      "elementary",
+      "upper-constant",
+      "min-attained"
+    ]
+  },
+  "claims": [
+    {
+      "id": "dispersion",
+      "kind": "definition",
+      "location": "§1, dispersion and extremal configurations, arXiv v3 p. 1",
+      "statement": "The volume is the product of the side lengths of an open box. Dispersion takes the largest empty volume and optimizes over exactly n points in the closed unit cube.",
+      "assumptions": "Finite point sets in positive dimension.",
+      "dependencies": [],
+      "conditional": false,
+      "review": "A maximum-volume empty box exists. The infimum formulation gives the paper’s universal empty-box statement.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Basic",
+          "name": "EmptyBoxes.Box.InUnit"
+        },
+        {
+          "module": "EmptyBoxes.Basic",
+          "name": "EmptyBoxes.Box.Contains"
+        },
+        {
+          "module": "EmptyBoxes.Basic",
+          "name": "EmptyBoxes.Box.EmptyOf"
+        },
+        {
+          "module": "EmptyBoxes.Basic",
+          "name": "EmptyBoxes.Box.vol"
+        },
+        {
+          "module": "EmptyBoxes.Basic",
+          "name": "EmptyBoxes.dispersion"
+        },
+        {
+          "module": "EmptyBoxes.Basic",
+          "name": "EmptyBoxes.minDispersion"
+        },
+        {
+          "module": "EmptyBoxes.Maximum",
+          "name": "EmptyBoxes.dispersion_attained"
+        },
+        {
+          "module": "EmptyBoxes.Maximum",
+          "name": "EmptyBoxes.le_minDispersion_iff"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "limit",
+      "kind": "proposition",
+      "location": "§1, existence of the asymptotic constant, arXiv v3 p. 1",
+      "statement": "For fixed dimension, $n m_d(n)$ converges to $c_d$.",
+      "assumptions": "Every positive dimension.",
+      "dependencies": [
+        "slabs",
+        "theorem-2"
+      ],
+      "conditional": false,
+      "review": "The rescaled least-populated slab gives the Dumitrescu–Jiang comparison. Applying it for every fixed smaller budget identifies the limit. Projecting from larger dimension supplies finite upper bounds.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Limit",
+          "name": "EmptyBoxes.limit_from_slabs"
+        },
+        {
+          "module": "EmptyBoxes.LimitBounds",
+          "name": "EmptyBoxes.projected_dispersion"
+        },
+        {
+          "module": "EmptyBoxes.LimitBounds",
+          "name": "EmptyBoxes.scaled_dispersion_bounded"
+        },
+        {
+          "module": "EmptyBoxes.LimitBounds",
+          "name": "EmptyBoxes.dispersion_limit"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "theorem-1",
+      "kind": "theorem",
+      "location": "Theorem 1 and (1), arXiv v3 p. 2",
+      "statement": "$m_d(n)\\ge \\frac{2d}{en}(1-4d n^{-1/d})$.",
+      "assumptions": "Positive d and n.",
+      "dependencies": [
+        "lemma-4",
+        "eq-2",
+        "weights"
+      ],
+      "conditional": false,
+      "review": "The logarithmic weight and nearest-face shaving give an empty box in the nontrivial range. Positivity of dispersion handles the remaining budgets.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.LowerTheorems",
+          "name": "EmptyBoxes.theorem1"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "theorem-2",
+      "kind": "theorem",
+      "location": "Theorem 2, arXiv v3 p. 2",
+      "statement": "At most $n$ points suffice for dispersion at most $8000d^2\\log(d)/n$.",
+      "assumptions": "Every d≥3 and n≥1.",
+      "dependencies": [
+        "second-stage",
+        "slabs",
+        "first-stage"
+      ],
+      "conditional": false,
+      "review": "Good boxes are hit with radical-inverse points. Translated copies cover all large boxes, and the slab comparison removes the divisibility restriction.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.UpperTheorem",
+          "name": "EmptyBoxes.theorem2"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "theorem-3",
+      "kind": "theorem",
+      "location": "Theorem 3 and both numerical consequences, arXiv v3 p. 2",
+      "statement": "$c_d\\ge R_0\\exp(-(R_0-T)/(2d))$. In particular $c_d\\ge(2d/e)(1+e^{-2d})$ and $c_2\\ge1.50476$.",
+      "assumptions": "Positive d and 0<T<R₀, with R₀−T<log(R₀/T).",
+      "dependencies": [
+        "eq-2",
+        "lemma-4",
+        "weights",
+        "limit"
+      ],
+      "conditional": false,
+      "review": "A cap on the logarithm excludes near-center points once the budget is large enough. The limiting inequality is specialized with exact numerical bounds.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Asymptotic",
+          "name": "EmptyBoxes.theorem3"
+        },
+        {
+          "module": "EmptyBoxes.Asymptotic",
+          "name": "EmptyBoxes.theorem3_general"
+        },
+        {
+          "module": "EmptyBoxes.Asymptotic",
+          "name": "EmptyBoxes.theorem3_plane"
+        },
+        {
+          "module": "EmptyBoxes.LowerConstants",
+          "name": "EmptyBoxes.improved_parameters"
+        },
+        {
+          "module": "EmptyBoxes.LowerConstants",
+          "name": "EmptyBoxes.planar_parameters"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "radial",
+      "kind": "lemma",
+      "location": "§2, radial change of variables, arXiv v3 p. 2",
+      "statement": "The volume parameter of a point in a centered cube has constant density $1/n$ on the parameter interval.",
+      "assumptions": "Positive d and n, nonnegative radius, measurable weight integrable on the parameter interval.",
+      "dependencies": [
+        "dispersion"
+      ],
+      "conditional": false,
+      "review": "The sup-norm sublevel sets are cubes of explicitly computed Lebesgue volume.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.RadialWeight",
+          "name": "EmptyBoxes.radialParameter_map"
+        },
+        {
+          "module": "EmptyBoxes.RadialWeight",
+          "name": "EmptyBoxes.radial_weight_integral"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "eq-2",
+      "kind": "lemma",
+      "location": "§2, averaging inequality (2), arXiv v3 p. 2",
+      "statement": "Some center has total weight at most the integral of the weight divided by the volume of the set of centers.",
+      "assumptions": "The eroded cube has positive side length and the weight is nonnegative and vanishes above the cutoff.",
+      "dependencies": [
+        "radial"
+      ],
+      "conditional": false,
+      "review": "Translation invariance gives the total integral. Removing finitely many possible centers preserves measure and avoids the logarithm at zero.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Averaging",
+          "name": "EmptyBoxes.averaging"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "lemma-4",
+      "kind": "lemma",
+      "location": "Lemma 4 and (3)–(4), arXiv v3 p. 3",
+      "statement": "Shaving gives an empty box of volume at least the original volume times the product of the square roots of the relative sup norms.",
+      "assumptions": "A translated cube inside the unit cube and a center distinct from the sample, as provided by (2).",
+      "dependencies": [
+        "eq-2"
+      ],
+      "conditional": false,
+      "review": "A dominant coordinate assigns each displacement to a face. The nearest distance on each face and AM–GM bound the product of the side lengths.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Shaving",
+          "name": "EmptyBoxes.dominant_spec"
+        },
+        {
+          "module": "EmptyBoxes.Shaving",
+          "name": "EmptyBoxes.shave_coordinate"
+        },
+        {
+          "module": "EmptyBoxes.Shaving",
+          "name": "EmptyBoxes.lemma4"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "weights",
+      "kind": "construction",
+      "location": "§2, simple and capped logarithmic weights (5), arXiv v3 p. 4",
+      "statement": "The two weight integrals are $R_0$ and $R_0-T$. When the sum lies below the cap, every contributing point uses the logarithmic branch.",
+      "assumptions": "Positive R₀ and, for the capped weight, 0<T<R₀. The simple weight is evaluated away from the center.",
+      "dependencies": [
+        "radial",
+        "lemma-4"
+      ],
+      "conditional": false,
+      "review": "Direct integration computes the masses. The exponential of the weight sum recovers the product in Lemma 4.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.WeightFunction",
+          "name": "EmptyBoxes.logWeight"
+        },
+        {
+          "module": "EmptyBoxes.Weights",
+          "name": "EmptyBoxes.logWeight_integral"
+        },
+        {
+          "module": "EmptyBoxes.WeightProduct",
+          "name": "EmptyBoxes.weight_product"
+        },
+        {
+          "module": "EmptyBoxes.WeightProduct",
+          "name": "EmptyBoxes.cap_inactive"
+        },
+        {
+          "module": "EmptyBoxes.WeightedBox",
+          "name": "EmptyBoxes.weighted_empty_box"
+        },
+        {
+          "module": "EmptyBoxes.LowerScale",
+          "name": "EmptyBoxes.simple_weight_constant"
+        },
+        {
+          "module": "EmptyBoxes.LowerTheorems",
+          "name": "EmptyBoxes.capped_limit"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "bases",
+      "kind": "construction",
+      "location": "§3, prime bases, arXiv v3 p. 5",
+      "statement": "The bases are distinct primes with $2d+1<p_i\\le d^3$ and $\\log\\gamma\\le3d\\log d$.",
+      "assumptions": "d≥3 and γ is the product of the bases.",
+      "dependencies": [],
+      "conditional": false,
+      "review": "An elementary finite prime-count argument gives the cubic bound. The selected bases also give the product estimates used for shrinking and expansion.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.PrimeBases",
+          "name": "EmptyBoxes.basePrime_prime"
+        },
+        {
+          "module": "EmptyBoxes.PrimeBases",
+          "name": "EmptyBoxes.basePrime_injective"
+        },
+        {
+          "module": "EmptyBoxes.PrimeBases",
+          "name": "EmptyBoxes.basePrime_large"
+        },
+        {
+          "module": "EmptyBoxes.PrimeBases",
+          "name": "EmptyBoxes.basePrime_le_cube"
+        },
+        {
+          "module": "EmptyBoxes.UpperEndgame",
+          "name": "EmptyBoxes.prime_product_log"
+        },
+        {
+          "module": "EmptyBoxes.ShrunkBox",
+          "name": "EmptyBoxes.prime_product_bounds"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "canonical",
+      "kind": "proposition",
+      "location": "§3, canonical boxes and digit reversal, arXiv v3 p. 5",
+      "statement": "The indices of radical-inverse points in a canonical box form one arithmetic progression.",
+      "assumptions": "Coordinate bases are distinct primes and the box has base-power grid endpoints.",
+      "dependencies": [
+        "bases"
+      ],
+      "conditional": false,
+      "review": "A digit prefix specifies one residue in each coordinate. The Chinese remainder theorem gives the initial index and common step.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Radical",
+          "name": "EmptyBoxes.radical_prefix"
+        },
+        {
+          "module": "EmptyBoxes.Radical",
+          "name": "EmptyBoxes.radical_cell"
+        },
+        {
+          "module": "EmptyBoxes.Canonical",
+          "name": "EmptyBoxes.GoodPair.canonical_preimage"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "def-5",
+      "kind": "definition",
+      "location": "Definition 5 and (6), arXiv v3 p. 5",
+      "statement": "A good pair consists of a canonical box and a half-open three-digit refinement of volume in $[1/(4n),1/n]$.",
+      "assumptions": "The lower and upper fine-grid endpoints are ordered; the upper endpoint may equal the full grid length.",
+      "dependencies": [
+        "canonical"
+      ],
+      "conditional": false,
+      "review": "The representation retains both the containing box and its refinement, their volumes, membership, and the step of the progression.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.GoodBoxes",
+          "name": "EmptyBoxes.GoodPair"
+        },
+        {
+          "module": "EmptyBoxes.GoodBoxes",
+          "name": "EmptyBoxes.GoodPair.Mem"
+        },
+        {
+          "module": "EmptyBoxes.GoodBoxes",
+          "name": "EmptyBoxes.GoodPair.volume_ratio"
+        },
+        {
+          "module": "EmptyBoxes.Rounding",
+          "name": "EmptyBoxes.GoodPair.step_upper"
+        },
+        {
+          "module": "EmptyBoxes.Rounding",
+          "name": "EmptyBoxes.GoodPair.step_lower"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "claim-1",
+      "kind": "claim",
+      "location": "Claim 1, arXiv v3 p. 6",
+      "statement": "There are at most $\\gamma^{12}$ sets of allowed progression indices.",
+      "assumptions": "Good pairs for fixed prime bases.",
+      "dependencies": [
+        "def-5",
+        "def-6"
+      ],
+      "conditional": false,
+      "review": "Four three-digit parameters per coordinate encode the allowable residues. The abstract congruences agree with the indices hitting the actual good box.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Descriptors",
+          "name": "EmptyBoxes.GoodPair.descriptor_spec"
+        },
+        {
+          "module": "EmptyBoxes.Descriptors",
+          "name": "EmptyBoxes.claim1"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "claim-2",
+      "kind": "claim",
+      "location": "Claim 2, arXiv v3 p. 7",
+      "statement": "There are at most $\\gamma^{16}$ rounded types.",
+      "assumptions": "The construction scale is divisible by 2γ¹¹.",
+      "dependencies": [
+        "def-5"
+      ],
+      "conditional": false,
+      "review": "Finite bounds for both rounded coefficients give the stated number of types.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Rounding",
+          "name": "EmptyBoxes.roundedA"
+        },
+        {
+          "module": "EmptyBoxes.Rounding",
+          "name": "EmptyBoxes.roundedD"
+        },
+        {
+          "module": "EmptyBoxes.Representatives",
+          "name": "EmptyBoxes.claim2"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "claim-3",
+      "kind": "claim",
+      "location": "Claim 3, corrected transfer, arXiv v3 p. 7",
+      "statement": "A hit of the rounded progression in the smaller window gives a hit of the original progression in the larger window.",
+      "assumptions": "The progression multiplier is nonnegative; starts and rounded scale obey the construction bounds.",
+      "dependencies": [
+        "claim-2"
+      ],
+      "conditional": false,
+      "review": "The two rounding errors are bounded separately and summed after bounding the multiplier. This is the transfer applied by the construction.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Rounding",
+          "name": "EmptyBoxes.roundA_bounds"
+        },
+        {
+          "module": "EmptyBoxes.Rounding",
+          "name": "EmptyBoxes.roundD_bounds"
+        },
+        {
+          "module": "EmptyBoxes.Rounding",
+          "name": "EmptyBoxes.claim3"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "claim-4",
+      "kind": "claim",
+      "location": "Claim 4, arXiv v3 p. 7",
+      "statement": "The clipped rounded progression has at least $\\gamma^4/16+1$ points.",
+      "assumptions": "The type and residue descriptor arise from a good pair at an admissible scale.",
+      "dependencies": [
+        "claim-1",
+        "claim-2"
+      ],
+      "conditional": false,
+      "review": "The period has exactly the product of the allowed fine-coordinate widths. Counting complete periods below the cutoff bounds the cardinality.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Period",
+          "name": "EmptyBoxes.GoodPair.period_count"
+        },
+        {
+          "module": "EmptyBoxes.Representatives",
+          "name": "EmptyBoxes.representative_spec"
+        },
+        {
+          "module": "EmptyBoxes.Representatives",
+          "name": "EmptyBoxes.GoodPair.claim4"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "claim-5",
+      "kind": "claim",
+      "location": "Claim 5, arXiv v3 p. 8",
+      "statement": "A uniform starting index hits the clipped physical progression with probability at least $1/(32\\gamma^3)$.",
+      "assumptions": "Uniform finite starts in the source window; the progression corresponds to a good pair.",
+      "dependencies": [
+        "claim-4"
+      ],
+      "conditional": false,
+      "review": "Clipped points are separated, so their possible hitting starts have disjoint contributions. Scaling recovers the original physical window.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.PhysicalSamples",
+          "name": "EmptyBoxes.physicalTarget_spec"
+        },
+        {
+          "module": "EmptyBoxes.PhysicalSamples",
+          "name": "EmptyBoxes.claim5"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "first-stage",
+      "kind": "construction",
+      "location": "§3, first-stage sample and hitting set, arXiv v3 p. 8",
+      "statement": "A set of radical-inverse points of size at most $900n\\log\\gamma$ hits every good box.",
+      "assumptions": "The point scale is positive and divisible by 2γ¹¹.",
+      "dependencies": [
+        "claim-3",
+        "claim-5",
+        "preprocessing"
+      ],
+      "conditional": false,
+      "review": "Independent uniform starts and a union bound yield simultaneous hits. The deterministic representatives also supply the starts, and the transfer returns to physical indices.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Sampling",
+          "name": "EmptyBoxes.independent_samples"
+        },
+        {
+          "module": "EmptyBoxes.PhysicalSamples",
+          "name": "EmptyBoxes.physical_independent_samples"
+        },
+        {
+          "module": "EmptyBoxes.FirstStage",
+          "name": "EmptyBoxes.inputIndices_card"
+        },
+        {
+          "module": "EmptyBoxes.FirstStage",
+          "name": "EmptyBoxes.inputIndices_hit"
+        },
+        {
+          "module": "EmptyBoxes.FirstStage",
+          "name": "EmptyBoxes.firstStage"
+        },
+        {
+          "module": "EmptyBoxes.UpperTheorem",
+          "name": "EmptyBoxes.firstStage_basePrimes"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "claim-6",
+      "kind": "claim",
+      "location": "Claim 6, arXiv v3 p. 8",
+      "statement": "An interval contains an inward-rounded interval retaining at least $1-2/p$ of its length.",
+      "assumptions": "Base p≥2 and a positive interval inside the unit interval.",
+      "dependencies": [],
+      "conditional": false,
+      "review": "Choose the first mesh fine enough for the side and round inward on its next subdivision. Strict endpoints keep the half-open subinterval inside an open interval.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Shrink",
+          "name": "EmptyBoxes.shrink_next_mesh"
+        },
+        {
+          "module": "EmptyBoxes.Shrink",
+          "name": "EmptyBoxes.claim6"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "claim-7",
+      "kind": "claim",
+      "location": "Claim 7, arXiv v3 p. 8",
+      "statement": "Every volume-$1/n$ box with no bad coordinate contains a good box.",
+      "assumptions": "Distinct prime bases in the stated large-base range and the product bounds for the prime sides.",
+      "dependencies": [
+        "def-5",
+        "claim-6",
+        "bases"
+      ],
+      "conditional": false,
+      "review": "Shrinking each coordinate and locating the enclosing coarse grid cell constructs the good pair. Its side-length product is within the required range.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Shrink",
+          "name": "EmptyBoxes.BadInterval"
+        },
+        {
+          "module": "EmptyBoxes.GoodCoordinates",
+          "name": "EmptyBoxes.good_coordinate"
+        },
+        {
+          "module": "EmptyBoxes.ShrunkBox",
+          "name": "EmptyBoxes.claim7"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "claim-8",
+      "kind": "claim",
+      "location": "Claim 8, corrected prime selection, arXiv v3 p. 9",
+      "statement": "At most one of the diagonal shifts is bad in any one coordinate.",
+      "assumptions": "An odd prime p>2d+1 and shift indices between 0 and d.",
+      "dependencies": [
+        "bases",
+        "claim-7"
+      ],
+      "conditional": false,
+      "review": "Reduce two putative bad witnesses to the same grid scale. Clearing denominators and using parity forces the two shift indices to be equal.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.BadShifts",
+          "name": "EmptyBoxes.gridShift"
+        },
+        {
+          "module": "EmptyBoxes.BadShifts",
+          "name": "EmptyBoxes.claim8"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "second-stage",
+      "kind": "construction",
+      "location": "§3, translated copies and inset rescaling, arXiv v3 p. 9",
+      "statement": "The union of $d+1$ translates meets all sufficiently large boxes. Rescaling the inset cube gives dispersion at most $2/n$ at the admissible scale.",
+      "assumptions": "The first-stage set hits every good pair and the bases satisfy the separation and product estimates.",
+      "dependencies": [
+        "claim-8",
+        "claim-7",
+        "first-stage"
+      ],
+      "conditional": false,
+      "review": "The d coordinate obstructions leave at least one shift available. Clipping and expanding the inset gives the final unit-cube coordinates.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Translated",
+          "name": "EmptyBoxes.translated_hitting"
+        },
+        {
+          "module": "EmptyBoxes.Rescaled",
+          "name": "EmptyBoxes.second_stage_explicit"
+        },
+        {
+          "module": "EmptyBoxes.Rescaled",
+          "name": "EmptyBoxes.second_stage"
+        },
+        {
+          "module": "EmptyBoxes.VolumeSubset",
+          "name": "EmptyBoxes.subbox_of_volume"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "slabs",
+      "kind": "lemma",
+      "location": "§1 and §3, the slab comparison, arXiv v3 p. 1",
+      "statement": "If $n<k(b+1)$ then $m_d(b)\\le k\\,m_d(n)$. The construction transfers to arbitrary point budgets.",
+      "assumptions": "Positive dimension and k≥1; finite subsets of the closed unit cube.",
+      "dependencies": [
+        "dispersion"
+      ],
+      "conditional": false,
+      "review": "One of k equal slabs contains at most b assigned points. Rescale it and add distinct points when needed to match an exact budget.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Slabs",
+          "name": "EmptyBoxes.extract_slab"
+        },
+        {
+          "module": "EmptyBoxes.Slabs",
+          "name": "EmptyBoxes.slab_transfer"
+        },
+        {
+          "module": "EmptyBoxes.Padding",
+          "name": "EmptyBoxes.pad_points"
+        },
+        {
+          "module": "EmptyBoxes.UpperEndgame",
+          "name": "EmptyBoxes.upper_slab_construction"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "def-6",
+      "kind": "definition",
+      "location": "Definition 6, arXiv v3 p. 10",
+      "statement": "Systems of three-digit congruences determine a $\\gamma^3$-periodic family of possible progression multipliers.",
+      "assumptions": "Four residue parameters per coordinate, with ordered interval endpoints encoded by an initial residue and length.",
+      "dependencies": [
+        "canonical"
+      ],
+      "conditional": false,
+      "review": "Testing a residue agrees with digit reversal and the allowed interval in every coordinate.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Descriptors",
+          "name": "EmptyBoxes.Descriptor"
+        },
+        {
+          "module": "EmptyBoxes.Descriptors",
+          "name": "EmptyBoxes.accepts"
+        },
+        {
+          "module": "EmptyBoxes.Descriptors",
+          "name": "EmptyBoxes.descriptor_card"
+        },
+        {
+          "module": "EmptyBoxes.Descriptors",
+          "name": "EmptyBoxes.multiplierFamily"
+        },
+        {
+          "module": "EmptyBoxes.Period",
+          "name": "EmptyBoxes.accepts_mod"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "def-7",
+      "kind": "definition",
+      "location": "Definition 7, arXiv v3 p. 10",
+      "statement": "A representative is a clipped and rescaled progression encoded by two rounded coefficients and a residue system.",
+      "assumptions": "The construction retains all admissible rounded types, including equality of the two coefficients.",
+      "dependencies": [
+        "claim-2",
+        "def-6"
+      ],
+      "conditional": false,
+      "review": "The finite family covers the physical good pairs. Distinct descriptors may yield the same representative without invalidating cardinal bounds.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Representatives",
+          "name": "EmptyBoxes.TypeCode"
+        },
+        {
+          "module": "EmptyBoxes.Representatives",
+          "name": "EmptyBoxes.typeA"
+        },
+        {
+          "module": "EmptyBoxes.Representatives",
+          "name": "EmptyBoxes.typeD"
+        },
+        {
+          "module": "EmptyBoxes.Representatives",
+          "name": "EmptyBoxes.representative"
+        },
+        {
+          "module": "EmptyBoxes.Representatives",
+          "name": "EmptyBoxes.representative_spec"
+        },
+        {
+          "module": "EmptyBoxes.RoundingBoundary",
+          "name": "EmptyBoxes.equal_rounded_endpoints"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "claim-9",
+      "kind": "claim",
+      "location": "Claim 9, arXiv v3 p. 11",
+      "statement": "The representative family has at most $\\gamma^{28}$ members.",
+      "assumptions": "Prime product γ≥16, as supplied by the dimension and prime-base conditions.",
+      "dependencies": [
+        "def-7"
+      ],
+      "conditional": false,
+      "review": "Multiply the type count by the number of residue descriptors; the bound includes the additional endpoint type.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Representatives",
+          "name": "EmptyBoxes.claim9"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "claim-10",
+      "kind": "claim",
+      "location": "Claim 10, arXiv v3 p. 11",
+      "statement": "A uniformly chosen length-$\\gamma^8$ window hits each representative with probability at least $1/(32\\gamma^3)$.",
+      "assumptions": "Starts range through the discrete scaled interval of length 2γ¹⁵.",
+      "dependencies": [
+        "claim-4",
+        "def-7"
+      ],
+      "conditional": false,
+      "review": "Disjoint hitting intervals and the representative cardinality give the exact favorable-start fraction.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Windows",
+          "name": "EmptyBoxes.disjoint_windows"
+        },
+        {
+          "module": "EmptyBoxes.Windows",
+          "name": "EmptyBoxes.representative_sep"
+        },
+        {
+          "module": "EmptyBoxes.Windows",
+          "name": "EmptyBoxes.window_probability"
+        },
+        {
+          "module": "EmptyBoxes.Windows",
+          "name": "EmptyBoxes.claim10"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "preprocessing",
+      "kind": "construction",
+      "location": "§4, preprocessing by conditional expectations, arXiv v3 p. 11",
+      "statement": "A deterministic set of at most $900\\gamma^3\\log\\gamma$ starts hits every representative. Its computation depends only on the dimension.",
+      "assumptions": "The fixed base system is selected before the point budget.",
+      "dependencies": [
+        "claim-9",
+        "claim-10"
+      ],
+      "conditional": false,
+      "review": "Count the remaining representatives hit by each possible start and choose the best. The uncovered count decreases geometrically. Cached incidence rows give a dimension-only work bound.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Greedy",
+          "name": "EmptyBoxes.greedy_spec"
+        },
+        {
+          "module": "EmptyBoxes.Greedy",
+          "name": "EmptyBoxes.greedy_decay"
+        },
+        {
+          "module": "EmptyBoxes.Preprocessing",
+          "name": "EmptyBoxes.preprocess_spec"
+        },
+        {
+          "module": "EmptyBoxes.AlgorithmCost",
+          "name": "EmptyBoxes.cachedStarts_eq"
+        },
+        {
+          "module": "EmptyBoxes.AlgorithmCost",
+          "name": "EmptyBoxes.preprocessing_dimension"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "digits",
+      "kind": "construction",
+      "location": "§4, consecutive radical-inverse coordinates, arXiv v3 p. 12",
+      "statement": "A base-p carry update computes each next radical-inverse vector. The amortized digit count supplies the linear online term.",
+      "assumptions": "Consecutive integer indices in each selected block and exact rational coordinate arithmetic.",
+      "dependencies": [
+        "preprocessing"
+      ],
+      "conditional": false,
+      "review": "Verified consecutive-coordinate updates generate the same vectors as the mathematical radical-inverse map. The candidate count is bounded before duplicate removal.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Consecutive",
+          "name": "EmptyBoxes.increment_correct"
+        },
+        {
+          "module": "EmptyBoxes.Consecutive",
+          "name": "EmptyBoxes.blockFrom_values"
+        },
+        {
+          "module": "EmptyBoxes.Consecutive",
+          "name": "EmptyBoxes.generated_block_cost"
+        },
+        {
+          "module": "EmptyBoxes.Online",
+          "name": "EmptyBoxes.nextVector_correct"
+        },
+        {
+          "module": "EmptyBoxes.Online",
+          "name": "EmptyBoxes.emittedVectors_mem"
+        },
+        {
+          "module": "EmptyBoxes.Online",
+          "name": "EmptyBoxes.emittedVectors_length"
+        },
+        {
+          "module": "EmptyBoxes.Online",
+          "name": "EmptyBoxes.algorithm_work"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "algorithm",
+      "kind": "construction",
+      "location": "§4, deterministic output and operation count, arXiv v3 p. 12",
+      "statement": "The algorithm outputs a configuration satisfying Theorem 2 in $d^{O(d)}+O(dn)$ arithmetic operations.",
+      "assumptions": "Positive budget, d≥3 and the paper’s unit-cost arithmetic model.",
+      "dependencies": [
+        "digits",
+        "second-stage",
+        "slabs"
+      ],
+      "conditional": false,
+      "review": "Cache the dimension-dependent representatives, emit consecutive rational vectors, apply the shifts and rescaling, then tally and filter a sparse slab.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.RationalOutput",
+          "name": "EmptyBoxes.preparedVectors_set"
+        },
+        {
+          "module": "EmptyBoxes.RationalOutput",
+          "name": "EmptyBoxes.preparedVectors_length"
+        },
+        {
+          "module": "EmptyBoxes.SlabAlgorithm",
+          "name": "EmptyBoxes.filterSlab_geometry"
+        },
+        {
+          "module": "EmptyBoxes.SlabBudget",
+          "name": "EmptyBoxes.filterSlab_budget"
+        },
+        {
+          "module": "EmptyBoxes.OutputMain",
+          "name": "EmptyBoxes.outputVectors"
+        },
+        {
+          "module": "EmptyBoxes.OutputMain",
+          "name": "EmptyBoxes.deterministic_output"
+        },
+        {
+          "module": "EmptyBoxes.OutputCost",
+          "name": "EmptyBoxes.deterministic_work"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "torus",
+      "kind": "definition",
+      "location": "§4, toroidal boxes and dispersion, arXiv v3 p. 12",
+      "statement": "An open arc is represented by a lift of its start and its length. Toroidal dispersion uses products of these arcs and canonical points modulo one.",
+      "assumptions": "Lengths range from zero exclusively to one inclusively. An arc of full length excludes its start.",
+      "dependencies": [],
+      "conditional": false,
+      "review": "Open containment is invariant under integer translation in each coordinate.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Torus",
+          "name": "EmptyBoxes.Arc"
+        },
+        {
+          "module": "EmptyBoxes.Torus",
+          "name": "EmptyBoxes.Arc.contains_fract"
+        },
+        {
+          "module": "EmptyBoxes.Torus",
+          "name": "EmptyBoxes.TorusBox.vol"
+        },
+        {
+          "module": "EmptyBoxes.Torus",
+          "name": "EmptyBoxes.minTorusDispersion"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "eq-8",
+      "kind": "lemma",
+      "location": "§4, variation and equation (8), arXiv v3 p. 12",
+      "statement": "The grid average of the logarithmic loss is at least its integral minus $2\\log(2)/d$. The integral is $(\\log 2-1)$ times the interval length.",
+      "assumptions": "An open circular interval and d equally spaced cuts.",
+      "dependencies": [
+        "torus"
+      ],
+      "conditional": false,
+      "review": "Splitting the loss into monotone rises and falls bounds its total variation, attained at the midpoint. Summing cell integrals and integrating the two logarithmic branches gives (8).",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.TorusVariation",
+          "name": "EmptyBoxes.Arc.variation_le"
+        },
+        {
+          "module": "EmptyBoxes.TorusVariation",
+          "name": "EmptyBoxes.Arc.variation_attained"
+        },
+        {
+          "module": "EmptyBoxes.TorusVariation",
+          "name": "EmptyBoxes.Arc.grid_integral"
+        },
+        {
+          "module": "EmptyBoxes.TorusIntegral",
+          "name": "EmptyBoxes.Arc.loss_integral"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "torus-shifts",
+      "kind": "construction",
+      "location": "§4, largest ordinary subbox and common shift, arXiv v3 p. 13",
+      "statement": "One of the $d$ diagonal shifts retains an ordinary subbox of relative volume at least $(2/e)^d/4$.",
+      "assumptions": "Each box is a product of open arcs; both endpoints of an arc are excluded.",
+      "dependencies": [
+        "eq-8"
+      ],
+      "conditional": false,
+      "review": "The exact longest unwrapped interval in each coordinate gives the product formula. Average the sum of log losses before choosing the single common shift.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Torus",
+          "name": "EmptyBoxes.Arc.unwrap"
+        },
+        {
+          "module": "EmptyBoxes.Torus",
+          "name": "EmptyBoxes.TorusBox.unwrap"
+        },
+        {
+          "module": "EmptyBoxes.TorusLargest",
+          "name": "EmptyBoxes.TorusBox.unwrap_maximal"
+        },
+        {
+          "module": "EmptyBoxes.TorusBound",
+          "name": "EmptyBoxes.torus_good_shift"
+        },
+        {
+          "module": "EmptyBoxes.TorusConstruction",
+          "name": "EmptyBoxes.shifted_bound"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "prop-8",
+      "kind": "proposition",
+      "location": "Proposition 8, corrected range, arXiv v3 p. 12",
+      "statement": "$m_{\\mathbb T^d}(n)\\le 32000(e/2)^d d^3\\log(d)/n$.",
+      "assumptions": "d≥2, n≥1, and d divides n.",
+      "dependencies": [
+        "torus-shifts",
+        "theorem-2"
+      ],
+      "conditional": false,
+      "review": "In d≥3 apply Theorem 2 at n/d points and take the diagonal translates. For d=2 project a 3D configuration and retain at least half of each of two interval lengths.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.TorusConstruction",
+          "name": "EmptyBoxes.torus_projection"
+        },
+        {
+          "module": "EmptyBoxes.TorusBound",
+          "name": "EmptyBoxes.proposition8"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "circle",
+      "kind": "proposition",
+      "location": "§4, one-dimensional torus, arXiv v3 p. 12",
+      "statement": "The optimal dispersion on the circle is exactly $1/n$.",
+      "assumptions": "Every positive n.",
+      "dependencies": [
+        "torus"
+      ],
+      "conditional": false,
+      "review": "Anchoring n equal open arcs at one sample point leaves an empty arc. The equally spaced configuration gives the reverse bound.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.TorusGap",
+          "name": "EmptyBoxes.circle_gap"
+        },
+        {
+          "module": "EmptyBoxes.TorusGap",
+          "name": "EmptyBoxes.torus_dimension_one"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "conjecture",
+      "kind": "conjecture",
+      "location": "§4, final conjecture, arXiv v3 p. 13",
+      "statement": "The conjectured asymptotic order is $c_d=\\Theta(d\\log d)$ as the dimension increases.",
+      "assumptions": "Positive arbitrarily large dimension and absolute implied constants.",
+      "dependencies": [
+        "limit"
+      ],
+      "conditional": false,
+      "review": "The paper poses this as a conjecture. Its quantified formulation is recorded without a proof.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.SourceStatements",
+          "name": "EmptyBoxes.DispersionConjecture"
+        }
+      ],
+      "status": "statement-only"
+    },
+    {
+      "id": "elementary",
+      "kind": "proposition",
+      "location": "§1, introductory lower bound, arXiv v3 p. 1",
+      "statement": "$m_d(n)\\ge1/(n+1)$.",
+      "assumptions": "Every positive dimension and every nonnegative n.",
+      "dependencies": [
+        "slabs"
+      ],
+      "conditional": false,
+      "review": "An empty slab among n+1 slabs gives the bound.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Consequences",
+          "name": "EmptyBoxes.elementary_dispersion"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "upper-constant",
+      "kind": "corollary",
+      "location": "§3, stronger bound before Theorem 2, arXiv v3 p. 9",
+      "statement": "$m_d(b)\\le6000d(d+1)\\log(d)/(b+1)$ and $c_d\\le6000d(d+1)\\log(d)$.",
+      "assumptions": "d≥3 and b≥0.",
+      "dependencies": [
+        "slabs",
+        "first-stage",
+        "limit"
+      ],
+      "conditional": false,
+      "review": "Use the finite slab construction first, then take the fixed-dimensional limit.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Consequences",
+          "name": "EmptyBoxes.finite_upper_before_theorem2"
+        },
+        {
+          "module": "EmptyBoxes.Consequences",
+          "name": "EmptyBoxes.asymptotic_upper_before_theorem2"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "min-attained",
+      "kind": "proposition",
+      "location": "§1, attainment of the optimum, arXiv v3 p. 1",
+      "statement": "An exactly n-point configuration attains the optimal dispersion.",
+      "assumptions": "Positive dimension.",
+      "dependencies": [
+        "dispersion"
+      ],
+      "conditional": false,
+      "review": "Shrinking an empty box proves lower semicontinuity on the compact space of point tuples. Pad a minimizing tuple's distinct points to the required cardinality.",
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "EmptyBoxes.Minimum",
+          "name": "EmptyBoxes.minDispersion_attained"
+        }
+      ],
+      "status": "fidelity-reviewed"
+    },
+    {
+      "id": "printed-claim-3",
+      "kind": "claim",
+      "location": "Claim 3, printed multiplier range",
+      "statement": "Every integer multiplier hitting the rounded window transfers to the original window.",
+      "assumptions": "The statement quantifies over signed integers with the original bases and good-pair hypotheses.",
+      "dependencies": [],
+      "conditional": false,
+      "review": "A negative multiplier can hit at zero when the rounded coefficients coincide.",
+      "discrepancy": "A negative multiplier can hit at zero when the rounded coefficients coincide.",
+      "declarations": [],
+      "status": "refuted",
+      "refutation": {
+        "proposition": {
+          "module": "EmptyBoxes.RoundingBoundary",
+          "name": "EmptyBoxes.PrintedTransfer"
+        },
+        "theorem": {
+          "module": "EmptyBoxes.RoundingBoundary",
+          "name": "EmptyBoxes.not_printedTransfer"
+        },
+        "corrected_claim": "claim-3",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "printed-claim-8",
+      "kind": "claim",
+      "location": "Claim 8, printed prime list",
+      "statement": "The original prime list separates every pair of bad shifts.",
+      "assumptions": "The paper chooses primes with indices d+1 through 2d for all d≥3.",
+      "dependencies": [],
+      "conditional": false,
+      "review": "At d=3, p=7 permits two bad shifts of the same interval.",
+      "discrepancy": "At d=3, p=7 permits two bad shifts of the same interval.",
+      "declarations": [],
+      "status": "refuted",
+      "refutation": {
+        "proposition": {
+          "module": "EmptyBoxes.SourceStatements",
+          "name": "EmptyBoxes.PrintedShiftSeparation"
+        },
+        "theorem": {
+          "module": "EmptyBoxes.SourceStatements",
+          "name": "EmptyBoxes.not_printedShiftSeparation"
+        },
+        "corrected_claim": "claim-8",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "printed-prop-8",
+      "kind": "proposition",
+      "location": "Proposition 8, printed dimension range",
+      "statement": "The stated torus dispersion upper bound holds in every positive dimension.",
+      "assumptions": "Positive n divisible by the positive dimension d.",
+      "dependencies": [],
+      "conditional": false,
+      "review": "The bound is zero in dimension one, where the dispersion is 1/n.",
+      "discrepancy": "The bound is zero in dimension one, where the dispersion is 1/n.",
+      "declarations": [],
+      "status": "refuted",
+      "refutation": {
+        "proposition": {
+          "module": "EmptyBoxes.SourceStatements",
+          "name": "EmptyBoxes.PrintedTorusBound"
+        },
+        "theorem": {
+          "module": "EmptyBoxes.SourceStatements",
+          "name": "EmptyBoxes.not_printedTorusBound"
+        },
+        "corrected_claim": "prop-8",
+        "erratum": "ERRATA.md"
+      }
+    }
+  ]
+}
