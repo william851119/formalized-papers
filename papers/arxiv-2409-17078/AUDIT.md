@@ -16,6 +16,8 @@ The introduction uses a quadratic bound for the minimum number of empty triangle
 
 On 7 December 2026, a fresh local copy with an empty paper build directory rebuilt the entire package using Lean 4.31.0, Mathlib at `fabf563a7c95a166b8d7b6efca11c8b4dc9d911f` and this collection’s convex-holes package at `4a34e737bb73fc9ca9834965d90e202cdd0ba2b5`. The verifier inspected 62 named declarations, checked the transitive axioms of every declaration in every local module and kernel-replayed all 42 modules. The only axioms permitted were `propext`, `Classical.choice` and `Quot.sound`. It also checked that the refutation has precisely the type of the negated proposition. [Dependency lock](lake-manifest.json) · [Verifier](../../scripts/verify.py)
 
+The repository verifier also passed on the committed source at `44d0db5`, including all 42 kernel replays and the elaborated-statement inspection. [Tested revision](https://github.com/william851119/formalized-papers/commit/44d0db5e3c0ef4efa161292aa9fba805b2b03af4)
+
 Run the following from the repository root.
 
 ```sh
