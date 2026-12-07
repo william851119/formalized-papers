@@ -36,8 +36,12 @@ The package proves the sharp bound for all clique sizes $t\ge3$ by the paper’s
 
 Theorem 1.2 holds under the spreadness hypothesis, with constant $2d$. The source-to-Lean index covers both genericity and the polynomial proof. A separate comparison with the later Nikodym construction refutes unrestricted Conjecture 1.1 for every dimension at least three. [Proof index](papers/arxiv-2601-20851/README.md) · [Comparison](comparisons/nikodym/README.md) · [Proof audit](papers/arxiv-2601-20851/AUDIT.md)
 
+## Digital almost nets
+
+Theorem 1 constructs a finite digital almost net with the stated error at every positive level. Theorem 2 follows from the paper’s digit-character rank argument under the hypotheses in the proof index. The errata give the counterexamples and the small-level repair. [Proof index](papers/arxiv-2102-12872/README.md) · [Errata](papers/arxiv-2102-12872/ERRATA.md)
+
 ## Work queue
 
-1. Formalize Bukh and Chao’s *Digital almost nets*. [Versioned source](https://arxiv.org/abs/2102.12872v3)
+1. Formalize Bukh, Chao and Holzman’s *On convex holes in d-dimensional point sets*. [Versioned source](https://arxiv.org/abs/2007.08972v2)
 2. Complete the other queued papers, comparing journal and arXiv versions before choosing a target, particularly for the corrected joints and VC-dimension papers. [Catalogue](catalogue.json)
 3. **Last in the portfolio** is the Du–Chao–Yeh graph-polynomial paper, *Several improved asymptotic normality criteria and their applications to graph polynomials*. When the other 26 papers are finished, obtain the full text through the authors or licensed access and check the notice on that version. The publisher preview and Crossref record establish no public ShareAlike grant. [Journal article](https://doi.org/10.1016/j.disc.2022.113303) · [Catalogue and rights review](catalogue.json)

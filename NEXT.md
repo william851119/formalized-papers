@@ -10,6 +10,6 @@ python scripts/verify.py arxiv-2407-14084 --inspect
 
 ## Next paper
 
-Continue Bukh and Chao’s *Digital almost nets*. Compare the journal and arXiv statements, the random construction in §2, and the rank bound and dimension hypotheses in §3. [arXiv v3](https://arxiv.org/abs/2102.12872v3) · [Journal](https://doi.org/10.37236/10791)
+Continue Bukh, Chao and Holzman’s *On convex holes in d-dimensional point sets*. The proof passes from nets through binary prefix conditions to a geometric construction and a perturbation to general position. [arXiv v2](https://arxiv.org/abs/2007.08972v2) · [Journal](https://doi.org/10.1017/S0963548321000195)
 
 Keep work on the next paper local until its full claim ledger, source review and clean-build audit are complete. Leave the Du–Chao–Yeh graph-polynomial paper until every other paper in the portfolio is finished. Its catalogue entry records the rights review for use when that turn arrives. [Queue](STATUS.md) · [Project instructions](AGENTS.md)

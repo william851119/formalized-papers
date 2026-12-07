@@ -1,0 +1,1308 @@
+{
+  "paper_id": "arxiv-2102-12872",
+  "source_version": "arXiv:2102.12872v3",
+  "source_url": "https://arxiv.org/pdf/2102.12872v3",
+  "retrieved": "2026-12-06",
+  "sha256": "c84d5b57d70b6fe83a4a71c769504cc45398e865b4411fe8000249415c9444b8",
+  "source_archive": {
+    "url": "https://arxiv.org/src/2102.12872v3",
+    "sha256": "453f2c0d11b6a762a291c53c0e4d5540e1eaaab0f84af871ba15dbdcb1427b40",
+    "member": "AlmostNet.tex",
+    "member_sha256": "5fd6a6d0966c5c9dd6b58d490c5cd3847e02ade1dffcf6b244df04564b6fbc58"
+  },
+  "journal": {
+    "reference": "The Electronic Journal of Combinatorics 29(4), P4.27 (2022), 10 pages",
+    "publication_date": "2022-11-18",
+    "doi": "10.37236/10791",
+    "url": "https://doi.org/10.37236/10791",
+    "pdf_url": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i4p27/pdf/",
+    "sha256": "1ac2e6c1c645c09463c589256200ef96224619c80e3ff1f1e0827f4121116f62",
+    "comparison": "Theorems 1–2 and Definition 3 correspond directly. The five construction claims are journal Claims 4–8. The lower lemma and its matrix claim are journal Lemma 9 and Claim 10."
+  },
+  "inventory_complete": true,
+  "inventory_note": "The two PDFs and arXiv TeX were matched by statement and proof. Numbered results, displays (1)–(3), substantive intermediate assertions, explicit corrections, the one-sided arbitrary-box remark, open questions and external context are distinguished. The status of each mathematical assertion is recorded separately.",
+  "contextual_references": [
+    {
+      "topic": "VC sampling",
+      "location": "arXiv pp. 1, journal pp. 1–2",
+      "note": "For fixed dimension, base and relative error, the introduction cites [8, 6] for random constructions with m linear in n, and observes that independent random sampling needs a level-dependent multiplicity. This historical comparison is separate from the polynomial-block sampling theorem."
+    },
+    {
+      "topic": "Classical digital nets",
+      "location": "arXiv pp. 1–2, journal pp. 2",
+      "note": "The zero-error definition is checked below. The footnote identifies the conventional parameters as log_q m, log_q(mq^n), d when the logarithms are integral. The cited prime-power construction with m≤q^(5d) is [12, Theorem 3]. The historical lower bounds for sufficiently large nets are [9, 10]. The package independently obtains exponential growth for exact nets at n≥d."
+    },
+    {
+      "topic": "Convex holes",
+      "location": "arXiv pp. 2, journal pp. 2",
+      "note": "The paper attributes h(d)≤4^(d+o(d)) from almost nets and the older h(d)≤2^(7d) from exact nets to Bukh, Chao and Holzman [5]. The definition is a subset in convex position with no other point in its convex hull. The deductions and Valtr’s general-position extremal problem [11] belong to the cited paper."
+    },
+    {
+      "topic": "Earlier construction",
+      "location": "arXiv pp. 2–3, journal pp. 2–3",
+      "note": "The use of irreducible polynomials adapts the integer-prime construction of Bukh and Chao [4]. Its argument about translates is cited separately in the one-sided arbitrary-box row."
+    },
+    {
+      "topic": "Concentration and rank",
+      "location": "arXiv pp. 6–7, journal pp. 7–8",
+      "note": "The tails cited from Alon and Spencer [3] and the required form of Alon's perturbed-identity estimate [1] are proved in this package. The comparison with earlier almost-independent binary random variables [1, 2] is historical."
+    }
+  ],
+  "coverage_targets": {
+    "main_theorems": [
+      "upper",
+      "upper-arbitrary",
+      "upper-exact",
+      "lower-first",
+      "lower-middle",
+      "lower-polynomial",
+      "lower-exponential"
+    ],
+    "proof_strategy": [
+      "boxes",
+      "almost-net",
+      "larger-boxes",
+      "upper",
+      "upper-arbitrary",
+      "upper-exact",
+      "lower-first",
+      "lower-middle",
+      "lower-polynomial",
+      "lower-exponential",
+      "classical-growth",
+      "radix-supply",
+      "radix-map",
+      "good-pair",
+      "canonical-crt",
+      "multipliers",
+      "types",
+      "shrink",
+      "cell-fibers",
+      "target-card",
+      "target-count",
+      "block-probability",
+      "shallow-probability",
+      "binomial-law",
+      "tails",
+      "upper-constants",
+      "exact-blocks",
+      "perturb",
+      "small-level",
+      "prefix-count",
+      "residue-count",
+      "gram",
+      "rank",
+      "rank-lemma",
+      "decreasing-k",
+      "ceil-k"
+    ]
+  },
+  "claims": [
+    {
+      "id": "boxes",
+      "kind": "definition",
+      "location": "§1, basic boxes. arXiv pp. 1, journal pp. 1.",
+      "statement": "A basic box is a product of half-open base-$q$ intervals. Its volume is $q^{-n}$ exactly when the coordinate depths sum to $n$.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.BasicBox",
+          "module": "AlmostNets.Basic"
+        },
+        {
+          "name": "AlmostNets.BasicBox.carrier",
+          "module": "AlmostNets.Basic"
+        },
+        {
+          "name": "AlmostNets.BasicBox.level",
+          "module": "AlmostNets.Basic"
+        },
+        {
+          "name": "AlmostNets.BasicBox.volume_eq_iff_level",
+          "module": "AlmostNets.Basic"
+        }
+      ]
+    },
+    {
+      "id": "almost-net",
+      "kind": "definition",
+      "location": "§1, almost nets and exact nets. arXiv pp. 1, journal pp. 1–2.",
+      "statement": "A finite subset of the closed unit cube has $mq^n$ points and between $(1-ε)m$ and $(1+ε)m$ points in each level-$n$ box. At zero error every count equals $m$.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "boxes"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.IsAlmostNet",
+          "module": "AlmostNets.Basic"
+        },
+        {
+          "name": "AlmostNets.exact_net_iff",
+          "module": "AlmostNets.Basic"
+        }
+      ]
+    },
+    {
+      "id": "larger-boxes",
+      "kind": "proposition",
+      "location": "Abstract, counts in larger basic boxes. arXiv pp. 1, journal pp. 1.",
+      "statement": "Every level-$s$ box with $s≤n$ has count within relative error $ε$ of $q^{n-s}m$. Taking $ε=0$ gives exact counts in every such box.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "almost-net"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.coarse_bounds",
+          "module": "AlmostNets.Coarse"
+        }
+      ]
+    },
+    {
+      "id": "upper",
+      "kind": "theorem",
+      "location": "Theorem 1, display (1). arXiv pp. 2, journal pp. 2.",
+      "statement": "For prime $q$, $d≥2$, and positive $m,n$ with $m≥400d\\log(dq)$, the relative counting error in every level-$n$ box is at most $10\\sqrt{d\\log(dq)/m}$.",
+      "assumptions": "Prime q, d≥2, positive n,m and m≥400d log(dq).",
+      "dependencies": [
+        "upper-constants",
+        "exact-blocks",
+        "perturb",
+        "small-level"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "The finite-grid construction covers shallow levels omitted by the block argument.",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.theorem_one",
+          "module": "AlmostNets.TheoremOne"
+        }
+      ]
+    },
+    {
+      "id": "upper-arbitrary",
+      "kind": "corollary",
+      "location": "Theorem 1, arbitrary size. arXiv pp. 2, journal pp. 2.",
+      "statement": "For $0<ε<1/2$, one positive integer $m≤100ε^{-2}d\\log(dq)$ works simultaneously for every positive level $n$.",
+      "assumptions": "Prime q, d≥2 and 0<ε<1/2.",
+      "dependencies": [
+        "upper-constants",
+        "exact-blocks",
+        "small-level"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "The sampling inequality has slack, which allows the integer multiplicity to be rounded down while preserving the printed factor 100.",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.theorem_one_arbitrarily_large",
+          "module": "AlmostNets.TheoremOne"
+        },
+        {
+          "name": "AlmostNets.rounded_multiplicity",
+          "module": "AlmostNets.UpperParameters"
+        }
+      ]
+    },
+    {
+      "id": "upper-exact",
+      "kind": "corollary",
+      "location": "Theorem 1, exact-net clause. arXiv pp. 2, journal pp. 2.",
+      "statement": "The same point set is an exact net at a coarser level with $M≤d^{4d}q^{6d}m$.",
+      "assumptions": "The hypotheses of Theorem 1.",
+      "dependencies": [
+        "upper"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.theorem_one",
+          "module": "AlmostNets.TheoremOne"
+        },
+        {
+          "name": "AlmostNets.exact_net_multiplier",
+          "module": "AlmostNets.UpperParameters"
+        }
+      ]
+    },
+    {
+      "id": "lower-literal-level",
+      "kind": "theorem",
+      "location": "Theorem 2, unrestricted levels. arXiv pp. 2–3, journal pp. 3.",
+      "statement": "The level-one diagonal net with $m=1$ disproves the first lower bound without a lower bound on $n$, even at fixed $ε=1/8$.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "almost-net"
+      ],
+      "status": "refuted",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "Both editions omit n≥d. A level-one exact diagonal net refutes the first implication even at ε=1/8.",
+      "conditional": false,
+      "declarations": [],
+      "refutation": {
+        "proposition": {
+          "name": "AlmostNets.unrestrictedFirstRegime",
+          "module": "AlmostNets.LowerErratum"
+        },
+        "theorem": {
+          "name": "AlmostNets.refute_unrestrictedFirstRegime",
+          "module": "AlmostNets.LowerErratum"
+        },
+        "corrected_claim": "lower-first",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "lower-literal-error",
+      "kind": "theorem",
+      "location": "Theorem 2, unrestricted first-regime error. arXiv pp. 2, journal pp. 3.",
+      "statement": "Exact grids disprove a uniform first-regime estimate as $ε$ tends to one, even at $n≥d$.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "almost-net"
+      ],
+      "status": "refuted",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "Both editions omit an upper error cutoff in the first implication. Exact grids give arbitrarily large dimensions and errors approaching one.",
+      "conditional": false,
+      "declarations": [],
+      "refutation": {
+        "proposition": {
+          "name": "AlmostNets.unrestrictedUpperError",
+          "module": "AlmostNets.LargeError"
+        },
+        "theorem": {
+          "name": "AlmostNets.refute_unrestrictedUpperError",
+          "module": "AlmostNets.LargeError"
+        },
+        "corrected_claim": "lower-first",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "lower-first",
+      "kind": "theorem",
+      "location": "Theorem 2, first regime with the proof hypotheses. arXiv pp. 2, 8, journal pp. 3, 9.",
+      "statement": "At $n≥d≥2$ and $1/(2\\sqrt d)≤ε<1/4$, the multiplicity is at least $(\\log 2/512)\\log d/(q^2ε^2\\log(1/ε))$.",
+      "assumptions": "Integer base q≥2, d≥2, n≥d, m>0 and 1/(2√d)≤ε<1/4.",
+      "dependencies": [
+        "rank-lemma"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "The source theorem is corrected by the level and upper error assumptions from Lemma 4 (journal Lemma 9).",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.theorem_two_first",
+          "module": "AlmostNets.TheoremTwo"
+        }
+      ]
+    },
+    {
+      "id": "lower-middle",
+      "kind": "theorem",
+      "location": "Theorem 2, middle regime with the proof hypotheses. arXiv pp. 2, 8, journal pp. 3, 9.",
+      "statement": "Put $k=2\\log(1/ε)/(\\log d-\\log\\log(1/ε))$. At $n≥d$, $0<ε<1/4$ and $ε≥e^{-d/8}$, the multiplicity is at least $(\\log 2/512)q^{-2k-2}ε^{-2}$.",
+      "assumptions": "Integer q≥2, positive m, n≥d, 0<ε<1/4 and ε≥exp(−d/8).",
+      "dependencies": [
+        "rank-lemma",
+        "ceil-k"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "The source theorem omits the level condition. The corrected bound covers its middle interval for sufficiently large d.",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.theorem_two_middle",
+          "module": "AlmostNets.TheoremTwo"
+        }
+      ]
+    },
+    {
+      "id": "lower-polynomial",
+      "kind": "corollary",
+      "location": "Theorem 2, polynomially small error. arXiv pp. 2, 8, journal pp. 3, 9.",
+      "statement": "For fixed $q,t$ with $t>0$ and $d^{-t}=o(ε)$, $n≥d$ and $0<ε<1$ give $m=Ω_{q,t}(ε^{-2})$ for nets as $d$ increases.",
+      "assumptions": "Fixed q≥2 and t>0. Eventually n(d)≥d, m(d)>0 and 0<ε(d)<1, with d^(−t)=o(ε).",
+      "dependencies": [
+        "lower-middle"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "The proof assumes the levels eventually satisfy n≥d. The elementary lower bound m>1/2 extends the polynomial conclusion to all errors in (0,1).",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.theorem_two_polynomial",
+          "module": "AlmostNets.TheoremTwo"
+        },
+        {
+          "name": "AlmostNets.parameter_bounded",
+          "module": "AlmostNets.AsymptoticRegimes"
+        },
+        {
+          "name": "AlmostNets.net_multiplicity_half",
+          "module": "AlmostNets.TheoremTwo"
+        },
+        {
+          "name": "AlmostNets.polynomial_regime_or_trivial",
+          "module": "AlmostNets.AsymptoticRegimes"
+        }
+      ]
+    },
+    {
+      "id": "lower-exponential",
+      "kind": "corollary",
+      "location": "Theorem 2, exponentially small error. arXiv pp. 2–3, 8, journal pp. 3, 9.",
+      "statement": "For $0<c<\\min(1/8,q^{-2})$ and $ε=o(e^{-cd})$, the rate $c'=2c(1-2\\log q/\\log(1/c))$ is positive and $m=Ω(q^{-2}e^{c'd})$ at $n≥d$. This includes exact nets.",
+      "assumptions": "Fixed q≥2, 0<c<min(1/8,q^(−2)), eventually n(d)≥d, m>0, ε≥0 and ε=o(exp(−cd)).",
+      "dependencies": [
+        "lower-middle"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "The proof assumes the levels eventually satisfy n≥d. The conclusion includes error zero.",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.theorem_two_exponential",
+          "module": "AlmostNets.TheoremTwo"
+        },
+        {
+          "name": "AlmostNets.exponential_coefficient",
+          "module": "AlmostNets.AsymptoticRegimes"
+        }
+      ]
+    },
+    {
+      "id": "classical-growth",
+      "kind": "corollary",
+      "location": "§1, the classical exact-net parameter. arXiv pp. 2, journal pp. 3.",
+      "statement": "For fixed integer base $q≥2$ and exact nets at levels $n(d)≥d$, their conventional quality parameter $\\log_q m$ grows at least linearly in dimension.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "lower-exponential"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.exact_net_parameter_linear",
+          "module": "AlmostNets.ExactGrowth"
+        }
+      ]
+    },
+    {
+      "id": "translated-lower",
+      "kind": "construction",
+      "location": "§1, one-sided arbitrary boxes. arXiv pp. 3, journal pp. 3.",
+      "statement": "Given $0<η<1$, one multiplicity $M$ works at all levels. Every open axis-parallel box of volume $q^{-n}$ contains at least $(1-η)M$ of the $q^nM$ points. The proof counts translated copies of a scaled almost net and gives $M≤q^{(h+1)d^2}400d\\log(dq)/η^2$ for $q^h>4d/η$.",
+      "assumptions": "Prime q and d≥2. The requested tolerance is 0<η<1. The finite point sets are in the half-open cube. Their normalized multiplicity is uniform over all levels.",
+      "dependencies": [
+        "upper",
+        "exact-blocks",
+        "larger-boxes"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "Both editions leave the normalization and the limiting parameter unspecified. The independent quantitative construction uses M equal to total cardinality divided by q^n, and an arbitrary tolerance η. The bound on M includes the cost of every translated copy.",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.inner_mesh_at",
+          "module": "AlmostNets.InnerMesh"
+        },
+        {
+          "name": "AlmostNets.tiledSet_card",
+          "module": "AlmostNets.Tiling"
+        },
+        {
+          "name": "AlmostNets.arbitrary_box_translates",
+          "module": "AlmostNets.ArbitraryBoxes"
+        },
+        {
+          "name": "AlmostNets.arbitrary_box_lower",
+          "module": "AlmostNets.ArbitraryBoxes"
+        },
+        {
+          "name": "AlmostNets.arbitrary_box_uniform",
+          "module": "AlmostNets.ArbitraryBoxes"
+        }
+      ]
+    },
+    {
+      "id": "all-boxes",
+      "kind": "open-question",
+      "location": "§1, open problem. arXiv pp. 3, journal pp. 3.",
+      "statement": "Can one obtain a two-sided analogue of Theorem 1 for every axis-parallel box of the prescribed volume? The paper leaves the upper count open.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [],
+      "status": "unstarted",
+      "review": "The source states this as an open problem.",
+      "discrepancy": "The two-sided bound for arbitrary boxes is an open question in the source.",
+      "conditional": false,
+      "declarations": []
+    },
+    {
+      "id": "sharpness",
+      "kind": "open-question",
+      "location": "§1, sharpness. arXiv pp. 2, journal pp. 3.",
+      "statement": "In which parameter ranges is the upper multiplicity in Theorem 1 sharp? The dimension dependence of the bounds differs.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [],
+      "status": "unstarted",
+      "review": "The source states this as an open problem.",
+      "discrepancy": "The authors explicitly leave sharpness unresolved.",
+      "conditional": false,
+      "declarations": []
+    },
+    {
+      "id": "radix-supply",
+      "kind": "lemma",
+      "location": "§2, supply of irreducibles. arXiv pp. 3, journal pp. 3.",
+      "statement": "The number of monic degree-$t$ irreducibles satisfies the displayed Möbius formula and is at least $(q^t-q^{⌊t/2⌋+1})/t$. With $t=⌈2\\log_q d+2⌉$ one obtains $d$ distinct monic irreducibles.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "The degree in the denominator is integral. The monic representative avoids repeated scalar multiples.",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.irreducible_count_moebius",
+          "module": "AlmostNets.PolynomialCount"
+        },
+        {
+          "name": "AlmostNets.coordinate_count",
+          "module": "AlmostNets.Irreducibles"
+        },
+        {
+          "name": "AlmostNets.degree_supply",
+          "module": "AlmostNets.RadixDegree"
+        },
+        {
+          "name": "AlmostNets.exists_coordinate_radices",
+          "module": "AlmostNets.RadixChoice"
+        }
+      ]
+    },
+    {
+      "id": "radix-map",
+      "kind": "definition",
+      "location": "§2, basic polynomials and radical inverse. arXiv pp. 3–4, journal pp. 3–4.",
+      "statement": "The $p$-adic polynomial remainders encode blocks of $t$ digits in coefficient order. Concatenation gives an injective real coordinate in $[0,1)$ and the product map $r$.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.digitCode",
+          "module": "AlmostNets.PolynomialDigits"
+        },
+        {
+          "name": "AlmostNets.Radix.remDigit",
+          "module": "AlmostNets.PolynomialDigits"
+        },
+        {
+          "name": "AlmostNets.Radix.blockPrefix",
+          "module": "AlmostNets.PolynomialDigits"
+        },
+        {
+          "name": "AlmostNets.Radix.coordinate_step",
+          "module": "AlmostNets.PolynomialDigits"
+        },
+        {
+          "name": "AlmostNets.Radix.coordinate_cell",
+          "module": "AlmostNets.PolynomialDigits"
+        },
+        {
+          "name": "AlmostNets.Radix.coordinate_injective",
+          "module": "AlmostNets.RadixResidues"
+        },
+        {
+          "name": "AlmostNets.radicalPoint",
+          "module": "AlmostNets.PolynomialCRT"
+        },
+        {
+          "name": "AlmostNets.radicalPoint_mem",
+          "module": "AlmostNets.PolynomialCRT"
+        }
+      ]
+    },
+    {
+      "id": "good-pair",
+      "kind": "definition",
+      "location": "Definition 3 and volume bound. arXiv pp. 4, journal pp. 4.",
+      "statement": "A good box has level $n$. Rounding each depth down to a multiple of $t$ gives its enclosing canonical cell. The depth lost is at most $d(t-1)$, giving the stated volume bound for $d≥1$.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "boxes",
+        "radix-map"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.BasicBox.whole",
+          "module": "AlmostNets.GoodPairs"
+        },
+        {
+          "name": "AlmostNets.BasicBox.coarseAddress",
+          "module": "AlmostNets.GoodPairs"
+        },
+        {
+          "name": "AlmostNets.BasicBox.coarseLevel_bounds",
+          "module": "AlmostNets.GoodPairs"
+        },
+        {
+          "name": "AlmostNets.BasicBox.subset_canonicalCover",
+          "module": "AlmostNets.CanonicalCover"
+        },
+        {
+          "name": "AlmostNets.BasicBox.canonicalCover_minimal",
+          "module": "AlmostNets.CanonicalCover"
+        },
+        {
+          "name": "AlmostNets.mem_box_iff_digits",
+          "module": "AlmostNets.GoodPairs"
+        }
+      ]
+    },
+    {
+      "id": "canonical-crt",
+      "kind": "proposition",
+      "location": "§2, canonical-box preimage. arXiv pp. 4, journal pp. 4.",
+      "statement": "The prefix constraints are polynomial congruences. Their solutions form $A+D\\mathbb F_q[x]$, with a unique residue of degree below the degree of the modulus $D$, equal to the canonical level.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "radix-map",
+        "radix-supply"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.Radix.blockPrefix_eq_iff",
+          "module": "AlmostNets.RadixResidues"
+        },
+        {
+          "name": "AlmostNets.canonicalEquiv_apply",
+          "module": "AlmostNets.PolynomialCRT"
+        },
+        {
+          "name": "AlmostNets.canonicalResidue_spec",
+          "module": "AlmostNets.PolynomialCRT"
+        },
+        {
+          "name": "AlmostNets.modulus_natDegree",
+          "module": "AlmostNets.PolynomialCRT"
+        },
+        {
+          "name": "AlmostNets.canonical_preimage",
+          "module": "AlmostNets.PolynomialCRT"
+        }
+      ]
+    },
+    {
+      "id": "multipliers",
+      "kind": "claim",
+      "location": "arXiv Claim 1 · journal Claim 4. arXiv pp. 4, journal pp. 4–5.",
+      "statement": "The multiplier sets of good pairs form a family of size at most $q^{4dt}$. Two residue digits and two endpoints per coordinate determine membership.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "good-pair",
+        "canonical-crt"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.boxDescriptor_spec",
+          "module": "AlmostNets.GoodPairs"
+        },
+        {
+          "name": "AlmostNets.descriptor_card",
+          "module": "AlmostNets.GoodPairs"
+        },
+        {
+          "name": "AlmostNets.multiplierSet_mem",
+          "module": "AlmostNets.PolynomialTargets"
+        },
+        {
+          "name": "AlmostNets.multiplierFamily_card",
+          "module": "AlmostNets.PolynomialTargets"
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "kind": "claim",
+      "location": "arXiv Claim 2 · journal Claim 5 and display (2). arXiv pp. 5, journal pp. 5.",
+      "statement": "The truncated pair retains at most $dt$ and $3dt$ coefficients. There are at most $q^{4dt}$ types. Its second polynomial retains the degree of the canonical modulus. Display (2) reads $n-dt+1≤\\deg\\mathcal D≤n$, including signed lower endpoints.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "good-pair",
+        "canonical-crt"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.truncatedType",
+          "module": "AlmostNets.TruncatedTypes"
+        },
+        {
+          "name": "AlmostNets.possibleTypes_card",
+          "module": "AlmostNets.TruncatedTypes"
+        },
+        {
+          "name": "AlmostNets.truncatedType_mem",
+          "module": "AlmostNets.TruncatedTypes"
+        },
+        {
+          "name": "AlmostNets.boxType_second",
+          "module": "AlmostNets.TargetFibers"
+        },
+        {
+          "name": "AlmostNets.BasicBox.coarseLevel_bounds",
+          "module": "AlmostNets.GoodPairs"
+        },
+        {
+          "name": "AlmostNets.boxType_degree_bounds",
+          "module": "AlmostNets.BlockRange"
+        }
+      ]
+    },
+    {
+      "id": "shrink",
+      "kind": "claim",
+      "location": "arXiv Claim 3 · journal Claim 6. arXiv pp. 5, journal pp. 6.",
+      "statement": "The original and truncated expressions hit the same coset of the low-degree polynomial space. This equivalence compares each multiplier separately. The proof covers every level.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "types"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "The all-level proof includes n=0. At shallow levels the truncation of D retains every coefficient.",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.truncated_type_hit_at_all",
+          "module": "AlmostNets.TruncatedTypes"
+        },
+        {
+          "name": "AlmostNets.truncated_type_hit",
+          "module": "AlmostNets.TruncatedTypes"
+        }
+      ]
+    },
+    {
+      "id": "cell-fibers",
+      "kind": "proposition",
+      "location": "§2, uniform canonical refinements. arXiv pp. 5, journal pp. 6.",
+      "statement": "CRT gives uniform fibers in every suitable basic cell for the shifted space of polynomials of degree below $m$. At level $n$ and $m=n+dt$ the count is $q^{dt}$.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "canonical-crt"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.shiftedCellsEquiv_fst",
+          "module": "AlmostNets.ShiftedCells"
+        },
+        {
+          "name": "AlmostNets.translated_box_count",
+          "module": "AlmostNets.BoxPreimages"
+        },
+        {
+          "name": "AlmostNets.good_box_count",
+          "module": "AlmostNets.BoxPreimages"
+        }
+      ]
+    },
+    {
+      "id": "target-card",
+      "kind": "claim",
+      "location": "arXiv Claim 4 · journal Claim 7. arXiv pp. 5, journal pp. 6.",
+      "statement": "The truncated target of a good pair has exactly $q^{dt}$ elements. The comparison identifies the corresponding intersections with actual box preimages. This holds at every level.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "multipliers",
+        "types",
+        "shrink",
+        "cell-fibers"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "The target count holds for every n, including n=0.",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.true_compressed_count_all",
+          "module": "AlmostNets.TargetFibers"
+        },
+        {
+          "name": "AlmostNets.boxTarget_card_all",
+          "module": "AlmostNets.TargetFibers"
+        }
+      ]
+    },
+    {
+      "id": "target-count",
+      "kind": "lemma",
+      "location": "§2, simultaneous test family. arXiv pp. 5–6, journal pp. 6–7.",
+      "statement": "At most $q^{8dt}$ targets suffice for all the good boxes. Every fine-box count for a polynomial block is its target hit count.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "target-card"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.boxTarget_mem",
+          "module": "AlmostNets.PolynomialTargets"
+        },
+        {
+          "name": "AlmostNets.targetFamily_card",
+          "module": "AlmostNets.PolynomialTargets"
+        },
+        {
+          "name": "AlmostNets.polynomial_sampling_inputs",
+          "module": "AlmostNets.PolynomialTargets"
+        }
+      ]
+    },
+    {
+      "id": "block-literal",
+      "kind": "claim",
+      "location": "arXiv Claim 5 · journal Claim 8 at shallow levels. arXiv pp. 5–6, journal pp. 6.",
+      "statement": "At level one in base two and dimension two the printed probability $q^{-dt}$ disagrees with the hit frequency for an actual good box.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "shallow-probability"
+      ],
+      "status": "refuted",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "The $q^{-dt}$ probability in the unrestricted statement fails when n<dt, where the printed low-degree block contains only zero.",
+      "conditional": false,
+      "declarations": [],
+      "refutation": {
+        "proposition": {
+          "name": "AlmostNets.unrestrictedBlockProbability",
+          "module": "AlmostNets.BlockRange"
+        },
+        "theorem": {
+          "name": "AlmostNets.refute_unrestrictedBlockProbability",
+          "module": "AlmostNets.BlockRange"
+        },
+        "corrected_claim": "block-probability",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "block-probability",
+      "kind": "claim",
+      "location": "arXiv Claim 5 · journal Claim 8 in the block range. arXiv pp. 5–6, journal pp. 6.",
+      "statement": "At $n≥dt$, one prescribed polynomial is hit with probability $q^{-2dt}$. The $q^{dt}$ events for a good target are disjoint, hence the block intersection is a singleton with probability $q^{-dt}$ and empty otherwise.",
+      "assumptions": "Prime q, n≥K=dt, and a target with the actual polynomial progression structure and q^K elements.",
+      "dependencies": [
+        "target-card"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "The printed probability requires n≥dt. The full Bernoulli parameter for an actual good box at any level is q^(−min(n,dt)).",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.polynomial_blocks_separate",
+          "module": "AlmostNets.BlockSampling"
+        },
+        {
+          "name": "AlmostNets.block_centers_count",
+          "module": "AlmostNets.BlockSampling"
+        },
+        {
+          "name": "AlmostNets.single_block_probability",
+          "module": "AlmostNets.HighSampling"
+        },
+        {
+          "name": "AlmostNets.claim_five",
+          "module": "AlmostNets.HighSampling"
+        },
+        {
+          "name": "AlmostNets.good_box_hit_probability",
+          "module": "AlmostNets.BlockRange"
+        }
+      ]
+    },
+    {
+      "id": "shallow-probability",
+      "kind": "proposition",
+      "location": "§2, range of the single-block calculation. arXiv pp. 5–6, journal pp. 6.",
+      "statement": "At $n<dt$ the truncations preserve the original expressions and the low-degree block is a singleton. For every actual good box the hit probability is $q^{-n}$.",
+      "assumptions": "A prime base, pairwise coprime coordinate radices, t>0, and an actual level-n box with n<dt.",
+      "dependencies": [
+        "good-pair",
+        "cell-fibers"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "This supplementary calculation determines the exact frequency at levels where the printed Claim 5 fails.",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.shallow_box_target",
+          "module": "AlmostNets.BlockRange"
+        },
+        {
+          "name": "AlmostNets.shallow_hit_probability",
+          "module": "AlmostNets.BlockRange"
+        }
+      ]
+    },
+    {
+      "id": "binomial-law",
+      "kind": "lemma",
+      "location": "§2, independent sampling. arXiv pp. 6, journal pp. 6–7.",
+      "statement": "The hit count in $q^{dt}m$ independent uniform draws has the binomial law with success probability $q^{-dt}$ and mean $m$.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "block-probability"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.binomial_hit_count",
+          "module": "AlmostNets.BinomialLaw"
+        },
+        {
+          "name": "AlmostNets.hits_mgf",
+          "module": "AlmostNets.Sampling"
+        }
+      ]
+    },
+    {
+      "id": "tails",
+      "kind": "lemma",
+      "location": "§2, two displayed tail estimates. arXiv pp. 6, journal pp. 7.",
+      "statement": "The upper and lower tails above relative error $ε$ have the stated exponential bounds. With $mε^2≥33dt\\log q$ their sum over all tests is below one.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "binomial-law",
+        "target-count"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.binomial_tails",
+          "module": "AlmostNets.Sampling"
+        },
+        {
+          "name": "AlmostNets.sampling_budget",
+          "module": "AlmostNets.SamplingBudget"
+        },
+        {
+          "name": "AlmostNets.exists_balanced_sample",
+          "module": "AlmostNets.SamplingBudget"
+        }
+      ]
+    },
+    {
+      "id": "upper-constants",
+      "kind": "lemma",
+      "location": "§2, choice of error and of the exact multiplicity. arXiv pp. 6, journal pp. 7.",
+      "statement": "The ceiling defining $t$ gives $33dt\\log q≤99d\\log(dq)$. The stated error meets the sampling budget and $q^{2dt}≤d^{4d}q^{6d}$.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "radix-supply"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.radix_degree_log",
+          "module": "AlmostNets.RadixDegree"
+        },
+        {
+          "name": "AlmostNets.sampling_cost",
+          "module": "AlmostNets.UpperParameters"
+        },
+        {
+          "name": "AlmostNets.theoremOneError_spec",
+          "module": "AlmostNets.UpperParameters"
+        },
+        {
+          "name": "AlmostNets.exact_net_multiplier",
+          "module": "AlmostNets.UpperParameters"
+        }
+      ]
+    },
+    {
+      "id": "exact-blocks-literal",
+      "kind": "claim",
+      "location": "§2, unrestricted exact-net assertion for each block. arXiv pp. 6, journal pp. 7.",
+      "statement": "The source asserts that every single translated block is an exact $q^{dt}$-net. At $n<2dt$ a block contains too few points for this at any natural level.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "almost-net"
+      ],
+      "status": "refuted",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "An individual block is an exact q^dt-net at some level precisely when n≥2dt. Both editions omit this condition.",
+      "conditional": false,
+      "declarations": [],
+      "refutation": {
+        "proposition": {
+          "name": "AlmostNets.unrestrictedExactBlock",
+          "module": "AlmostNets.BlockRange"
+        },
+        "theorem": {
+          "name": "AlmostNets.refute_unrestrictedExactBlock",
+          "module": "AlmostNets.BlockRange"
+        },
+        "corrected_claim": "exact-blocks",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "exact-blocks",
+      "kind": "proposition",
+      "location": "§2, the same multiset as an exact net. arXiv pp. 6, journal pp. 7.",
+      "statement": "When $n≥2dt$, each shifted block has exactly $q^{dt}$ points in each level-$(n-2dt)$ box. The union with multiplicity has $mq^n$ points and exact multiplicity $mq^{2dt}$.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "target-count",
+        "tails",
+        "cell-fibers"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.coarse_box_count",
+          "module": "AlmostNets.BoxPreimages"
+        },
+        {
+          "name": "AlmostNets.net_from_blocks",
+          "module": "AlmostNets.SampledNet"
+        },
+        {
+          "name": "AlmostNets.high_level_sampling",
+          "module": "AlmostNets.HighSampling"
+        },
+        {
+          "name": "AlmostNets.radixBlock_exact",
+          "module": "AlmostNets.BlockRange"
+        }
+      ]
+    },
+    {
+      "id": "perturb",
+      "kind": "construction",
+      "location": "§2, perturbation to distinct points. arXiv pp. 6, journal pp. 7.",
+      "statement": "Each indexed configuration can be perturbed inside the half-open cube by an arbitrarily small positive tolerance. It becomes injective and preserves memberships in all basic boxes through level $n$.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "boxes"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.perturb_small",
+          "module": "AlmostNets.Perturb"
+        },
+        {
+          "name": "AlmostNets.perturb",
+          "module": "AlmostNets.Perturb"
+        }
+      ]
+    },
+    {
+      "id": "small-level",
+      "kind": "construction",
+      "location": "Theorem 1, shallow-level completion. arXiv pp. 2, 6, journal pp. 2, 7.",
+      "statement": "For $n<2dt$, simultaneous sampling on the finite base-$q$ grid gives the required fine counts and a level-zero exact net with $M=q^nm$.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "tails",
+        "perturb"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "Supplementary argument covers the theorem's remaining levels, where the exact coarse level n−2dt would be negative.",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.small_test_count",
+          "module": "AlmostNets.SmallGrid"
+        },
+        {
+          "name": "AlmostNets.grid_event_count",
+          "module": "AlmostNets.SmallGrid"
+        },
+        {
+          "name": "AlmostNets.small_level_sampling",
+          "module": "AlmostNets.SmallSampling"
+        }
+      ]
+    },
+    {
+      "id": "prefix-count",
+      "kind": "lemma",
+      "location": "§3, the prefix box and base-$q$ digits. arXiv pp. 6–7, journal pp. 7–8.",
+      "statement": "The source prefix box has level $n-2k$. An extra digit in each of $2k$ coordinates partitions it into level-$n$ boxes, so its count is within relative error $ε$ of $q^{2k}m$.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "almost-net"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.prefixBox_level",
+          "module": "AlmostNets.Gram"
+        },
+        {
+          "name": "AlmostNets.BasicBox.mem_split",
+          "module": "AlmostNets.Digits"
+        },
+        {
+          "name": "AlmostNets.BasicBox.count_eq_sum",
+          "module": "AlmostNets.Digits"
+        },
+        {
+          "name": "AlmostNets.box_count_bounds",
+          "module": "AlmostNets.Gram"
+        }
+      ]
+    },
+    {
+      "id": "residue-count",
+      "kind": "lemma",
+      "location": "§3, the regions indexed by residues. arXiv pp. 7, journal pp. 8.",
+      "statement": "An additive digit constraint has $q^{a-1}$ solutions on $a$ digit positions. In the refinement to $2k$ coordinates each residue occurs with count within relative error $ε$ of $q^{2k-1}m$.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "prefix-count"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.residue_boxes",
+          "module": "AlmostNets.Residues"
+        },
+        {
+          "name": "AlmostNets.residue_count",
+          "module": "AlmostNets.Residues"
+        },
+        {
+          "name": "AlmostNets.differenceChar_sum",
+          "module": "AlmostNets.Character"
+        },
+        {
+          "name": "AlmostNets.digit_correlation",
+          "module": "AlmostNets.Character"
+        }
+      ]
+    },
+    {
+      "id": "gram",
+      "kind": "claim",
+      "location": "arXiv Claim 6 · journal Claim 10. arXiv pp. 7, journal pp. 8.",
+      "statement": "The normalized Hermitian Gram matrix of subset-indexed characters has diagonal one and off-diagonal magnitude at most $2ε$.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "prefix-count",
+        "residue-count"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.characterMatrix",
+          "module": "AlmostNets.Gram"
+        },
+        {
+          "name": "AlmostNets.gram",
+          "module": "AlmostNets.Gram"
+        },
+        {
+          "name": "AlmostNets.gram_hermitian",
+          "module": "AlmostNets.Gram"
+        },
+        {
+          "name": "AlmostNets.claim_six",
+          "module": "AlmostNets.Gram"
+        }
+      ]
+    },
+    {
+      "id": "rank",
+      "kind": "lemma",
+      "location": "§3, perturbed identity and real-part ranks. arXiv pp. 7–8, journal pp. 8.",
+      "statement": "The real-part rank is bounded above by twice the complex rank. A perturbed identity has rank bounded below in terms of its size and the maximal off-diagonal error. Both estimates are proved in Lean.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.real_part_rank",
+          "module": "AlmostNets.Realification"
+        },
+        {
+          "name": "AlmostNets.real_perturbed_identity",
+          "module": "AlmostNets.Realification"
+        },
+        {
+          "name": "AlmostNets.perturbed_factor",
+          "module": "AlmostNets.Perturbed"
+        },
+        {
+          "name": "AlmostNets.source_rank_chain",
+          "module": "AlmostNets.SourceRank"
+        }
+      ]
+    },
+    {
+      "id": "rank-lemma",
+      "kind": "lemma",
+      "location": "arXiv Lemma 4 · journal Lemma 9 and display (3). arXiv pp. 6–7, journal pp. 7–8.",
+      "statement": "For $q≥2$, $0<ε<1/4$, $1≤k$, $2k≤d,n$ and $2ε≥\\binom{d}{k}^{-1/2}$, the lower bound has constant $\\log(2)/512$ multiplying $\\log\\binom{d}{k}/(q^{2k}ε^2\\log(1/ε))$.",
+      "assumptions": "Integer q≥2, m>0, 0<ε<1/4, 1≤k, 2k≤d,n and 1≤choose(d,k)(2ε)^2.",
+      "dependencies": [
+        "gram",
+        "rank"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.lemma_four",
+          "module": "AlmostNets.Lower"
+        }
+      ]
+    },
+    {
+      "id": "decreasing-k",
+      "kind": "lemma",
+      "location": "§3, choice of the smallest admissible integer. arXiv pp. 8, journal pp. 9.",
+      "statement": "The factor $\\log\\binom{d}{k}/q^{2k}$ decreases for integers $1≤k≤d/2$.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.rank_rhs_step",
+          "module": "AlmostNets.ParameterMonotonicity"
+        },
+        {
+          "name": "AlmostNets.rank_rhs_strictAnti",
+          "module": "AlmostNets.ParameterMonotonicity"
+        }
+      ]
+    },
+    {
+      "id": "ceil-k",
+      "kind": "lemma",
+      "location": "§3, the binomial estimate after (3). arXiv pp. 8, journal pp. 9.",
+      "statement": "Bounding the binomial coefficient from below and rounding the real parameter up to an integer verifies (3) and accounts for the extra factor $q^{-2}$.",
+      "assumptions": "As stated in the linked declaration and the indicated source passage.",
+      "dependencies": [
+        "rank-lemma"
+      ],
+      "status": "fidelity-reviewed",
+      "review": "The proposition, hypotheses and source correspondence were compared with the paper. The compiled declaration is included in the package-wide axiom audit.",
+      "discrepancy": "The binomial coefficient is taken at the rounded integer. The printed interpolation expressions are implemented using monotonicity of x log(d/x).",
+      "conditional": false,
+      "declarations": [
+        {
+          "name": "AlmostNets.binomial_ratio_pow",
+          "module": "AlmostNets.LowerParameters"
+        },
+        {
+          "name": "AlmostNets.mul_log_ratio_mono",
+          "module": "AlmostNets.LowerParameters"
+        },
+        {
+          "name": "AlmostNets.rounded_parameter",
+          "module": "AlmostNets.LowerParameters"
+        },
+        {
+          "name": "AlmostNets.middle_regime",
+          "module": "AlmostNets.LowerRegimes"
+        }
+      ]
+    }
+  ]
+}
