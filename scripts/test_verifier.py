@@ -35,11 +35,13 @@ def refutation_records():
     verify.ledger_rows(ledger, 'fixture')
     assert verify.status_text(ledger) == 'Done'
     root = Path('portfolio')
-    record = dict(id='fixture', title='Fixture', source_url='https://example.org', package='papers/fixture')
+    record = dict(id='fixture', title='Fixture', source_url='https://example.org', package='papers/fixture',
+                  existing_formalizations=[{'repository': 'https://example.org/external', 'url': 'https://example.org/ref'}])
     ledger['coverage_note'] = 'The lower bound assumes a positive level.'
     blocks = verify.coverage_blocks(root, [record], {'fixture': ledger})
     assert 'Done · The lower bound assumes a positive level.' in blocks[root / 'README.md']
     assert '[Errata](papers/fixture/ERRATA.md)' in blocks[root / 'README.md']
+    assert '[Lean package](papers/fixture/)<br>[External external (unaudited)]' in blocks[root / 'README.md']
     assert blocks[root / 'papers/fixture/README.md'].endswith(ledger['coverage_note'] + ' [Errata](ERRATA.md)')
     fixed['conditional'] = True
     rejected(lambda: verify.ledger_rows(ledger, 'fixture'), 'Missing checked correction')

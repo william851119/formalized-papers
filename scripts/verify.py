@@ -172,7 +172,7 @@ def coverage_blocks(root, records, ledgers):
                 summary = annotated + f' [Errata]({package}/ERRATA.md)'
             blocks[root / package / 'README.md'] = '**Coverage** — ' + package_summary
             links.insert(0, f'[Lean package]({package}/)')
-        table.append(f"| {source} | {' · '.join(links) or '—'} | {summary} |")
+        table.append(f"| {source} | {'<br>'.join(links) or '—'} | {summary} |")
     blocks[root / 'README.md'] = '\n'.join(table)
     return blocks
 
