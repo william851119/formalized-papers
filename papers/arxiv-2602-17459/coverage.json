@@ -1,0 +1,870 @@
+{
+  "paper_id": "arxiv-2602-17459",
+  "source_version": "arXiv:2602.17459v2",
+  "source_url": "https://arxiv.org/pdf/2602.17459v2",
+  "retrieved": "2026-12-06",
+  "sha256": "6ed30f8513cb9c64a9395c5f6b7514cb78e02870c3739f61e85a58fe78c38538",
+  "source_license": "https://creativecommons.org/licenses/by/4.0/",
+  "inventory_complete": true,
+  "inventory_note": "The arXiv v2 inventory includes Definition 1.1, Theorems 1.2 and 1.4–1.6, Conjecture 1.3, all numbered 2.1–2.14 statements, equations (1)–(3), both construction proofs, their piercing numbers and the comparison up to relabeling. Theorem 1.2 is cited for the numerical zero-witness bound.",
+  "coverage_note": "Theorem 1.5 requires $n \\ge d+3$. In Claim 2.12, count only fiber members outside the comparison star.",
+  "coverage_targets": {
+    "main_theorems": [
+      "theorem1-4",
+      "theorem1-5",
+      "theorem1-6"
+    ],
+    "proof_strategy": [
+      "def1-1",
+      "star",
+      "lemma2-1",
+      "lemma2-2",
+      "model-defs",
+      "claim2-3",
+      "lemma2-4",
+      "cor2-5",
+      "claim2-6",
+      "prop2-7",
+      "claim2-8",
+      "claim2-9",
+      "claim2-10",
+      "claim2-11",
+      "claim2-12",
+      "cor2-13",
+      "lemma2-14",
+      "eq2-3",
+      "vanishing",
+      "two-center",
+      "blocks",
+      "layer-count"
+    ]
+  },
+  "claims": [
+    {
+      "id": "def1-1",
+      "kind": "definition",
+      "location": "Definition 1.1, p. 1, arXiv:2602.17459v2",
+      "statement": "Every member has an $s$-subset that is missing from its intersections with the family. A full star consists of all members of the fixed size containing its center.",
+      "assumptions": "Families of $(d+1)$-subsets on $n$ vertices, with $0≤s≤d$.",
+      "review": "The family may have several possible witnesses for one member. The model retains the fixed assignment throughout.",
+      "dependencies": [],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.Basic",
+          "name": "UniformWitnesses.UniformWitness"
+        },
+        {
+          "module": "UniformWitnesses.Basic",
+          "name": "UniformWitnesses.Missing"
+        },
+        {
+          "module": "UniformWitnesses.Basic",
+          "name": "UniformWitnesses.star"
+        }
+      ]
+    },
+    {
+      "id": "ekr",
+      "kind": "theorem",
+      "location": "Theorem 1.2, cited inequality, p. 1, arXiv:2602.17459v2",
+      "statement": "An intersecting family has at most $\\binom{n-1}{d}$ members. These are exactly the zero-witness families.",
+      "assumptions": "The uniformity is $d+1$ and $n≥2(d+1)$.",
+      "review": "The count is the part used for the zero-witness case. The source also recalls the strict-range equality characterization from Erdős–Ko–Rado.",
+      "dependencies": [
+        "def1-1"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.Introduction",
+          "name": "UniformWitnesses.theorem1_2_bound"
+        },
+        {
+          "module": "UniformWitnesses.Introduction",
+          "name": "UniformWitnesses.witness_zero_iff"
+        }
+      ]
+    },
+    {
+      "id": "conjecture1-3",
+      "kind": "conjecture",
+      "location": "Conjecture 1.3, p. 2, arXiv:2602.17459v2",
+      "statement": "Every $s$-witness family has size at most $\\binom{n-1}{d}$.",
+      "assumptions": "$n≥2(d+1)$ and $0≤s≤d$.",
+      "review": "Theorem 1.4 proves the positive lower-witness range for sufficiently large n. The full parameter range remains a conjecture.",
+      "dependencies": [],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "statement-only",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.Introduction",
+          "name": "UniformWitnesses.conjecture1_3"
+        }
+      ]
+    },
+    {
+      "id": "star",
+      "kind": "construction",
+      "location": "§1, full stars, p. 2, arXiv:2602.17459v2",
+      "statement": "Each full star has size $\\binom{n-1}{d}$ and has witnesses of every prescribed size $0≤s≤d$.",
+      "assumptions": "The center is a vertex of the ground set.",
+      "review": "The fixed size and the missing-trace property are proved for the actual family of all sets through the center.",
+      "dependencies": [],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.Introduction",
+          "name": "UniformWitnesses.star_attains"
+        }
+      ]
+    },
+    {
+      "id": "theorem1-4",
+      "kind": "theorem",
+      "location": "Theorem 1.4, p. 2, arXiv:2602.17459v2",
+      "statement": "For all sufficiently large $n$, every $s$-witness family has size at most $\\binom{n-1}{d}$. Equality forces a full star.",
+      "assumptions": "$1≤s$ and $2s≤d$.",
+      "review": "The threshold may depend on d and s. The proof forces the number of missing star members and the number of outside members to vanish.",
+      "dependencies": [
+        "prop2-7",
+        "claim2-12",
+        "cor2-13",
+        "lemma2-14",
+        "star"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.Extremal",
+          "name": "UniformWitnesses.theorem1_4"
+        }
+      ]
+    },
+    {
+      "id": "lemma2-1",
+      "kind": "lemma",
+      "location": "Lemma 2.1, p. 3, arXiv:2602.17459v2",
+      "statement": "A $k$-uniform family with at least $k!(r-1)^k$ members contains $r$ sets with all pairwise intersections equal.",
+      "assumptions": "$k,r≥2$ for the printed inclusive threshold.",
+      "review": "The proof bounds the size of a family with no sunflower by growing a core and counting extensions. The modeling argument uses the layer bounds at all uniformities.",
+      "dependencies": [],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.Sunflower",
+          "name": "UniformWitnesses.lemma2_1"
+        },
+        {
+          "module": "UniformWitnesses.Sunflower",
+          "name": "UniformWitnesses.sunflower_bound"
+        }
+      ]
+    },
+    {
+      "id": "lemma2-2",
+      "kind": "lemma",
+      "location": "Lemma 2.2, p. 3, arXiv:2602.17459v2",
+      "statement": "Each witness has a bounded intersecting family of cores. Every assigned member contains a core, and every family member containing the witness meets every core.",
+      "assumptions": "A fixed valid witness is selected for every member.",
+      "review": "The construction starts with the differences from each assigned witness and compresses sunflower petals to their common core. It bounds the final family one uniformity at a time.",
+      "dependencies": [
+        "lemma2-1",
+        "def1-1"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.Modeling",
+          "name": "UniformWitnesses.lemma2_2"
+        },
+        {
+          "module": "UniformWitnesses.Modeling",
+          "name": "UniformWitnesses.system_exists"
+        }
+      ]
+    },
+    {
+      "id": "model-defs",
+      "kind": "definition",
+      "location": "§2.1, model families and fibers, p. 4, arXiv:2602.17459v2",
+      "statement": "The expanded fiber for $B$ consists of all family members containing $B$ together with a model core. Singleton cores determine centers and the corresponding deletion images.",
+      "assumptions": "The fixed witness system of Lemma 2.2.",
+      "review": "Membership in a fiber differs from assignment of a witness. All original family members are covered.",
+      "dependencies": [
+        "lemma2-2"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.Basic",
+          "name": "UniformWitnesses.Model"
+        },
+        {
+          "module": "UniformWitnesses.Basic",
+          "name": "UniformWitnesses.fiber"
+        },
+        {
+          "module": "UniformWitnesses.Basic",
+          "name": "UniformWitnesses.System"
+        },
+        {
+          "module": "UniformWitnesses.Basic",
+          "name": "UniformWitnesses.System.B1"
+        },
+        {
+          "module": "UniformWitnesses.Basic",
+          "name": "UniformWitnesses.System.images"
+        },
+        {
+          "module": "UniformWitnesses.Basic",
+          "name": "UniformWitnesses.System.family_union"
+        }
+      ]
+    },
+    {
+      "id": "claim2-3",
+      "kind": "claim",
+      "location": "Claim 2.3, p. 4, arXiv:2602.17459v2",
+      "statement": "A fiber whose smallest model core has size $a$ contains $O_d(n^{d+1-s-a})$ members.",
+      "assumptions": "The witness occurs in the assignment and the ground set is nonempty.",
+      "review": "The proof sums one extension count for each model core. Each core is disjoint from its witness.",
+      "dependencies": [
+        "model-defs"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.FiberCount",
+          "name": "UniformWitnesses.System.claim2_3"
+        }
+      ]
+    },
+    {
+      "id": "lemma2-4",
+      "kind": "lemma",
+      "location": "Lemma 2.4(i)–(iii), p. 4, arXiv:2602.17459v2",
+      "statement": "A deleted face has a unique possible parent. Deletions from different centers have disjoint images, and forbidden faces never appear as deletions.",
+      "assumptions": "Both witnesses in parts (ii) and (iii) have singleton models and distinct centers.",
+      "review": "An extension of a deleted face must contain the specified singleton center by Lemma 2.2(3). Counting the face and center determines the entire extension.",
+      "dependencies": [
+        "lemma2-2"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.Injection",
+          "name": "UniformWitnesses.System.lemma2_4_i"
+        },
+        {
+          "module": "UniformWitnesses.Injection",
+          "name": "UniformWitnesses.System.lemma2_4_ii"
+        },
+        {
+          "module": "UniformWitnesses.Injection",
+          "name": "UniformWitnesses.System.erase_image_disjoint_forbidden"
+        }
+      ]
+    },
+    {
+      "id": "cor2-5",
+      "kind": "corollary",
+      "location": "Corollary 2.5 and (1), p. 5, arXiv:2602.17459v2",
+      "statement": "The singleton-fiber union and the unusable $d$-sets satisfy $|F_1|+|U|≤\\binom nd$.",
+      "assumptions": "Pairs in the definition of U avoid each other’s centers.",
+      "review": "Choose a presentation for each member and erase its center. Unique recovery gives an injection into E.",
+      "dependencies": [
+        "lemma2-4"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.Injection",
+          "name": "UniformWitnesses.System.F1_card_le_E"
+        },
+        {
+          "module": "UniformWitnesses.Injection",
+          "name": "UniformWitnesses.System.corollary2_5"
+        }
+      ]
+    },
+    {
+      "id": "claim2-6",
+      "kind": "claim",
+      "location": "Claim 2.6, p. 5, arXiv:2602.17459v2",
+      "statement": "The union of nonsingleton-model fibers has $O_d(n^{d-1})$ members.",
+      "assumptions": "$1≤s≤d-1$ in the argument.",
+      "review": "Count the possible witnesses and use the minimum core size of two in Claim 2.3.",
+      "dependencies": [
+        "claim2-3"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.FiberCount",
+          "name": "UniformWitnesses.System.large_core"
+        },
+        {
+          "module": "UniformWitnesses.FiberCount",
+          "name": "UniformWitnesses.System.witness_count"
+        },
+        {
+          "module": "UniformWitnesses.FiberCount",
+          "name": "UniformWitnesses.System.claim2_6"
+        }
+      ]
+    },
+    {
+      "id": "prop2-7",
+      "kind": "proposition",
+      "location": "Proposition 2.7, p. 5, arXiv:2602.17459v2",
+      "statement": "If $|F|≥\\binom{n-1}{d}-Kn^{d-1}$, its symmetric difference with some full star has at most $O_d((K+1)n^{d-1})$ members.",
+      "assumptions": "$K≥0$, $1≤s$, $2s≤d$ and $n≥2(d+1)$.",
+      "review": "The estimate is uniform in K. A separate bound covers deficits too large for Claim 2.8.",
+      "dependencies": [
+        "claim2-6",
+        "claim2-8",
+        "claim2-9",
+        "claim2-10"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.Approximation",
+          "name": "UniformWitnesses.proposition2_7"
+        }
+      ]
+    },
+    {
+      "id": "claim2-8",
+      "kind": "claim",
+      "location": "Claim 2.8, p. 5, arXiv:2602.17459v2",
+      "statement": "There are $\\Omega_d(n^s)$ singleton-model witnesses in the small-deficit regime.",
+      "assumptions": "The reduction preceding Claim 2.8 bounds K relative to n; the formal estimate states a sufficient threshold.",
+      "review": "The large-model fibers cost O(n^(d−1)), and each singleton fiber has at most n^(d−s) members.",
+      "dependencies": [
+        "claim2-6"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.ApproxEstimates",
+          "name": "UniformWitnesses.System.claim2_8"
+        },
+        {
+          "module": "UniformWitnesses.ApproxFibers",
+          "name": "UniformWitnesses.System.singleton_fiber_count"
+        }
+      ]
+    },
+    {
+      "id": "claim2-9",
+      "kind": "claim",
+      "location": "Claim 2.9, p. 6, arXiv:2602.17459v2",
+      "statement": "Forbidden $d$-sets bound the number of ordered witness pairs with distinct centers. A most frequent center controls how many pairs qualify.",
+      "assumptions": "The parameter range of Proposition 2.7.",
+      "review": "The incidence count allows two witnesses to overlap. Every d-set contains at most choose(d,s)^2 ordered pairs of s-sets.",
+      "dependencies": [
+        "model-defs"
+      ],
+      "discrepancy": "The disjoint-pair factor in the printed proof can be too small. The corrected factor depends only on d.",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.ApproxPairs",
+          "name": "UniformWitnesses.System.forbidden_incidence"
+        },
+        {
+          "module": "UniformWitnesses.ApproxModal",
+          "name": "UniformWitnesses.System.pair_lower"
+        },
+        {
+          "module": "UniformWitnesses.ApproxModal",
+          "name": "UniformWitnesses.System.claim2_9"
+        }
+      ]
+    },
+    {
+      "id": "claim2-10",
+      "kind": "claim",
+      "location": "Claim 2.10, p. 6, arXiv:2602.17459v2",
+      "statement": "All but $O_d((K+1)n^{s-1})$ singleton-model witnesses use the most frequent center.",
+      "assumptions": "The same small-deficit regime as Claim 2.8.",
+      "review": "Use Corollary 2.5 to bound U above, then apply Claims 2.8 and 2.9.",
+      "dependencies": [
+        "cor2-5",
+        "claim2-8",
+        "claim2-9"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.ApproxEstimates",
+          "name": "UniformWitnesses.System.forbidden_upper"
+        },
+        {
+          "module": "UniformWitnesses.ApproxEstimates",
+          "name": "UniformWitnesses.System.claim2_10"
+        }
+      ]
+    },
+    {
+      "id": "claim2-11",
+      "kind": "claim",
+      "location": "Claim 2.11, p. 7, arXiv:2602.17459v2",
+      "statement": "The sum of the fibers whose witness contains the comparison center is $O_d(L/n)$, where $L$ is the number of missing star members.",
+      "assumptions": "The threshold in n depends only on the indicated dimensions.",
+      "review": "Each other fiber member containing the witness meets any fixed core. Count the missing star members that avoid that core.",
+      "dependencies": [
+        "claim2-3",
+        "lemma2-2"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.MissingStar",
+          "name": "UniformWitnesses.missing_through_witness"
+        },
+        {
+          "module": "UniformWitnesses.MissingStar",
+          "name": "UniformWitnesses.missing_incidence"
+        },
+        {
+          "module": "UniformWitnesses.ThinFibers",
+          "name": "UniformWitnesses.System.claim2_11"
+        }
+      ]
+    },
+    {
+      "id": "claim2-12",
+      "kind": "claim",
+      "location": "Claim 2.12, corrected, p. 7, arXiv:2602.17459v2",
+      "statement": "For nonsingleton models with witnesses avoiding the center, the sum of the numbers of off-star members is $O_d(L/n)$.",
+      "assumptions": "The threshold in n depends only on the indicated dimensions.",
+      "review": "Each fiber that contributes an off-star member supplies a core avoiding the center. The counting argument applies to exactly those fibers.",
+      "dependencies": [
+        "claim2-3",
+        "lemma2-2"
+      ],
+      "discrepancy": "The printed estimate for all members in these fibers fails for full stars of arbitrarily large order.",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.ThinFibers",
+          "name": "UniformWitnesses.System.claim2_12_outside"
+        }
+      ]
+    },
+    {
+      "id": "cor2-13",
+      "kind": "corollary",
+      "location": "Corollary 2.13, p. 8, arXiv:2602.17459v2",
+      "statement": "Deleting the appropriate centers bounds the indicated singleton-fiber terms and the restricted forbidden faces by $\\binom{n-1}d$.",
+      "assumptions": "The restricted pairs use the most frequent center in the first coordinate.",
+      "review": "The stronger form charges each external singleton-fiber member and each restricted forbidden face to a distinct missing star member. This also accounts for every retained star member.",
+      "dependencies": [
+        "lemma2-4"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.RestrictedCount",
+          "name": "UniformWitnesses.System.corollary2_13"
+        },
+        {
+          "module": "UniformWitnesses.Restricted",
+          "name": "UniformWitnesses.System.restricted_capacity"
+        }
+      ]
+    },
+    {
+      "id": "lemma2-14",
+      "kind": "lemma",
+      "location": "Lemma 2.14, p. 8, arXiv:2602.17459v2",
+      "statement": "The restricted forbidden faces number $\\Omega_d(n^{d-s}|B_1^{\\prime}|)$.",
+      "assumptions": "The family has at least the size of a star and n is sufficiently large.",
+      "review": "The dominant center leaves many possible first witnesses for each second witness. Double counting the restricted pair incidences gives the lower bound.",
+      "dependencies": [
+        "claim2-8",
+        "claim2-9",
+        "claim2-10"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.Approximation",
+          "name": "UniformWitnesses.System.modal_dominance"
+        },
+        {
+          "module": "UniformWitnesses.RestrictedCount",
+          "name": "UniformWitnesses.System.lemma2_14"
+        }
+      ]
+    },
+    {
+      "id": "eq2-3",
+      "kind": "other",
+      "location": "§2.3, (2) and (3), p. 8, arXiv:2602.17459v2",
+      "statement": "Equation (2) bounds the family size using the star deficit and the forbidden faces. Equation (3) bounds the retained star members in the other singleton fibers.",
+      "assumptions": "Large n in (2); in (3) the two distinguished centers and the witness are disjoint.",
+      "review": "The strengthened (2) charges all retained star members at once. For (3), extend the witness by its own center and the comparison center, then choose the remaining vertices.",
+      "dependencies": [
+        "claim2-12",
+        "cor2-13"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.LastCounts",
+          "name": "UniformWitnesses.System.equation2"
+        },
+        {
+          "module": "UniformWitnesses.LastCounts",
+          "name": "UniformWitnesses.System.equation3"
+        }
+      ]
+    },
+    {
+      "id": "vanishing",
+      "kind": "other",
+      "location": "§2.3, end of the proof, p. 9, arXiv:2602.17459v2",
+      "statement": "For a family at least as large as a star, the deficit $L$ and the number of off-star members both vanish for large $n$.",
+      "assumptions": "A most frequent center and the hypotheses of Theorem 1.4.",
+      "review": "Every off-star member belongs to an exterior singleton fiber or a contributing nonsingleton fiber. Absorb the resulting O(L/n) estimate.",
+      "dependencies": [
+        "lemma2-14",
+        "claim2-12",
+        "cor2-13"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.Extremal",
+          "name": "UniformWitnesses.System.outside_cover"
+        },
+        {
+          "module": "UniformWitnesses.Extremal",
+          "name": "UniformWitnesses.System.maximal_is_star"
+        }
+      ]
+    },
+    {
+      "id": "two-center",
+      "kind": "construction",
+      "location": "§3.1, the two-center family, p. 9, arXiv:2602.17459v2",
+      "statement": "A tail with at least $s$ vertices in the distinguished interval selects the first center. All other single-center tails select the second; every eligible two-center member is included.",
+      "assumptions": "Choose $s+2≤m≤n-d+s-1$ so both single-center classes are nonempty.",
+      "review": "Separate choices of witnesses work in the three classes. Every single vertex is avoided by a member, and the two centers hit the family.",
+      "dependencies": [],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.TwoCenters",
+          "name": "UniformWitnesses.Construction.twoFamily"
+        },
+        {
+          "module": "UniformWitnesses.TwoCenters",
+          "name": "UniformWitnesses.Construction.two_witness"
+        },
+        {
+          "module": "UniformWitnesses.TwoPiercing",
+          "name": "UniformWitnesses.Construction.two_piercing"
+        },
+        {
+          "module": "UniformWitnesses.NonStar",
+          "name": "UniformWitnesses.section3_1"
+        },
+        {
+          "module": "UniformWitnesses.TwoRange",
+          "name": "UniformWitnesses.section3_1_range"
+        },
+        {
+          "module": "UniformWitnesses.TwoRange",
+          "name": "UniformWitnesses.section3_1_small_ground"
+        }
+      ]
+    },
+    {
+      "id": "theorem1-5",
+      "kind": "theorem",
+      "location": "Theorem 1.5, corrected, p. 2, arXiv:2602.17459v2",
+      "statement": "There is an $s$-witness family of size $\\binom{n-1}d$ with piercing number two.",
+      "assumptions": "$d/2<s≤d-1$ and $n≥d+3$.",
+      "review": "The choice m=s+2 works throughout the corrected range. Every family of the required size on at most d+2 positive vertices is a full star.",
+      "dependencies": [
+        "two-center"
+      ],
+      "discrepancy": "The printed hypothesis n≥s+3 is insufficient.",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.NonStar",
+          "name": "UniformWitnesses.theorem1_5"
+        },
+        {
+          "module": "UniformWitnesses.Boundary",
+          "name": "UniformWitnesses.equality_below_threshold"
+        }
+      ]
+    },
+    {
+      "id": "blocks",
+      "kind": "construction",
+      "location": "§3.2, the block construction, p. 10, arXiv:2602.17459v2",
+      "statement": "Give each of the first $k-1$ centers a disjoint $s$-block. A tail containing a whole block selects that center, and all remaining tails select the last center.",
+      "assumptions": "The disjoint blocks lie outside the centers. Since 2s>d, a tail of size at most d contains at most one block.",
+      "review": "The common representation selects a mandatory center from the tail. The other centers remain available without changing that selection.",
+      "dependencies": [],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.Blocks",
+          "name": "UniformWitnesses.Construction.Blocks"
+        },
+        {
+          "module": "UniformWitnesses.Blocks",
+          "name": "UniformWitnesses.Construction.Blocks.owner"
+        },
+        {
+          "module": "UniformWitnesses.Construction",
+          "name": "UniformWitnesses.Construction.family"
+        },
+        {
+          "module": "UniformWitnesses.BlockLayout",
+          "name": "UniformWitnesses.Construction.exists_blocks"
+        }
+      ]
+    },
+    {
+      "id": "theorem1-6",
+      "kind": "theorem",
+      "location": "Theorem 1.6, p. 2, arXiv:2602.17459v2",
+      "statement": "There is an $s$-witness family of size $\\binom{n-1}{d}$ and piercing number exactly $k$.",
+      "assumptions": "$d,s,k≥1$, $d/2<s≤d-k+1$ and $n≥\\max\\{k+(k-1)s,d+2k-1\\}$.",
+      "review": "The center set hits the family, and every smaller transversal is avoided by an explicit member. The proof includes k=1.",
+      "dependencies": [
+        "blocks"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.ManyCenters",
+          "name": "UniformWitnesses.theorem1_6"
+        },
+        {
+          "module": "UniformWitnesses.Blocks",
+          "name": "UniformWitnesses.Construction.Blocks.witnesses"
+        },
+        {
+          "module": "UniformWitnesses.BlockPiercing",
+          "name": "UniformWitnesses.Construction.Blocks.piercing"
+        }
+      ]
+    },
+    {
+      "id": "printed-1-5",
+      "kind": "theorem",
+      "location": "Theorem 1.5, printed endpoint, p. 2, arXiv:2602.17459v2",
+      "statement": "The conclusion of Theorem 1.5 already holds for n≥s+3.",
+      "assumptions": "Its printed witness and uniformity assumptions.",
+      "review": "The case d=4,s=3,n=6 satisfies them. Every family of five 5-sets on six points is a full star.",
+      "discrepancy": "Replace s+3 by d+3.",
+      "conditional": false,
+      "status": "refuted",
+      "dependencies": [],
+      "declarations": [],
+      "refutation": {
+        "proposition": {
+          "module": "UniformWitnesses.SourceStatements",
+          "name": "UniformWitnesses.PrintedNonstar"
+        },
+        "theorem": {
+          "module": "UniformWitnesses.SourceStatements",
+          "name": "UniformWitnesses.not_printedNonstar"
+        },
+        "corrected_claim": "theorem1-5",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "printed-deletions",
+      "kind": "claim",
+      "location": "§2.1, after Lemma 2.4, p. 5, arXiv:2602.17459v2",
+      "statement": "The union of all possible deletion images has exactly as many members as F₁.",
+      "assumptions": "Witness fibers are defined by containment of any model core, so they can overlap.",
+      "review": "Eight triples through two fixed vertices produce sixteen distinct deletions. The singleton models result from sunflower compression.",
+      "discrepancy": "Select one presentation for each member and use the inequality |F₁|≤|E|.",
+      "conditional": false,
+      "status": "refuted",
+      "dependencies": [],
+      "declarations": [],
+      "refutation": {
+        "proposition": {
+          "module": "UniformWitnesses.SourceStatements",
+          "name": "UniformWitnesses.PrintedDeletionCount"
+        },
+        "theorem": {
+          "module": "UniformWitnesses.SourceStatements",
+          "name": "UniformWitnesses.not_printedDeletionCount"
+        },
+        "corrected_claim": "cor2-5",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "printed-pairs",
+      "kind": "claim",
+      "location": "Proof of Claim 2.9, p. 6, arXiv:2602.17459v2",
+      "statement": "At most choose(d,s)choose(d−s,s) pairs contribute to a given forbidden d-set.",
+      "assumptions": "The two centers differ and avoid the two witnesses.",
+      "review": "For d=4 and s=2 a valid four-set is forbidden for at least twelve pairs. The printed factor is six.",
+      "discrepancy": "Use the upper bound choose(d,s)^2.",
+      "conditional": false,
+      "status": "refuted",
+      "dependencies": [],
+      "declarations": [],
+      "refutation": {
+        "proposition": {
+          "module": "UniformWitnesses.SourceStatements",
+          "name": "UniformWitnesses.PrintedMultiplicity"
+        },
+        "theorem": {
+          "module": "UniformWitnesses.SourceStatements",
+          "name": "UniformWitnesses.not_printedMultiplicity"
+        },
+        "corrected_claim": "claim2-9",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "printed-fibers",
+      "kind": "claim",
+      "location": "Claim 2.12 as printed, p. 7, arXiv:2602.17459v2",
+      "statement": "The sum of the full fiber sizes over S₂ is O_d(L/n).",
+      "assumptions": "Even with a most frequent center, a full star, and arbitrarily large n.",
+      "review": "With one exceptional witness assignment, a full star has zero loss but a positive sum.",
+      "discrepancy": "Count only members outside the comparison star and use the strengthened deletion estimate.",
+      "conditional": false,
+      "status": "refuted",
+      "dependencies": [],
+      "declarations": [],
+      "refutation": {
+        "proposition": {
+          "module": "UniformWitnesses.SourceStatements",
+          "name": "UniformWitnesses.PrintedWholeFibers"
+        },
+        "theorem": {
+          "module": "UniformWitnesses.SourceStatements",
+          "name": "UniformWitnesses.not_printedWholeFibers"
+        },
+        "corrected_claim": "claim2-12",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "isomorphism",
+      "kind": "other",
+      "location": "§1, comparison of constructions, p. 2, arXiv:2602.17459v2",
+      "statement": "The two-center construction can produce nonisomorphic families at fixed parameters. In the block construction, relabeling the ground set carries any choice of disjoint blocks to any other.",
+      "assumptions": "For the first assertion n=10,d=3,s=2 and m=4,5,6 give three pairwise nonisomorphic families. For the second the block sizes and number of distinguished centers agree.",
+      "review": "The three families can be distinguished by vertex degrees. The block isomorphism matches centers, blocks and the unused vertices.",
+      "dependencies": [
+        "blocks",
+        "two-center"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.ConstructionIso",
+          "name": "UniformWitnesses.Construction.section3_1_nonisomorphic"
+        },
+        {
+          "module": "UniformWitnesses.BlockIso",
+          "name": "UniformWitnesses.Construction.Blocks.choices_isomorphic"
+        }
+      ]
+    },
+    {
+      "id": "layer-count",
+      "kind": "other",
+      "location": "§3.2, layer count and two-center specialization, p. 10, arXiv:2602.17459v2",
+      "statement": "The layer with exactly $t$ centers has size $\\binom{k-1}{t-1}\\binom{n-k}{d+1-t}$. For $k=2$, the two-center construction can be recovered using the single block as the distinguished segment.",
+      "assumptions": "For the nonzero layer count $1≤t≤d+1$. Tails have their mandatory center in the center set.",
+      "review": "One center is mandatory for each tail. Choosing the other t−1 centers determines a unique member. Summing over layers gives the star-sized family.",
+      "dependencies": [
+        "blocks"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "UniformWitnesses.BlockLayers",
+          "name": "UniformWitnesses.Construction.section3_2_layer"
+        },
+        {
+          "module": "UniformWitnesses.BlockLayers",
+          "name": "UniformWitnesses.Construction.section3_2_two"
+        },
+        {
+          "module": "UniformWitnesses.BlockLayers",
+          "name": "UniformWitnesses.Construction.section3_2_count"
+        },
+        {
+          "module": "UniformWitnesses.Construction",
+          "name": "UniformWitnesses.Construction.family_card"
+        }
+      ]
+    }
+  ]
+}

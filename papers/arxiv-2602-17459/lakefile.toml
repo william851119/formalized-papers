@@ -1,0 +1,20 @@
+name = "uniformwitnesses"
+version = "0.1.0"
+license = "CC-BY-NC-SA-4.0"
+licenseFiles = ["../LICENSE"]
+defaultTargets = ["UniformWitnesses"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f"
+
+[[require]]
+name = "smallvc"
+git = "https://github.com/william851119/formalized-papers.git"
+rev = "684b16c2fc1d22680f9be4e5b8f561cf32ff01f9"
+subDir = "papers/arxiv-2501-13850"
+
+[[lean_lib]]
+name = "UniformWitnesses"
+globs = ["UniformWitnesses", "UniformWitnesses.+"]

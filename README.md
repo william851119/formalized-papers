@@ -14,7 +14,7 @@ For corrections to a paper and their effect on the proofs, check `ERRATA.md` in 
 | [When entropy meets Turán: new proofs and hypergraph Turán results](https://arxiv.org/abs/2412.08075v3) | — | — | Queued |
 | [Even-degeneracy of a random graph](https://arxiv.org/abs/2506.01021v2) | — | — | Queued |
 | [Finite field Nikodym problem for spread line sets](https://arxiv.org/abs/2601.20851v2) | [Lean package](papers/arxiv-2601-20851/) | [open-math-agents (unaudited)](https://github.com/lefttosolve2/open-math-agents/blob/7e5c5c525a8585a53714dc1ad2841354f7368218/proofs/arxiv-2601.20851.lean) | Done |
-| [Uniform Set Systems with Uniform Witnesses](https://arxiv.org/abs/2602.17459v2) | — | — | Queued |
+| [Uniform Set Systems with Uniform Witnesses](https://arxiv.org/abs/2602.17459v2) | [Lean package](papers/arxiv-2602-17459/) | — | Done · Theorem 1.5 requires $n \ge d+3$. In Claim 2.12, count only fiber members outside the comparison star. [Errata](papers/arxiv-2602-17459/ERRATA.md) |
 | [Vertex-minor universality of a random graph](https://arxiv.org/abs/2603.13600v3) | — | — | Queued |
 | [A dichotomy for hypergraph Zarankiewicz problems on axis-parallel boxes](https://arxiv.org/abs/2604.20815v1) | — | — | Queued |
 | [Asymptotically sharp bounds for affine subspace statistics in F₂ⁿ](https://arxiv.org/abs/2607.25920v1) | [Lean package](papers/arxiv-2607-25920/) | [formal-papers-2026 (unaudited)](https://github.com/google-deepmind/formal-papers-2026/tree/8cd73ceae7ea5b64c09aafdc37ce69971b5175cc/arxiv/2607.25920) | Done |
