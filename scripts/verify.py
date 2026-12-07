@@ -164,7 +164,13 @@ def coverage_blocks(root, records, ledgers):
         summary = status_text(ledgers.get(key))
         if key in ledgers:
             package = paper['package']
-            blocks[root / package / 'README.md'] = '**Coverage** — ' + summary
+            note = ledgers[key].get('coverage_note')
+            package_summary = summary
+            if note:
+                annotated = f'{summary} · {note}'
+                package_summary = annotated + ' [Errata](ERRATA.md)'
+                summary = annotated + f' [Errata]({package}/ERRATA.md)'
+            blocks[root / package / 'README.md'] = '**Coverage** — ' + package_summary
             links.insert(0, f'[Lean package]({package}/)')
         table.append(f"| {source} | {' · '.join(links) or '—'} | {summary} |")
     blocks[root / 'README.md'] = '\n'.join(table)

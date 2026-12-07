@@ -30,7 +30,7 @@ This collection tracks published papers and public research preprints by Ting-We
 | [Tight Bound and Structural Theorem for Joints](https://arxiv.org/abs/2307.15380v3) | — | Queued |
 | [On convex holes in d-dimensional point sets](https://arxiv.org/abs/2007.08972v2) | — | Queued |
 | [Empty axis-parallel boxes](https://arxiv.org/abs/2009.05820v3) | — | Queued |
-| [Digital almost nets](https://arxiv.org/abs/2102.12872v3) | [Lean package](papers/arxiv-2102-12872/) | Done |
+| [Digital almost nets](https://arxiv.org/abs/2102.12872v3) | [Lean package](papers/arxiv-2102-12872/) | Done · Theorem 1 holds as stated, using a separate proof for $n<2dt$. Theorem 2 is proved for $n\ge d$, with $\varepsilon<1/4$ for its first lower bound. [Errata](papers/arxiv-2102-12872/ERRATA.md) |
 | [A simple proof of the Gan-Loh-Sudakov conjecture](https://arxiv.org/abs/2201.05181v2) | [Lean package](papers/arxiv-2201-05181/) | Done |
 | [Sharp density bounds on the finite field Kakeya problem](https://arxiv.org/abs/2108.00074v2) | [Lean package](papers/arxiv-2108-00074/) · [External kakeya-finite-lean (unaudited)](https://github.com/yooeonwoo/kakeya-finite-lean/tree/98c3dce17c900edea26a1c29c7747f7aad519b00) | Done |
 | [1/k-Eulerian Polynomials and k-Inversion Sequences](https://doi.org/10.37236/8466) | — | Queued |

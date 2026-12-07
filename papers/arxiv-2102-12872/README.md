@@ -4,7 +4,7 @@ Boris Bukh and Ting-Wei Chao. *The Electronic Journal of Combinatorics* **29**(4
 
 <!-- coverage:start -->
 
-**Coverage** — Done
+**Coverage** — Done · Theorem 1 holds as stated, using a separate proof for $n<2dt$. Theorem 2 is proved for $n\ge d$, with $\varepsilon<1/4$ for its first lower bound. [Errata](ERRATA.md)
 
 <!-- coverage:end -->
 

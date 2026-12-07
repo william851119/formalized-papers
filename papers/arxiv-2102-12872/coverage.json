@@ -48,6 +48,7 @@
       "note": "The tails cited from Alon and Spencer [3] and the required form of Alon's perturbed-identity estimate [1] are proved in this package. The comparison with earlier almost-independent binary random variables [1, 2] is historical."
     }
   ],
+  "coverage_note": "Theorem 1 holds as stated, using a separate proof for $n<2dt$. Theorem 2 is proved for $n\\ge d$, with $\\varepsilon<1/4$ for its first lower bound.",
   "coverage_targets": {
     "main_theorems": [
       "upper",
