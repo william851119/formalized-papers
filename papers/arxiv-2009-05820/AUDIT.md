@@ -20,3 +20,5 @@ The package pins Lean 4.31.0 and Mathlib commit `fabf563a7c95a166b8d7b6efca11c8b
 ```sh
 python scripts/verify.py arxiv-2009-05820 --fetch-cache --inspect
 ```
+
+The verifier checked the declaration ledger, the recorded refutations and the transitive axiom dependencies at the [verified source revision](https://github.com/william851119/formalized-papers/commit/b3091a96253ff5ed8d25433cdc1aaa6a6a4f7aa5). The kernel replay completed for all 64 modules.
