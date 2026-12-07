@@ -21,3 +21,13 @@ An earlier formal statement of Conjecture 1.1 was submitted by AkiRA-COM-FP. Ali
 ## Review
 
 Independent Codex agents compared the definitions, theorem quantifiers, constructions, jets, volumes, incidence counts and counterexamples against the versioned source. The inventory covers 33 reviewed formalizations and three refuted printed statements, together with the separately recorded conjecture and question. Human and author review remain open. [Individual reviews](coverage.json)
+
+## Reproduced verification
+
+On December 6, 2026, a clean checkout at `ea006c0` rebuilt the package with Lean 4.28.0 and the committed Lake lockfile. The verifier audited 117 distinct ledger declarations and their transitive axioms, checked the three refutations against their propositions, and kernel-replayed all 40 modules. The Kakeya dependency came from its pinned public Git revision. [Tested source](https://github.com/william851119/formalized-papers/commit/ea006c081d964d3cf9bfb354d935222470806523) · [Dependency lock](lake-manifest.json)
+
+```sh
+python scripts/verify.py arxiv-2601-20851 --fetch-cache
+```
+
+An independent build of the cross-paper comparison used the same published Kakeya pin and the two local paper packages. Its four declarations passed the axiom audit and its comparison module passed kernel replay. [Comparison and reproduction commands](../../comparisons/nikodym/README.md)
