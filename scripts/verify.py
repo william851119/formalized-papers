@@ -123,8 +123,39 @@ def ledger_rows(ledger, paper_id):
     return ledger['claims']
 
 
+def records_from_readme(root):
+    """Read the public bibliography; package ledgers are the source for proof coverage."""
+    doc = (root / 'README.md').read_text(encoding='utf-8')
+    require(doc.count(BEGIN) == doc.count(END) == 1 and doc.index(BEGIN) < doc.index(END),
+            'Missing or duplicated collection table')
+    lines = doc.split(BEGIN)[1].split(END)[0].strip().splitlines()
+    require(len(lines) >= 2 and lines[0] == '| Paper | Our formalization | External formalizations | Coverage |'
+            and lines[1] == '| --- | --- | --- | --- |', 'Invalid collection table headers')
+    records = []
+    seen_urls = set()
+    for line in lines[2:]:
+        cells = re.split(r'(?<!\\)\|', line)
+        require(len(cells) == 6 and cells[0] == cells[-1] == '', f'Invalid collection row: {line}')
+        source, local, external, _ = (cell.strip() for cell in cells[1:-1])
+        article = re.fullmatch(r'\[(.+)\]\((https://[^\s)]+)\)', source)
+        require(article and article[2] not in seen_urls, f'Invalid or repeated paper link: {source}')
+        seen_urls.add(article[2])
+        package = re.fullmatch(r'\[Lean package\]\(papers/([a-z0-9][a-z0-9-]*)/\)', local)
+        require(local == '—' or package, f'Invalid Lean package link: {local}')
+        arxiv = re.fullmatch(r'https://arxiv\.org/abs/(\d{4}\.\d{4,5})(v\d+)', article[2])
+        if arxiv:
+            key = 'arxiv-' + arxiv[1].replace('.', '-')
+            require(not package or package[1] == key, f'Package does not match arXiv ID: {source}')
+        else:
+            key = package[1] if package else 'journal-' + re.sub('[^a-z0-9]+', '-', article[2].lower()).strip('-')
+        records.append(dict(id=key, title=article[1].replace(r'\|', '|'), source_url=article[2],
+                            package=('papers/' + key if package else None), external_cell=external))
+    return records
+
+
 def load_portfolio(root):
-    records = read_json(root / 'catalogue.json')['papers']
+    catalogue = root / 'catalogue.json'
+    records = read_json(catalogue)['papers'] if catalogue.exists() else records_from_readme(root)
     ledgers = {}
     ids = set()
     for record in records:
@@ -140,11 +171,20 @@ def load_portfolio(root):
             if row['status'] == 'refuted':
                 erratum = root / record['package'] / row['refutation']['erratum']
                 require(erratum.is_file() and erratum.read_text(encoding='utf-8').strip(), f'Missing erratum: {erratum}')
-        snapshot = record['source_snapshot']
-        require(record['formalization_target'] == ledger['source_version'] == snapshot['version'],
-                f'Mismatched source version for {key}')
-        require(ledger['source_url'] == snapshot['url'] and ledger.get('sha256') == snapshot.get('sha256'),
-                f'Mismatched source URL or checksum for {key}')
+        if catalogue.exists():
+            snapshot = record['source_snapshot']
+            require(record['formalization_target'] == ledger['source_version'] == snapshot['version'],
+                    f'Mismatched source version for {key}')
+            require(ledger['source_url'] == snapshot['url'] and ledger.get('sha256') == snapshot.get('sha256'),
+                    f'Mismatched source URL or checksum for {key}')
+        else:
+            require(re.fullmatch('[0-9a-f]{64}', ledger.get('sha256', '')) and
+                    ledger.get('source_url', '').startswith('https://'), f'Invalid source record for {key}')
+            if key.startswith('arxiv-'):
+                version = record['source_url'].rsplit('/', 1)[-1]
+                require(ledger['source_version'] == 'arXiv:' + version and
+                        ledger['source_url'] == 'https://arxiv.org/pdf/' + version,
+                        f'Mismatched public source version for {key}')
         ledgers[key] = ledger
     dirs = {path.name for path in (root / 'papers').iterdir() if path.is_dir() and not path.name.startswith('.')}
     require(dirs == set(ledgers), f"Catalogue/package mismatch: {sorted(dirs ^ set(ledgers))}")
@@ -182,7 +222,8 @@ def coverage_blocks(root, records, ledgers):
                 summary = annotated + f' [Errata]({package}/ERRATA.md)'
             blocks[root / package / 'README.md'] = '**Coverage** — ' + package_summary
             local_link = f'[Lean package]({package}/)'
-        table.append(f"| {source} | {local_link} | {'<br>'.join(external_links) or '—'} | {summary} |")
+        external = paper.get('external_cell', '<br>'.join(external_links) or '—')
+        table.append(f"| {source} | {local_link} | {external} | {summary} |")
     blocks[root / 'README.md'] = '\n'.join(table)
     return blocks
 

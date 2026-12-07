@@ -1,6 +1,7 @@
 """Exercise the production audit using isolated, intentionally unsound Lean fixtures."""
 
 from pathlib import Path
+import json
 import shutil
 import sys
 from tempfile import TemporaryDirectory
@@ -97,6 +98,35 @@ def replay_batches(package):
     rejected(lambda: verify.audit(package, modules, []), 'forbidden axiom badBatchAxiom')
 
 
+def public_checkout():
+    """The release must verify without a maintainer's private catalogue or planning notes."""
+    with TemporaryDirectory() as directory:
+        root = Path(directory)
+        key = 'arxiv-2407-14084'
+        package = root / 'papers' / key
+        package.mkdir(parents=True)
+        paper = dict(id=key, title='Example', source_url='https://arxiv.org/abs/2407.14084v1',
+                     package='papers/' + key, existing_formalizations=[])
+        queued = dict(id='queued', title='A journal paper', source_url='https://doi.org/10.1000/example',
+                      package=None, existing_formalizations=[])
+        ledger = verify.read_json(verify.ROOT / 'papers' / key / 'coverage.json')
+        (package / 'coverage.json').write_text(json.dumps(ledger), encoding='utf-8')
+        for row in ledger['claims']:
+            if row.get('refutation'):
+                (package / row['refutation']['erratum']).write_text('Correction', encoding='utf-8')
+        expected = verify.coverage_blocks(root, [paper, queued], {key: ledger})
+        for path, block in expected.items():
+            path.write_text(f'{verify.BEGIN}\n\n{block}\n\n{verify.END}\n', encoding='utf-8')
+        records, ledgers = verify.load_portfolio(root)
+        verify.sync_blocks(verify.coverage_blocks(root, records, ledgers))
+        readme = root / 'README.md'
+        table = readme.read_text(encoding='utf-8')
+        readme.write_text(table.replace('14084v1)', '14084v2)'), encoding='utf-8')
+        rejected(lambda: verify.load_portfolio(root), 'Mismatched public source version')
+        readme.write_text(table.replace('[Lean package](papers/' + key + '/)', '—'), encoding='utf-8')
+        rejected(lambda: verify.load_portfolio(root), 'Catalogue/package mismatch')
+
+
 def fixtures(pin):
     with TemporaryDirectory() as directory:
         package = Path(directory)
@@ -160,6 +190,7 @@ def fixtures(pin):
 
 if __name__ == '__main__':
     prebuild_order()
+    public_checkout()
     papers = sys.argv[1:] or verify.load_portfolio(verify.ROOT)[1]
     pins = {(verify.ROOT / 'papers' / key / 'lean-toolchain').read_text(encoding='utf-8').strip()
             for key in papers}

@@ -13,3 +13,6 @@ __pycache__/
 *.tar
 *.tar.gz
 *.zip
+/catalogue.json
+/STATUS.md
+/NEXT.md

@@ -1,8 +1,10 @@
 # Ting-Wei Chao’s papers in Lean 4
 
-This collection tracks published papers and public research preprints by Ting-Wei Chao and coauthors. Each active package specifies the source version, the Lean statements corresponding to it and the results checked so far. Bibliographic coverage is provisional. [Paper catalogue](catalogue.json) · [Work queue](STATUS.md) · [Resume instructions](NEXT.md)
+This collection tracks published papers and public research preprints by Ting-Wei Chao and coauthors. Each active package specifies the source version, the Lean statements corresponding to it and the results checked so far.
 
 **Done** means this collection has formalized the main theorem and the paper's proof strategy. All other papers are **Queued**.
+
+For corrections to a paper and their effect on the proofs, check `ERRATA.md` in its Lean package.
 
 <!-- coverage:start -->
 
@@ -50,4 +52,4 @@ python scripts/test_verifier.py arxiv-2407-14084
 
 The verifier checks the declared subset. A paper's ledger also retains unproved claims, source discrepancies and the status of statement review. The permitted transitive axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-Original Lean source in the paper packages and their cross-paper comparisons is copyright 2026 Ting-Wei Chao and licensed under Creative Commons Attribution–NonCommercial–ShareAlike 4.0 International (`CC-BY-NC-SA-4.0`). Repository tooling uses Apache-2.0. The catalogue and attribution record identify the authors of the papers and the licenses of external implementations and dependencies. [Lean code license](papers/LICENSE) · [Tooling license](LICENSE) · [Attribution](ATTRIBUTION.md)
+Original Lean source in the paper packages and their cross-paper comparisons is copyright 2026 Ting-Wei Chao and licensed under Creative Commons Attribution–NonCommercial–ShareAlike 4.0 International (`CC-BY-NC-SA-4.0`). Repository tooling uses Apache-2.0. The package guides and attribution record credit paper authors and identify the licenses of external implementations and dependencies. [Lean code license](papers/LICENSE) · [Tooling license](LICENSE) · [Attribution](ATTRIBUTION.md)

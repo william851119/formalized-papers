@@ -32,5 +32,3 @@ Separate inspections of the elaborated declarations with `#check @…` and `#pri
 ## Earlier reproduced checkpoint
 
 Revision `7664e6f5e4414dc20e2e417c2c3f4533db5bde76` contains the earlier ten-module counting proof. A fresh Windows checkout built that package on December 6, 2026. A clean Linux Actions runner ran `python3 scripts/test_verifier.py` and `python3 scripts/verify.py --fetch-cache`. The audit checked the nine Git revisions in that checkpoint's lockfile, compiled declaration dependencies, and kernel replay of all ten modules. [Linux proof and fixture run](https://github.com/william851119/formalized-papers/actions/runs/47696008356) · [Coverage run](https://github.com/william851119/formalized-papers/actions/runs/47696008205)
-
-The portfolio records exact publication revisions and current verification evidence centrally. [Portfolio status](../../STATUS.md)
