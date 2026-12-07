@@ -28,7 +28,7 @@ For corrections to a paper and their effect on the proofs, check `ERRATA.md` in 
 | [Kruskal–Katona-Type Problems via the Entropy Method](https://arxiv.org/abs/2307.15379v3) | — | — | Queued |
 | [A Purely Entropic Approach to the Rainbow Triangle Problem](https://arxiv.org/abs/2407.14084v1) | [Lean package](papers/arxiv-2407-14084/) | — | Done |
 | [Empty red-red-blue triangles](https://arxiv.org/abs/2409.17078v3) | [Lean package](papers/arxiv-2409-17078/) | — | Done |
-| [Many cliques with small degree powers](https://arxiv.org/abs/2410.04744v2) | — | — | Queued |
+| [Many cliques with small degree powers](https://arxiv.org/abs/2410.04744v2) | [Lean package](papers/arxiv-2410-04744/) | — | Done · Theorem 10(ii) is sharp whenever its real maximizer $u$ is an integer. For nonintegral $u$, the best possible coefficient can be smaller. [Errata](papers/arxiv-2410-04744/ERRATA.md) |
 | [Tight Bound and Structural Theorem for Joints](https://arxiv.org/abs/2307.15380v3) | — | — | Queued |
 | [On convex holes in d-dimensional point sets](https://arxiv.org/abs/2007.08972v2) | [Lean package](papers/arxiv-2007-08972/) | — | Done |
 | [Empty axis-parallel boxes](https://arxiv.org/abs/2009.05820v3) | [Lean package](papers/arxiv-2009-05820/) | — | Done · Proposition 8 holds for $d \ge 2$. [Errata](papers/arxiv-2009-05820/ERRATA.md) |

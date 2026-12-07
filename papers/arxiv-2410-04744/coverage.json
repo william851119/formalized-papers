@@ -1,0 +1,864 @@
+{
+  "paper_id": "arxiv-2410-04744",
+  "source_version": "arXiv:2410.04744v2",
+  "source_url": "https://arxiv.org/pdf/2410.04744v2",
+  "retrieved": "2026-12-06",
+  "sha256": "876616bafa28dd3f628670cea27e8d5bbc72f03860d31a9e424e6d2ccc097e69",
+  "source_license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "inventory_complete": true,
+  "inventory_note": "arXiv v2 contains Theorems 1–4 and 10, Propositions 5–7 and 9, Lemma 8, Claims 1–3 and equations (1)–(8). Theorem 2 is historical and unused. The guide links this collection’s separate proof. The two questions on page 11 have no proposed formula.",
+  "coverage_note": "Theorem 10(ii) is sharp whenever its real maximizer $u$ is an integer. For nonintegral $u$, the best possible coefficient can be smaller.",
+  "coverage_targets": {
+    "main_theorems": [
+      "theorem3i",
+      "theorem3ii",
+      "theorem4",
+      "theorem10i",
+      "theorem10ii"
+    ],
+    "proof_strategy": [
+      "graph-defs",
+      "graph-param",
+      "theorem1",
+      "graph-sharp",
+      "prop5",
+      "prop6",
+      "prop7",
+      "lemma8",
+      "ordered-product",
+      "claim1",
+      "claim2",
+      "prop9",
+      "fixed-product",
+      "claim3",
+      "neighborhood",
+      "hyper-param",
+      "hyper-peak",
+      "eq7",
+      "eq8",
+      "link-lovasz",
+      "hyper-sharp"
+    ]
+  },
+  "claims": [
+    {
+      "id": "graph-defs",
+      "kind": "definition",
+      "location": "§1, pp. 2–3, arXiv:2410.04744v2",
+      "statement": "$k_t(G)$ counts $t$-cliques. The degree-power sum is $\\sum_v d(v)^p$, and its $1/p$ power is the paper’s budget quantity.",
+      "assumptions": "Finite simple graph and real p>0.",
+      "review": "The real binomial coefficient is the falling product divided by the factorial. It specializes to the natural binomial on integral arguments.",
+      "dependencies": [],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.Basic",
+          "name": "CliquePowers.cliqueCount"
+        },
+        {
+          "module": "CliquePowers.Basic",
+          "name": "CliquePowers.degreePower"
+        },
+        {
+          "module": "CliquePowers.Basic",
+          "name": "CliquePowers.degreeNorm"
+        },
+        {
+          "module": "CliquePowers.Basic",
+          "name": "CliquePowers.realChoose"
+        },
+        {
+          "module": "CliquePowers.Basic",
+          "name": "CliquePowers.graphRatio"
+        }
+      ]
+    },
+    {
+      "id": "graph-param",
+      "kind": "lemma",
+      "location": "§1, parameter in Theorem 3(i), p. 3, arXiv:2410.04744v2",
+      "statement": "For $C,p>0$, the equation $C=u^{1/p}(u-1)$ has a unique positive solution, and $u>1$.",
+      "assumptions": "C>0 and p>0.",
+      "review": "The budget map increases continuously from zero to infinity on the branch above one.",
+      "dependencies": [
+        "graph-defs"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.Parameter",
+          "name": "CliquePowers.graphParameter_gt_one"
+        },
+        {
+          "module": "CliquePowers.Parameter",
+          "name": "CliquePowers.graphParameter_unique"
+        }
+      ]
+    },
+    {
+      "id": "theorem1",
+      "kind": "theorem",
+      "location": "Theorem 1, p. 2, arXiv:2410.04744v2",
+      "statement": "A graph with $\\binom u2$ edges has at most $\\binom ut$ cliques of order $t$ when $u\\ge t\\ge3$.",
+      "assumptions": "Finite simple graph, integer t≥3 and real u≥t.",
+      "review": "Set p=1 in Theorem 3(i) and apply the degree sum identity, as in the introduction.",
+      "dependencies": [
+        "theorem3i"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.GraphSmall",
+          "name": "CliquePowers.theorem1"
+        }
+      ]
+    },
+    {
+      "id": "theorem3i",
+      "kind": "theorem",
+      "location": "Theorem 3(i), pp. 3, 6–8, arXiv:2410.04744v2",
+      "statement": "For $0<p\\le t-1$, the degree budget gives $k_t(G)\\le\\max\\{\\binom ut,0\\}$ with $C=u^{1/p}(u-1)$.",
+      "assumptions": "t≥3, positive real p≤t−1 and C>0, degreeNorm G p≤C, u positive with the budget equation.",
+      "review": "Apply the graph specialization of the ordered entropy product comparison and its upper bound in terms of vertex degrees. A positive clique count forces u≥t.",
+      "dependencies": [
+        "graph-param",
+        "ordered-product",
+        "lemma8",
+        "claim1",
+        "claim2"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.GraphSmall",
+          "name": "CliquePowers.theorem3i"
+        }
+      ]
+    },
+    {
+      "id": "theorem3ii",
+      "kind": "theorem",
+      "location": "Theorem 3(ii), pp. 3, 10, arXiv:2410.04744v2",
+      "statement": "For $p>t-1$, the bound is $k_t(G)\\le C^p h(u)$, where $u$ maximizes $h$ over the integers at least $t$.",
+      "assumptions": "t≥3, p>t−1, C>0 and degreeNorm G p≤C.",
+      "review": "Sum the neighborhood bounds and apply the optimizing integer coefficient to each term. Proposition 9 proves an optimizer exists.",
+      "dependencies": [
+        "neighborhood",
+        "prop9"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.GraphOptimum",
+          "name": "CliquePowers.theorem3ii"
+        }
+      ]
+    },
+    {
+      "id": "theorem4",
+      "kind": "theorem",
+      "location": "Theorem 4, pp. 3, 9, arXiv:2410.04744v2",
+      "statement": "If $n(s_{\\mathbb R}-1)^p\\le C^p$, put $u=1+C/n^{1/p}$. Then $k_t(G)\\le(n/u)\\binom ut$.",
+      "assumptions": "A finite nonempty n-vertex graph, t≥3, p>t−1, degreeNorm G p≤C and a budget at least n times (s_R−1)^p in p-th power.",
+      "review": "The budget places u on the decreasing branch. Claim 3 forces a strict lower bound on the first two entropy sizes, contradicting Claim 2.",
+      "dependencies": [
+        "prop9",
+        "fixed-product",
+        "claim3",
+        "claim2"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.FixedOrder",
+          "name": "CliquePowers.theorem4"
+        }
+      ]
+    },
+    {
+      "id": "graph-sharp",
+      "kind": "construction",
+      "location": "§1, sharpness, p. 4, arXiv:2410.04744v2",
+      "statement": "One $u$-clique gives equality in 3(i) at integral $u$. Disjoint copies give equality in 3(ii) when the budget pays for an integral number of copies, and in Theorem 4 when $u$ and $n/u$ are integral.",
+      "assumptions": "Positive clique sizes at the stated optimizer or interpolation parameter, with integral copy counts. Sizes below t contribute zero t-cliques.",
+      "review": "On q disjoint copies of the complete graph on u vertices, count q choose(u,t) cliques and q u(u−1)^p degree-power mass.",
+      "dependencies": [
+        "graph-defs"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.CompleteCopies",
+          "name": "CliquePowers.completeCopies"
+        },
+        {
+          "module": "CliquePowers.CompleteCopies",
+          "name": "CliquePowers.completeCopies_degreePower"
+        },
+        {
+          "module": "CliquePowers.CompleteCopies",
+          "name": "CliquePowers.completeCopies_cliqueCount"
+        },
+        {
+          "module": "CliquePowers.Attainment",
+          "name": "CliquePowers.completeCopies_attain_ratio"
+        },
+        {
+          "module": "CliquePowers.Attainment",
+          "name": "CliquePowers.completeCopies_attain_fixed"
+        }
+      ]
+    },
+    {
+      "id": "prop5",
+      "kind": "proposition",
+      "location": "Proposition 5, p. 5, arXiv:2410.04744v2",
+      "statement": "Entropy is at most $\\log_2$ of the support size, with equality exactly for the uniform law on that support.",
+      "assumptions": "Probability law on a finite alphabet.",
+      "review": "Derive the finite Gibbs inequality, then compare with the uniform distribution on the positive-mass support.",
+      "dependencies": [],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.EntropyFinite",
+          "name": "CliquePowers.Entropy.proposition5"
+        }
+      ]
+    },
+    {
+      "id": "prop6",
+      "kind": "proposition",
+      "location": "Proposition 6, p. 5, arXiv:2410.04744v2",
+      "statement": "The joint entropy of a tuple equals the sum of the successive conditional entropies.",
+      "assumptions": "Finite tuple of random variables with finite, possibly different alphabets.",
+      "review": "Successive prefix entropy differences telescope. The equality with the averaged conditional law handles events of probability zero.",
+      "dependencies": [],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.EntropyConditionalLaw",
+          "name": "CliquePowers.Entropy.given_eq_average"
+        },
+        {
+          "module": "CliquePowers.EntropyMap",
+          "name": "CliquePowers.Entropy.proposition6"
+        },
+        {
+          "module": "CliquePowers.EntropyBits",
+          "name": "CliquePowers.Entropy.proposition6_general"
+        }
+      ]
+    },
+    {
+      "id": "prop7",
+      "kind": "proposition",
+      "location": "Proposition 7, p. 5, arXiv:2410.04744v2",
+      "statement": "Adjoining a deterministic function of a variable preserves its entropy.",
+      "assumptions": "Finite probability law and a function on the alphabet.",
+      "review": "The pushed-forward law on pairs has the same positive fibers as the original law.",
+      "dependencies": [],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.EntropyMap",
+          "name": "CliquePowers.Entropy.proposition7"
+        },
+        {
+          "module": "CliquePowers.EntropyMap",
+          "name": "CliquePowers.Entropy.entropy_recover"
+        }
+      ]
+    },
+    {
+      "id": "lemma8",
+      "kind": "lemma",
+      "location": "Lemma 8, pp. 5–6, arXiv:2410.04744v2",
+      "statement": "For an ordered sample from a nonempty $t$-uniform family, $x_i=2^{H(X_i\\mid X_1,\\ldots,X_{i-1})}$ satisfies $x_i\\ge x_{i+1}+1$ for $1\\le i<t$.",
+      "assumptions": "Uniform random member, uniformly random ordering, and adjacent valid positions.",
+      "review": "The independent Bernoulli choice mixes the two adjacent coordinates. Distinctness recovers the tag, and swapping coordinates preserves the joint prefix law. Optimizing the mixing weight gives the unit decrement.",
+      "dependencies": [
+        "prop5",
+        "prop6",
+        "prop7"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.EntropyBits",
+          "name": "CliquePowers.Entropy.independent_selector"
+        },
+        {
+          "module": "CliquePowers.EntropyMixture",
+          "name": "CliquePowers.Entropy.optimized_mixture"
+        },
+        {
+          "module": "CliquePowers.EntropyDecrement",
+          "name": "CliquePowers.Entropy.decrement"
+        },
+        {
+          "module": "CliquePowers.Ordered",
+          "name": "CliquePowers.Ordered.exchangeable_pair"
+        },
+        {
+          "module": "CliquePowers.OrderedProfile",
+          "name": "CliquePowers.Ordered.lemma8"
+        }
+      ]
+    },
+    {
+      "id": "ordered-product",
+      "kind": "lemma",
+      "location": "§3, equations (1)–(2), p. 7, arXiv:2410.04744v2",
+      "statement": "The sample has $t!k_t(G)$ equally likely outcomes. Thus $\\prod_i x_i=t!k_t(G)$, and the sizes decrease by at least one.",
+      "assumptions": "Nonempty finite family of t-element sets, specialized to the graph clique family.",
+      "review": "Pair each set with a bijection onto its vertices. Full-prefix entropy and the chain rule yield the product, and Lemma 8 yields the gaps.",
+      "dependencies": [
+        "prop5",
+        "prop6",
+        "lemma8"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.OrderedTuple",
+          "name": "CliquePowers.Ordered.card"
+        },
+        {
+          "module": "CliquePowers.Ordered",
+          "name": "CliquePowers.Ordered.size_product_prefix"
+        },
+        {
+          "module": "CliquePowers.Ordered",
+          "name": "CliquePowers.Ordered.ordered_product"
+        },
+        {
+          "module": "CliquePowers.OrderedProfile",
+          "name": "CliquePowers.Ordered.profile_product"
+        },
+        {
+          "module": "CliquePowers.OrderedProfile",
+          "name": "CliquePowers.Ordered.profile_step"
+        }
+      ]
+    },
+    {
+      "id": "claim1",
+      "kind": "claim",
+      "location": "Claim 1, equations (3)–(4), p. 7, arXiv:2410.04744v2",
+      "statement": "If the full entropy product exceeds $u(u-1)\\cdots(u-t+1)$, then $x_1x_2^p>u(u-1)^p$ for $0\\le p\\le t-1$.",
+      "assumptions": "t≥3, u≥t in the paper, positive entropy sizes and adjacent unit gaps.",
+      "review": "Compare the factors with their values at u. For p>0 this is the one-coordinate middle block of (8). At p=0 the gap bounds each x_i by x_1−i+1.",
+      "dependencies": [
+        "ordered-product"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.BlockComparison",
+          "name": "CliquePowers.profile_gap"
+        },
+        {
+          "module": "CliquePowers.ScalarBlocks",
+          "name": "CliquePowers.weighted_blocks_gt_one"
+        },
+        {
+          "module": "CliquePowers.BlockComparison",
+          "name": "CliquePowers.block_comparison"
+        },
+        {
+          "module": "CliquePowers.SmallPower",
+          "name": "CliquePowers.claim1"
+        }
+      ]
+    },
+    {
+      "id": "claim2",
+      "kind": "claim",
+      "location": "Claim 2, pp. 7–8, arXiv:2410.04744v2",
+      "statement": "$H(X_1)+pH(X_2\\mid X_1)\\le\\log_2\\sum_v d(v)^p$.",
+      "assumptions": "Nonempty graph t-clique family, t≥2 and p>0.",
+      "review": "After X₁=v, every next vertex is a neighbor of v. Bound the conditional support by d(v), then use the weighted logarithm inequality.",
+      "dependencies": [
+        "prop5",
+        "prop6"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.EntropyBounds",
+          "name": "CliquePowers.Entropy.given_le_fiber"
+        },
+        {
+          "module": "CliquePowers.EntropyBounds",
+          "name": "CliquePowers.Entropy.power_fiber"
+        },
+        {
+          "module": "CliquePowers.OrderedGraph",
+          "name": "CliquePowers.Ordered.claim2"
+        },
+        {
+          "module": "CliquePowers.OrderedProfile",
+          "name": "CliquePowers.Ordered.graph_profile_power"
+        }
+      ]
+    },
+    {
+      "id": "prop9",
+      "kind": "proposition",
+      "location": "Proposition 9, pp. 8–9, arXiv:2410.04744v2",
+      "statement": "$h$ has exactly one critical point on $(t-1,\\infty)$. It increases strictly to that point and decreases strictly thereafter. At most two adjacent integers can maximize it.",
+      "assumptions": "Graph order parameter t≥3 and p>t−1.",
+      "review": "Differentiate the falling-product ratio, show its sign factor crosses zero once, then compare adjacent integral arguments on the two branches.",
+      "dependencies": [
+        "graph-defs"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.RatioCalculus",
+          "name": "CliquePowers.hasDerivAt_blockRatio"
+        },
+        {
+          "module": "CliquePowers.RatioCritical",
+          "name": "CliquePowers.reciprocal_critical"
+        },
+        {
+          "module": "CliquePowers.GraphOptimum",
+          "name": "CliquePowers.hyperRatio_graph"
+        },
+        {
+          "module": "CliquePowers.GraphOptimum",
+          "name": "CliquePowers.proposition9"
+        },
+        {
+          "module": "CliquePowers.GraphOptimum",
+          "name": "CliquePowers.Peak.integer_max"
+        }
+      ]
+    },
+    {
+      "id": "fixed-product",
+      "kind": "lemma",
+      "location": "§4.1, equations (5)–(6), p. 9, arXiv:2410.04744v2",
+      "statement": "The fixed-order sample still has product $t!k_t(G)$. Its first size is at most $n$, followed by the same unit decrements.",
+      "assumptions": "Nonempty graph t-clique family on n vertices.",
+      "review": "The support of the first coordinate is contained in the vertex set.",
+      "dependencies": [
+        "ordered-product",
+        "prop5"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.OrderedProfile",
+          "name": "CliquePowers.Ordered.profile_product"
+        },
+        {
+          "module": "CliquePowers.OrderedProfile",
+          "name": "CliquePowers.Ordered.profile_first_le"
+        },
+        {
+          "module": "CliquePowers.OrderedProfile",
+          "name": "CliquePowers.Ordered.profile_step"
+        }
+      ]
+    },
+    {
+      "id": "claim3",
+      "kind": "claim",
+      "location": "Claim 3, p. 9, arXiv:2410.04744v2",
+      "statement": "If the product exceeds $n(u-1)\\cdots(u-t+1)$ and $u\\ge s_{\\mathbb R}$, then $x_1x_2^p>n(u-1)^p$.",
+      "assumptions": "t≥3, p>t−1, n≥x₁, unit decrements, xᵢ≥1 and u on the decreasing branch.",
+      "review": "Bound the later factors by the falling product at x₂. The full-product assumption forces x₂+1>u, where strict decrease of h gives the claimed inequality.",
+      "dependencies": [
+        "prop9",
+        "fixed-product"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.FixedOrder",
+          "name": "CliquePowers.claim3"
+        }
+      ]
+    },
+    {
+      "id": "neighborhood",
+      "kind": "lemma",
+      "location": "§4.2, neighborhood count, p. 10, arXiv:2410.04744v2",
+      "statement": "Each vertex lies in at most $\\binom{d(v)}{t-1}$ cliques of order $t$, and summing the incidence counts gives $t k_t(G)$.",
+      "assumptions": "Finite simple graph, t≥3 in Theorem 3(ii).",
+      "review": "Remove the distinguished vertex to inject the remaining clique into the neighborhood subsets. Double count vertex incidences and compare each term with the integer maximum.",
+      "dependencies": [
+        "graph-defs"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.Neighborhood",
+          "name": "CliquePowers.through_vertex_le"
+        },
+        {
+          "module": "CliquePowers.Neighborhood",
+          "name": "CliquePowers.neighborhood_count"
+        },
+        {
+          "module": "CliquePowers.Neighborhood",
+          "name": "CliquePowers.neighborhood_ratio_bound"
+        }
+      ]
+    },
+    {
+      "id": "hyper-param",
+      "kind": "lemma",
+      "location": "§5, codegrees and interpolation, p. 10, arXiv:2410.04744v2",
+      "statement": "There is a unique $u>r-1$ satisfying $C=\\binom uj^{1/p}\\binom{u-j}{r-j}$. The $p$-th power of the budget bounds the sum of codegrees raised to $p$.",
+      "assumptions": "Integers 1≤j<r<t and real C,p>0.",
+      "review": "The two binomial factors give a continuous strictly increasing product from zero to infinity on this branch.",
+      "dependencies": [
+        "graph-defs"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.Parameter",
+          "name": "CliquePowers.hyperParameter_unique"
+        }
+      ]
+    },
+    {
+      "id": "hyper-peak",
+      "kind": "proposition",
+      "location": "§5, derivative before Theorem 10, p. 10, arXiv:2410.04744v2",
+      "statement": "For $p>(t-j)/(r-j)$, the hypergraph ratio $\\widetilde h$ has a unique critical point and strictly increases then strictly decreases.",
+      "assumptions": "1≤j<r<t and p>(t−j)/(r−j).",
+      "review": "Factor the two successive falling products and study the sign of the logarithmic derivative using reciprocal sums.",
+      "dependencies": [],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.RatioShape",
+          "name": "CliquePowers.hyperRatio_factor"
+        },
+        {
+          "module": "CliquePowers.RatioCalculus",
+          "name": "CliquePowers.reciprocal_ratio_anti"
+        },
+        {
+          "module": "CliquePowers.RatioShape",
+          "name": "CliquePowers.hyperRatio_peak"
+        }
+      ]
+    },
+    {
+      "id": "eq7",
+      "kind": "lemma",
+      "location": "Appendix A.1, equation (7), pp. 13–14, arXiv:2410.04744v2",
+      "statement": "With $A=\\prod_{i\\le j}x_i$ and $B=\\prod_{j<i\\le r}x_i$, one has $AB^p\\le j!((r-j)!)^p\\sum_S d(S)^p$.",
+      "assumptions": "A nonempty family of t-hypercliques, 1≤j<r<t and p>0 in the application.",
+      "review": "There are j! orders of the prefix set S. Each extending edge supplies (r−j)! orders of its new vertices. The weighted support inequality yields the two factorials.",
+      "dependencies": [
+        "claim2",
+        "ordered-product"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.OrderedFibers",
+          "name": "CliquePowers.Ordered.completions_card"
+        },
+        {
+          "module": "CliquePowers.OrderedFibers",
+          "name": "CliquePowers.Ordered.segments_possible"
+        },
+        {
+          "module": "CliquePowers.OrderedHyper",
+          "name": "CliquePowers.Ordered.equation7"
+        },
+        {
+          "module": "CliquePowers.OrderedHyper",
+          "name": "CliquePowers.Ordered.hyper_entropy_power"
+        }
+      ]
+    },
+    {
+      "id": "eq8",
+      "kind": "claim",
+      "location": "Appendix A.1, equation (8), pp. 13–15, arXiv:2410.04744v2",
+      "statement": "A full-product excess over $u(u-1)\\cdots(u-t+1)$ forces $AB^p$ above the corresponding first two falling blocks.",
+      "assumptions": "Positive p≤(t−j)/(r−j), positive entropy sizes with adjacent unit decrement, u≥t in the strict comparison.",
+      "review": "Use the three blocks of lengths j, r−j and t−r. Compare each size to its corresponding factor at u. The resulting inequalities between normalized factors give the strict comparison directly.",
+      "dependencies": [
+        "ordered-product"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.ScalarBlocks",
+          "name": "CliquePowers.weighted_blocks_gt_one"
+        },
+        {
+          "module": "CliquePowers.BlockComparison",
+          "name": "CliquePowers.block_comparison"
+        },
+        {
+          "module": "CliquePowers.SmallPower",
+          "name": "CliquePowers.threshold_ge_clique_size"
+        },
+        {
+          "module": "CliquePowers.SmallPower",
+          "name": "CliquePowers.entropy_clique_bound"
+        }
+      ]
+    },
+    {
+      "id": "theorem10i",
+      "kind": "theorem",
+      "location": "Theorem 10(i), p. 10 and Appendix A.1, arXiv:2410.04744v2",
+      "statement": "For $0<p\\le(t-j)/(r-j)$, the number of $t$-hypercliques is at most $\\max\\{\\binom ut,0\\}$ with the budget parameter $u>r-1$.",
+      "assumptions": "Finite r-uniform hypergraph, 1≤j<r<t, C>0 and (j,p)-degree budget at most C.",
+      "review": "Apply (7) and the three-block implication (8). Any positive clique count forces u≥t. The empty family satisfies the estimate separately.",
+      "dependencies": [
+        "hyper-param",
+        "eq7",
+        "eq8"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.HyperSmall",
+          "name": "CliquePowers.theorem10i"
+        }
+      ]
+    },
+    {
+      "id": "link-lovasz",
+      "kind": "lemma",
+      "location": "Appendix A.2, link estimate, p. 15, arXiv:2410.04744v2",
+      "statement": "If the link has $\\binom a{r-j}$ edges and contains a $(t-j)$-clique, its number of such cliques is at most $\\binom a{t-j}$ for the interpolant $a\\ge t-j$.",
+      "assumptions": "A finite uniform link and its clique family, 1≤j<r<t.",
+      "review": "Independently derive the used Lovász shadow bound. Counting permitted ordered prefixes bounds the initial entropy product, and the unit gaps bound its full product.",
+      "dependencies": [
+        "ordered-product",
+        "lemma8"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.Links",
+          "name": "CliquePowers.link_card"
+        },
+        {
+          "module": "CliquePowers.Links",
+          "name": "CliquePowers.link_faces"
+        },
+        {
+          "module": "CliquePowers.OrderedProfile",
+          "name": "CliquePowers.Ordered.prefix_block_card_le"
+        },
+        {
+          "module": "CliquePowers.LinkScalar",
+          "name": "CliquePowers.link_interpolation"
+        },
+        {
+          "module": "CliquePowers.LinkScalar",
+          "name": "CliquePowers.lovasz_product"
+        },
+        {
+          "module": "CliquePowers.LinkLovasz",
+          "name": "CliquePowers.lovasz_link_bound"
+        }
+      ]
+    },
+    {
+      "id": "theorem10ii",
+      "kind": "theorem",
+      "location": "Theorem 10(ii), p. 10 and Appendix A.2, arXiv:2410.04744v2",
+      "statement": "For $p>(t-j)/(r-j)$, the number of $t$-hypercliques is at most $C^p\\widetilde h(s_{\\mathbb R})$, with the real maximizer of the hypergraph ratio.",
+      "assumptions": "Finite r-uniform hypergraph, 1≤j<r<t, C>0 and (j,p)-degree budget at most C.",
+      "review": "Count pairs consisting of a clique and a j-subset of it. Apply the Lovász estimate in each nonempty clique link and bound the ratio at a+j by its real maximum.",
+      "dependencies": [
+        "hyper-peak",
+        "link-lovasz"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.Links",
+          "name": "CliquePowers.sum_through_subsets"
+        },
+        {
+          "module": "CliquePowers.HyperLarge",
+          "name": "CliquePowers.theorem10ii"
+        }
+      ]
+    },
+    {
+      "id": "hyper-sharp",
+      "kind": "construction",
+      "location": "§5, sharpness, p. 11, arXiv:2410.04744v2",
+      "statement": "Disjoint complete $r$-graphs attain the ratio in 10(ii) at an integral real maximizer $u$. A single complete $r$-graph attains 10(i) at its integral budget parameter.",
+      "assumptions": "1≤j<r<t≤u with integral u and q copies, and p>0. Exact equality at a prescribed budget in 10(ii) additionally requires that the budget be exhausted.",
+      "review": "Count all cliques and all positive codegrees within the components. The coefficient is independent of q. The zero-clique cases at smaller integral parameters also follow from the clique count formula.",
+      "dependencies": [
+        "hyper-param",
+        "hyper-peak"
+      ],
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "declarations": [
+        {
+          "module": "CliquePowers.HyperCopies",
+          "name": "CliquePowers.hyperCopies"
+        },
+        {
+          "module": "CliquePowers.HyperCopies",
+          "name": "CliquePowers.hyperCopies_uniform"
+        },
+        {
+          "module": "CliquePowers.HyperCopies",
+          "name": "CliquePowers.hyperCopies_cliqueCount"
+        },
+        {
+          "module": "CliquePowers.HyperCopies",
+          "name": "CliquePowers.hyperCopies_codegree"
+        },
+        {
+          "module": "CliquePowers.HyperCopies",
+          "name": "CliquePowers.hyperCopies_power"
+        },
+        {
+          "module": "CliquePowers.Attainment",
+          "name": "CliquePowers.hyperCopies_attain_ratio"
+        }
+      ]
+    },
+    {
+      "id": "positive-parameter",
+      "kind": "claim",
+      "location": "The positive-parameter wording of Theorem 10(i), p. 10, arXiv:2410.04744v2",
+      "statement": "The budget equation has a unique positive solution among all positive reals.",
+      "assumptions": "Real falling-factorial binomials. The parameter restrictions of 10(i).",
+      "review": "At j=1, r=3, t=4, p=1, C=3/16, the checked positive solutions include 1/2 and one above 2.",
+      "discrepancy": "Specify the unique solution above r−1.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "refuted",
+      "declarations": [],
+      "refutation": {
+        "proposition": {
+          "module": "CliquePowers.Parameter",
+          "name": "CliquePowers.PositiveHyperParameterUnique"
+        },
+        "theorem": {
+          "module": "CliquePowers.Parameter",
+          "name": "CliquePowers.not_positiveHyperParameterUnique"
+        },
+        "corrected_claim": "hyper-param",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "unqualified-sharpness",
+      "kind": "claim",
+      "location": "Unrestricted reading of the sharpness sentence in §5, p. 11, arXiv:2410.04744v2",
+      "statement": "At every fixed choice of the indices and p the coefficient from 10(ii) can be approached by graphs of positive degree-power mass.",
+      "assumptions": "The graph specialization j=1,r=2,t=3,p=4 is already sufficient to test the universal reading.",
+      "review": "All graphs obey the smaller factor 1/48, attained by disjoint triangles. The real factor is 2/81.",
+      "discrepancy": "Read the reference to the examples for Theorem 3 with the integrality conditions needed by the construction.",
+      "dependencies": [],
+      "conditional": false,
+      "status": "refuted",
+      "declarations": [],
+      "refutation": {
+        "proposition": {
+          "module": "CliquePowers.Tightness",
+          "name": "CliquePowers.UnrestrictedTriangleSharpness"
+        },
+        "theorem": {
+          "module": "CliquePowers.Tightness",
+          "name": "CliquePowers.not_unrestrictedTriangleSharpness"
+        },
+        "corrected_claim": "hyper-sharp",
+        "erratum": "ERRATA.md"
+      }
+    },
+    {
+      "id": "fixed-order-hyper-question",
+      "kind": "open-question",
+      "location": "§5, p. 11, arXiv v2",
+      "statement": "Determine the tight hypergraph bound when the number of vertices is fixed.",
+      "assumptions": "The parameter regimes described in the closing paragraph.",
+      "review": "The authors propose an optimization problem without specifying a candidate formula.",
+      "discrepancy": null,
+      "dependencies": [],
+      "conditional": false,
+      "status": "statement-only",
+      "declarations": []
+    },
+    {
+      "id": "two-norm-question",
+      "kind": "open-question",
+      "location": "§5, p. 11, arXiv v2",
+      "statement": "Maximize the graph clique count when two degree-sequence quantities with p<q are prescribed.",
+      "assumptions": "The parameter regimes described in the closing paragraph.",
+      "review": "The authors propose an optimization problem without specifying a candidate formula.",
+      "discrepancy": null,
+      "dependencies": [],
+      "conditional": false,
+      "status": "statement-only",
+      "declarations": []
+    }
+  ]
+}

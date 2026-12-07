@@ -1,0 +1,66 @@
+# Many cliques with small degree powers
+
+Ting-Wei Chao, Zichao Dong, Zijun Shen, and Ningyuan Yang. Version 2, 19 November 2024. [arXiv](https://arxiv.org/abs/2410.04744v2) · [Paper PDF](https://arxiv.org/pdf/2410.04744v2)
+
+<!-- coverage:start -->
+
+**Coverage** — Done · Theorem 10(ii) is sharp whenever its real maximizer $u$ is an integer. For nonintegral $u$, the best possible coefficient can be smaller. [Errata](ERRATA.md)
+
+<!-- coverage:end -->
+
+**Our formalization** proves the graph and hypergraph bounds in Theorems 3, 4 and 10, including the entropy decrement, the link estimates, and the clique constructions. [Lean package](CliquePowers.lean) · [Proof audit](AUDIT.md) · [Statement ledger](coverage.json)
+
+**External formalizations**<br>
+The source search found no separate Lean formalization of this paper. [Sources](AUDIT.md#sources)
+
+The tables follow arXiv v2. The paper uses $h$ for the graph ratio and $\widetilde h$ for its hypergraph analogue. All binomial coefficients with a real upper argument use the falling-factorial formula. For a $t$-hyperclique, every $r$-subset of its $t$ vertices must be an edge.
+
+## Graph bounds
+
+| Paper statement | What it proves | Lean declarations |
+| --- | --- | --- |
+| [§1, pp. 2–3](https://arxiv.org/pdf/2410.04744v2#page=2) | $k_t(G)$ counts $t$-cliques. The degree-power sum is $\sum_v d(v)^p$, and its $1/p$ power is the paper’s budget quantity. | [cliqueCount](CliquePowers/Basic.lean#L24) · [degreePower](CliquePowers/Basic.lean#L27) · [degreeNorm](CliquePowers/Basic.lean#L30) · [realChoose](CliquePowers/Basic.lean#L15) · [graphRatio](CliquePowers/Basic.lean#L17) |
+| [§1, parameter in Theorem 3(i), p. 3](https://arxiv.org/pdf/2410.04744v2#page=3) | For $C,p>0$, the equation $C=u^{1/p}(u-1)$ has a unique positive solution, and $u>1$. | [graphParameter_gt_one](CliquePowers/Parameter.lean#L81) · [graphParameter_unique](CliquePowers/Parameter.lean#L86) |
+| [Theorem 1, p. 2](https://arxiv.org/pdf/2410.04744v2#page=2) | A graph with $\binom u2$ edges has at most $\binom ut$ cliques of order $t$ when $u\ge t\ge3$. | [theorem1](CliquePowers/GraphSmall.lean#L37) |
+| [Theorem 2, p. 2](https://arxiv.org/pdf/2410.04744v2#page=2) | The cited maximum-degree theorem bounds $k_t(G)$ by $q\binom{\Delta+1}{t}+\binom rt$ when $n=q(\Delta+1)+r$ and $0\le r\le\Delta$. It supplies the historical answer to Question B. | [Earlier formalization in this collection](../arxiv-2201-05181/GLS/TheoremOne.lean#L13) |
+| [Theorem 3(i), pp. 3, 6–8](https://arxiv.org/pdf/2410.04744v2#page=3) | For $0<p\le t-1$, the degree budget gives $k_t(G)\le\max\{\binom ut,0\}$ with $C=u^{1/p}(u-1)$. | [theorem3i](CliquePowers/GraphSmall.lean#L13) |
+| [Theorem 3(ii), pp. 3, 10](https://arxiv.org/pdf/2410.04744v2#page=3) | For $p>t-1$, the bound is $k_t(G)\le C^p h(u)$, where $u$ maximizes $h$ over the integers at least $t$. | [NatMaximum](CliquePowers/GraphOptimum.lean#L29) · [theorem3ii](CliquePowers/GraphOptimum.lean#L70) |
+| [Theorem 4, pp. 3, 9](https://arxiv.org/pdf/2410.04744v2#page=3) | If $n(s_{\mathbb R}-1)^p\le C^p$, put $u=1+C/n^{1/p}$. Then $k_t(G)\le(n/u)\binom ut$. | [theorem4](CliquePowers/FixedOrder.lean#L92) |
+| [§1, sharpness, p. 4](https://arxiv.org/pdf/2410.04744v2#page=4) | One $u$-clique gives equality in 3(i) at integral $u$. Disjoint copies give equality in 3(ii) when the budget pays for an integral number of copies, and in Theorem 4 when $u$ and $n/u$ are integral. | [completeCopies](CliquePowers/CompleteCopies.lean#L9) · [completeCopies_degreePower](CliquePowers/CompleteCopies.lean#L38) · [completeCopies_cliqueCount](CliquePowers/CompleteCopies.lean#L60) · [completeCopies_attain_ratio](CliquePowers/Attainment.lean#L10) · [completeCopies_attain_fixed](CliquePowers/Attainment.lean#L21) |
+
+## Entropy and the graph proofs
+
+| Paper statement | What it proves | Lean declarations |
+| --- | --- | --- |
+| [Proposition 5, p. 5](https://arxiv.org/pdf/2410.04744v2#page=5) | Entropy is at most $\log_2$ of the support size, with equality exactly for the uniform law on that support. | [Entropy.Law](CliquePowers/EntropyFinite.lean#L13) · [Entropy.bits](CliquePowers/EntropyFinite.lean#L22) · [Entropy.proposition5](CliquePowers/EntropyFinite.lean#L121) |
+| [Proposition 6, p. 5](https://arxiv.org/pdf/2410.04744v2#page=5) | The joint entropy of a tuple equals the sum of the successive conditional entropies. | [Entropy.given_eq_average](CliquePowers/EntropyConditionalLaw.lean#L45) · [Entropy.proposition6](CliquePowers/EntropyMap.lean#L141) · [Entropy.proposition6_general](CliquePowers/EntropyBits.lean#L62) |
+| [Proposition 7, p. 5](https://arxiv.org/pdf/2410.04744v2#page=5) | Adjoining a deterministic function of a variable preserves its entropy. | [Entropy.proposition7](CliquePowers/EntropyMap.lean#L67) · [Entropy.entropy_recover](CliquePowers/EntropyMap.lean#L72) |
+| [Lemma 8, pp. 5–6](https://arxiv.org/pdf/2410.04744v2#page=5) | For an ordered sample from a nonempty $t$-uniform family, $x_i=2^{H(X_i\mid X_1,\ldots,X_{i-1})}$ satisfies $x_i\ge x_{i+1}+1$ for $1\le i<t$. | [Entropy.independent_selector](CliquePowers/EntropyBits.lean#L31) · [Entropy.optimized_mixture](CliquePowers/EntropyMixture.lean#L42) · [Entropy.decrement](CliquePowers/EntropyDecrement.lean#L11) · [Ordered.exchangeable_pair](CliquePowers/Ordered.lean#L49) · [Ordered.lemma8](CliquePowers/OrderedProfile.lean#L28) |
+| [§3, equations (1)–(2), p. 7](https://arxiv.org/pdf/2410.04744v2#page=7) | The sample has $t!k_t(G)$ equally likely outcomes. Thus $\prod_i x_i=t!k_t(G)$, and the sizes decrease by at least one. | [Ordered](CliquePowers/OrderedTuple.lean#L12) · [Ordered.card](CliquePowers/OrderedTuple.lean#L36) · [Ordered.law](CliquePowers/Ordered.lean#L10) · [Ordered.size_product_prefix](CliquePowers/Ordered.lean#L73) · [Ordered.ordered_product](CliquePowers/Ordered.lean#L86) · [Ordered.profile_product](CliquePowers/OrderedProfile.lean#L50) · [Ordered.profile_step](CliquePowers/OrderedProfile.lean#L33) |
+| [Claim 1, equations (3)–(4), p. 7](https://arxiv.org/pdf/2410.04744v2#page=7) | If the full entropy product exceeds $u(u-1)\cdots(u-t+1)$, then $x_1x_2^p>u(u-1)^p$ for $0\le p\le t-1$. | [profile_gap](CliquePowers/BlockComparison.lean#L6) · [weighted_blocks_gt_one](CliquePowers/ScalarBlocks.lean#L27) · [block_comparison](CliquePowers/BlockComparison.lean#L23) · [claim1](CliquePowers/SmallPower.lean#L59) |
+| [Claim 2, pp. 7–8](https://arxiv.org/pdf/2410.04744v2#page=7) | $H(X_1)+pH(X_2\mid X_1)\le\log_2\sum_v d(v)^p$. | [Entropy.given_le_fiber](CliquePowers/EntropyBounds.lean#L52) · [Entropy.power_fiber](CliquePowers/EntropyBounds.lean#L99) · [Ordered.claim2](CliquePowers/OrderedGraph.lean#L55) · [Ordered.graph_profile_power](CliquePowers/OrderedProfile.lean#L72) |
+| [Proposition 9, pp. 8–9](https://arxiv.org/pdf/2410.04744v2#page=8) | $h$ has exactly one critical point on $(t-1,\infty)$. It increases strictly to that point and decreases strictly thereafter. At most two adjacent integers can maximize it. | [Peak](CliquePowers/RatioShape.lean#L9) · [hasDerivAt_blockRatio](CliquePowers/RatioCalculus.lean#L61) · [reciprocal_critical](CliquePowers/RatioCritical.lean#L107) · [hyperRatio_graph](CliquePowers/GraphOptimum.lean#L12) · [proposition9](CliquePowers/GraphOptimum.lean#L17) · [Peak.integer_max](CliquePowers/GraphOptimum.lean#L33) |
+| [§4.1, equations (5)–(6), p. 9](https://arxiv.org/pdf/2410.04744v2#page=9) | The fixed-order sample still has product $t!k_t(G)$. Its first size is at most $n$, followed by the same unit decrements. | [Ordered.profile_product](CliquePowers/OrderedProfile.lean#L50) · [Ordered.profile_first_le](CliquePowers/OrderedProfile.lean#L69) · [Ordered.profile_step](CliquePowers/OrderedProfile.lean#L33) |
+| [Claim 3, p. 9](https://arxiv.org/pdf/2410.04744v2#page=9) | If the product exceeds $n(u-1)\cdots(u-t+1)$ and $u\ge s_{\mathbb R}$, then $x_1x_2^p>n(u-1)^p$. | [claim3](CliquePowers/FixedOrder.lean#L28) |
+| [§4.2, neighborhood count, p. 10](https://arxiv.org/pdf/2410.04744v2#page=10) | Each vertex lies in at most $\binom{d(v)}{t-1}$ cliques of order $t$, and summing the incidence counts gives $t k_t(G)$. | [through_vertex_le](CliquePowers/Neighborhood.lean#L13) · [neighborhood_count](CliquePowers/Neighborhood.lean#L29) · [neighborhood_ratio_bound](CliquePowers/Neighborhood.lean#L53) |
+
+## Hypergraphs and Appendix A
+
+| Paper statement | What it proves | Lean declarations |
+| --- | --- | --- |
+| [§5, codegrees and interpolation, p. 10](https://arxiv.org/pdf/2410.04744v2#page=10) | There is a unique $u>r-1$ satisfying $C=\binom uj^{1/p}\binom{u-j}{r-j}$. The $p$-th power of the budget bounds the sum of codegrees raised to $p$. | [codegree](CliquePowers/Basic.lean#L39) · [hyperCliques](CliquePowers/Basic.lean#L36) · [hyperPower](CliquePowers/Basic.lean#L42) · [hyperNorm](CliquePowers/Basic.lean#L45) · [hyperBudget](CliquePowers/Parameter.lean#L32) · [hyperParameter_unique](CliquePowers/Parameter.lean#L50) |
+| [§5, derivative before Theorem 10, p. 10](https://arxiv.org/pdf/2410.04744v2#page=10) | For $p>(t-j)/(r-j)$, the hypergraph ratio $\widetilde h$ has a unique critical point and strictly increases then strictly decreases. | [hyperRatio](CliquePowers/Basic.lean#L19) · [blockRatio](CliquePowers/RatioCalculus.lean#L58) · [hyperRatio_factor](CliquePowers/RatioShape.lean#L54) · [reciprocal_ratio_anti](CliquePowers/RatioCalculus.lean#L83) · [hyperRatio_peak](CliquePowers/RatioShape.lean#L88) |
+| [Appendix A.1, equation (7), pp. 13–14](https://arxiv.org/pdf/2410.04744v2#page=13) | With $A=\prod_{i\le j}x_i$ and $B=\prod_{j<i\le r}x_i$, one has $AB^p\le j!((r-j)!)^p\sum_S d(S)^p$. | [Ordered.completions_card](CliquePowers/OrderedFibers.lean#L56) · [Ordered.segments_possible](CliquePowers/OrderedFibers.lean#L65) · [Ordered.equation7](CliquePowers/OrderedHyper.lean#L38) · [Ordered.hyper_entropy_power](CliquePowers/OrderedHyper.lean#L56) |
+| [Appendix A.1, equation (8), pp. 13–15](https://arxiv.org/pdf/2410.04744v2#page=13) | A full-product excess over $u(u-1)\cdots(u-t+1)$ forces $AB^p$ above the corresponding first two falling blocks. | [weighted_blocks_gt_one](CliquePowers/ScalarBlocks.lean#L27) · [block_comparison](CliquePowers/BlockComparison.lean#L23) · [threshold_ge_clique_size](CliquePowers/SmallPower.lean#L16) · [entropy_clique_bound](CliquePowers/SmallPower.lean#L41) |
+| [Theorem 10(i), p. 10 and Appendix A.1](https://arxiv.org/pdf/2410.04744v2#page=10) | For $0<p\le(t-j)/(r-j)$, the number of $t$-hypercliques is at most $\max\{\binom ut,0\}$ with the budget parameter $u>r-1$. | [theorem10i](CliquePowers/HyperSmall.lean#L24) |
+| [Appendix A.2, link estimate, p. 15](https://arxiv.org/pdf/2410.04744v2#page=15) | If the link has $\binom a{r-j}$ edges and contains a $(t-j)$-clique, its number of such cliques is at most $\binom a{t-j}$ for the interpolant $a\ge t-j$. | [link](CliquePowers/Links.lean#L11) · [link_card](CliquePowers/Links.lean#L15) · [link_faces](CliquePowers/Links.lean#L35) · [Ordered.prefix_block_card_le](CliquePowers/OrderedProfile.lean#L63) · [link_interpolation](CliquePowers/LinkScalar.lean#L9) · [lovasz_product](CliquePowers/LinkScalar.lean#L42) · [lovasz_link_bound](CliquePowers/LinkLovasz.lean#L12) |
+| [Theorem 10(ii), p. 10 and Appendix A.2](https://arxiv.org/pdf/2410.04744v2#page=10) | For $p>(t-j)/(r-j)$, the number of $t$-hypercliques is at most $C^p\widetilde h(s_{\mathbb R})$, with the real maximizer of the hypergraph ratio. | [sum_through_subsets](CliquePowers/Links.lean#L49) · [theorem10ii](CliquePowers/HyperLarge.lean#L62) |
+| [§5, sharpness, p. 11](https://arxiv.org/pdf/2410.04744v2#page=11) | Disjoint complete $r$-graphs attain the ratio in 10(ii) at an integral real maximizer $u$. A single complete $r$-graph attains 10(i) at its integral budget parameter. | [hyperCopies](CliquePowers/HyperCopies.lean#L32) · [hyperCopies_uniform](CliquePowers/HyperCopies.lean#L34) · [hyperCopies_cliqueCount](CliquePowers/HyperCopies.lean#L37) · [hyperCopies_codegree](CliquePowers/HyperCopies.lean#L42) · [hyperCopies_power](CliquePowers/HyperCopies.lean#L72) · [hyperCopies_attain_ratio](CliquePowers/Attainment.lean#L29) |
+
+## Questions and sources
+
+Questions A–C introduce the degree constraints. Question A motivates Theorem 1, Question B motivates the cited Theorem 2, and Question C leads to Theorem 3. Section 5 asks for a fixed-order hypergraph bound and for the maximum clique count at two fixed graph degree norms. These are research directions in this version of the paper. [Introduction](https://arxiv.org/pdf/2410.04744v2#page=1) · [Concluding remarks](https://arxiv.org/pdf/2410.04744v2#page=11)
+
+The project independently proves the entropy decrement attributed to Chao and Yu and the Lovász shadow bound used for hypergraph links. [Chao and Yu](https://arxiv.org/abs/2307.15379) · [Lovász, Chapter 13](https://real-eod.mtak.hu/13088/) · [Ordered.lemma8](CliquePowers/OrderedProfile.lean#L28) · [lovasz_link_bound](CliquePowers/LinkLovasz.lean#L12)
+
+The original Lean code and the source paper each carry the CC BY-NC-SA 4.0 license. The source credits the four authors above. [Code license](../LICENSE) · [Paper and license notice](https://arxiv.org/html/2410.04744v2)
