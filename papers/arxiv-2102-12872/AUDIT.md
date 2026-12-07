@@ -29,3 +29,5 @@ The package pins Lean 4.28.0 and Mathlib at revision `8f9d9cff6bd728b17a24e163c9
 ```sh
 python scripts/verify.py arxiv-2102-12872 --fetch-cache
 ```
+
+On December 6, 2026, the clean checkout rebuilt the paper with its pinned dependencies. At revision `61c81d5`, the package verifier checked 122 distinct declarations and their transitive axioms, verified the four counterexamples against the precise statements they refute, and replayed all 56 modules in Lean’s kernel. The source inventory contains 37 reviewed entries, four refuted statements and two questions posed as open in the paper. [Tested revision](https://github.com/william851119/formalized-papers/commit/61c81d57606455c25c1d338b294f1e2de698b9f0) · [Theorem correspondence](README.md)
