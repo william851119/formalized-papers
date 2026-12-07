@@ -1234,10 +1234,21 @@
         "retrieved_on": "2026-12-06",
         "sha256": "50463bf46348f932d2e34e460a0c587294c18ed292bd5a63166a21fbe1dde507"
       },
-      "formalization_target": null,
+      "formalization_target": "EJC 26(3), P3.35 (2019-08-16)",
       "existing_formalizations": [],
       "package": null,
-      "coverage": null
+      "coverage": null,
+      "rights_review": {
+        "checked_on": "2026-12-07",
+        "version_of_record": "The first page credits the authors and specifies CC BY-ND 4.0. The license permits attributed sharing of the unchanged article. Sharing an adaptation of protected expression requires an independent legal basis.",
+        "portfolio_use": "Credit the four authors, cite the journal article and map its numbered results to independently written Lean code. CC-BY-NC-SA-4.0 applies to the original Lean code.",
+        "references": [
+          "https://doi.org/10.37236/8466",
+          "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v26i3p35/pdf/",
+          "https://creativecommons.org/licenses/by-nd/4.0/",
+          "https://www.copyright.gov/circs/circ33.pdf"
+        ]
+      }
     },
     {
       "id": "dm-2023-graph-polynomial-normality",
@@ -1272,13 +1283,13 @@
         "note": "The publisher lists article 113303 in the May 2023 issue. Use its author order. The DOI contains 2022.",
         "comparison": "No matching arXiv version identified."
       },
-      "source_availability": "Only publisher preview available. OpenAlex records closed access. A full copy from the author or a public repository is needed.",
+      "source_availability": "The author supplied the complete 11-page journal version for private verification.",
       "rights_review": {
-        "checked_on": "2026-12-06",
-        "version_of_record": "ScienceDirect shows a subscription/purchase preview. The publisher-deposited Crossref record lists TDM and STM sharing policies. No public CC BY-SA grant for this version was found.",
+        "checked_on": "2026-12-07",
+        "version_of_record": "The author-supplied version bears the Discrete Mathematics masthead, article number and DOI. Its first page states © 2022 Elsevier B.V. All rights reserved.",
         "accepted_manuscript": "Elsevier's general sharing policy specifies CC BY-NC-ND for self-archived accepted manuscripts. No full author manuscript with a version-specific notice was available for inspection. Check the notice and any author agreement for the actual copy.",
-        "share_alike": "When CC BY-SA 4.0 applies, distributing an adaptation of protected expression requires attribution, disclosure of changes and the same or a compatible license. The independent code in this collection formalizes mathematical facts and methods in original expression.",
-        "portfolio_use": "Cite the DOI and independently formalize the mathematical facts and proofs from a lawfully accessible source. Apache-2.0 covers the new code. Do not redistribute the manuscript, illustrations or copied prose based on this record.",
+        "share_alike": "No public ShareAlike grant for the journal version was identified. The original Lean code has its own license.",
+        "portfolio_use": "Keep the author-supplied journal version private. Publish independent Lean code under CC-BY-NC-SA-4.0 and original descriptions in the package guide. Cite each source result by journal number or page and the journal DOI.",
         "references": [
           "https://www.sciencedirect.com/science/article/pii/S0012365X2200509X",
           "https://api.crossref.org/works/10.1016/j.disc.2022.113303",
@@ -1289,8 +1300,13 @@
           "https://www.copyright.gov/circs/circ33.pdf"
         ]
       },
-      "source_snapshot": null,
-      "formalization_target": null,
+      "source_snapshot": {
+        "version": "Discrete Mathematics 346(5), article 113303 (2023), version of record",
+        "url": "https://doi.org/10.1016/j.disc.2022.113303",
+        "retrieved_on": "2026-12-07",
+        "sha256": "f9bc588a6ee269947e57bd1162db3f31448b90a6651e865ab80a49071dadeb5c"
+      },
+      "formalization_target": "Discrete Mathematics 346(5), article 113303 (2023), version of record",
       "existing_formalizations": [],
       "package": null,
       "coverage": null
