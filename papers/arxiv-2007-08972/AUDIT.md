@@ -53,3 +53,13 @@ The 12 numbered entries were compared with the source and their compiled declara
 
 
 The canonical Lean 4.31.0 axiom audit checked the two color comparisons, the critical configuration reduction, the divided-pentagon theorem, the planar lower bound, and its higher-dimensional consequence. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
+
+## Reproduced verification
+
+Lean 4.31.0 verified the package at revision `bb82cf151`. The dependency lock matched all 11 Git checkouts. The verifier checked 166 named declarations, audited the transitive axioms of every local declaration, checked both refutations against their recorded propositions and replayed all 461 production modules in Lean’s kernel. The audit admitted `propext`, `Classical.choice` and `Quot.sound`. The package also passed in the portfolio run covering all 8 published papers. [Tested revision](https://github.com/william851119/formalized-papers/commit/bb82cf15163b992743c1a4d5b307ac960b295e4a) · [Source ledger](coverage.json)
+
+```sh
+python scripts/test_verifier.py arxiv-2007-08972
+python scripts/verify.py arxiv-2007-08972 --fetch-cache
+python scripts/verify.py --update-status
+```
