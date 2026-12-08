@@ -1,0 +1,1506 @@
+{
+  "paper_id": "arxiv-2307-15379",
+  "source_version": "arXiv:2307.15379v3",
+  "source_url": "https://arxiv.org/pdf/2307.15379v3",
+  "retrieved": "2026-12-06",
+  "sha256": "096886ac3fd326c51173e674d9893115bf4be24334bc4fb6c2fd5cf1448d20ec",
+  "source_license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "inventory_complete": true,
+  "inventory_note": "The concordance covers the propositions, theorems, definitions, questions, constructions and proofs in the 19-page arXiv v3, including Appendix A.",
+  "coverage_note": "Theorem 4.4 requires a nonempty family.",
+  "coverage_targets": {
+    "main_theorems": [
+      "theorem1-1",
+      "theorem1-2",
+      "theorem1-3",
+      "theorem4-4"
+    ],
+    "proof_strategy": [
+      "def2-1",
+      "prop2-2",
+      "prop2-3",
+      "thm2-4",
+      "thm2-5",
+      "def2-6",
+      "prop2-7",
+      "prop2-8",
+      "prop2-9",
+      "figure1",
+      "rainbow-multigraph",
+      "rainbow-tripartite",
+      "rainbow-identities",
+      "claim3-1",
+      "claim3-2",
+      "higher-shearer",
+      "higher-links",
+      "theorem3-4",
+      "prop3-5",
+      "theorem3-6",
+      "appendix-a",
+      "equation4-1",
+      "definition4-1",
+      "example4-2",
+      "proposition4-3",
+      "lemma4-5",
+      "definition4-6",
+      "corollary4-7",
+      "question5-1-upper",
+      "question5-1-example",
+      "question5-2-shearer",
+      "question5-2-upper",
+      "question5-2-tripartite",
+      "question5-3-bounds",
+      "theorem5-4",
+      "partial-shearer",
+      "partial-coefficient",
+      "theorem5-5",
+      "spectral5-5",
+      "theorem5-6"
+    ]
+  },
+  "claims": [
+    {
+      "id": "def2-1",
+      "kind": "definition",
+      "statement": "Entropy in bits is the sum of the contributions of the outcome probabilities.",
+      "assumptions": "A probability law on a finite alphabet, or the joint law of a finite vector.",
+      "review": "Expands the bits definition into the finite base-two entropy sum, with zero-mass terms equal to zero.",
+      "declarations": [
+        {
+          "module": "KKEntropy.EntropyFormulas",
+          "name": "KKEntropy.definition2_1"
+        }
+      ],
+      "location": "Definition 2.1, p. 3, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "prop2-2",
+      "kind": "proposition",
+      "statement": "Entropy is at most the base-two logarithm of the support size. Equality characterizes the uniform law on the positive support.",
+      "assumptions": "A finite law of total mass one.",
+      "review": "The support uses strictly positive masses, including when the ambient alphabet has unused elements.",
+      "declarations": [
+        {
+          "module": "KKEntropy.EntropyFormulas",
+          "name": "KKEntropy.proposition2_2"
+        }
+      ],
+      "location": "Proposition 2.2, p. 4, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "prop2-3",
+      "kind": "proposition",
+      "statement": "The joint entropy is at most the sum of the marginal entropies, with equality precisely for mutually independent coordinates.",
+      "assumptions": "A finite family of random variables with finite, possibly different alphabets.",
+      "review": "Equality means that the whole joint mass function factors into its marginals. Entropy in nats differs from entropy in bits by a positive factor.",
+      "declarations": [
+        {
+          "module": "KKEntropy.Independence",
+          "name": "KKEntropy.proposition2_3"
+        }
+      ],
+      "location": "Proposition 2.3, p. 4, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "thm2-4",
+      "kind": "theorem",
+      "statement": "If every coordinate occurs at least $k$ times, the sum of the entropies of the subvectors is at least $k$ times the full entropy.",
+      "assumptions": "A finite indexed family of coordinate sets. Sets may repeat and coordinates may have different finite alphabets.",
+      "review": "Expands the chain rule along each subvector and compares its conditional entropies with those of the full vector.",
+      "declarations": [
+        {
+          "module": "KKEntropy.Preliminaries",
+          "name": "KKEntropy.shearer_bits"
+        },
+        {
+          "module": "KKEntropy.Shearer",
+          "name": "KKEntropy.theorem2_4"
+        }
+      ],
+      "location": "Theorem 2.4, p. 4, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "thm2-5",
+      "kind": "theorem",
+      "statement": "The sum of the one-coordinate-deletion entropies is at least $n-1$ times the full entropy.",
+      "assumptions": "A vector with $n$ finite-valued coordinates.",
+      "review": "Covers each coordinate with the $n-1$ deletions that retain it.",
+      "declarations": [
+        {
+          "module": "KKEntropy.Shearer",
+          "name": "KKEntropy.theorem2_5"
+        }
+      ],
+      "location": "Theorem 2.5, p. 4, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "def2-6",
+      "kind": "definition",
+      "statement": "Conditional entropy equals the average of the conditional-law entropies, weighted by the probability of the observation.",
+      "assumptions": "Finite joint and marginal laws. Impossible observations contribute zero.",
+      "review": "Checks the conditional joint-mass expression and the positive weighted average.",
+      "declarations": [
+        {
+          "module": "KKEntropy.EntropyFormulas",
+          "name": "KKEntropy.conditional_joint_sum"
+        },
+        {
+          "module": "KKEntropy.Preliminaries",
+          "name": "KKEntropy.definition2_6"
+        }
+      ],
+      "location": "Definition 2.6, p. 4, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "prop2-7",
+      "kind": "proposition",
+      "statement": "Joint entropy is the sum of the successive conditional entropies.",
+      "assumptions": "A pair or any finite list of finite-valued observations.",
+      "review": "The list identity reveals each coordinate after all earlier coordinates. Both expressions are in bits.",
+      "declarations": [
+        {
+          "module": "KKEntropy.Preliminaries",
+          "name": "KKEntropy.proposition2_7"
+        },
+        {
+          "module": "KKEntropy.EntropyFormulas",
+          "name": "KKEntropy.proposition2_7_list"
+        }
+      ],
+      "location": "Proposition 2.7, p. 4, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "prop2-8",
+      "kind": "proposition",
+      "statement": "Conditional entropy is subadditive, and adding an observation can only decrease conditional entropy.",
+      "assumptions": "Three random variables on a common finite probability space.",
+      "review": "Both equivalent formulations are checked on the actual joint law.",
+      "declarations": [
+        {
+          "module": "KKEntropy.Preliminaries",
+          "name": "KKEntropy.conditional_subadditive"
+        },
+        {
+          "module": "KKEntropy.Conditioning",
+          "name": "KKEntropy.proposition2_8"
+        }
+      ],
+      "location": "Proposition 2.8, p. 5, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "prop2-9",
+      "kind": "proposition",
+      "statement": "Adjoining a deterministic function of the observed variable and the conditioning variable preserves conditional entropy.",
+      "assumptions": "The appended coordinate is a function of the other two.",
+      "review": "The maps defining the two joint entropies have the same fibers.",
+      "declarations": [
+        {
+          "module": "KKEntropy.Conditioning",
+          "name": "KKEntropy.proposition2_9"
+        }
+      ],
+      "location": "Proposition 2.9, p. 5, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "theorem1-1",
+      "kind": "theorem",
+      "statement": "The number T of unordered rainbow triangles satisfies T² ≤ 2RGB.",
+      "assumptions": "The graph is finite and simple. Every edge has exactly one of the three colors, with R, G and B edges of the respective colors.",
+      "review": "The proof on pp. 5–8 samples a uniform triangle, resamples incident edges, bounds the entropy loss and uses Claim 3.2. The final count also covers graphs with no rainbow triangles.",
+      "dependencies": [
+        "claim3-1",
+        "claim3-2",
+        "rainbow-identities"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.RainbowMain",
+          "name": "KKEntropy.Rainbow.theorem1_1"
+        },
+        {
+          "module": "KKEntropy.RainbowUniform",
+          "name": "KKEntropy.Rainbow.uniform_triangle_root"
+        },
+        {
+          "module": "KKEntropy.RainbowMain",
+          "name": "KKEntropy.Rainbow.log_bound"
+        }
+      ],
+      "location": "Theorem 1.1, p. 2, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "figure1",
+      "kind": "construction",
+      "statement": "Blowing up the four vertices of the properly three-edge-colored K₄ into parts of size n gives 2n² edges in each color and 4n³ rainbow triangles.",
+      "assumptions": "The three pairs of opposite edges of the seed graph receive three distinct colors.",
+      "review": "The counts give equality in Theorem 1.1 for each positive n.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "KKEntropy.RainbowBlowup",
+          "name": "KKEntropy.Rainbow.blowup"
+        },
+        {
+          "module": "KKEntropy.RainbowBlowup",
+          "name": "KKEntropy.Rainbow.figure1"
+        }
+      ],
+      "location": "Figure 1, p. 2, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "rainbow-multigraph",
+      "kind": "construction",
+      "statement": "Putting one edge of every color on every pair gives T²/(RGB) tending to 8.",
+      "assumptions": "There are n vertices. Triangles with the same three vertices and different assignments of colors to their sides are counted separately.",
+      "review": "The Lean argument counts n(n−1)(n−2) rainbow triangles and binomial(n,2) edges in each color, then takes the limit.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "KKEntropy.RainbowMulti",
+          "name": "KKEntropy.Rainbow.multi_counts"
+        },
+        {
+          "module": "KKEntropy.RainbowMulti",
+          "name": "KKEntropy.Rainbow.multi_ratio_tendsto"
+        }
+      ],
+      "location": "Section 3.1, multigraph construction, p. 5, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "rainbow-tripartite",
+      "kind": "construction",
+      "statement": "For a balanced blowup of a rainbow triangle, the uniform triangle satisfies equality in the three-pair Shearer bound. An unordered red edge determines the ordered pair of endpoints.",
+      "assumptions": "The three parts have common positive size. The colors identify the pair of parts joined by each edge.",
+      "review": "The sample space is the product of the three vertex parts. Each two-coordinate projection is uniform, and each red endpoint belongs to a specified part.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "KKEntropy.RainbowTripartite",
+          "name": "KKEntropy.Rainbow.tripartite_shearer"
+        },
+        {
+          "module": "KKEntropy.RainbowTripartite",
+          "name": "KKEntropy.Rainbow.tripartite_red_oriented"
+        }
+      ],
+      "location": "Section 3.1, tripartite comparison, p. 5, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "rainbow-identities",
+      "kind": "other",
+      "statement": "The resampled-edge entropy identities and a bound for the entropy of the root given the green edge reduce the desired triangle inequality to Claim 3.2.",
+      "assumptions": "The graph contains a rainbow triangle. Conditional probabilities and vertex averages are evaluated on roots of positive mass.",
+      "review": "The identities are in natural logarithms. Dividing by log 2 recovers the base-two form. The green and blue instances of the incident-edge identity are (3.2) and (3.3).",
+      "dependencies": [
+        "claim3-1"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.RainbowIdentities",
+          "name": "KKEntropy.Rainbow.equation3_1"
+        },
+        {
+          "module": "KKEntropy.RainbowIdentities",
+          "name": "KKEntropy.Rainbow.incident_identity"
+        },
+        {
+          "module": "KKEntropy.RainbowSample",
+          "name": "KKEntropy.Rainbow.root_entropy"
+        },
+        {
+          "module": "KKEntropy.RainbowIdentities",
+          "name": "KKEntropy.Rainbow.equation3_5"
+        },
+        {
+          "module": "KKEntropy.RainbowIdentities",
+          "name": "KKEntropy.Rainbow.equation3_6"
+        },
+        {
+          "module": "KKEntropy.RainbowEndpoint",
+          "name": "KKEntropy.Rainbow.equation3_7"
+        }
+      ],
+      "location": "Section 3.1, equations (3.1)–(3.7), p. 6, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "claim3-1",
+      "kind": "claim",
+      "statement": "Bernoulli cross entropy in the prediction z has its minimum at z=c, where it equals the binary entropy of c.",
+      "assumptions": "Both parameters are in [0,1]. On atoms with positive true mass, the prediction has positive mass for a finite cross entropy.",
+      "review": "The implementation uses Gibbs’ inequality. Choosing z=c attains the lower bound, including at c=0 and c=1.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "KKEntropy.RainbowGibbs",
+          "name": "KKEntropy.Rainbow.claim3_1"
+        },
+        {
+          "module": "KKEntropy.RainbowGibbs",
+          "name": "KKEntropy.Rainbow.conditional_cross_entropy"
+        }
+      ],
+      "location": "Claim 3.1, p. 7, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "claim3-2",
+      "kind": "claim",
+      "statement": "Given the root v, the product of the two sampled-edge event probabilities is at most Tᵥ divided by Tᵥ plus the mean rooted-triangle count of a random green neighbor.",
+      "assumptions": "The fixed root has positive probability in the law induced by a uniform rainbow triangle.",
+      "review": "The proof counts the two types of triangles in the source and establishes the inequality in integer form before dividing. This covers green degree one and an empty first type.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "KKEntropy.RainbowLocal",
+          "name": "KKEntropy.Rainbow.typeA_bound"
+        },
+        {
+          "module": "KKEntropy.RainbowLocal",
+          "name": "KKEntropy.Rainbow.typeB_bound"
+        },
+        {
+          "module": "KKEntropy.RainbowLocal",
+          "name": "KKEntropy.Rainbow.claim3_2_count"
+        },
+        {
+          "module": "KKEntropy.RainbowMain",
+          "name": "KKEntropy.Rainbow.claim3_2"
+        }
+      ],
+      "location": "Claim 3.2, p. 7, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "question3-3",
+      "kind": "open-question",
+      "statement": "κ_d is the supremum of T^(d−1)/(C₁⋯C_d) over finite simple d-colored (d−1)-uniform hypergraphs.",
+      "assumptions": "Here d ≥ 2 and the denominator is positive. T counts unordered rainbow d-vertex simplices and Cᵢ counts edges of color i.",
+      "review": "The Lean definitions represent the open optimization question. Theorems 3.4 and 3.6 give upper and lower estimates.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "KKEntropy.Higher",
+          "name": "KKEntropy.Higher.cliques"
+        },
+        {
+          "module": "KKEntropy.Higher",
+          "name": "KKEntropy.Higher.ratio"
+        },
+        {
+          "module": "KKEntropy.Higher",
+          "name": "KKEntropy.Higher.ratios"
+        },
+        {
+          "module": "KKEntropy.Higher",
+          "name": "KKEntropy.Higher.κ"
+        }
+      ],
+      "location": "Question 3.3, p. 8, arXiv:2307.15379v3",
+      "status": "statement-only",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "higher-shearer",
+      "kind": "claim",
+      "statement": "κ_d ≤ ((d−1)!)^d.",
+      "assumptions": "The hypergraph satisfies the hypotheses of Question 3.3.",
+      "review": "Label the vertices of the random simplex by the missing colors of their opposite faces. Shearer's inequality and ordered-edge counts give the displayed estimate.",
+      "dependencies": [
+        "question3-3"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.ColorOrder",
+          "name": "KKEntropy.Higher.color_order_count"
+        },
+        {
+          "module": "KKEntropy.ColorOrder",
+          "name": "KKEntropy.Higher.κ_shearer"
+        }
+      ],
+      "location": "Section 3.2, Shearer bound, p. 8, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "higher-links",
+      "kind": "claim",
+      "statement": "For d ≥ 3, κ_d ≤ (1/2) times the product of i^i for 1 ≤ i < d. The resulting upper bound strictly exceeds d! for d ≥ 4.",
+      "assumptions": "The base case is Theorem 1.1. Each step restricts at a distinguished vertex and considers the links in the other colors.",
+      "review": "The link-count reduction and Hölder's inequality implement the induction on pp. 8–9. The constant comparison proves the stated lack of tightness beyond d=3.",
+      "dependencies": [
+        "question3-3",
+        "theorem1-1"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.HigherInduction",
+          "name": "KKEntropy.Higher.link_step"
+        },
+        {
+          "module": "KKEntropy.HigherInduction",
+          "name": "KKEntropy.Higher.κ_link_bound"
+        },
+        {
+          "module": "KKEntropy.HigherInduction",
+          "name": "KKEntropy.Higher.factorial_lt_linkConstant"
+        }
+      ],
+      "location": "Section 3.2, induction on vertex links, p. 8, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "theorem3-4",
+      "kind": "theorem",
+      "statement": "For d ≥ 2, the extremal ratio κ_d is at most d!.",
+      "assumptions": "The finite, simple colored hypergraphs and positive denominators of Question 3.3 are used.",
+      "review": "The source's geometric proof realizes each vertex as a hyperplane, each face as a line and each rainbow simplex as a multijoint. An independent proof of the colored multijoints inequality supplies the cited step. A separate entropy proof reaches the same count.",
+      "dependencies": [
+        "question3-3"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.HigherGeometric",
+          "name": "KKEntropy.Higher.theorem3_4_geometric"
+        },
+        {
+          "module": "KKEntropy.InducedCoordinates",
+          "name": "KKEntropy.Higher.Induced.hyperplane_equation"
+        },
+        {
+          "module": "KKEntropy.Induced",
+          "name": "KKEntropy.Higher.Induced.directions_independent"
+        },
+        {
+          "module": "KKEntropy.Joints.ColoredLines",
+          "name": "KKEntropy.Joints.colored_lines"
+        },
+        {
+          "module": "KKEntropy.HigherUpper",
+          "name": "KKEntropy.Higher.theorem3_4"
+        }
+      ],
+      "location": "Theorem 3.4, p. 9, arXiv:2307.15379v3",
+      "related_definitions": [
+        {
+          "module": "KKEntropy.InducedJoints",
+          "name": "KKEntropy.Higher.Induced.configuration"
+        }
+      ],
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "prop3-5",
+      "kind": "proposition",
+      "statement": "κ_d ≤ κ_(d+1) for d ≥ 3.",
+      "assumptions": "The source configuration is a d-colored (d−1)-uniform hypergraph.",
+      "review": "Adjoin one vertex to every old edge, turn old rainbow d-cliques into edges of a new color, and count the resulting rainbow (d+1)-cliques.",
+      "dependencies": [
+        "question3-3"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.Suspension",
+          "name": "KKEntropy.Higher.edges_suspend_old"
+        },
+        {
+          "module": "KKEntropy.Suspension",
+          "name": "KKEntropy.Higher.edges_suspend_new"
+        },
+        {
+          "module": "KKEntropy.Suspension",
+          "name": "KKEntropy.Higher.cliques_suspend"
+        },
+        {
+          "module": "KKEntropy.Monotone",
+          "name": "KKEntropy.Higher.proposition3_5"
+        }
+      ],
+      "location": "Proposition 3.5, p. 9, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "theorem3-6",
+      "kind": "theorem",
+      "statement": "κ_d ≥ 2^d/(d+1) in odd dimension and κ_d ≥ 2^(d−1)/d in even dimension.",
+      "assumptions": "The dimension d is an integer at least two.",
+      "review": "For odd d the construction partitions the edges of K_(d+1) into d perfect matchings and colors the complementary faces. The even case uses Proposition 3.5 and the exact κ₂=1 base value.",
+      "dependencies": [
+        "question3-3",
+        "prop3-5"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.CyclicMatching",
+          "name": "KKEntropy.Higher.cyclic_perfect"
+        },
+        {
+          "module": "KKEntropy.CyclicMatching",
+          "name": "KKEntropy.Higher.cyclic_counts"
+        },
+        {
+          "module": "KKEntropy.CyclicMatching",
+          "name": "KKEntropy.Higher.odd_bound"
+        },
+        {
+          "module": "KKEntropy.Monotone",
+          "name": "KKEntropy.Higher.κ_two"
+        },
+        {
+          "module": "KKEntropy.HigherLower",
+          "name": "KKEntropy.Higher.theorem3_6"
+        }
+      ],
+      "location": "Theorem 3.6, p. 9, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "appendix-a",
+      "kind": "construction",
+      "statement": "On eight vertices the four colors have 16, 16, 12 and 12 triple edges, respectively, and there are 48 rainbow tetrahedra. Therefore κ₄ ≥ 3.",
+      "assumptions": "The vertices consist of two copies of a four-cycle. The parity-conditioned adjacent v-pair in the first blue family starts at index j.",
+      "review": "Finite enumeration checks all three listed families of tetrahedra and their union. The intended subscript in the blue family gives its stated size.",
+      "dependencies": [
+        "question3-3"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.AppendixA",
+          "name": "KKEntropy.Higher.tetraColor"
+        },
+        {
+          "module": "KKEntropy.AppendixA",
+          "name": "KKEntropy.Higher.appendix_counts"
+        },
+        {
+          "module": "KKEntropy.AppendixA",
+          "name": "KKEntropy.Higher.appendixA"
+        }
+      ],
+      "location": "Appendix A, p. 19, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "theorem1-2",
+      "kind": "theorem",
+      "statement": "A family of d-sets of size binomial(t,d) has at least binomial(t,d−1) distinct (d−1)-subsets in its shadow.",
+      "assumptions": "The family is finite, d is positive, and t is real with t ≥ d.",
+      "review": "The direct proof on pp. 10–11 orders a uniformly sampled set, applies the Bernoulli entropy decrement (4.1), and bounds the entropy of its prefix by the number of shadow orderings. The second proof on p. 15 applies Theorem 4.4 to the distinct-entry system. In that proof the ambient type may be infinite. The count assumption makes the sampled family nonempty.",
+      "dependencies": [
+        "equation4-1",
+        "example4-2",
+        "theorem4-4"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.Lovasz",
+          "name": "KKEntropy.theorem1_2"
+        },
+        {
+          "module": "KKEntropy.SetApplication",
+          "name": "KKEntropy.theorem1_2_from_forbidding"
+        },
+        {
+          "module": "KKEntropy.SetApplication",
+          "name": "KKEntropy.Distinct.count_orderings"
+        },
+        {
+          "module": "KKEntropy.SetApplication",
+          "name": "KKEntropy.Distinct.ordering_shadow"
+        }
+      ],
+      "location": "Theorem 1.2 (Lovász), p. 3, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "theorem1-3",
+      "kind": "theorem",
+      "statement": "A family of d-dimensional subspaces of size equal to the real-parameter Gaussian coefficient [t choose d]q has at least [t choose d−1]q subspaces in its codimension-one shadow.",
+      "assumptions": "The field is any finite field of size q and the ambient vector space is finite-dimensional over it. The family is d-uniform, d is positive, and t is real with t ≥ d.",
+      "review": "The proof on p. 15 uses the nonzero vectors, qᵏ−1 forbidden extensions at grade k, and disjoint sets of ordered bases. Basis extension identifies the prefix shadow with the ordered bases of the ordinary subspace shadow. Theorem 4.4 uses parameter qᵗ−1. Positivity follows from t ≥ d.",
+      "dependencies": [
+        "theorem4-4"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.Gaussian",
+          "name": "KKEntropy.theorem1_3"
+        },
+        {
+          "module": "KKEntropy.Conventions",
+          "name": "KKEntropy.LinearSystem.good_iff_independent"
+        },
+        {
+          "module": "KKEntropy.LinearFamilies",
+          "name": "KKEntropy.LinearSystem.blocks_disjoint"
+        },
+        {
+          "module": "KKEntropy.LinearFamilies",
+          "name": "KKEntropy.LinearSystem.card_basisUnion"
+        },
+        {
+          "module": "KKEntropy.LinearShadow",
+          "name": "KKEntropy.LinearSystem.shadow_eq"
+        }
+      ],
+      "location": "Theorem 1.3 (Chowdhury–Patkós), p. 3, arXiv:2307.15379v3",
+      "related_definitions": [
+        {
+          "module": "KKEntropy.Gaussian",
+          "name": "KKEntropy.gaussianChoose"
+        },
+        {
+          "module": "KKEntropy.LinearSystem",
+          "name": "KKEntropy.LinearSystem.system"
+        }
+      ],
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "equation4-1",
+      "kind": "lemma",
+      "statement": "For consecutive positions in a random ordering of a uniformly drawn d-set, the exponential of the earlier conditional entropy exceeds that of the later one by at least one.",
+      "assumptions": "The ordered sample is nonempty and both successive positions belong to the tuple. Entropies in bits use base two. With natural logarithms the same effective sizes use exp.",
+      "review": "The two possible next coordinates have the same joint law with the previous prefix and cannot coincide. The independent Bernoulli mixture yields the decrement used in the direct proof of Theorem 1.2.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "KKEntropy.Lovasz",
+          "name": "KKEntropy.equation4_1"
+        }
+      ],
+      "location": "Equation (4.1), p. 10, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "definition4-1",
+      "kind": "definition",
+      "statement": "A forbidding system partitions multisets at each grade into good and bad. A compatible set contains every forbidden one-letter extension of each of its good partial multisets.",
+      "assumptions": "The ambient set is arbitrary, d is positive, every singleton is good, and the nonnegative integers c₁,…,c_{d−1} are nondecreasing. Bad multisets stay bad on extension and a good k-multiset has cₖ forbidden next letters.",
+      "review": "The structure records bad extensions as finite sets of ambient letters. Its harmless grade zero makes the empty multiset good and sets c₀=0. CompatibleSet accepts an arbitrary subset; its finite-set restriction agrees with Compatible.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "KKEntropy.Forbidding",
+          "name": "KKEntropy.Forbidding"
+        },
+        {
+          "module": "KKEntropy.Forbidding",
+          "name": "KKEntropy.Forbidding.Compatible"
+        },
+        {
+          "module": "KKEntropy.Forbidding",
+          "name": "KKEntropy.Forbidding.tuples"
+        },
+        {
+          "module": "KKEntropy.PrintedShadow",
+          "name": "KKEntropy.Forbidding.CompatibleSet"
+        },
+        {
+          "module": "KKEntropy.PrintedShadow",
+          "name": "KKEntropy.Forbidding.tupleSet"
+        }
+      ],
+      "location": "Definition 4.1, p. 12, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "example4-2",
+      "kind": "construction",
+      "statement": "Forbidding a repeated letter gives cₖ=k, and every subset of the ambient set is compatible.",
+      "assumptions": "The paper takes U=[n]. The repeated-entry construction and compatibility also hold for an arbitrary ambient type and arbitrary subsets.",
+      "review": "A new bad extension of a good multiset consists of adjoining one of its k distinct entries. The size-d condition on a block enters only in the application to Theorem 1.2.",
+      "dependencies": [
+        "definition4-1"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.Distinct",
+          "name": "KKEntropy.Distinct.system"
+        },
+        {
+          "module": "KKEntropy.Distinct",
+          "name": "KKEntropy.Distinct.compatible"
+        },
+        {
+          "module": "KKEntropy.PrintedShadow",
+          "name": "KKEntropy.Distinct.compatibleSet"
+        }
+      ],
+      "location": "Example 4.2, p. 12, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "proposition4-3",
+      "kind": "proposition",
+      "statement": "Good d-tuples from a compatible block are closed under coordinate permutations. Their number is the product of |S|−cᵢ for 0≤i<d. Fixing a good ordered prefix of length k leaves the product for k≤i<d completions.",
+      "assumptions": "The ambient set and the compatible block may be arbitrary. The signed real product counts finite blocks. For an infinite block the count is interpreted as a cardinal. A fixed good prefix has entries in the block and length at most d.",
+      "review": "The one-letter fiber has size |S|−cₖ. Iterating gives both finite products, even for a small block whose signed product vanishes. In an infinite block, a suffix of positive length has cardinality |S| and a suffix of length zero has one completion. The infinite case follows by projecting onto all but finitely many first letters and bounding the number of words by a finite power of |S|.",
+      "dependencies": [
+        "definition4-1"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.Forbidding",
+          "name": "KKEntropy.Forbidding.tuples_perm"
+        },
+        {
+          "module": "KKEntropy.SignedCounts",
+          "name": "KKEntropy.Forbidding.card_tuples_real"
+        },
+        {
+          "module": "KKEntropy.SignedCounts",
+          "name": "KKEntropy.Forbidding.card_prefix_real"
+        },
+        {
+          "module": "KKEntropy.PrintedShadow",
+          "name": "KKEntropy.Forbidding.tupleSet_perm"
+        },
+        {
+          "module": "KKEntropy.PrintedShadow",
+          "name": "KKEntropy.Forbidding.mk_tupleSet_infinite"
+        },
+        {
+          "module": "KKEntropy.PrintedShadow",
+          "name": "KKEntropy.Forbidding.mk_suffixSet_infinite"
+        },
+        {
+          "module": "KKEntropy.PrintedShadow",
+          "name": "KKEntropy.Forbidding.mk_suffixSet_zero"
+        }
+      ],
+      "location": "Proposition 4.3, p. 12, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "theorem4-4",
+      "kind": "theorem",
+      "statement": "If |F| is the product of t−cᵢ for 0≤i<d, its prefix shadow has size at least the product for 0≤i<d−1 exactly when F is nonempty or the latter product vanishes.",
+      "assumptions": "The ambient set is arbitrary, d>0, c₀=0, and t ≥ c_{d−1}. F is the finite disjoint union of the full good tuple sets of finitely many compatible blocks. Its finite size forces each block to be finite.",
+      "review": "The argument on pp. 13–15 draws uniformly from the disjoint union, conditions on a prefix and bounds the conditional entropy loss by the newly forbidden neighbors. Telescoping and the prefix support bound yield the shadow estimate. Uniform sampling from the union weights each block by its number of full tuples.",
+      "dependencies": [
+        "definition4-1",
+        "proposition4-3",
+        "lemma4-5",
+        "corollary4-7"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.Shadow",
+          "name": "KKEntropy.Forbidding.theorem4_4"
+        },
+        {
+          "module": "KKEntropy.Boundary",
+          "name": "KKEntropy.Forbidding.theorem4_4_domain"
+        },
+        {
+          "module": "KKEntropy.PrintedShadow",
+          "name": "KKEntropy.Forbidding.theorem4_4_sets"
+        },
+        {
+          "module": "KKEntropy.PrintedShadow",
+          "name": "KKEntropy.Forbidding.finite_block_of_finite_tuples"
+        },
+        {
+          "module": "KKEntropy.Sample",
+          "name": "KKEntropy.Forbidding.profile_full"
+        },
+        {
+          "module": "KKEntropy.Fibers",
+          "name": "KKEntropy.Forbidding.neighbors_card"
+        },
+        {
+          "module": "KKEntropy.Shadow",
+          "name": "KKEntropy.Forbidding.profile_step"
+        },
+        {
+          "module": "KKEntropy.ShadowScalar",
+          "name": "KKEntropy.shadow_profile_bound"
+        }
+      ],
+      "location": "Theorem 4.4 (exact domain), p. 12, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "printed-theorem4-4",
+      "kind": "theorem",
+      "statement": "The printed conclusion asserts the same lower bound for the shadow at every allowed real parameter, including an empty family with positive proposed shadow bound.",
+      "assumptions": "All the hypotheses of the printed theorem allow one compatible singleton in the distinct-entry system at d=2 and t=1.",
+      "review": "The block has zero good ordered pairs and hence zero shadow entries. The size identity is 0=1·0, and the proposed shadow lower bound is 1.",
+      "dependencies": [],
+      "declarations": [],
+      "status": "refuted",
+      "discrepancy": "Require a nonempty tuple family, or allow an empty family precisely when the proposed shadow bound is zero.",
+      "refutation": {
+        "proposition": {
+          "module": "KKEntropy.PrintedShadow",
+          "name": "KKEntropy.PrintedTheorem4_4"
+        },
+        "theorem": {
+          "module": "KKEntropy.PrintedShadow",
+          "name": "KKEntropy.not_printedTheorem4_4"
+        },
+        "corrected_claim": "theorem4-4",
+        "erratum": "ERRATA.md"
+      },
+      "location": "Theorem 4.4 (printed endpoint), p. 12, arXiv:2307.15379v3",
+      "conditional": false
+    },
+    {
+      "id": "lemma4-5",
+      "kind": "lemma",
+      "statement": "If X₁ and X₂ have the same law and the pairs (X₁,Y) and (X₂,Y) lie in complementary parts, then the sum of their exponentiated conditional entropies is at most the exponentiated entropy of X₁.",
+      "assumptions": "All variables have finite support as in Definition 2.1. Membership in the two parts is required on positive-probability outcomes.",
+      "review": "The source proof on p. 13 draws an independent Bernoulli selector and recovers the selector from its selected variable and Y. Optimizing the mixture weights gives the sum bound.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "KKEntropy.Disjoint",
+          "name": "KKEntropy.lemma4_5"
+        },
+        {
+          "module": "KKEntropy.Disjoint",
+          "name": "KKEntropy.disjoint_joint"
+        }
+      ],
+      "location": "Lemma 4.5, p. 12, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "definition4-6",
+      "kind": "definition",
+      "statement": "A c-regular partition has c forbidden first coordinates in every column. A balanced rectangle contains all forbidden neighbors of each of its columns and has a constant number of forbidden neighbors along each row.",
+      "assumptions": "The paper assumes a positive integer c. The Lean rectangle predicate records the two local conditions. The global column-size condition is explicit in corollary4_7.",
+      "review": "Neighbors are represented by the finite set N(y). Good pairs are the points (y,x) in the rectangle for which x is outside N(y).",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "KKEntropy.Balanced",
+          "name": "KKEntropy.Balanced"
+        },
+        {
+          "module": "KKEntropy.Balanced",
+          "name": "KKEntropy.goodPairs"
+        }
+      ],
+      "location": "Definition 4.6, p. 13, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "corollary4-7",
+      "kind": "corollary",
+      "statement": "For a uniform good pair in a random balanced rectangle, the exponentiated marginal entropy of its first coordinate exceeds its exponentiated conditional entropy given the second by at least c.",
+      "assumptions": "The distribution on rectangle indices has finite support and is arbitrary. Each sampled rectangle admits a good pair. The partition is c-regular with c>0.",
+      "review": "Resampling a uniform forbidden neighbor of the second coordinate gives the same first-coordinate marginal. Its conditional entropy is log c. Apply Lemma 4.5. The zero-decrement case needed when successive forbidding parameters coincide is proved separately.",
+      "dependencies": [
+        "definition4-6",
+        "lemma4-5"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.Balanced",
+          "name": "KKEntropy.corollary4_7"
+        },
+        {
+          "module": "KKEntropy.Balanced",
+          "name": "KKEntropy.balanced_good"
+        },
+        {
+          "module": "KKEntropy.Balanced",
+          "name": "KKEntropy.balanced_bad"
+        },
+        {
+          "module": "KKEntropy.Neighbors",
+          "name": "KKEntropy.zero_decrement"
+        }
+      ],
+      "location": "Corollary 4.7, p. 13, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "question5-1",
+      "kind": "open-question",
+      "statement": "How large can $J^2/N^3$ be for good six-sets in a four-uniform hypergraph? The paper proposes $2/7$.",
+      "assumptions": "Finite simple four-uniform hypergraph. The ratio requires $N>0$.",
+      "review": "Each six-set is counted once. Its three missing pairs partition the vertices. The conjecture is recorded as a proposition.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "KKEntropy.Questions",
+          "name": "KKEntropy.Questions.goodSix_iff"
+        },
+        {
+          "module": "KKEntropy.Conventions",
+          "name": "KKEntropy.Questions.goodSix_partition"
+        },
+        {
+          "module": "KKEntropy.Questions",
+          "name": "KKEntropy.Questions.sixSets"
+        },
+        {
+          "module": "KKEntropy.Questions",
+          "name": "KKEntropy.Questions.Question5_1Bound"
+        },
+        {
+          "module": "KKEntropy.Questions",
+          "name": "KKEntropy.Questions.Question5_1Conjecture"
+        }
+      ],
+      "location": "Question 5.1, p. 15, arXiv:2307.15379v3",
+      "status": "statement-only",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "question5-1-upper",
+      "kind": "claim",
+      "statement": "$J^2\\le (10/3)N^3$.",
+      "assumptions": "Same four-uniform family, including the empty family.",
+      "review": "Each good six-set gives a joint of three two-dimensional flats in six dimensions. The polynomial proof of the required estimate from [14] counts independent Taylor conditions on the flats, proves they detect every nonzero ambient polynomial, and balances their normalized counts. The dimension ratio is 6!/(2!)³ = 90. The three plane positions share one capacity, giving 90/27 = 10/3.",
+      "dependencies": [
+        "question5-1"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.QuestionFlats",
+          "name": "KKEntropy.Questions.question5_1_configuration"
+        },
+        {
+          "module": "KKEntropy.FlatCountsAmbient",
+          "name": "KKEntropy.Questions.ThreeFlatConfiguration.ambient_spanning"
+        },
+        {
+          "module": "KKEntropy.FlatCountsAllocation",
+          "name": "KKEntropy.Questions.FlatCounts.exists_normalized"
+        },
+        {
+          "module": "KKEntropy.FlatCountsAmbientBounds",
+          "name": "KKEntropy.Questions.three_planes_estimate"
+        },
+        {
+          "module": "KKEntropy.FlatCountsAmbientBounds",
+          "name": "KKEntropy.Questions.question5_1_via_flats"
+        }
+      ],
+      "location": "Question 5.1, upper bound, p. 15, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "question5-1-example",
+      "kind": "construction",
+      "statement": "The paper’s two pure edges and twelve mixed edges make every six-set good. Hence $N=14$, $J=28$ and $J^2/N^3=2/7$.",
+      "assumptions": "Four vertices in each of two classes, indexed in corresponding pairs.",
+      "review": "Lean checks the specified edge set, its cardinality and equality of the good sets with the entire layer of six-sets.",
+      "dependencies": [
+        "question5-1"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.Questions",
+          "name": "KKEntropy.Questions.eightEdges"
+        },
+        {
+          "module": "KKEntropy.Questions",
+          "name": "KKEntropy.Questions.question5_1_example"
+        },
+        {
+          "module": "KKEntropy.Questions",
+          "name": "KKEntropy.Questions.question5_1_ratio"
+        }
+      ],
+      "location": "Question 5.1, eight-vertex construction, p. 15, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "question5-2",
+      "kind": "open-question",
+      "statement": "How large can $J^2/(N_2N_3^2)$ be for good four-sets? The paper proposes $3/2$.",
+      "assumptions": "A finite hypergraph with two-edges and three-edges. The ratio requires $N_2N_3>0$.",
+      "review": "A four-set is good when its designated two-edge lies in the set and deleting either endpoint gives a three-edge. The conjectured constant is recorded in the paper’s form.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "KKEntropy.Questions",
+          "name": "KKEntropy.Questions.goodFour"
+        },
+        {
+          "module": "KKEntropy.Questions",
+          "name": "KKEntropy.Questions.fourSets"
+        },
+        {
+          "module": "KKEntropy.Questions",
+          "name": "KKEntropy.Questions.Question5_2Conjecture"
+        }
+      ],
+      "location": "Question 5.2, p. 16, arXiv:2307.15379v3",
+      "status": "statement-only",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "question5-2-shearer",
+      "kind": "claim",
+      "statement": "$J^2\\le (9/2)N_2N_3^2$.",
+      "assumptions": "Finite families of two-edges and three-edges.",
+      "review": "After choosing one witnessing pair in each good four-set, there are four admissible ordered labelings for that choice. The two triple projections have at most six orderings per three-edge and the pair projection has at most two orderings per two-edge. Applying Shearer with coverage two gives the stated constant.",
+      "dependencies": [
+        "question5-2"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.MarkedLabels",
+          "name": "KKEntropy.Questions.Marking.card_label"
+        },
+        {
+          "module": "KKEntropy.MarkedShearer",
+          "name": "KKEntropy.Questions.marked_shearer"
+        },
+        {
+          "module": "KKEntropy.Question52",
+          "name": "KKEntropy.Questions.question5_2_shearer"
+        }
+      ],
+      "location": "Question 5.2, entropy argument, p. 16, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "question5-2-upper",
+      "kind": "claim",
+      "statement": "$J^2\\le 3N_2N_3^2$.",
+      "assumptions": "Finite families of two-edges and three-edges.",
+      "review": "Each good four-set gives a joint of a plane and two lines in four dimensions. The mixed Taylor tests have dimension ratio 4!/2! = 12. The plane and line capacities are counted separately. The two line positions share the line capacity, giving 12/4 = 3.",
+      "dependencies": [
+        "question5-2"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.QuestionFlats",
+          "name": "KKEntropy.Questions.question5_2_configuration"
+        },
+        {
+          "module": "KKEntropy.FlatCountsNormalized",
+          "name": "KKEntropy.Questions.FlatCounts.mixed_totals"
+        },
+        {
+          "module": "KKEntropy.FlatCountsAmbientBounds",
+          "name": "KKEntropy.Questions.two_lines_plane_estimate"
+        },
+        {
+          "module": "KKEntropy.FlatCountsAmbientBounds",
+          "name": "KKEntropy.Questions.question5_2_via_flats"
+        }
+      ],
+      "location": "Question 5.2, geometric upper bound, p. 16, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "question5-2-tripartite",
+      "kind": "construction",
+      "statement": "Three classes of size $n$ give $N_2=3\\binom n2$, $N_3=n^3$ and $J=3\\binom n2 n^2$. The ratio tends to $3/2$.",
+      "assumptions": "The ratio formula uses $n\\ge2$.",
+      "review": "The two-edges are within classes and the three-edges meet all three classes. Exactly the four-sets with one doubled class and a point in each of the other two classes are good. The finite ratio is $3(n-1)/(2n)$.",
+      "dependencies": [
+        "question5-2"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.Tripartite",
+          "name": "KKEntropy.Questions.Tripartite.pair_count"
+        },
+        {
+          "module": "KKEntropy.Tripartite",
+          "name": "KKEntropy.Questions.Tripartite.triple_count"
+        },
+        {
+          "module": "KKEntropy.TripartiteCount",
+          "name": "KKEntropy.Questions.Tripartite.valid_four"
+        },
+        {
+          "module": "KKEntropy.TripartiteCount",
+          "name": "KKEntropy.Questions.Tripartite.four_count"
+        },
+        {
+          "module": "KKEntropy.TripartiteLimit",
+          "name": "KKEntropy.Questions.Tripartite.exact_ratio"
+        },
+        {
+          "module": "KKEntropy.TripartiteLimit",
+          "name": "KKEntropy.Questions.Tripartite.ratio_limit"
+        }
+      ],
+      "location": "Question 5.2, tripartite construction, p. 16, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "question5-3",
+      "kind": "open-question",
+      "statement": "How large can $J^2/(RBG)$ be for rainbow $(\\delta+3)$-sets? The paper proposes a uniform upper bound of two.",
+      "assumptions": "Three disjoint color classes of $(\\delta+2)$-edges in a finite simple hypergraph, with $\\delta\\ge0$. The ratio requires $RBG>0$.",
+      "review": "A good set contains a facet of each color. The proposed general upper bound of two is recorded as a proposition.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "KKEntropy.Questions",
+          "name": "KKEntropy.Questions.colorSets"
+        },
+        {
+          "module": "KKEntropy.Questions",
+          "name": "KKEntropy.Questions.Question5_3Bound"
+        },
+        {
+          "module": "KKEntropy.Questions",
+          "name": "KKEntropy.Questions.Question5_3Conjecture"
+        }
+      ],
+      "location": "Question 5.3, p. 16, arXiv:2307.15379v3",
+      "status": "statement-only",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "question5-3-bounds",
+      "kind": "claim",
+      "statement": "At $\\delta=0$ the maximum is two. For every $\\delta\\ge0$, $J^2\\le6RBG$.",
+      "assumptions": "The simple colored hypergraph of Question 5.3.",
+      "review": "The first statement uses the rainbow triangle theorem and the four-vertex coloring in Figure 1. For the general bound the selected facets produce a projected colored line configuration. An independent proof of the colored multijoints inequality from [16] gives the factor $3!$.",
+      "dependencies": [
+        "question5-3"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.Question53",
+          "name": "KKEntropy.Questions.question5_3_zero"
+        },
+        {
+          "module": "KKEntropy.Question53",
+          "name": "KKEntropy.Questions.projected_colors"
+        },
+        {
+          "module": "KKEntropy.Joints.ColoredLines",
+          "name": "KKEntropy.Joints.colored_lines"
+        },
+        {
+          "module": "KKEntropy.Question53Main",
+          "name": "KKEntropy.Questions.question5_3_attains_two"
+        },
+        {
+          "module": "KKEntropy.Question53Main",
+          "name": "KKEntropy.Questions.question5_3_six"
+        }
+      ],
+      "location": "Question 5.3, known bounds, p. 16, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "theorem5-4",
+      "kind": "theorem",
+      "statement": "If $m=\\binom{x}{r-k}$, every $(r-1)$-uniform family with at least $r-k$ facets of each of $m$ distinguished $r$-sets has at least $\\binom{x}{r-k-1}$ edges.",
+      "assumptions": "Positive $r,m$, $0\\le k\\le r$ and $x\\ge r-k$.",
+      "review": "The universal assertion for every qualifying family gives the stated lower bound for the minimum. For positive codimension the proof chooses the required facets and constructs their projected line configuration. It applies the independently proved sharp line theorem from [6], with direct counts in dimensions one and two. At $k=r$ the lower index is $-1$, assigned the conventional value zero.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "KKEntropy.PartialShadow",
+          "name": "KKEntropy.Questions.partial_marking"
+        },
+        {
+          "module": "KKEntropy.ProjectedLines",
+          "name": "KKEntropy.Questions.projected_independent"
+        },
+        {
+          "module": "KKEntropy.Joints.LineCount",
+          "name": "KKEntropy.Joints.sharp_lines"
+        },
+        {
+          "module": "KKEntropy.PartialMain",
+          "name": "KKEntropy.theorem5_4_positive"
+        },
+        {
+          "module": "KKEntropy.PartialMain",
+          "name": "KKEntropy.theorem5_4"
+        }
+      ],
+      "location": "Theorem 5.4, p. 16, arXiv:2307.15379v3",
+      "related_definitions": [
+        {
+          "module": "KKEntropy.PartialShadow",
+          "name": "KKEntropy.Questions.PartialShadow"
+        },
+        {
+          "module": "KKEntropy.ProjectedLines",
+          "name": "KKEntropy.Questions.projectedConfiguration"
+        }
+      ],
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "partial-shearer",
+      "kind": "claim",
+      "statement": "Writing $d=r-k>0$ and $N=e(H)$, the direct entropy estimate gives $(m k!d!)^{d-1}\\le (N(r-1)!)^d$.",
+      "assumptions": "Same finite partial-shadow setting with $k<r$.",
+      "review": "Select exactly $d$ facets per set, then uniformly order the two groups of $k$ and $d$ vertices. Every marked set has $k!d!$ labelings. Each facet has at most $(r-1)!$ orderings. Shearer on the projections omitting each marked coordinate yields the bound.",
+      "dependencies": [
+        "theorem5-4"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.MarkedLabels",
+          "name": "KKEntropy.Questions.Marking.card_label"
+        },
+        {
+          "module": "KKEntropy.MarkedLabels",
+          "name": "KKEntropy.Questions.restricted_edge_bound"
+        },
+        {
+          "module": "KKEntropy.PartialShadow",
+          "name": "KKEntropy.Questions.partial_marking"
+        },
+        {
+          "module": "KKEntropy.PartialShadow",
+          "name": "KKEntropy.Questions.partial_shadow_shearer"
+        },
+        {
+          "module": "KKEntropy.PartialAsymptotic",
+          "name": "KKEntropy.Questions.shearer_bound_real"
+        }
+      ],
+      "location": "After Theorem 5.4, partial-shadow entropy bound, p. 17, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "partial-coefficient",
+      "kind": "claim",
+      "statement": "For $d=r-k>0$ the entropy coefficient is $(k!)^{(d-1)/d}/(r-1)!$ and the sharp coefficient is $1/(d-1)!$.",
+      "assumptions": "Fix $k,d$ while $x$ tends to infinity.",
+      "review": "The leading coefficients agree at $k=0$. The exact equality criterion also gives the endpoint $r=2,k=1$. At all other interior parameters the entropy coefficient is strictly smaller.",
+      "dependencies": [
+        "partial-shearer"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.PartialAsymptotic",
+          "name": "KKEntropy.Questions.sharp_coefficient"
+        },
+        {
+          "module": "KKEntropy.PartialAsymptotic",
+          "name": "KKEntropy.Questions.shearer_coefficient"
+        },
+        {
+          "module": "KKEntropy.PartialAsymptotic",
+          "name": "KKEntropy.Questions.coefficient_comparison"
+        }
+      ],
+      "discrepancy": "The strict comparison for all $0<k<r$ overlooks equality at $r=2,k=1$.",
+      "location": "After Theorem 5.4, coefficient comparison, p. 17, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false
+    },
+    {
+      "id": "theorem5-5",
+      "kind": "theorem",
+      "statement": "The sum of $w(D)^{d/(d-1)}$ over $d$-sets is at most $((d-1)!)^{1/(d-1)}N^{d/(d-1)}/d$, where $w(D)$ is the geometric mean of its facet weights and $N$ is their total weight over the hypergraph.",
+      "assumptions": "Complete $(d-1)$-uniform hypergraph on a finite vertex set with nonnegative integer weights and $d\\ge2$.",
+      "review": "The general proof applies the finite form of Theorem 5.6 to all coordinate-deletion maps. Each $d$-set has $d!$ labelings and each facet has $(d-1)!$. The lemma on the geometric-mean power permits zero weights.",
+      "dependencies": [
+        "theorem5-6"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.Weighted",
+          "name": "KKEntropy.Weighted.weight_power"
+        },
+        {
+          "module": "KKEntropy.Weighted",
+          "name": "KKEntropy.Weighted.ordered_bound"
+        },
+        {
+          "module": "KKEntropy.Weighted",
+          "name": "KKEntropy.Weighted.theorem5_5"
+        }
+      ],
+      "discrepancy": "The printed condition $d>0$ includes $d=1$, where the displayed exponent divides by zero.",
+      "location": "Theorem 5.5, p. 17, arXiv:2307.15379v3",
+      "related_definitions": [
+        {
+          "module": "KKEntropy.Weighted",
+          "name": "KKEntropy.Weighted.weight"
+        },
+        {
+          "module": "KKEntropy.Weighted",
+          "name": "KKEntropy.Weighted.total"
+        }
+      ],
+      "status": "fidelity-reviewed",
+      "conditional": false
+    },
+    {
+      "id": "spectral5-5",
+      "kind": "other",
+      "statement": "For the symmetric entrywise square-root matrix $M$, $\\operatorname{tr}(M^2)=2N$ and $\\operatorname{tr}(M^3)=6\\sum_D w(D)^{3/2}$. The eigenvalue estimate yields the constant $\\sqrt{2}/3$.",
+      "assumptions": "The weighted-graph case $d=3$, with nonnegative integer edge weights.",
+      "review": "The root matrix has zero diagonal. The traces count ordered edges and triangles. The proof expands the trace powers in real eigenvalues and verifies the nonnegative paired terms in the source’s inequality.",
+      "dependencies": [
+        "theorem5-5"
+      ],
+      "declarations": [
+        {
+          "module": "KKEntropy.TriangleTrace",
+          "name": "KKEntropy.WeightedGraph.trace_square"
+        },
+        {
+          "module": "KKEntropy.TriangleTrace",
+          "name": "KKEntropy.WeightedGraph.trace_cube"
+        },
+        {
+          "module": "KKEntropy.SpectralScalar",
+          "name": "KKEntropy.mixed_eigenvalue_terms"
+        },
+        {
+          "module": "KKEntropy.SpectralScalar",
+          "name": "KKEntropy.cube_sum_sq_le_square_sum_cube"
+        },
+        {
+          "module": "KKEntropy.Spectral",
+          "name": "KKEntropy.WeightedGraph.trace_powers"
+        },
+        {
+          "module": "KKEntropy.Spectral",
+          "name": "KKEntropy.WeightedGraph.spectral_trace_bound"
+        },
+        {
+          "module": "KKEntropy.Spectral",
+          "name": "KKEntropy.WeightedGraph.theorem5_5_spectral"
+        }
+      ],
+      "location": "Theorem 5.5, spectral proof for triangles, p. 17, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "theorem5-6",
+      "kind": "theorem",
+      "statement": "For a cover of the coordinates with multiplicity at least $k$, the sum over integer tuples of the product of the projected functions to the power $1/k$ is at most the product of their marginal sums to the power $1/k$.",
+      "assumptions": "Finite coordinate and cover indices, positive integer $k$, and nonnegative functions on the projected integer lattices.",
+      "review": "The finite counting-measure inequality is proved from Shearer by normalizing the product density. Passing through finite coordinate boxes gives the full integer-lattice statement, allowing infinite sums in the extended nonnegative reals. The result supplies the generalized Hölder inequality invoked from [11].",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "KKEntropy.Finner",
+          "name": "KKEntropy.finner_finite"
+        },
+        {
+          "module": "KKEntropy.FinnerLattice",
+          "name": "KKEntropy.theorem5_6"
+        }
+      ],
+      "location": "Theorem 5.6, p. 18, arXiv:2307.15379v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    }
+  ]
+}

@@ -25,7 +25,7 @@ For corrections to a paper and their effect on the proofs, check `ERRATA.md` in 
 | [Uniform set systems with small VC-dimension](https://arxiv.org/abs/2501.13850v2) | [Lean package](papers/arxiv-2501-13850/) | — | Done |
 | [The Oddtown problem modulo a composite number](https://arxiv.org/abs/2509.00586v2) | [Lean package](papers/arxiv-2509-00586/) | — | Done |
 | [Edge inducibility via local directed graphs](https://arxiv.org/abs/2509.24064v1) | — | — | Queued |
-| [Kruskal–Katona-Type Problems via the Entropy Method](https://arxiv.org/abs/2307.15379v3) | — | — | Queued |
+| [Kruskal–Katona-Type Problems via the Entropy Method](https://arxiv.org/abs/2307.15379v3) | [Lean package](papers/arxiv-2307-15379/) | — | Done · Theorem 4.4 requires a nonempty family. [Errata](papers/arxiv-2307-15379/ERRATA.md) |
 | [A Purely Entropic Approach to the Rainbow Triangle Problem](https://arxiv.org/abs/2407.14084v1) | [Lean package](papers/arxiv-2407-14084/) | — | Done |
 | [Empty red-red-blue triangles](https://arxiv.org/abs/2409.17078v3) | [Lean package](papers/arxiv-2409-17078/) | — | Done |
 | [Many cliques with small degree powers](https://arxiv.org/abs/2410.04744v2) | [Lean package](papers/arxiv-2410-04744/) | — | Done · Theorem 10(ii) is sharp whenever its real maximizer $u$ is an integer. For nonintegral $u$, the best possible coefficient can be smaller. [Errata](papers/arxiv-2410-04744/ERRATA.md) |
