@@ -11,7 +11,7 @@ For corrections to a paper and their effect on the proofs, check `ERRATA.md` in 
 | Paper | Our formalization | External formalizations | Coverage |
 | --- | --- | --- | --- |
 | [When Joints Meet Extremal Graph Theory: Hypergraph Joints](https://arxiv.org/abs/2410.06498v1) | [Lean package](papers/arxiv-2410-06498/) | — | Done · Some boundary cases require correction. The main theorems hold as stated. [Errata](papers/arxiv-2410-06498/ERRATA.md) |
-| [When entropy meets Turán: new proofs and hypergraph Turán results](https://arxiv.org/abs/2412.08075v3) | — | — | Queued |
+| [When entropy meets Turán: new proofs and hypergraph Turán results](https://arxiv.org/abs/2412.08075v3) | [Lean package](papers/arxiv-2412-08075/) | — | Done |
 | [Even-degeneracy of a random graph](https://arxiv.org/abs/2506.01021v2) | — | — | Queued |
 | [Finite field Nikodym problem for spread line sets](https://arxiv.org/abs/2601.20851v2) | [Lean package](papers/arxiv-2601-20851/) | [open-math-agents (unaudited)](https://github.com/lefttosolve2/open-math-agents/blob/7e5c5c525a8585a53714dc1ad2841354f7368218/proofs/arxiv-2601.20851.lean) | Done |
 | [Uniform Set Systems with Uniform Witnesses](https://arxiv.org/abs/2602.17459v2) | [Lean package](papers/arxiv-2602-17459/) | — | Done · Theorem 1.5 requires $n \ge d+3$. In Claim 2.12, count only fiber members outside the comparison star. [Errata](papers/arxiv-2602-17459/ERRATA.md) |

@@ -1,0 +1,1614 @@
+{
+  "paper_id": "arxiv-2412-08075",
+  "source_version": "arXiv:2412.08075v3",
+  "source_url": "https://arxiv.org/pdf/2412.08075v3",
+  "retrieved": "2026-12-06",
+  "sha256": "83ea13021f49559f3a1fcb1f6bd0f4cba5758c89c3f36dae272b267ddf670758",
+  "source_license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "inventory_complete": true,
+  "inventory_note": "All 47 numbered results, definitions and examples in arXiv v3, plus the extremal definitions, the first gap and the concluding result on the three-edge hypergraph.",
+  "review_method": "The source claims, hypotheses, applications and proof arguments were checked against the Lean declarations. The numbered inventory is compared with the versioned PDF text, including its appendix.",
+  "coverage_targets": {
+    "main_theorems": [
+      "theorem1-1",
+      "theorem1-2",
+      "theorem1-3",
+      "theorem1-5",
+      "theorem1-6",
+      "theorem1-7",
+      "theorem1-8",
+      "theorem8-1",
+      "theorem8-3"
+    ],
+    "proof_strategy": [
+      "theorem1-4",
+      "turan-density",
+      "first-gap",
+      "lemma2-1",
+      "definition3-1",
+      "definition3-2",
+      "proposition3-3",
+      "proposition3-4",
+      "proposition3-5",
+      "proposition3-6",
+      "definition3-7",
+      "definition3-8",
+      "lemma3-9",
+      "example3-10",
+      "claim4-1",
+      "definition5-1",
+      "definition5-2",
+      "example5-3",
+      "proposition5-4",
+      "claim5-5",
+      "corollary5-6",
+      "corollary5-7",
+      "theorem5-8",
+      "example6-1",
+      "prop6-2",
+      "def6-3",
+      "def6-4",
+      "lemma6-5",
+      "theorem7-1",
+      "lemma7-2",
+      "lemma7-3",
+      "lemma7-4",
+      "lemma7-5",
+      "cor8-2",
+      "lemma8-4",
+      "lemma8-5",
+      "claim8-6",
+      "section9-2-forest",
+      "lemmaa-1",
+      "propA-2",
+      "propositiona-3"
+    ]
+  },
+  "claims": [
+    {
+      "id": "theorem1-1",
+      "kind": "theorem",
+      "statement": "The Turán density of the complete graph on r + 1 vertices is 1 − 1/r.",
+      "assumptions": "Positive integer r.",
+      "review": "The clique-free condition bounds the number of star centers in each ordered sample. Summing over star sizes and taking a geometric-series limit gives the upper bound. Balanced complete r-partite graphs give the matching lower bound.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.CenterEvents",
+          "name": "EntropyTuran.center_count_le"
+        },
+        {
+          "module": "EntropyTuran.CenterEvents",
+          "name": "EntropyTuran.total_centers_succ"
+        },
+        {
+          "module": "EntropyTuran.GraphDensity",
+          "name": "EntropyTuran.sum_star_densities_le"
+        },
+        {
+          "module": "EntropyTuran.GraphDensity",
+          "name": "EntropyTuran.graph_density_upper"
+        },
+        {
+          "module": "EntropyTuran.DensityTuran",
+          "name": "EntropyTuran.extremal_multiple"
+        },
+        {
+          "module": "EntropyTuran.DensityTuran",
+          "name": "EntropyTuran.theorem1_1"
+        }
+      ],
+      "location": "Theorem 1.1, p. 2, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "lemma2-1"
+      ]
+    },
+    {
+      "id": "theorem1-2",
+      "kind": "theorem",
+      "statement": "A symmetric random edge in a clique-free graph satisfies the entropic Turán bound.",
+      "assumptions": "Positive integer r, finite graph with no clique of size r + 1, symmetric pair supported on ordered edges.",
+      "review": "Claim 4.1 supplies star laws on a common tuple. Each tuple belongs to at most r supports. Lemma 3.9 and subadditivity bound every partial geometric sum, and the limit gives the stated bound in bits.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.EntropicTuran",
+          "name": "EntropyTuran.theorem1_2"
+        },
+        {
+          "module": "EntropyTuran.EntropicTuran",
+          "name": "EntropyTuran.theorem1_2_bits"
+        }
+      ],
+      "location": "Theorem 1.2, p. 4, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "claim4-1",
+        "lemma3-9"
+      ]
+    },
+    {
+      "id": "theorem1-3",
+      "kind": "theorem",
+      "statement": "The ℓth power of the adjacency spectral radius is at most (1−1/r) times the number of homomorphisms from any tree on ℓ vertices.",
+      "assumptions": "r≥2, finite K_(r+1)-free graph, finite nonempty tree.",
+      "review": "A symmetric optimal edge law extends to the tree by sampling each leaf conditional on its neighbor. The entropy of this distribution is bounded by the logarithm of the actual homomorphism count.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.TreeKernel",
+          "name": "EntropyTuran.Tree.attach_entropy"
+        },
+        {
+          "module": "EntropyTuran.TreeSampling",
+          "name": "EntropyTuran.Tree.sample_tree"
+        },
+        {
+          "module": "EntropyTuran.TreeSampling",
+          "name": "EntropyTuran.Tree.tree_hom_entropy"
+        },
+        {
+          "module": "EntropyTuran.TreeTuran",
+          "name": "EntropyTuran.theorem1_3"
+        }
+      ],
+      "location": "Theorem 1.3, p. 4, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "theorem1-2",
+        "example5-3",
+        "proposition5-4"
+      ]
+    },
+    {
+      "id": "theorem1-4",
+      "kind": "theorem",
+      "statement": "The orders one and two give the vertex-count and twice-edge-count spectral bounds. Every positive order gives the walk-count bound.",
+      "assumptions": "r≥2, finite K_(r+1)-free graph; a walk of order ℓ has ℓ vertices.",
+      "review": "The path is proved to be a tree. Its homomorphisms correspond bijectively to ordered walks, including repetitions.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.TreePath",
+          "name": "EntropyTuran.Tree.path_tree"
+        },
+        {
+          "module": "EntropyTuran.TreePath",
+          "name": "EntropyTuran.Tree.walks_one"
+        },
+        {
+          "module": "EntropyTuran.TreePath",
+          "name": "EntropyTuran.Tree.walks_two"
+        },
+        {
+          "module": "EntropyTuran.TreeTuran",
+          "name": "EntropyTuran.theorem1_4"
+        }
+      ],
+      "location": "Theorem 1.4, p. 4, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "theorem1-3"
+      ],
+      "related_definitions": [
+        {
+          "module": "EntropyTuran.TreePath",
+          "name": "EntropyTuran.Tree.walkHom"
+        }
+      ]
+    },
+    {
+      "id": "turan-density",
+      "kind": "definition",
+      "statement": "The extremal number is the maximum edge count over hosts avoiding subhypergraph copies of every forbidden graph. Its normalization by the binomial edge count converges to the Turán density.",
+      "assumptions": "The forbidden collection consists of finite uniform hypergraphs of a common rank. It can be infinite.",
+      "review": "The host and forbidden ground sets retain isolated vertices. Embeddings require injectivity everywhere, while homomorphisms require edge images to be edges. Relabeling either ground set preserves both predicates. Theorem 1.5 proves convergence of the sequence defining the density.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Extremal.Basic",
+          "name": "EntropyTuran.Extremal.Hom"
+        },
+        {
+          "module": "EntropyTuran.Extremal.Basic",
+          "name": "EntropyTuran.Extremal.Embeds"
+        },
+        {
+          "module": "EntropyTuran.Extremal.Basic",
+          "name": "EntropyTuran.Extremal.Free"
+        },
+        {
+          "module": "EntropyTuran.Extremal.Basic",
+          "name": "EntropyTuran.Extremal.HomFree"
+        },
+        {
+          "module": "EntropyTuran.Extremal.Basic",
+          "name": "EntropyTuran.Extremal.extremalNumber"
+        },
+        {
+          "module": "EntropyTuran.Extremal.Basic",
+          "name": "EntropyTuran.Extremal.turanDensity"
+        }
+      ],
+      "location": "Section 1.3, Turán density and homomorphisms, p. 5, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "theorem1-5",
+      "kind": "theorem",
+      "statement": "The Turán density of a family equals the supremum of the blowup densities of its finite hom-free hosts.",
+      "assumptions": "Every forbidden graph is k-uniform.",
+      "review": "The lower bound samples independent vertices from a weighted template. For the upper bound, repeated Jensen and an explicit collision estimate give supersaturation of complete multipartite boxes. Any forbidden graph mapping to a bad template embeds in every vertex-distinct such box. At each fixed sample size there are finitely many templates even for infinitely many forbidden graphs.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Extremal.Main",
+          "name": "EntropyTuran.Extremal.theorem1_5"
+        },
+        {
+          "module": "EntropyTuran.Extremal.AsymptoticBound",
+          "name": "EntropyTuran.Extremal.extremalDensity_tendsto"
+        },
+        {
+          "module": "EntropyTuran.Extremal.Blowup",
+          "name": "EntropyTuran.Extremal.blowupSup_le_extremal"
+        },
+        {
+          "module": "EntropyTuran.Extremal.Supersaturation",
+          "name": "EntropyTuran.Extremal.template_power_bound"
+        },
+        {
+          "module": "EntropyTuran.Extremal.Supersaturation",
+          "name": "EntropyTuran.Extremal.bad_template_rare"
+        }
+      ],
+      "location": "Theorem 1.5, p. 5, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "turan-density"
+      ]
+    },
+    {
+      "id": "first-gap",
+      "kind": "claim",
+      "statement": "A single edge has blowup density $k!/k^k$. Every nonempty k-graph has at least this blowup density, and every Turán density is either zero or at least $k!/k^k$.",
+      "assumptions": "The rank is positive, and the forbidden family is k-uniform.",
+      "review": "Uniform weights supported on one edge give the lower bound. AM–GM supplies the matching upper bound for one edge. The supremum formula proves the gap, including the case in which every allowed template is edgeless.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Extremal.Jump",
+          "name": "EntropyTuran.Extremal.single_edge_radius"
+        },
+        {
+          "module": "EntropyTuran.Extremal.EdgeLower",
+          "name": "EntropyTuran.Extremal.edge_radius_lower"
+        },
+        {
+          "module": "EntropyTuran.Extremal.Main",
+          "name": "EntropyTuran.Extremal.turanDensity_gap"
+        }
+      ],
+      "location": "First gap, following Theorem 1.5, p. 5, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "theorem1-5"
+      ]
+    },
+    {
+      "id": "theorem1-6",
+      "kind": "theorem",
+      "statement": "The Turán density of the family of all two-part k-tents equals k!/k^k.",
+      "assumptions": "k≥2. Both parts are positive. The forbidden family includes every relabeling.",
+      "review": "An edge alone admits no tent homomorphism. Theorems 1.5 and 7.1 give the matching upper bound for every hom-free host.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.TentDensity",
+          "name": "EntropyTuran.Tents.twoTent_homFree"
+        },
+        {
+          "module": "EntropyTuran.Tents.TentDensity",
+          "name": "EntropyTuran.Tents.single_edge_avoids"
+        },
+        {
+          "module": "EntropyTuran.Tents.TentDensity",
+          "name": "EntropyTuran.Tents.theorem1_6"
+        }
+      ],
+      "location": "Theorem 1.6, p. 6, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "theorem7-1",
+        "theorem1-5"
+      ],
+      "related_definitions": [
+        {
+          "module": "EntropyTuran.Tents.TentDensity",
+          "name": "EntropyTuran.Tents.twoTentFamily"
+        }
+      ]
+    },
+    {
+      "id": "theorem1-7",
+      "kind": "theorem",
+      "statement": "A single tent has Turán density k!/k^k if its largest part is at most ⌈k/2⌉ and the remaining parts are singletons.",
+      "assumptions": "k≥2. The blocks are a partition with at least two parts.",
+      "review": "The base permutation sends the distinguished part into the larger half of any two-part tent. The partial map extends on the fresh vertices. The density comparison then uses the single-edge witness and the two-part bound.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.SingleTent",
+          "name": "EntropyTuran.Tents.map_extensions"
+        },
+        {
+          "module": "EntropyTuran.Tents.SingleTent",
+          "name": "EntropyTuran.Tents.single_tent_maps"
+        },
+        {
+          "module": "EntropyTuran.Tents.SingleTent",
+          "name": "EntropyTuran.Tents.theorem1_7"
+        }
+      ],
+      "location": "Theorem 1.7, p. 6, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "theorem1-6",
+        "prop6-2"
+      ]
+    },
+    {
+      "id": "theorem1-8",
+      "kind": "theorem",
+      "statement": "For a fixed α < 1 and every sufficiently large k, a tent with a block larger than αk has Turán density strictly larger than k!/kᵏ.",
+      "assumptions": "The partition of k has at least two nonempty blocks.",
+      "review": "A binary-entropy bound controls neighborhoods in the intersection graph. A maximal independent family covers all k-sets by these neighborhoods, yielding more than 2ᵏ separated edges on 2k vertices. A tent homomorphism would identify the apex with a base vertex on a common face. Uniform blowups of the resulting host give the strict lower bound.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.IntersectionBall",
+          "name": "EntropyTuran.Tents.intersectionBall_card_le"
+        },
+        {
+          "module": "EntropyTuran.Tents.IntersectionPacking",
+          "name": "EntropyTuran.Tents.intersection_packing"
+        },
+        {
+          "module": "EntropyTuran.Tents.IntersectionPacking",
+          "name": "EntropyTuran.Tents.many_separated_edges"
+        },
+        {
+          "module": "EntropyTuran.Tents.IntersectionPacking",
+          "name": "EntropyTuran.Tents.exists_intersection_threshold"
+        },
+        {
+          "module": "EntropyTuran.Tents.SeparatedHosts",
+          "name": "EntropyTuran.Tents.separated_tent_free"
+        },
+        {
+          "module": "EntropyTuran.Tents.SeparatedHosts",
+          "name": "EntropyTuran.Tents.theorem1_8"
+        }
+      ],
+      "location": "Theorem 1.8, p. 6, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "theorem1-5",
+        "lemmaa-1"
+      ]
+    },
+    {
+      "id": "lemma2-1",
+      "kind": "lemma",
+      "statement": "The homomorphism density of the star with i leaves is at least the ith power of the single-edge density.",
+      "assumptions": "Finite nonempty host graph and nonnegative integer i.",
+      "review": "Fixing the center identifies the star homomorphisms with arbitrary lists of its neighbors. Jensen’s inequality then gives the star bound from the degree average.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Stars",
+          "name": "EntropyTuran.starHom_count"
+        },
+        {
+          "module": "EntropyTuran.Stars",
+          "name": "EntropyTuran.starDensity_eq_mean"
+        },
+        {
+          "module": "EntropyTuran.Stars",
+          "name": "EntropyTuran.lemma2_1"
+        }
+      ],
+      "location": "Lemma 2.1, p. 7, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [],
+      "related_definitions": [
+        {
+          "module": "EntropyTuran.Stars",
+          "name": "EntropyTuran.starHomEquiv"
+        }
+      ]
+    },
+    {
+      "id": "definition3-1",
+      "kind": "definition",
+      "statement": "Shannon entropy is the base-two sum over the masses of a finite law.",
+      "assumptions": "Finite support, with zero masses contributing zero.",
+      "review": "The base-two formula is the independently proved finite-law identity in the pinned Kruskal–Katona package.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.EntropyTools",
+          "name": "EntropyTuran.definition3_1"
+        }
+      ],
+      "location": "Definition 3.1, p. 8, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "definition3-2",
+      "kind": "definition",
+      "statement": "Conditional entropy equals joint entropy minus the conditioning entropy, or the average of the conditional entropies.",
+      "assumptions": "Finite random variables. Conditioning values of zero mass contribute zero.",
+      "review": "The finite-law identities give both the conditional average and the source formula in joint and marginal masses.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.EntropyTools",
+          "name": "EntropyTuran.definition3_2_average"
+        },
+        {
+          "module": "EntropyTuran.EntropyTools",
+          "name": "EntropyTuran.definition3_2_joint"
+        }
+      ],
+      "location": "Definition 3.2, p. 8, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "proposition3-3",
+      "kind": "proposition",
+      "statement": "The entropy of a tuple is the sum of the entropies of successive coordinates given the preceding coordinates.",
+      "assumptions": "A finite tuple with a finite alphabet for each coordinate.",
+      "review": "The chain rule telescopes joint entropies of consecutive prefixes. The observation alphabets may differ.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.EntropyTools",
+          "name": "EntropyTuran.proposition3_3"
+        }
+      ],
+      "location": "Proposition 3.3, p. 8, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "proposition3-4",
+      "kind": "proposition",
+      "statement": "Entropy is at most the logarithm of the support size, with equality precisely for the uniform law on the support.",
+      "assumptions": "Finite probability law, in base two.",
+      "review": "The independent finite-law proof compares the law to the uniform law on its support using Gibbs’ inequality and its equality criterion.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.EntropyTools",
+          "name": "EntropyTuran.proposition3_4"
+        }
+      ],
+      "location": "Proposition 3.4, p. 8, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "proposition3-5",
+      "kind": "proposition",
+      "statement": "Joint entropy is subadditive, both unconditionally and given a third variable.",
+      "assumptions": "Finite random variables, in base two.",
+      "review": "The joint-law inequality and the conditional chain rule give the two displayed estimates.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.EntropyTools",
+          "name": "EntropyTuran.proposition3_5"
+        }
+      ],
+      "location": "Proposition 3.5, p. 8, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "proposition3-6",
+      "kind": "proposition",
+      "statement": "Adding a conditioning variable can only decrease conditional entropy.",
+      "assumptions": "Finite random variables, in base two.",
+      "review": "The first inequality follows from subadditivity. Forgetting one coordinate of the pair of conditioning variables gives the second.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.EntropyTools",
+          "name": "EntropyTuran.proposition3_6"
+        }
+      ],
+      "location": "Proposition 3.6, p. 9, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "definition3-7",
+      "kind": "definition",
+      "statement": "A mixture draws an index with the given weights, then samples from that index’s law.",
+      "assumptions": "Finite index and observation sets and a probability law on the indices.",
+      "review": "The selector and observation have their prescribed joint law. Projecting onto the observation yields the weighted sum of the individual masses.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Mixture",
+          "name": "EntropyTuran.Mixture.joint"
+        },
+        {
+          "module": "EntropyTuran.Mixture",
+          "name": "EntropyTuran.Mixture.mixture"
+        },
+        {
+          "module": "EntropyTuran.Mixture",
+          "name": "EntropyTuran.Mixture.mixture_mass"
+        }
+      ],
+      "location": "Definition 3.7, p. 9, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "definition3-8",
+      "kind": "definition",
+      "statement": "The supports are (a + 1)-wise disjoint when every observation belongs to at most a supports.",
+      "assumptions": "Finite index and observation sets.",
+      "review": "Positive mass is tested separately for each index, so repeated laws count with their indices.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Mixture",
+          "name": "EntropyTuran.Mixture.overlapAtMost"
+        }
+      ],
+      "location": "Definition 3.8, p. 9, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "lemma3-9",
+      "kind": "lemma",
+      "statement": "Some mixture Z has a·2ᴴ⁽ᶻ⁾ at least the sum of the entropy powers of the component laws.",
+      "assumptions": "Nonempty finite collection of finite random variables. Each outcome belongs to at most a supports, with a≥1.",
+      "review": "Choose the mixing probabilities proportional to the entropy powers. The joint law of the selector and output has entropy equal to the logarithm of their sum. Given the output, the selector has at most a possible values.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Mixture",
+          "name": "EntropyTuran.Mixture.joint_entropy"
+        },
+        {
+          "module": "EntropyTuran.Mixture",
+          "name": "EntropyTuran.Mixture.lemma3_9"
+        },
+        {
+          "module": "EntropyTuran.Mixture",
+          "name": "EntropyTuran.Mixture.lemma3_9_bits"
+        }
+      ],
+      "location": "Lemma 3.9, p. 9, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "definition3-7",
+        "definition3-8",
+        "proposition3-6"
+      ]
+    },
+    {
+      "id": "example3-10",
+      "kind": "example",
+      "statement": "For uniform laws on finite sets, the mixture bound recovers the incidence double-counting bound.",
+      "assumptions": "Nonempty family of nonempty finite sets, with each point in at most a sets and a positive.",
+      "review": "Apply Lemma 3.9, identify the entropy power of each uniform law with its set size, and bound the mixture support by the union.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.EntropyTools",
+          "name": "EntropyTuran.example3_10"
+        }
+      ],
+      "location": "Example 3.10, p. 9, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "claim4-1",
+      "kind": "claim",
+      "statement": "For every choice of center, a star-supported tuple has the common vertex marginal in each coordinate and the specified joint entropy.",
+      "assumptions": "Symmetric edge law on a finite graph and any center in a tuple of N + 1 vertices.",
+      "review": "Vertices after the center have independent vertex laws. Vertices before it are sampled independently given the center. The conditional gluing identity gives the claimed joint entropy.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.StarSampling",
+          "name": "EntropyTuran.claim4_1"
+        }
+      ],
+      "location": "Claim 4.1, p. 10, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "proposition3-6"
+      ]
+    },
+    {
+      "id": "definition5-1",
+      "kind": "definition",
+      "statement": "An edge is listed in a uniformly random order conditional on its underlying unordered edge.",
+      "assumptions": "Finite k-uniform set system; a random edge exists if the system contains an edge.",
+      "review": "Invariance under coordinate permutations characterizes the distribution obtained by choosing the unordered edge and ordering it uniformly.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.SpectralLaw",
+          "name": "EntropyTuran.Spectral.Symmetric"
+        },
+        {
+          "module": "EntropyTuran.SpectralOrdering",
+          "name": "EntropyTuran.Spectral.orderLaw"
+        },
+        {
+          "module": "EntropyTuran.SpectralOrdering",
+          "name": "EntropyTuran.Spectral.orderLaw_edgeLaw"
+        }
+      ],
+      "location": "Definition 5.1, p. 11, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "definition5-2",
+      "kind": "definition",
+      "statement": "Entropic density maximizes the exponentiated joint entropy minus k times a single marginal entropy. Its p-variant uses k/p in place of k.",
+      "assumptions": "Finite k-uniform set system, k>0, real p>0.",
+      "review": "The score in nats and the exponent in bits agree. Adjoining zero assigns density zero to edgeless hosts.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.SpectralLaw",
+          "name": "EntropyTuran.Spectral.logScore"
+        },
+        {
+          "module": "EntropyTuran.SpectralRadius",
+          "name": "EntropyTuran.Spectral.entropyRadius"
+        },
+        {
+          "module": "EntropyTuran.SpectralRadius",
+          "name": "EntropyTuran.Spectral.score_bits"
+        },
+        {
+          "module": "EntropyTuran.SpectralRadius",
+          "name": "EntropyTuran.Spectral.radius"
+        }
+      ],
+      "location": "Definition 5.2, p. 11, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "example5-3",
+      "kind": "example",
+      "statement": "At p=1 one recovers blowup density. At p=k the entropic expression is conditional entropy. For ordinary graphs p=2 gives the adjacency spectral radius.",
+      "assumptions": "Finite k-uniform set system, k>0; the largest-eigenvalue description uses a nonempty vertex set.",
+      "review": "The graph case uses the orthonormal eigenbasis and the coordinatewise absolute value of an optimizer. The cited general tensor interpretation is contextual.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.SpectralSpecial",
+          "name": "EntropyTuran.Spectral.radius_one"
+        },
+        {
+          "module": "EntropyTuran.SpectralSpecial",
+          "name": "EntropyTuran.Spectral.score_arity"
+        },
+        {
+          "module": "EntropyTuran.SpectralAdjacency",
+          "name": "EntropyTuran.Spectral.graph_radius"
+        },
+        {
+          "module": "EntropyTuran.SpectralEigenvalue",
+          "name": "EntropyTuran.Spectral.graph_greatest_eigenvalue"
+        },
+        {
+          "module": "EntropyTuran.SpectralAdjacency",
+          "name": "EntropyTuran.Spectral.exists_graph_endpoints"
+        }
+      ],
+      "location": "Example 5.3, p. 12, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "definition5-2"
+      ]
+    },
+    {
+      "id": "proposition5-4",
+      "kind": "proposition",
+      "statement": "The entropic and polynomial p-spectral radii coincide.",
+      "assumptions": "Finite k-uniform set system, k>0, real p>0.",
+      "review": "Compactness gives two optimizers. The product law bounds the polynomial by the entropy optimum. Differentiation along support-preserving probability transfers gives the converse, including optimizers on simplex faces.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.SpectralRadius",
+          "name": "EntropyTuran.Spectral.exists_max_coordinates"
+        },
+        {
+          "module": "EntropyTuran.SpectralCharacterization",
+          "name": "EntropyTuran.Spectral.compact_maximizer"
+        },
+        {
+          "module": "EntropyTuran.SpectralEntropy",
+          "name": "EntropyTuran.Spectral.productLaw_lower"
+        },
+        {
+          "module": "EntropyTuran.SpectralMultiplier",
+          "name": "EntropyTuran.Spectral.source_multiplier"
+        },
+        {
+          "module": "EntropyTuran.SpectralUpper",
+          "name": "EntropyTuran.Spectral.upper_via_multiplier"
+        },
+        {
+          "module": "EntropyTuran.SpectralCharacterization",
+          "name": "EntropyTuran.Spectral.proposition5_4_source"
+        },
+        {
+          "module": "EntropyTuran.SpectralMultiplier",
+          "name": "EntropyTuran.Spectral.optimum_product_law"
+        }
+      ],
+      "location": "Proposition 5.4, p. 12, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "claim5-5"
+      ]
+    },
+    {
+      "id": "claim5-5",
+      "kind": "claim",
+      "statement": "For the law proportional to the product of the vertex weights on an ordered edge, the p-score is the log normalization plus the stated sum of logarithmic marginal ratios.",
+      "assumptions": "Real p>0, nonnegative vertex weights and positive partition function.",
+      "review": "The proof counts the first-vertex link and treats the zero-mass summands with the entropy convention.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.SpectralLaw",
+          "name": "EntropyTuran.Spectral.productLaw"
+        },
+        {
+          "module": "EntropyTuran.SpectralSpecial",
+          "name": "EntropyTuran.Spectral.productLaw_link"
+        },
+        {
+          "module": "EntropyTuran.SpectralEntropy",
+          "name": "EntropyTuran.Spectral.claim5_5"
+        }
+      ],
+      "location": "Claim 5.5, p. 12, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "definition5-1"
+      ]
+    },
+    {
+      "id": "corollary5-6",
+      "kind": "corollary",
+      "statement": "The Turán density is the supremum of the entropy scores over homomorphism-free hosts.",
+      "assumptions": "A family of finite k-uniform forbidden hypergraphs, k>0.",
+      "review": "Theorem 1.5 supplies the limit of the normalized extremal numbers. Proposition 5.4 equates the supremum of the p=1 polynomial with the entropic supremum.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.SpectralFamily",
+          "name": "EntropyTuran.Spectral.family_supremum"
+        },
+        {
+          "module": "EntropyTuran.SpectralDensity",
+          "name": "EntropyTuran.corollary5_6"
+        }
+      ],
+      "location": "Corollary 5.6, p. 14, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "theorem1-5",
+        "proposition5-4"
+      ]
+    },
+    {
+      "id": "corollary5-7",
+      "kind": "corollary",
+      "statement": "The entropic Turán theorem is equivalent to the density formula for the (r+1)-clique.",
+      "assumptions": "r≥1; all finite graph hosts.",
+      "review": "Homomorphisms from a clique are injective. Every uniform family of pairs is a graph edge set. Comparing both finite extremal numbers identifies their limiting densities, while the complete graph on r vertices supplies the lower bound.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.SpectralFamily",
+          "name": "EntropyTuran.Spectral.cliqueFree_iff_no_hom"
+        },
+        {
+          "module": "EntropyTuran.SpectralTuran",
+          "name": "EntropyTuran.Spectral.corollary5_7_density"
+        },
+        {
+          "module": "EntropyTuran.SpectralDensity",
+          "name": "EntropyTuran.GraphFamily.density_eq"
+        },
+        {
+          "module": "EntropyTuran.SpectralDensity",
+          "name": "EntropyTuran.corollary5_7"
+        }
+      ],
+      "location": "Corollary 5.7, p. 14, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "corollary5-6"
+      ]
+    },
+    {
+      "id": "theorem5-8",
+      "kind": "theorem",
+      "statement": "The p-spectral radius is at most (1−1/r)n^(2−2/p) and at most (1−1/r)^(1/p)(2m)^(1−1/p).",
+      "assumptions": "Real p≥1, integer r≥2, finite K_(r+1)-free graph with n vertices and m edges.",
+      "review": "Two decompositions of the optimizing entropy score combine Theorem 1.2 respectively with the vertex entropy and ordered-edge entropy bounds.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.SpectralUpperGraph",
+          "name": "EntropyTuran.Spectral.theorem5_8"
+        }
+      ],
+      "location": "Theorem 5.8, p. 15, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "proposition5-4",
+        "theorem1-2"
+      ]
+    },
+    {
+      "id": "example6-1",
+      "kind": "example",
+      "statement": "A partial tent consists of a base and one apex face over each part. Extending those faces gives the k-uniform tent.",
+      "assumptions": "A partition of k into at least two nonempty blocks.",
+      "review": "The base has k vertices and each apex face has at most k vertices. The extension adds private vertices to complete each face. These definitions specify the forbidden hypergraphs in Theorems 1.6 and 1.7.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.Partition",
+          "name": "EntropyTuran.Tents.BlockPartition"
+        },
+        {
+          "module": "EntropyTuran.Tents.Partition",
+          "name": "EntropyTuran.Tents.tentFaces"
+        },
+        {
+          "module": "EntropyTuran.Tents.Partition",
+          "name": "EntropyTuran.Tents.tentFaces_sizes"
+        },
+        {
+          "module": "EntropyTuran.Tents.Extension",
+          "name": "EntropyTuran.Tents.extensionEdge"
+        },
+        {
+          "module": "EntropyTuran.Tents.Extension",
+          "name": "EntropyTuran.Tents.extension"
+        },
+        {
+          "module": "EntropyTuran.Tents.Extension",
+          "name": "EntropyTuran.Tents.extension_uniform"
+        },
+        {
+          "module": "EntropyTuran.Tents.TwoTent",
+          "name": "EntropyTuran.Tents.twoTentFaces"
+        }
+      ],
+      "location": "Example 6.1, p. 15, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "prop6-2",
+      "kind": "proposition",
+      "statement": "A partial hypergraph admits a homomorphism to G exactly when its k-uniform extension does.",
+      "assumptions": "Finite partial faces of size at most k. The target is k-uniform.",
+      "review": "Lean proves the equivalence for each prescribed map on the old vertices. Complete the injective image of every generating face inside a target edge using that face’s private new vertices.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.Extension",
+          "name": "EntropyTuran.Tents.proposition6_2"
+        },
+        {
+          "module": "EntropyTuran.Tents.UnionCriterion",
+          "name": "EntropyTuran.Tents.generated_maximal"
+        }
+      ],
+      "location": "Proposition 6.2, p. 16, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [],
+      "related_definitions": [
+        {
+          "module": "EntropyTuran.Tents.Sampling",
+          "name": "EntropyTuran.Tents.PartialHom"
+        },
+        {
+          "module": "EntropyTuran.Tents.Extension",
+          "name": "EntropyTuran.Tents.generated"
+        },
+        {
+          "module": "EntropyTuran.Tents.UnionCriterion",
+          "name": "EntropyTuran.Tents.maximalFaces"
+        }
+      ]
+    },
+    {
+      "id": "def6-3",
+      "kind": "definition",
+      "statement": "An ordered partial forest has a greatest face ending at each vertex. The forest sequence counts these faces by size.",
+      "assumptions": "Finite ordered vertices, downward-closed faces of size at most k and a face at every vertex.",
+      "review": "The bag of a vertex is a face ending there that contains every other face ending there. Its cardinality contributes one to the corresponding entry of the sequence.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.Forest",
+          "name": "EntropyTuran.Tents.Forest"
+        },
+        {
+          "module": "EntropyTuran.Tents.Sampling",
+          "name": "EntropyTuran.Tents.Forest.sequence"
+        }
+      ],
+      "location": "Definition 6.3, p. 16, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "def6-4",
+      "kind": "definition",
+      "statement": "The ratio sequence records the entropy power of each coordinate conditional on the following coordinates, divided by its marginal entropy power.",
+      "assumptions": "A random ordered edge with a law invariant under every coordinate permutation.",
+      "review": "The identification with the source’s tail-conditional ratio is proved. Positivity, monotonicity and the last ratio equal to one are checked.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.Profile",
+          "name": "EntropyTuran.Tents.ratio"
+        },
+        {
+          "module": "EntropyTuran.Tents.Profile",
+          "name": "EntropyTuran.Tents.ratio_source"
+        },
+        {
+          "module": "EntropyTuran.Tents.Profile",
+          "name": "EntropyTuran.Tents.ratio_positive"
+        },
+        {
+          "module": "EntropyTuran.Tents.Profile",
+          "name": "EntropyTuran.Tents.ratio_mono"
+        },
+        {
+          "module": "EntropyTuran.Tents.Profile",
+          "name": "EntropyTuran.Tents.ratio_last"
+        }
+      ],
+      "location": "Definition 6.4, p. 16, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "lemma6-5",
+      "kind": "lemma",
+      "statement": "A partial forest admits a law on homomorphisms with the stated edge marginals and entropy determined by its forest sequence.",
+      "assumptions": "Finite ordered partial forest and a symmetric law on the ordered edges of the host.",
+      "review": "Add the largest vertex by conditioning on the old portion of its greatest face. The gluing preserves the previous coordinates and gives the required new marginal. The entropy increments group by face size.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.Gluing",
+          "name": "EntropyTuran.Tents.glue"
+        },
+        {
+          "module": "EntropyTuran.Tents.Forest",
+          "name": "EntropyTuran.Tents.sample_forest"
+        },
+        {
+          "module": "EntropyTuran.Tents.Sampling",
+          "name": "EntropyTuran.Tents.partialHom_of_marginals"
+        },
+        {
+          "module": "EntropyTuran.Tents.Sampling",
+          "name": "EntropyTuran.Tents.sample_all"
+        },
+        {
+          "module": "EntropyTuran.Tents.Sampling",
+          "name": "EntropyTuran.Tents.lemma6_5"
+        }
+      ],
+      "location": "Lemma 6.5, p. 16, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "def6-3",
+        "def6-4"
+      ]
+    },
+    {
+      "id": "theorem7-1",
+      "kind": "theorem",
+      "statement": "For every symmetric random edge in a host excluding homomorphisms from all two-part tents, the product of the ratios is at most k!/k^k. Its base-two logarithm is the joint entropy minus k marginal entropies.",
+      "assumptions": "Finite k-uniform host, an ordered edge law invariant under coordinate permutations, and exclusion of all nontrivial two-part tents.",
+      "review": "Both proofs are checked. The first combines superadditivity with the scalar product bound. The second uses distinct cutoff forests, their support separation, and the prefix comparison with the sequence 1,…,k.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.TentBound",
+          "name": "EntropyTuran.Tents.ratio_product"
+        },
+        {
+          "module": "EntropyTuran.Tents.TentBound",
+          "name": "EntropyTuran.Tents.theorem7_1"
+        },
+        {
+          "module": "EntropyTuran.Tents.TentBound",
+          "name": "EntropyTuran.Tents.theorem7_1_bits"
+        },
+        {
+          "module": "EntropyTuran.Tents.TentBound",
+          "name": "EntropyTuran.Tents.twoTent_radius"
+        },
+        {
+          "module": "EntropyTuran.Tents.CutComparison",
+          "name": "EntropyTuran.Tents.theorem7_1_second"
+        }
+      ],
+      "location": "Theorem 7.1, p. 17, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "lemma7-2",
+        "lemma7-3",
+        "lemma7-4",
+        "lemma7-5"
+      ]
+    },
+    {
+      "id": "lemma7-2",
+      "kind": "lemma",
+      "statement": "The ratios are superadditive, xᵢ+xⱼ≤xᵢ₊ⱼ.",
+      "assumptions": "Positive i,j with i+j≤k, a symmetric ordered edge law, and a host excluding all two-part tents.",
+      "review": "Attach the apex to either of two parts of the base. A common assignment would give a forbidden tent homomorphism. Apply the disjoint-support mixture bound and condition on the shared part of the base.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.TwoTent",
+          "name": "EntropyTuran.Tents.no_complementary_apex"
+        },
+        {
+          "module": "EntropyTuran.Tents.ApexLaw",
+          "name": "EntropyTuran.Tents.sample_apex"
+        },
+        {
+          "module": "EntropyTuran.Tents.ApexLaw",
+          "name": "EntropyTuran.Tents.apex_entropy_upper"
+        },
+        {
+          "module": "EntropyTuran.Tents.Superadditive",
+          "name": "EntropyTuran.Tents.lemma7_2"
+        }
+      ],
+      "location": "Lemma 7.2, p. 17, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "lemma6-5",
+        "lemma3-9"
+      ]
+    },
+    {
+      "id": "lemma7-3",
+      "kind": "lemma",
+      "statement": "For a nonnegative superadditive sequence y₁,…,yₖ, its product is at most k! times the kth power of the sum divided by 1+⋯+k.",
+      "assumptions": "Superadditivity for positive indices whose sum is at most k.",
+      "review": "The induction combines the partial sum estimate with weighted AM–GM. Normalizing the last entry to one supplies the bound used in the first proof of Theorem 7.1.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.ProductBound",
+          "name": "EntropyTuran.Tents.sum_before_last"
+        },
+        {
+          "module": "EntropyTuran.Tents.ProductBound",
+          "name": "EntropyTuran.Tents.weighted_step"
+        },
+        {
+          "module": "EntropyTuran.Tents.ProductBound",
+          "name": "EntropyTuran.Tents.lemma7_3"
+        },
+        {
+          "module": "EntropyTuran.Tents.ProductBound",
+          "name": "EntropyTuran.Tents.product_of_superadditive"
+        }
+      ],
+      "location": "Lemma 7.3, p. 18, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "lemma7-4",
+      "kind": "lemma",
+      "statement": "For every i<k, the product of xⱼ/(xᵢ₊₁−xⱼ) over 1≤j≤i is at most one.",
+      "assumptions": "Positive i<k, a symmetric edge law, and a k-uniform host excluding all two-part tents.",
+      "review": "Construct the ordered forests from their cutoff positions and prove disjointness by the first differing cutoff. Equations (7.1)–(7.3) bound a product of finite geometric sums. Their uniform bound forces every geometric ratio below one and gives the limit. The finite cutoff endpoint is corrected in ERRATA.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.CutSeparation",
+          "name": "EntropyTuran.Tents.cut_separation"
+        },
+        {
+          "module": "EntropyTuran.Tents.CutMixture",
+          "name": "EntropyTuran.Tents.cut_entropy"
+        },
+        {
+          "module": "EntropyTuran.Tents.CutMixture",
+          "name": "EntropyTuran.Tents.cut_mixture"
+        },
+        {
+          "module": "EntropyTuran.Tents.CutUpper",
+          "name": "EntropyTuran.Tents.cut_upper"
+        },
+        {
+          "module": "EntropyTuran.Tents.CutProduct",
+          "name": "EntropyTuran.Tents.cut_product"
+        },
+        {
+          "module": "EntropyTuran.Tents.CutRectangle",
+          "name": "EntropyTuran.Tents.cut_rectangle"
+        },
+        {
+          "module": "EntropyTuran.Tents.CutLimit",
+          "name": "EntropyTuran.Tents.cut_limit"
+        },
+        {
+          "module": "EntropyTuran.Tents.CutLimit",
+          "name": "EntropyTuran.Tents.lemma7_4"
+        }
+      ],
+      "location": "Lemma 7.4, p. 19, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "lemma6-5",
+        "lemma3-9"
+      ],
+      "related_definitions": [
+        {
+          "module": "EntropyTuran.Tents.CutForest",
+          "name": "EntropyTuran.Tents.cutBag"
+        },
+        {
+          "module": "EntropyTuran.Tents.CutForest",
+          "name": "EntropyTuran.Tents.cutForest"
+        }
+      ]
+    },
+    {
+      "id": "lemma7-5",
+      "kind": "lemma",
+      "statement": "If every prefix quotient product for y is at most the corresponding one for z, then the product of y₁,…,yₖ₋₁ is at most the product of z₁,…,zₖ₋₁ times (yₖ/zₖ)^(k−1).",
+      "assumptions": "Two positive, strictly increasing finite sequences of the same positive length.",
+      "review": "The scalar argument uses induction on the prefix length and weighted AM–GM. The zero-based final index is n=k−1. Choosing a shifted arithmetic progression gives the comparison in Theorems 7.1 and 8.1.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.RatioComparison",
+          "name": "EntropyTuran.Tents.lemma7_5"
+        },
+        {
+          "module": "EntropyTuran.Tents.CutComparison",
+          "name": "EntropyTuran.Tents.benchmark_quotients"
+        },
+        {
+          "module": "EntropyTuran.Tents.CutComparison",
+          "name": "EntropyTuran.Tents.comparison_from_cutoffs"
+        }
+      ],
+      "location": "Lemma 7.5, p. 20, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "theorem8-1",
+      "kind": "theorem",
+      "statement": "If the extension of every prescribed union of cutoff forests admits a homomorphism from a forbidden member, the Turán density of the family is at most the blowup density of the complete k-graph on r vertices.",
+      "assumptions": "1≤k≤r. For each N≥1 and 1≤i<k, use any collection of binom(r−k+i,i)+1 distinct cutoff forests. The forbidden family may be infinite and all members are k-uniform.",
+      "review": "A common assignment of too many forests would extend to a forbidden homomorphism. The resulting overlap bound replaces one in the mixture argument. Comparing with the ratios r−k+1,…,r yields the upper bound.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.UnionCriterion",
+          "name": "EntropyTuran.Tents.union_cap"
+        },
+        {
+          "module": "EntropyTuran.Tents.FamilyBound",
+          "name": "EntropyTuran.Tents.complete_density_lower"
+        },
+        {
+          "module": "EntropyTuran.Tents.FamilyBound",
+          "name": "EntropyTuran.Tents.union_density_upper"
+        },
+        {
+          "module": "EntropyTuran.Tents.FamilyBound",
+          "name": "EntropyTuran.Tents.theorem8_1"
+        }
+      ],
+      "location": "Theorem 8.1, p. 23, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "lemma7-5",
+        "lemma6-5",
+        "theorem1-5"
+      ],
+      "related_definitions": [
+        {
+          "module": "EntropyTuran.Tents.UnionCriterion",
+          "name": "EntropyTuran.Tents.unionExtension"
+        },
+        {
+          "module": "EntropyTuran.Tents.UnionCriterion",
+          "name": "EntropyTuran.Tents.UnionCondition"
+        },
+        {
+          "module": "EntropyTuran.Tents.FamilyBound",
+          "name": "EntropyTuran.Tents.completeEdges"
+        }
+      ]
+    },
+    {
+      "id": "cor8-2",
+      "kind": "corollary",
+      "statement": "For the extension of the partial hypergraph generated by one k-edge and every pair on r+1 vertices, the Turán density is the blowup density of the complete k-graph on r vertices, equal to (r)ₖ/r^k.",
+      "assumptions": "2≤k≤r. The partial hypergraph contains 2-faces.",
+      "review": "The complete host avoids the extension because all r+1 images would need to be distinct. In a qualifying union, counting distinct sets of marked positions supplies a full k-edge and the required pairs among r+1 selected vertices.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.CliquePattern",
+          "name": "EntropyTuran.Tents.complete_avoids"
+        },
+        {
+          "module": "EntropyTuran.Tents.CliquePattern",
+          "name": "EntropyTuran.Tents.clique_into_extension"
+        },
+        {
+          "module": "EntropyTuran.Tents.CliqueUnion",
+          "name": "EntropyTuran.Tents.clique_into_union"
+        },
+        {
+          "module": "EntropyTuran.Tents.CliqueUnion",
+          "name": "EntropyTuran.Tents.clique_union_condition"
+        },
+        {
+          "module": "EntropyTuran.Tents.CliqueUnion",
+          "name": "EntropyTuran.Tents.corollary8_2"
+        }
+      ],
+      "location": "Corollary 8.2, p. 23, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "theorem8-1"
+      ],
+      "related_definitions": [
+        {
+          "module": "EntropyTuran.Tents.CliquePattern",
+          "name": "EntropyTuran.Tents.cliqueGenerators"
+        },
+        {
+          "module": "EntropyTuran.Tents.CliquePattern",
+          "name": "EntropyTuran.Tents.cliqueExtension"
+        }
+      ]
+    },
+    {
+      "id": "theorem8-3",
+      "kind": "theorem",
+      "statement": "Under the harmonic-sum condition (8.1), forbidding the expanded-core pattern on r+1 original vertices gives the blowup density of the complete k-graph on r vertices, namely (r)_k/r^k.",
+      "assumptions": "Positive integers s<k≤r as in the pattern definition, with (8.1).",
+      "review": "The complete host avoids the pattern because each pair of original vertices must have distinct images. Theorem 1.5 and the entropy-ratio bound give the reverse inequality.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.ExpandedComplete",
+          "name": "EntropyTuran.Tents.Expanded.complete_free"
+        },
+        {
+          "module": "EntropyTuran.Tents.ExpandedTheorem",
+          "name": "EntropyTuran.Tents.theorem8_3"
+        }
+      ],
+      "location": "Theorem 8.3, p. 24, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "lemma8-4",
+        "lemma8-5",
+        "claim8-6",
+        "theorem1-5"
+      ],
+      "related_definitions": [
+        {
+          "module": "EntropyTuran.Tents.ExpandedPattern",
+          "name": "EntropyTuran.Tents.Expanded.facets"
+        },
+        {
+          "module": "EntropyTuran.Tents.ExpandedPattern",
+          "name": "EntropyTuran.Tents.Expanded.pattern"
+        }
+      ]
+    },
+    {
+      "id": "lemma8-4",
+      "kind": "lemma",
+      "statement": "For a symmetric random edge on a host avoiding the expanded-core pattern, x_i/(r−k+i) ≤ x_(j+1)−x_j.",
+      "assumptions": "1≤i≤k−s and i≤j<k, positive s<k≤r, homomorphism-free k-uniform host.",
+      "review": "Each distinguished vertex yields the stated partial forest. Counting its bag sizes gives (8.2). The common face laws give (8.3). At most r−k+i forests can support one label assignment. A finite-sum bound followed by the geometric-series limit gives the gap.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.ExpandedPattern",
+          "name": "EntropyTuran.Tents.Expanded.overlap"
+        },
+        {
+          "module": "EntropyTuran.Tents.ExpandedEntropy",
+          "name": "EntropyTuran.Tents.Expanded.entropy_forest"
+        },
+        {
+          "module": "EntropyTuran.Tents.ExpandedEntropy",
+          "name": "EntropyTuran.Tents.Expanded.finite_mixture"
+        },
+        {
+          "module": "EntropyTuran.Tents.ExpandedRatio",
+          "name": "EntropyTuran.Tents.Expanded.lemma8_4"
+        }
+      ],
+      "location": "Lemma 8.4, p. 25, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "prop6-2",
+        "lemma6-5",
+        "lemma3-9"
+      ],
+      "related_definitions": [
+        {
+          "module": "EntropyTuran.Tents.ExpandedForest",
+          "name": "EntropyTuran.Tents.Expanded.forest"
+        }
+      ]
+    },
+    {
+      "id": "lemma8-5",
+      "kind": "lemma",
+      "statement": "The product of the t entries is bounded by the t-th power of the sum of y_i/(z+i), multiplied by the product of the denominators divided by t^t.",
+      "assumptions": "Nonnegative reals z,y_i; t≥1 in the source induction.",
+      "review": "Apply the arithmetic–geometric mean inequality to the normalized entries and clear the positive factors.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.RelaxationMean",
+          "name": "EntropyTuran.Tents.lemma8_5"
+        }
+      ],
+      "location": "Lemma 8.5, p. 26, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "claim8-6",
+      "kind": "claim",
+      "statement": "The sum of x_i/(r−k+i) from i=1 to k−1 is at most (k−1)x_k/r.",
+      "assumptions": "The ratio-gap bounds of Lemma 8.4, nonnegative ratios, and (8.1).",
+      "review": "Use the gap bounds for the early normalized terms and combine them with the coefficients of the late terms. Lemma 8.5 then bounds the product of all the ratios.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.RelaxationMean",
+          "name": "EntropyTuran.Tents.claim8_6"
+        },
+        {
+          "module": "EntropyTuran.Tents.RelaxationProduct",
+          "name": "EntropyTuran.Tents.relaxation_product"
+        }
+      ],
+      "location": "Claim 8.6, p. 26, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "lemma8-4"
+      ]
+    },
+    {
+      "id": "section9-2-forest",
+      "kind": "claim",
+      "statement": "For a symmetrically ordered random edge of a triple system in which no four vertices span three edges, the first entropy ratio is at most 1/3. The uniform oriented edge of the six-vertex system G₁ attains equality.",
+      "assumptions": "Finite 3-uniform host. The edge law is invariant under permutations of the three positions.",
+      "review": "Two of the three partial forests could share a sample only if four vertices spanned three edges. The mixture bound gives the factor three. For the equality case, G₁ has ten triples and each pair belongs to two. Among its sixty oriented edges, ten have each fixed first vertex and two have each fixed ordered pair of distinct last vertices. These fibers give the entropies and the ratio 1/3.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.FourVertex",
+          "name": "EntropyTuran.Tents.K4MinusFree"
+        },
+        {
+          "module": "EntropyTuran.Tents.FourVertex",
+          "name": "EntropyTuran.Tents.four_vertex_ratio"
+        },
+        {
+          "module": "EntropyTuran.Tents.SixVertex",
+          "name": "EntropyTuran.Tents.sixVertex"
+        },
+        {
+          "module": "EntropyTuran.Tents.SixVertex",
+          "name": "EntropyTuran.Tents.sixVertex_uniform"
+        },
+        {
+          "module": "EntropyTuran.Tents.SixVertex",
+          "name": "EntropyTuran.Tents.sixVertex_card"
+        },
+        {
+          "module": "EntropyTuran.Tents.SixVertex",
+          "name": "EntropyTuran.Tents.sixVertex_pair"
+        },
+        {
+          "module": "EntropyTuran.Tents.SixVertex",
+          "name": "EntropyTuran.Tents.sixVertex_free"
+        },
+        {
+          "module": "EntropyTuran.Tents.SixVertex",
+          "name": "EntropyTuran.Tents.sixVertex_ratio"
+        }
+      ],
+      "location": "Section 9.2, the four-vertex bound and its equality case, p. 28, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "lemmaa-1",
+      "kind": "lemma",
+      "statement": "The threshold condition bounds r(k − s) from below on the scale of s², bounds r − s on the scale of r, and approximates the threshold sum by a logarithm with error O(s/r).",
+      "assumptions": "Positive integers s ≤ k ≤ r satisfying (A.1), with k ≥ 2 for the asymptotic bounds.",
+      "review": "Summing the linear numerators gives the quadratic lower bound. Comparing each reciprocal term with the change in the logarithm across its unit interval bounds the signed error. The explicit constants give the three asymptotic estimates.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.ThresholdSum",
+          "name": "EntropyTuran.Tents.threshold_lower"
+        },
+        {
+          "module": "EntropyTuran.Tents.ThresholdSum",
+          "name": "EntropyTuran.Tents.threshold_upper"
+        },
+        {
+          "module": "EntropyTuran.Tents.ThresholdSum",
+          "name": "EntropyTuran.Tents.lemmaA_1"
+        }
+      ],
+      "location": "Lemma A.1, p. 31, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [],
+      "related_definitions": [
+        {
+          "module": "EntropyTuran.Tents.ThresholdSum",
+          "name": "EntropyTuran.Tents.thresholdSum"
+        }
+      ]
+    },
+    {
+      "id": "propA-2",
+      "kind": "proposition",
+      "statement": "If r/k tends to C≥1, the largest feasible positive s in (A.1) satisfies s/k → C(1−exp(−1/C)).",
+      "assumptions": "Integer k→∞ with k≤r eventually. Feasible s runs from 1 through k.",
+      "review": "The largest feasible index exists and is strictly less than k for k≥2. The strict inequality at s+1 and Lemma A.1 bound the logarithmic error uniformly. Dividing by r and exponentiating gives the limit.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.ThresholdLinear",
+          "name": "EntropyTuran.Tents.largestFeasible_spec"
+        },
+        {
+          "module": "EntropyTuran.Tents.ThresholdLinear",
+          "name": "EntropyTuran.Tents.largestFeasible_log"
+        },
+        {
+          "module": "EntropyTuran.Tents.ThresholdLinear",
+          "name": "EntropyTuran.Tents.propositionA_2"
+        }
+      ],
+      "location": "Proposition A.2, p. 32, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [],
+      "related_definitions": [
+        {
+          "module": "EntropyTuran.Tents.ThresholdLinear",
+          "name": "EntropyTuran.Tents.largestFeasible"
+        }
+      ]
+    },
+    {
+      "id": "propositiona-3",
+      "kind": "proposition",
+      "statement": "For fixed positive d and s = k − d, the least admissible r is asymptotic to k²/(2d).",
+      "assumptions": "Positive integer d is fixed, k tends to infinity, and admissibility requires r ≥ k and (A.1).",
+      "review": "The extreme denominators of the same sum bound the least r between s(s − 1)/(2d) and that quantity plus k + 1. Dividing by k² gives the stated asymptotic coefficient.",
+      "declarations": [
+        {
+          "module": "EntropyTuran.Tents.ThresholdQuadratic",
+          "name": "EntropyTuran.Tents.smallestRadius_spec"
+        },
+        {
+          "module": "EntropyTuran.Tents.ThresholdQuadratic",
+          "name": "EntropyTuran.Tents.propositionA_3"
+        }
+      ],
+      "location": "Proposition A.3, p. 32, arXiv:2412.08075v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    }
+  ]
+}
