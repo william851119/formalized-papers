@@ -18,3 +18,5 @@ arXiv identifies the article license as Creative Commons Attribution 4.0 Interna
 ## Reproducing the checks
 
 Use Lean 4.31.0 and run `lake build` from the package directory. The manifest pins Mathlib and the collection’s entropy library to exact Git revisions. From the collection root, run `python scripts/verify.py arxiv-2509-24064 --inspect` to check the declarations, inspect their axioms, verify the counterexample against the printed Lemma 4.10, and replay every local module in the Lean kernel. [Configuration](lakefile.toml) · [Manifest](lake-manifest.json) · [Entropy library](https://github.com/william851119/formalized-papers/tree/ca1ca184778fd39133f7566a16a6d78c6e8227c9/papers/arxiv-2412-08075) · [Verifier](../../scripts/verify.py)
+
+Lean replayed all 94 modules from the archived source commit. The verifier checked all 60 ledger entries and the transitive axioms of every local declaration. [Verified source revision](https://github.com/william851119/formalized-papers/commit/7cfae69e5d780966c2bd5b0ba17aa1d742c953ae)
