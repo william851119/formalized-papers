@@ -9,3 +9,5 @@ The paper uses the fair random graph universality result of Ascoli, Frederickson
 Run `lake build` in this package to elaborate the full library. The collection verifier rebuilds the package against its pinned dependencies, checks declaration kinds and axioms against the ledger, and replays the compiled proof objects. [Verification script](../../scripts/verify.py)
 
 The original Lean code follows the collection's Creative Commons Attribution–NonCommercial–ShareAlike 4.0 license. Third-party sources and dependencies keep their own licenses. [Collection license](../LICENSE) · [Code license terms](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Lean replayed all 95 modules from the archived source commit. The verifier checked 24 ledger entries and the transitive axioms of every local declaration. [Verified source revision](https://github.com/william851119/formalized-papers/commit/bfe122aff726ea565509d6e03736c4bc9fc4025e)
