@@ -11,3 +11,5 @@ The package proves the ordinary limit needed in Theorem 1.2 by specializing the 
 Run `lake build` from this package. The collection verifier checks the theorem links and the transitive axioms of the local declarations, and replays the compiled proofs. [Dependency revisions](lake-manifest.json) · [Collection verifier](../../scripts/verify.py)
 
 The paper authors are Ting-Wei Chao, Xinqi Huang and Hong Liu. This Lean implementation is an independent formalization. The arXiv version and the original Lean code are available under CC BY-NC-SA 4.0. The linked references and software dependencies retain their respective licenses. [Paper and license record](https://arxiv.org/abs/2609.38115v1) · [Collection code license](../LICENSE) · [License terms](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Lean 4.31.0 replayed all 152 modules from the archived source commit. The verifier checked 44 ledger entries and the transitive axioms of every local declaration. The statement index covers all 42 numbered items, including the open Question 5.1. [Verified source revision](https://github.com/william851119/formalized-papers/commit/9ad375f642730b0fbe6d207d5a42abde3f079dab)
