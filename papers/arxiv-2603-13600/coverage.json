@@ -1,0 +1,1077 @@
+{
+  "paper_id": "arxiv-2603-13600",
+  "source_version": "arXiv:2603.13600v3",
+  "source_url": "https://arxiv.org/pdf/2603.13600v3",
+  "retrieved": "2026-12-06",
+  "sha256": "4b3b9dbddce0e412b3014e53c1b532ccdd7517353b41a21fe1e8d6ee43d6225f",
+  "source_license": "https://creativecommons.org/licenses/by/4.0/",
+  "inventory_complete": true,
+  "coverage_note": "The bound in Theorem 2.2 applies to positive rank.",
+  "inventory_note": "The index covers all numbered items of the 12-page arXiv v3 and the ordered bipartite pivot argument in Section 4.",
+  "review_method": "The hypotheses, source pages and proof steps were compared with arXiv v3. Each declaration link resolves to the corresponding source line. The rank-zero exception in Theorem 2.2 is recorded separately.",
+  "coverage_targets": {
+    "main_theorems": [
+      "thm1-3",
+      "thm1-4"
+    ],
+    "proof_strategy": [
+      "intro-minors",
+      "thm1-1",
+      "conj1-2",
+      "lem2-1",
+      "thm2-2",
+      "rem2-3",
+      "claim3-2",
+      "lem3-1",
+      "claim3-3",
+      "claim3-4",
+      "ordered-pivots",
+      "question4-1",
+      "rectangular-matrix",
+      "section4-side-alignment",
+      "section4-aligned",
+      "sec4-ordered-universality",
+      "defA-1",
+      "lemA-2",
+      "lemA-3",
+      "lemA-4",
+      "lemA-5"
+    ]
+  },
+  "claims": [
+    {
+      "id": "intro-minors",
+      "kind": "definition",
+      "statement": "A graph on a prescribed vertex set is a vertex-minor if local complementations and deletions realize its labelled adjacency relation. Universality requires this for every target graph on every set of the given size.",
+      "assumptions": "The graphs are simple and undirected. Target vertices keep their labels.",
+      "review": "Local complementation toggles adjacency between distinct neighbors of the pivot. Restriction commutes with a sequence on surviving vertices, which permits all deletions to come last.",
+      "declarations": [
+        {
+          "module": "VertexMinor.Basic",
+          "name": "VertexMinor.localCompl"
+        },
+        {
+          "module": "VertexMinor.Basic",
+          "name": "VertexMinor.atVertices"
+        },
+        {
+          "module": "VertexMinor.Basic",
+          "name": "VertexMinor.MinorOn"
+        },
+        {
+          "module": "VertexMinor.Basic",
+          "name": "VertexMinor.Universal"
+        },
+        {
+          "module": "VertexMinor.Restriction",
+          "name": "VertexMinor.comap_atVertices"
+        }
+      ],
+      "dependencies": [],
+      "location": "Labelled vertex-minors and universality, p. 1, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm1-1",
+      "kind": "theorem",
+      "statement": "For every fixed $C>0$ and $n\\ge (1+C)k^2/(2\\log_2(4/3))$, the probability that $G(n,1/2)$ is $k$-vertex-minor universal is at least $1-2^{-(1+o(1))Ck^2/2}$.",
+      "assumptions": "The asymptotic is as $k$ tends to infinity, uniformly for the permitted $n$. The target graphs and vertex sets are labelled.",
+      "review": "The independent proof compares Fourier coefficients for two choices of pivot set. The rank of the difference of their padded pivot matrices is at least the size of their symmetric difference. Averaging the squared characters, counting the low-rank frequencies and taking a union over target sets gives the stated constant and exponent. The finite bound also allows the parameter $C$ in the application to Theorem 1.3 to vary. [Ascoli et al., Theorem 3](https://arxiv.org/abs/2602.09049) · [Published version](https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2026.38)",
+      "declarations": [
+        {
+          "module": "VertexMinor.FairTheorem",
+          "name": "VertexMinor.theorem1_1"
+        },
+        {
+          "module": "VertexMinor.FairTheorem",
+          "name": "VertexMinor.fair_failure"
+        },
+        {
+          "module": "VertexMinor.FairFinite",
+          "name": "VertexMinor.Fair.fair_finite"
+        },
+        {
+          "module": "VertexMinor.FairFixed",
+          "name": "VertexMinor.Fair.fixed_failure"
+        },
+        {
+          "module": "VertexMinor.FairRealization",
+          "name": "VertexMinor.Fair.realizes_of_surjective"
+        },
+        {
+          "module": "VertexMinor.FairRank",
+          "name": "VertexMinor.Fair.pivot_difference_rank"
+        },
+        {
+          "module": "VertexMinor.FairCorrelation",
+          "name": "VertexMinor.Fair.mask_correlation"
+        },
+        {
+          "module": "VertexMinor.FairCharacter",
+          "name": "VertexMinor.Fair.walsh_rank_sq"
+        },
+        {
+          "module": "VertexMinor.FairMasks",
+          "name": "VertexMinor.Fair.mask_distance"
+        },
+        {
+          "module": "VertexMinor.FairEstimates",
+          "name": "VertexMinor.Fair.sharp_fairError"
+        }
+      ],
+      "dependencies": [],
+      "location": "Theorem 1.1, p. 1, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "conj1-2",
+      "kind": "theorem",
+      "statement": "The paper proves its stated conjecture. If $0\\le p\\le1/2$ and $p\\sqrt n\\to\\infty$, then both $G(n,p)$ and $G(n,1-p)$ are $k$-vertex-minor universal with high probability for some $k=\\Omega(p\\sqrt n)$.",
+      "assumptions": "The probability $p$ may depend on $n$. The same explicit integer $k$ serves both graph laws.",
+      "review": "The paper confirms the conjecture by combining Theorems 1.3 and 1.4. The sparse interval eventually overlaps the general-density interval. The proof takes $k=\\lfloor p\\sqrt n/100\\rfloor$, shows $k\\ge p\\sqrt n/200$ eventually, and proves that both probabilities tend to one.",
+      "declarations": [
+        {
+          "module": "VertexMinor.AllRegimes",
+          "name": "VertexMinor.conjecture1_2"
+        },
+        {
+          "module": "VertexMinor.AllRegimes",
+          "name": "VertexMinor.all_regime_bound"
+        },
+        {
+          "module": "VertexMinor.DenseTransfer",
+          "name": "VertexMinor.universal_down_closed"
+        }
+      ],
+      "dependencies": [
+        "thm1-3",
+        "thm1-4"
+      ],
+      "location": "Conjecture 1.2, p. 2, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm1-3",
+      "kind": "theorem",
+      "statement": "For all sufficiently large $n$, set $q=\\min(p,1-p)$. If $q\\ge100\\log n/\\sqrt n$ and $k\\le q\\sqrt n/100$, then $G(n,p)$ is $k$-vertex-minor universal with probability at least $1-2^{-q^2n/100}$.",
+      "assumptions": "The threshold on $n$ is independent of the admissible probability $0\\le p\\le1$ and the integer $k$.",
+      "review": "For each specified target set the proof extends it to a block of size $\\lfloor q^2n/12\\rfloor$. Local complementations on the remaining vertices give the distribution estimate in Lemma 3.1. The quantitative fair-graph theorem bounds failure inside the block. A union bound over all target sets gives the displayed probability.",
+      "declarations": [
+        {
+          "module": "VertexMinor.DenseTheorem",
+          "name": "VertexMinor.theorem1_3"
+        },
+        {
+          "module": "VertexMinor.DenseTransfer",
+          "name": "VertexMinor.dense_transfer"
+        },
+        {
+          "module": "VertexMinor.DenseTransfer",
+          "name": "VertexMinor.target_partition"
+        },
+        {
+          "module": "VertexMinor.DenseTransfer",
+          "name": "VertexMinor.realize_after_block"
+        },
+        {
+          "module": "VertexMinor.DenseSizes",
+          "name": "VertexMinor.eventually_dense_sizes"
+        },
+        {
+          "module": "VertexMinor.FairEstimates",
+          "name": "VertexMinor.Fair.uniform_fairError"
+        }
+      ],
+      "dependencies": [
+        "thm1-1",
+        "lem3-1"
+      ],
+      "location": "Theorem 1.3, p. 2, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm1-4",
+      "kind": "theorem",
+      "statement": "For every sufficiently large $n$, each $p$ with $1/\\sqrt n\\le p\\le n^{-1/3}/2$ and $k=\\lfloor p\\sqrt n\\rfloor$, a graph from either $G(n,p)$ or $G(n,1-p)$ is $k$-vertex-minor universal with probability at least $1-2e^{-pn/200}$.",
+      "assumptions": "The statement is uniform over the specified real parameters $0<p<1$. The labelled target graphs are on the chosen $k$-set.",
+      "review": "Lemmas A.2–A.4 give the stronger sparse probability $1-e^{-pn/200}$. The complemented graph has the sparse law. For the dense side, a common neighbor for the roots and the clean subdivision implements the graph complement on those vertices with one local complementation. The error from Lemma A.5 adds to the sparse error.",
+      "declarations": [
+        {
+          "module": "VertexMinor.SparseUniversal",
+          "name": "VertexMinor.theorem1_4"
+        },
+        {
+          "module": "VertexMinor.SparseUniversal",
+          "name": "VertexMinor.sparse_universality"
+        },
+        {
+          "module": "VertexMinor.SparseRegime",
+          "name": "VertexMinor.eventually_sparse_regime"
+        },
+        {
+          "module": "VertexMinor.FixedCommon",
+          "name": "VertexMinor.FreshEdges.complement_law"
+        },
+        {
+          "module": "VertexMinor.SubdivisionToggle",
+          "name": "VertexMinor.universal_of_good_complement"
+        }
+      ],
+      "dependencies": [
+        "lemA-2",
+        "lemA-3",
+        "lemA-4",
+        "lemA-5"
+      ],
+      "location": "Theorem 1.4(a–b), p. 2, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem2-1",
+      "kind": "lemma",
+      "statement": "The mean sign of a multilinear quadratic on independent Bernoulli bits has absolute value at most $(1-2q^2)^{\\lfloor r/6\\rfloor}$.",
+      "assumptions": "The bit probability lies in [0,1], q=min(p,1−p), and r is the binary rank of the symmetric quadratic coefficient matrix. The estimate also holds at rank zero.",
+      "review": "The unordered pairs of variables carry exactly the nonzero quadratic coefficients. Exposing two coordinates gives the four signed expectations in (1)–(2). Clearing the two axes costs at most four ranks, and adding the product of two affine functions costs at most two more. Induction on the number of required blocks of six ranks proves the estimate. Complementing the bits handles p>1/2.",
+      "declarations": [
+        {
+          "module": "VertexMinor.Multilinear",
+          "name": "VertexMinor.QuadraticCoefficients.hasPolar"
+        },
+        {
+          "module": "VertexMinor.Multilinear",
+          "name": "VertexMinor.QuadraticCoefficients.lemma2_1"
+        },
+        {
+          "module": "VertexMinor.QuadraticPivot",
+          "name": "VertexMinor.pivot_value"
+        },
+        {
+          "module": "VertexMinor.QuadraticSampling",
+          "name": "VertexMinor.character_product"
+        },
+        {
+          "module": "VertexMinor.QuadraticExpansion",
+          "name": "VertexMinor.pivot_bias"
+        },
+        {
+          "module": "VertexMinor.QuadraticRank",
+          "name": "VertexMinor.rank_clear"
+        },
+        {
+          "module": "VertexMinor.QuadraticRank",
+          "name": "VertexMinor.rank_perturb"
+        },
+        {
+          "module": "VertexMinor.QuadraticBound",
+          "name": "VertexMinor.lemma2_1"
+        }
+      ],
+      "location": "Lemma 2.1, p. 3, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [],
+      "related_definitions": [
+        {
+          "module": "VertexMinor.Multilinear",
+          "name": "VertexMinor.QuadraticCoefficients.eval"
+        },
+        {
+          "module": "VertexMinor.Multilinear",
+          "name": "VertexMinor.QuadraticCoefficients.coef₂"
+        }
+      ]
+    },
+    {
+      "id": "thm2-2",
+      "kind": "theorem",
+      "statement": "For positive $a$, at most $2^{sa-2}$ labelled simple graphs on $s$ vertices have adjacency rank $a$ over $\\mathbb F_2$.",
+      "assumptions": "The rank is positive. The conclusion also covers positive ranks exceeding the number of vertices, since those classes are empty.",
+      "review": "Odd-rank classes are empty. The product in Remark 2.3 bounds the rank-$2b$ class by $2^{2sb-2b^2}$. For $b\\ge1$ this yields the corrected estimate.",
+      "declarations": [
+        {
+          "module": "VertexMinor.ExactRank",
+          "name": "VertexMinor.theorem2_2"
+        },
+        {
+          "module": "VertexMinor.ExactRank",
+          "name": "VertexMinor.RankProduct.rank_even_bound"
+        },
+        {
+          "module": "VertexMinor.RankCount",
+          "name": "VertexMinor.rankClass_zero"
+        }
+      ],
+      "dependencies": [
+        "rem2-3"
+      ],
+      "location": "Theorem 2.2, positive rank, p. 4, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "VertexMinor.RankCount",
+          "name": "VertexMinor.rankClass"
+        }
+      ]
+    },
+    {
+      "id": "thm2-2-printed",
+      "kind": "theorem",
+      "statement": "The printed upper bound is asserted for all $a\\ge0$.",
+      "assumptions": "The number of vertices is positive. Ranks and matrix entries are over the binary field.",
+      "review": "At rank zero the class is the singleton edgeless graph, so its size is 1 and the proposed upper bound is $1/4$.",
+      "status": "refuted",
+      "discrepancy": "At rank zero the bound is smaller than the size of the rank class.",
+      "refutation": {
+        "proposition": {
+          "module": "VertexMinor.RankCount",
+          "name": "VertexMinor.PrintedRankBound"
+        },
+        "theorem": {
+          "module": "VertexMinor.RankCount",
+          "name": "VertexMinor.not_printedRankBound"
+        },
+        "corrected_claim": "thm2-2",
+        "erratum": "ERRATA.md"
+      },
+      "declarations": [],
+      "dependencies": [
+        "thm2-2"
+      ],
+      "location": "Theorem 2.2, rank-zero endpoint, p. 4, arXiv:2603.13600v3",
+      "conditional": false
+    },
+    {
+      "id": "rem2-3",
+      "kind": "claim",
+      "statement": "Odd adjacency ranks never occur. At rank $2b$, the exact count is $\\bigl(\\prod_{i=1}^{b}2^{2i-2}/(2^{2i}-1)\\bigr)\\prod_{j=0}^{2b-1}(2^{s-j}-1)$.",
+      "assumptions": "Labelled graphs on $s$ vertices over $\\mathbb F_2$. The product is 1 for $b=0$ and vanishes for $2b>s$.",
+      "review": "The independent proof counts all one-vertex extensions. A new neighborhood vector in the original column space preserves the rank, and every other vector increases it by two. The displayed product satisfies the same recurrence and initial values. The numerator, denominator and falling-product bounds give the estimate used in Theorem 2.2. Original source: [MacWilliams, Theorem 3](https://doi.org/10.1080/00029890.1969.12000160).",
+      "declarations": [
+        {
+          "module": "VertexMinor.ExactRank",
+          "name": "VertexMinor.remark2_3"
+        },
+        {
+          "module": "VertexMinor.GraphExtension",
+          "name": "VertexMinor.Rank.extend_rank"
+        },
+        {
+          "module": "VertexMinor.GraphExtension",
+          "name": "VertexMinor.Rank.card_columnSpace"
+        },
+        {
+          "module": "VertexMinor.RankRecurrence",
+          "name": "VertexMinor.rankCount_succ"
+        },
+        {
+          "module": "VertexMinor.RankProduct",
+          "name": "VertexMinor.RankProduct.even_recurrence"
+        },
+        {
+          "module": "VertexMinor.RankProduct",
+          "name": "VertexMinor.RankProduct.of_recurrence"
+        },
+        {
+          "module": "VertexMinor.ExactRank",
+          "name": "VertexMinor.RankProduct.numerator"
+        },
+        {
+          "module": "VertexMinor.ExactRank",
+          "name": "VertexMinor.RankProduct.denominator"
+        },
+        {
+          "module": "VertexMinor.ExactRank",
+          "name": "VertexMinor.RankProduct.falling_scaled"
+        }
+      ],
+      "dependencies": [],
+      "location": "Remark 2.3, MacWilliams's exact rank counts, p. 5, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim3-2",
+      "kind": "claim",
+      "statement": "After complementing at the ordered auxiliary vertices, the change in the target adjacency matrix agrees off the diagonal with $XMX^{\\mathsf T}$. The matrix $M$ is symmetric, invertible and depends only on the ordered auxiliary graph.",
+      "assumptions": "The auxiliary vertices are distinct and disjoint from the labelled targets. All matrix operations are over the binary field.",
+      "review": "The recurrence for successive cross edges gives a triangular linear equivalence. Its Gram matrix supplies the same invertible symmetric matrix for every pair of target vertices.",
+      "declarations": [
+        {
+          "module": "VertexMinor.PivotFormula",
+          "name": "VertexMinor.Kernel.claim3_2"
+        },
+        {
+          "module": "VertexMinor.PivotFormula",
+          "name": "VertexMinor.Kernel.pivot_dot"
+        },
+        {
+          "module": "VertexMinor.PivotTransform",
+          "name": "VertexMinor.Kernel.transform"
+        },
+        {
+          "module": "VertexMinor.PivotTransform",
+          "name": "VertexMinor.Kernel.pivotMatrix"
+        },
+        {
+          "module": "VertexMinor.PivotTransform",
+          "name": "VertexMinor.Kernel.pivotMatrix_unit"
+        },
+        {
+          "module": "VertexMinor.PivotTransform",
+          "name": "VertexMinor.Kernel.pivotMatrix_symm"
+        }
+      ],
+      "dependencies": [
+        "intro-minors"
+      ],
+      "location": "Claim 3.2, p. 5, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem3-1",
+      "kind": "lemma",
+      "statement": "Write $q=\\min(p,1-p)$. For a partition into $s$ target vertices and $r$ ordered auxiliary vertices with $s\\le q^2r/6$, complementing at each auxiliary vertex leaves the target graph within $2^{-q^2r/6}$ in total variation of the fair random graph.",
+      "assumptions": "Edges of the original graph are independent with common probability $p\\in[0,1]$.",
+      "review": "The two induced graphs and the cross edges factor independently. Conditioning on the induced graphs gives the matrix coefficient in Claim 3.4 up to a sign. The Fourier estimate sums the positive-rank frequencies using Theorem 2.2.",
+      "declarations": [
+        {
+          "module": "VertexMinor.MixingTheorem",
+          "name": "VertexMinor.Mixing.lemma3_1"
+        },
+        {
+          "module": "VertexMinor.MixingEvent",
+          "name": "VertexMinor.Mixing.lemma3_1_event"
+        },
+        {
+          "module": "VertexMinor.Blocks",
+          "name": "VertexMinor.Blocks.sum_graphLaw"
+        },
+        {
+          "module": "VertexMinor.MixingFourier",
+          "name": "VertexMinor.Mixing.final_coefficient"
+        },
+        {
+          "module": "VertexMinor.RankFrequencies",
+          "name": "VertexMinor.Mixing.frequency_sum"
+        },
+        {
+          "module": "VertexMinor.MixingBounds",
+          "name": "VertexMinor.Mixing.rank_sum"
+        }
+      ],
+      "dependencies": [
+        "claim3-2",
+        "claim3-3",
+        "claim3-4",
+        "thm2-2"
+      ],
+      "location": "Lemma 3.1, p. 5, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim3-3",
+      "kind": "claim",
+      "statement": "The total variation distance from the uniform graph law is at most half the sum of the absolute nonconstant Fourier coefficients.",
+      "assumptions": "An arbitrary probability law on bit vectors indexed by the finite set of possible edges.",
+      "review": "Binary character orthogonality proves Fourier inversion. Removing the constant character and summing the pointwise triangle inequality gives the stated normalization.",
+      "declarations": [
+        {
+          "module": "VertexMinor.Fourier",
+          "name": "VertexMinor.fourier"
+        },
+        {
+          "module": "VertexMinor.Fourier",
+          "name": "VertexMinor.tvUniform"
+        },
+        {
+          "module": "VertexMinor.Fourier",
+          "name": "VertexMinor.fourier_inversion"
+        },
+        {
+          "module": "VertexMinor.Fourier",
+          "name": "VertexMinor.claim3_3"
+        }
+      ],
+      "location": "Claim 3.3, p. 6, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "claim3-4",
+      "kind": "claim",
+      "statement": "For a frequency graph of binary rank $a$ and $r$ pivots, the absolute Fourier coefficient is at most $(1-2q^2)^{ra/6-1}$.",
+      "assumptions": "Independent Bernoulli cross-edge bits and any symmetric invertible binary r×r matrix supplied by the pivot formula.",
+      "review": "A sum of edge Gram products has polar matrix equal to the Kronecker product of the frequency adjacency matrix and the pivot matrix. Tensoring their linear images gives the product of their ranks. Applying Lemma 2.1 proves the sharper floor exponent and then the displayed real exponent.",
+      "dependencies": [
+        "lem2-1"
+      ],
+      "declarations": [
+        {
+          "module": "VertexMinor.Gram",
+          "name": "VertexMinor.gramBit"
+        },
+        {
+          "module": "VertexMinor.Gram",
+          "name": "VertexMinor.maskGraph"
+        },
+        {
+          "module": "VertexMinor.Gram",
+          "name": "VertexMinor.gram_polar"
+        },
+        {
+          "module": "VertexMinor.KroneckerRank",
+          "name": "VertexMinor.rank_kronecker"
+        },
+        {
+          "module": "VertexMinor.Coefficient",
+          "name": "VertexMinor.fourier_shift"
+        },
+        {
+          "module": "VertexMinor.Coefficient",
+          "name": "VertexMinor.claim3_4_floor"
+        },
+        {
+          "module": "VertexMinor.Coefficient",
+          "name": "VertexMinor.claim3_4"
+        }
+      ],
+      "location": "Claim 3.4, p. 7, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "ordered-pivots",
+      "kind": "claim",
+      "statement": "Three local complementations define an edge pivot in either endpoint order. The pivot swaps the endpoints’ sides and toggles edges between the three nonzero neighborhood types outside the pivot edge.",
+      "assumptions": "A simple graph and an edge uv. For ordered bipartite minors, vertex labels and the two sides of the final graph are prescribed.",
+      "review": "The proof calculates all edge bits after the three complementations, including the edge uv and its neighbors. For ordered graphs it follows the change of color classes. Restricting to a vertex subset commutes with pivots at retained endpoints, so intermediate vertex deletions may be deferred. The corrected tripartite parts are described in the errata.",
+      "declarations": [
+        {
+          "module": "VertexMinor.BipartitePivot",
+          "name": "VertexMinor.Bipartite.pivot"
+        },
+        {
+          "module": "VertexMinor.BipartitePivot",
+          "name": "VertexMinor.Bipartite.pivot_on"
+        },
+        {
+          "module": "VertexMinor.BipartitePivot",
+          "name": "VertexMinor.Bipartite.pivot_left"
+        },
+        {
+          "module": "VertexMinor.BipartitePivot",
+          "name": "VertexMinor.Bipartite.pivot_right"
+        },
+        {
+          "module": "VertexMinor.BipartitePivot",
+          "name": "VertexMinor.Bipartite.pivot_outside"
+        },
+        {
+          "module": "VertexMinor.PivotSymmetry",
+          "name": "VertexMinor.Bipartite.pivot_comm"
+        },
+        {
+          "module": "VertexMinor.PivotSymmetry",
+          "name": "VertexMinor.Bipartite.pivot_tripartite"
+        },
+        {
+          "module": "VertexMinor.OrderedPivot",
+          "name": "VertexMinor.Bipartite.Ordered"
+        },
+        {
+          "module": "VertexMinor.OrderedPivot",
+          "name": "VertexMinor.Bipartite.Ordered.pivot"
+        },
+        {
+          "module": "VertexMinor.OrderedPivot",
+          "name": "VertexMinor.Bipartite.Ordered.MinorOn"
+        },
+        {
+          "module": "VertexMinor.OrderedPivot",
+          "name": "VertexMinor.Bipartite.Ordered.restrict_pivot"
+        },
+        {
+          "module": "VertexMinor.OrderedPivot",
+          "name": "VertexMinor.Bipartite.Ordered.Pivots.lift"
+        }
+      ],
+      "location": "Section 4, pivots and labelled ordered bipartite minors, p. 8, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "question4-1",
+      "kind": "theorem",
+      "statement": "With probability at least $1-2e^{-qr/2}$, the ordered graph $G(r,r,p)$ admits a sequence of at least $r/2$ disjoint pairs, each an edge at its time of use. This probability tends to one when $qr\\to\\infty$.",
+      "assumptions": "A positive integer r, independent Bernoulli(p) entries, and q=min(p,1−p). Interpreting n as r gives the printed asymptotic regime.",
+      "review": "The source credits Mathieu Rundström with the affirmative answer. At an available nonzero entry, the Schur update loses at most one rank. Its used row and column become zero, giving a disjoint sequence of length equal to the initial rank. For a fixed exposed span V, independent fresh coordinates give probability at most (1−q)^(r−dim V) of membership. Counting dependent steps until the span exceeds γ bounds the probability of rank at most γ by r(1−q)^(r−γ)/(r−γ). The actual ordered graph follows that same pivot sequence. Taking γ=floor(r/2) treats both parities.",
+      "declarations": [
+        {
+          "module": "VertexMinor.BipartitePaths",
+          "name": "VertexMinor.Bipartite.rank_pivots"
+        },
+        {
+          "module": "VertexMinor.BipartitePaths",
+          "name": "VertexMinor.Bipartite.Legal.disjoint"
+        },
+        {
+          "module": "VertexMinor.SubspaceProbability",
+          "name": "VertexMinor.Bipartite.subspace_probability"
+        },
+        {
+          "module": "VertexMinor.ColumnExposure",
+          "name": "VertexMinor.Bipartite.stopped_certificate"
+        },
+        {
+          "module": "VertexMinor.ColumnExposure",
+          "name": "VertexMinor.Bipartite.dependent_expectation"
+        },
+        {
+          "module": "VertexMinor.RandomRank",
+          "name": "VertexMinor.Bipartite.rank_probability"
+        },
+        {
+          "module": "VertexMinor.RandomRank",
+          "name": "VertexMinor.Bipartite.rank_half"
+        },
+        {
+          "module": "VertexMinor.PivotRanks",
+          "name": "VertexMinor.Bipartite.Legal.follows"
+        },
+        {
+          "module": "VertexMinor.PivotRanks",
+          "name": "VertexMinor.Bipartite.question4_1"
+        },
+        {
+          "module": "VertexMinor.PivotRanks",
+          "name": "VertexMinor.Bipartite.long_pivots_whp"
+        }
+      ],
+      "location": "Question 4.1, p. 9, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [],
+      "related_definitions": [
+        {
+          "module": "VertexMinor.PivotRanks",
+          "name": "VertexMinor.Bipartite.Follows"
+        }
+      ]
+    },
+    {
+      "id": "rectangular-matrix",
+      "kind": "claim",
+      "statement": "For a legal sequence of auxiliary pivots, the change on the retained rectangle is $X_L M X_R^T$ with invertible $M$. Conditional on the auxiliary block and original target edges, the resulting rectangle has total variation distance at most $2^{-q^2t/6}$ from the fair law when its two side sizes sum to at most $q^2t/6$.",
+      "assumptions": "The sequence of length t uses disjoint auxiliary row and column labels and depends only on that auxiliary block. All original edge bits are independent Bernoulli(p) and q=min(p,1−p).",
+      "review": "Each edge pivot updates the untouched entries by a rank-one outer product. Two triangular coordinate changes give the invertible bilinear kernel, including its off-diagonal and diagonal entries. Conjugating the right-side variables reduces the rectangular Fourier problem to the already proved polar-rank bound. The conditional law is transferred to an actual labelled pivot-minor.",
+      "dependencies": [
+        "lem2-1",
+        "claim3-3",
+        "claim3-4"
+      ],
+      "declarations": [
+        {
+          "module": "VertexMinor.RectangularKernel",
+          "name": "VertexMinor.Bipartite.triangular"
+        },
+        {
+          "module": "VertexMinor.RectangularKernel",
+          "name": "VertexMinor.Bipartite.kernel_unit"
+        },
+        {
+          "module": "VertexMinor.RectangularKernel",
+          "name": "VertexMinor.Bipartite.after_dot"
+        },
+        {
+          "module": "VertexMinor.RetainedRectangle",
+          "name": "VertexMinor.Bipartite.retained_minor"
+        },
+        {
+          "module": "VertexMinor.RectangularForm",
+          "name": "VertexMinor.Bipartite.rect_rank"
+        },
+        {
+          "module": "VertexMinor.RectangularMixing",
+          "name": "VertexMinor.Bipartite.rectangular_mix"
+        },
+        {
+          "module": "VertexMinor.BipartiteBlocks",
+          "name": "VertexMinor.Bipartite.biased_rect_expect"
+        },
+        {
+          "module": "VertexMinor.FixedRectangle",
+          "name": "VertexMinor.Bipartite.fixed_rectangle_transfer"
+        }
+      ],
+      "location": "Section 4, rectangular pivot formula and Fourier estimate, p. 9, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "section4-side-alignment",
+      "kind": "claim",
+      "statement": "In a fair bipartite graph, two pools of $m$ helpers align up to $k$ prescribed vertices in each direction by ordered pivots. The conditional law of the retained matrix is fair, and the probability of failure is at most $2m^k/2^m$. [Ascoli et al., Lemma 4.9](https://arxiv.org/html/2602.09049v1)",
+      "assumptions": "The application uses two disjoint helper pools of size m ≥ 2. All designated vertices keep their original labels. Each direction may have zero vertices to move.",
+      "review": "A successful pivot on a fresh helper swaps the target to its required side and deletes the helper. A failed trial only deletes the helper. On each branch an explicit bijection decomposes the input into the probe bit, the discarded entries, and the transformed rectangle. Exact probabilities for every output event compose over the two directions. Relabelling and the fair aligned realization bound then give the fixed-target estimate used in the Section 4 union bound.",
+      "declarations": [
+        {
+          "module": "VertexMinor.AlignPivot",
+          "name": "VertexMinor.Bipartite.Align.move_minor"
+        },
+        {
+          "module": "VertexMinor.AlignPivot",
+          "name": "VertexMinor.Bipartite.Align.success_minor"
+        },
+        {
+          "module": "VertexMinor.AlignPivot",
+          "name": "VertexMinor.Bipartite.Align.failure_minor"
+        },
+        {
+          "module": "VertexMinor.AlignProgram",
+          "name": "VertexMinor.Bipartite.Align.run_prob"
+        },
+        {
+          "module": "VertexMinor.AlignOneSide",
+          "name": "VertexMinor.Bipartite.Align.run_some_minor"
+        },
+        {
+          "module": "VertexMinor.AlignOneSide",
+          "name": "VertexMinor.Bipartite.Align.failure_bound"
+        },
+        {
+          "module": "VertexMinor.AlignTranspose",
+          "name": "VertexMinor.Bipartite.Align.two_minor"
+        },
+        {
+          "module": "VertexMinor.AlignTranspose",
+          "name": "VertexMinor.Bipartite.Align.twoInclusion"
+        },
+        {
+          "module": "VertexMinor.SideAlignment",
+          "name": "VertexMinor.Bipartite.Align.two_prob"
+        },
+        {
+          "module": "VertexMinor.SideAlignment",
+          "name": "VertexMinor.Bipartite.Align.twoSide_bound"
+        },
+        {
+          "module": "VertexMinor.PlacementFair",
+          "name": "VertexMinor.Bipartite.fair_placement_failure"
+        }
+      ],
+      "dependencies": [],
+      "location": "Section 4, aligning the prescribed vertex classes, p. 10, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "section4-aligned",
+      "kind": "claim",
+      "statement": "For a prescribed left set of size $l$ and right set of size $s$, with $d$ additional vertices on each side, the fair random bipartite graph realizes every aligned target by ordered pivots except with probability at most $2^{2ls}(7/8)^d$. This form suffices for the fair-input step in Section 4.",
+      "assumptions": "All entries of the initial rectangle are independent fair bits. The target vertices retain their labels and sides.",
+      "review": "For each mask, process the candidate pairs in order and pivot when the current edge is present. The resulting changes on the target are bilinear forms with an invertible matrix on the successful pairs. Orthogonality bounds the correlation for two masks by a geometric power of their successful symmetric difference. Revealing the random diagonal in pivot order and averaging over both masks gives the factor $(7/8)^d$. Fourier inversion and the second moment give simultaneous realization. [Fair-input result used in Section 4](https://arxiv.org/abs/2602.09049v1)",
+      "declarations": [
+        {
+          "module": "VertexMinor.BipartiteFairRealization",
+          "name": "VertexMinor.Bipartite.fair_minor_failure"
+        },
+        {
+          "module": "VertexMinor.BipartiteFairLaw",
+          "name": "VertexMinor.Bipartite.fair_aligned"
+        },
+        {
+          "module": "VertexMinor.AdaptiveKernel",
+          "name": "VertexMinor.Bipartite.after_full"
+        },
+        {
+          "module": "VertexMinor.AdaptivePivots",
+          "name": "VertexMinor.Bipartite.order_legal"
+        },
+        {
+          "module": "VertexMinor.AdaptiveDiagonal",
+          "name": "VertexMinor.Bipartite.success_distance"
+        },
+        {
+          "module": "VertexMinor.BipartiteFairCharacter",
+          "name": "VertexMinor.Bipartite.rectangular_correlation"
+        },
+        {
+          "module": "VertexMinor.BipartiteFairMasks",
+          "name": "VertexMinor.Bipartite.shifts_second_moment"
+        },
+        {
+          "module": "VertexMinor.BipartiteFairMasks",
+          "name": "VertexMinor.Bipartite.shifts_failure"
+        }
+      ],
+      "dependencies": [],
+      "location": "Section 4, fair bipartite realization on aligned vertices, p. 10, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "sec4-ordered-universality",
+      "kind": "theorem",
+      "statement": "For $a\\ge b$ and $q=\\min(p,1-p)$, an ordered bipartite graph drawn from $G(a,b,p)$ is $k$-pivot-minor universal with high probability for $k$ up to a sufficiently small absolute constant times $\\min(q\\sqrt b,q^2b/\\log a)$.",
+      "assumptions": "The asymptotic statement takes $a\\to\\infty$. Target vertices retain their original labels, and their prescribed sides may differ from their sides in the host.",
+      "review": "The proof reserves disjoint blocks of vertices on both sides. Pivots on the first block yield a nearly fair retained rectangle. Additional pivots in that rectangle put target labels on their requested sides and realize their prescribed adjacency. A union bound covers all placements and all ordered targets. The final finite estimate gives failure probability at most $6\\exp(-q^2b/65536)$ when $q^2b\\ge4096$ and the size constant is $1/262144$.",
+      "declarations": [
+        {
+          "module": "VertexMinor.OrderedUniversality",
+          "name": "VertexMinor.Bipartite.ordered_universality"
+        },
+        {
+          "module": "VertexMinor.OrderedUniversality",
+          "name": "VertexMinor.Bipartite.ordered_finite"
+        },
+        {
+          "module": "VertexMinor.TargetPlacement",
+          "name": "VertexMinor.Bipartite.represent"
+        },
+        {
+          "module": "VertexMinor.RectanglePlacement",
+          "name": "VertexMinor.Bipartite.place"
+        },
+        {
+          "module": "VertexMinor.BipartiteTransfer",
+          "name": "VertexMinor.Bipartite.fixed_of_local"
+        },
+        {
+          "module": "VertexMinor.BipartiteAsymptotic",
+          "name": "VertexMinor.Bipartite.probability_of_fixed"
+        },
+        {
+          "module": "VertexMinor.BipartiteUnion",
+          "name": "VertexMinor.Bipartite.target_bound"
+        },
+        {
+          "module": "VertexMinor.PlacementFair",
+          "name": "VertexMinor.Bipartite.fair_placement_failure"
+        },
+        {
+          "module": "VertexMinor.FixedRectangle",
+          "name": "VertexMinor.Bipartite.fixed_rectangle_transfer"
+        },
+        {
+          "module": "VertexMinor.BipartiteSizes",
+          "name": "VertexMinor.Bipartite.sizes"
+        }
+      ],
+      "dependencies": [],
+      "location": "Section 4, ordered bipartite universality, p. 10, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "VertexMinor.BipartiteUnion",
+          "name": "VertexMinor.Bipartite.PivotUniversal"
+        }
+      ]
+    },
+    {
+      "id": "defA-1",
+      "kind": "definition",
+      "statement": "A clean subdivision of $S$ contains two distinct private internal vertices on a path of length three for each unordered pair of roots in $S$. Within the participating vertices, all other edges are confined to $S$.",
+      "assumptions": "Finite simple graphs with labelled roots. A linear order is used to select one orientation of each unordered pair.",
+      "review": "The inductive construction records unused internal vertices, their attachment to their respective roots, and the edge between them. Each later addition forbids edges to previously selected internal vertices. Extra vertices in the nominated set $R$ have no neighbors inside $S\\cup R$.",
+      "declarations": [
+        {
+          "module": "VertexMinor.Subdivision",
+          "name": "VertexMinor.CleanSubdivision"
+        },
+        {
+          "module": "VertexMinor.Subdivision",
+          "name": "VertexMinor.Subdivided"
+        },
+        {
+          "module": "VertexMinor.Subdivision",
+          "name": "VertexMinor.ExtendsPath"
+        },
+        {
+          "module": "VertexMinor.Subdivision",
+          "name": "VertexMinor.rootPairs"
+        }
+      ],
+      "dependencies": [],
+      "location": "Definition A.1, p. 10, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lemA-2",
+      "kind": "lemma",
+      "statement": "If the roots $S$ have a clean subdivision, then every graph on the labelled set $S$ is a vertex-minor of the host.",
+      "assumptions": "A clean subdivision in a simple graph. The root edges in the initial graph may be arbitrary.",
+      "review": "Complementing at the first internal vertex and then the second toggles the chosen root pair and preserves every other edge between the old vertices. Applying the operations to the pairs that disagree with the target, then restricting to $S$, realizes the desired graph.",
+      "declarations": [
+        {
+          "module": "VertexMinor.SubdivisionToggle",
+          "name": "VertexMinor.lemmaA_2"
+        },
+        {
+          "module": "VertexMinor.SubdivisionToggle",
+          "name": "VertexMinor.ExtendsPath.middle"
+        },
+        {
+          "module": "VertexMinor.SubdivisionToggle",
+          "name": "VertexMinor.ExtendsPath.toggle"
+        }
+      ],
+      "dependencies": [
+        "defA-1"
+      ],
+      "location": "Lemma A.2, p. 10, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lemA-3",
+      "kind": "lemma",
+      "statement": "In the sparse parameter range of Theorem 1.4, the probability that $G(n,p)$ is good is at least $1-e^{-pn/200}$.",
+      "assumptions": "Goodness quantifies over all root sets $S$ of size $k$, forbidden supersets $F$ of size at most $k^2$, and distinct roots in $S$.",
+      "review": "Expose the edges from outside $F$ to $F$. Rows adjacent to only the first root or only the second root have the specified Bernoulli probabilities. The generating function gives the two exponential lower tails. Edges between the two resulting classes retain their product law. Enlarging $F$ to exactly $k^2$ vertices suffices for the union bound.",
+      "declarations": [
+        {
+          "module": "VertexMinor.SparseUniversal",
+          "name": "VertexMinor.lemmaA_3"
+        },
+        {
+          "module": "VertexMinor.FreshEdges",
+          "name": "VertexMinor.FreshEdges.extract_law"
+        },
+        {
+          "module": "VertexMinor.RowTail",
+          "name": "VertexMinor.FreshEdges.singletonRow_mass"
+        },
+        {
+          "module": "VertexMinor.RowTail",
+          "name": "VertexMinor.FreshEdges.half_tail"
+        },
+        {
+          "module": "VertexMinor.FixedPair",
+          "name": "VertexMinor.FreshEdges.fixed_pair"
+        },
+        {
+          "module": "VertexMinor.AppendixUnion",
+          "name": "VertexMinor.missing_paths_union"
+        },
+        {
+          "module": "VertexMinor.SparseRegime",
+          "name": "VertexMinor.SparseRegime.pair_error"
+        },
+        {
+          "module": "VertexMinor.SparseRegime",
+          "name": "VertexMinor.eventually_sparse_regime"
+        }
+      ],
+      "dependencies": [],
+      "location": "Lemma A.3, p. 11, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "VertexMinor.Subdivision",
+          "name": "VertexMinor.Good"
+        }
+      ]
+    },
+    {
+      "id": "lemA-4",
+      "kind": "lemma",
+      "statement": "In a good graph every set of $k$ roots admits a clean subdivision. The constructed roots and internal vertices together have cardinality $k^2$.",
+      "assumptions": "A good graph at the parameter $k$.",
+      "review": "Process the unordered pairs in succession. Start with all roots forbidden and add both new vertices to the forbidden set at each step. There are $k(k-1)/2$ pairs, so the forbidden set stays within the limit in the definition of goodness.",
+      "declarations": [
+        {
+          "module": "VertexMinor.Subdivision",
+          "name": "VertexMinor.lemmaA_4"
+        },
+        {
+          "module": "VertexMinor.Subdivision",
+          "name": "VertexMinor.roots_and_internal"
+        },
+        {
+          "module": "VertexMinor.Subdivision",
+          "name": "VertexMinor.Subdivided.size"
+        },
+        {
+          "module": "VertexMinor.SubdivisionToggle",
+          "name": "VertexMinor.universal_of_good"
+        }
+      ],
+      "dependencies": [
+        "defA-1",
+        "lemA-2"
+      ],
+      "location": "Lemma A.4, p. 11, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lemA-5",
+      "kind": "lemma",
+      "statement": "In the dense model $G(n,1-p)$, with probability at least $1-e^{-n/8}$, every set of $k^2$ vertices has a common neighbor outside the set.",
+      "assumptions": "The sparse parameter $p$ and the root count $k$ are as in Theorem 1.4.",
+      "review": "For a fixed $r$-set the probability of no common neighbor is exactly $(1-(1-p)^r)^{n-r}$. Independent rows give this identity. The per-set estimate and a union bound give the simultaneous claim.",
+      "declarations": [
+        {
+          "module": "VertexMinor.SparseUniversal",
+          "name": "VertexMinor.lemmaA_5"
+        },
+        {
+          "module": "VertexMinor.FixedCommon",
+          "name": "VertexMinor.FreshEdges.fixed_common"
+        },
+        {
+          "module": "VertexMinor.RowTail",
+          "name": "VertexMinor.FreshEdges.no_hits"
+        },
+        {
+          "module": "VertexMinor.AppendixUnion",
+          "name": "VertexMinor.missing_common_union"
+        },
+        {
+          "module": "VertexMinor.SparseRegime",
+          "name": "VertexMinor.SparseRegime.common_error"
+        }
+      ],
+      "dependencies": [],
+      "location": "Lemma A.5, p. 12, arXiv:2603.13600v3",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    }
+  ]
+}
