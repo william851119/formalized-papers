@@ -1,0 +1,2575 @@
+{
+  "paper_id": "arxiv-2307-15380",
+  "source_version": "arXiv:2307.15380v3",
+  "source_url": "https://arxiv.org/pdf/2307.15380v3",
+  "retrieved": "2026-12-06",
+  "sha256": "24d4017ef5baa5ae8aa58de80caba4465978583ed1f03aa6a8f6b2fc89a1cbac",
+  "source_license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "inventory_complete": true,
+  "inventory_note": "Sections 1–7 of the 42-page arXiv v3, including the unnumbered constructions and comparisons in Section 7. The sharp triangle constant in Section 7.4 uses the disjoint edge families intended by the author.",
+  "review_method": "Agent comparison of the source statements and proof steps with the Lean declarations, including boundary cases and negative certificates.",
+  "prebuild_modules": [
+    "TightJoints.Structural.Main",
+    "TightJoints.Curves.Main",
+    "TightJoints.Varieties.ImportanceMain",
+    "TightJoints.SetTheory.BestConstants"
+  ],
+  "coverage_note": "Some corrections are needed. The main theorems hold in their intended ranges.",
+  "coverage_targets": {
+    "main_theorems": [
+      "theorem1-2",
+      "theorem1-3",
+      "theorem1-4",
+      "theorem1-5a",
+      "theorem1-5b",
+      "theorem1-6",
+      "theorem1-7",
+      "theorem1-7-equality"
+    ],
+    "proof_strategy": [
+      "definition2-1",
+      "definition2-2",
+      "proposition2-3",
+      "proposition2-4",
+      "proposition2-5",
+      "corollary2-6",
+      "definition2-7",
+      "proposition2-8",
+      "corollary2-9",
+      "definition2-10",
+      "definition2-11",
+      "proposition2-12",
+      "proposition2-13",
+      "definition2-14",
+      "definition2-15",
+      "proposition2-16",
+      "proposition2-17",
+      "example1-1",
+      "lemma3-1",
+      "definition3-2",
+      "lemma3-3",
+      "definition3-4",
+      "lemma3-5",
+      "corollary3-6",
+      "lemma3-7",
+      "corollary3-8",
+      "lemma3-9",
+      "definition3-10",
+      "lemma3-11",
+      "claim3-12",
+      "lemma3-13",
+      "lemma3-14",
+      "definition4-1",
+      "lemma4-2",
+      "lemma4-3",
+      "lemma4-4",
+      "lemma4-5",
+      "lemma4-6",
+      "example4-7",
+      "example4-9",
+      "lemma5-1",
+      "lemma5-2",
+      "corollary5-3",
+      "lemma5-4",
+      "corollary5-5",
+      "definition5-6",
+      "lemma5-7",
+      "definition6-1",
+      "theorem6-3",
+      "definition6-4",
+      "proposition6-5",
+      "theorem6-6",
+      "corollary6-7",
+      "corollary6-8",
+      "remark6-8-exponent",
+      "example6-2",
+      "sec6-variety-jets",
+      "sec6-rank-allocation",
+      "sec6-entropy-handicap",
+      "remark6-3-packing",
+      "remark6-6-extremizer",
+      "remark6-6-general-position",
+      "partial-minimum",
+      "definition7-1",
+      "definition7-2",
+      "projection-realization",
+      "joint-constants",
+      "line-partial-shadow",
+      "six-set-comparison",
+      "projection-monotone",
+      "two-complete-graphs",
+      "blowup-ratio",
+      "colored-product",
+      "uncolored-product",
+      "triangle-disjoint",
+      "three-line-constants",
+      "rainbow-parity"
+    ]
+  },
+  "claims": [
+    {
+      "id": "definition2-1",
+      "kind": "definition",
+      "statement": "The Hasse derivatives are the polynomial coefficients of the Taylor expansion.",
+      "assumptions": "An arbitrary field and finitely many ambient coordinates.",
+      "review": "Expands the polynomial as a formal identity, including in finite characteristic.",
+      "declarations": [
+        {
+          "module": "TightJoints.CompanionResults",
+          "name": "TightJoints.taylor_identity"
+        }
+      ],
+      "location": "Definition 2.1, p. 6, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "definition2-2",
+      "kind": "definition",
+      "statement": "Point and line multiplicities are determined by the derivatives below each integer threshold.",
+      "assumptions": "An arbitrary field and finitely many ambient coordinates.",
+      "review": "The threshold conditions apply to the zero polynomial at every order.",
+      "declarations": [
+        {
+          "module": "TightJoints.LineDerivatives",
+          "name": "TightJoints.Lines.proposition2_4_point"
+        },
+        {
+          "module": "TightJoints.LineCoordinates",
+          "name": "TightJoints.Lines.VanishesOnLine"
+        }
+      ],
+      "location": "Definition 2.2, p. 6, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "definition2-1"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "proposition2-3",
+      "kind": "proposition",
+      "statement": "A polynomial vanishes on a line if the sum of its point multiplicities on that line exceeds its degree.",
+      "assumptions": "An arbitrary field and finitely many ambient coordinates.",
+      "review": "Restriction to the parameter of the line reduces the claim to the univariate root count.",
+      "declarations": [
+        {
+          "module": "TightJoints.CompanionResults",
+          "name": "TightJoints.proposition2_3"
+        }
+      ],
+      "location": "Proposition 2.3, p. 6, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "definition2-2"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "proposition2-4",
+      "kind": "proposition",
+      "statement": "Invertible affine coordinate changes preserve point and line multiplicity.",
+      "assumptions": "An arbitrary field and finitely many ambient coordinates.",
+      "review": "The line restriction is a polynomial identity over the parameter ring, including over a finite field.",
+      "declarations": [
+        {
+          "module": "TightJoints.LineDerivatives",
+          "name": "TightJoints.Lines.proposition2_4_point"
+        },
+        {
+          "module": "TightJoints.LineCoordinates",
+          "name": "TightJoints.Lines.proposition2_4_line"
+        }
+      ],
+      "location": "Proposition 2.4, p. 7, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "definition2-1",
+        "definition2-2"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "proposition2-5",
+      "kind": "proposition",
+      "statement": "Composing two Hasse derivatives multiplies the derivative at the sum of their indices by a product of binomial coefficients.",
+      "assumptions": "An arbitrary field and finitely many ambient coordinates.",
+      "review": "Compares coefficients on every monomial without dividing in the field.",
+      "declarations": [
+        {
+          "module": "TightJoints.Curves.Differential",
+          "name": "TightJoints.Curves.hasse_comp"
+        }
+      ],
+      "location": "Proposition 2.5, p. 7, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "definition2-1"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "corollary2-6",
+      "kind": "corollary",
+      "statement": "A Hasse derivative lowers a point or line multiplicity by at most its order.",
+      "assumptions": "An arbitrary field and finitely many ambient coordinates.",
+      "review": "Combines the lower-order derivative tests using the composition identity.",
+      "declarations": [
+        {
+          "module": "TightJoints.LineDerivatives",
+          "name": "TightJoints.Lines.corollary2_6"
+        }
+      ],
+      "location": "Corollary 2.6, p. 7, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "proposition2-5",
+        "definition2-2"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "definition2-7",
+      "kind": "definition",
+      "statement": "The frame of the chosen lines at a joint defines directional Hasse operators.",
+      "assumptions": "A finite collection of distinct marked joints with independent chosen line directions.",
+      "review": "Pull back to the joint frame, differentiate, and return to the ambient coordinates.",
+      "declarations": [
+        {
+          "module": "TightJoints.LineDerivatives",
+          "name": "TightJoints.Lines.jointOperator"
+        }
+      ],
+      "location": "Definition 2.7, p. 7, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "definition2-1"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "proposition2-8",
+      "kind": "proposition",
+      "statement": "A linear map carrying one coordinate direction to another preserves the corresponding pure derivative at the origin.",
+      "assumptions": "An arbitrary field and finitely many ambient coordinates.",
+      "review": "Evaluates a univariate coefficient along the specified direction.",
+      "declarations": [
+        {
+          "module": "TightJoints.LineDerivatives",
+          "name": "TightJoints.Lines.proposition2_8"
+        }
+      ],
+      "location": "Proposition 2.8, p. 7, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "definition2-1"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "corollary2-9",
+      "kind": "corollary",
+      "statement": "Frames at two joints sharing a chosen line give the same pure directional operator along that line.",
+      "assumptions": "A finite collection of distinct marked joints with independent chosen line directions.",
+      "review": "The two evaluations have the same base point and the same chosen direction.",
+      "declarations": [
+        {
+          "module": "TightJoints.LineDerivatives",
+          "name": "TightJoints.Lines.corollary2_9"
+        }
+      ],
+      "location": "Corollary 2.9, p. 8, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "definition2-7",
+        "proposition2-8"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "definition2-10",
+      "kind": "definition",
+      "statement": "At a regular marked point, choose a pure directional jet for each tangent direction and compose them.",
+      "assumptions": "An arbitrary field, with regular marked points and independent chosen tangent directions.",
+      "review": "The pure operator has the prescribed leading Hasse derivative and annihilates the curve ideal upon evaluation at the marked point.",
+      "declarations": [
+        {
+          "module": "TightJoints.Curves.DirectionalJet",
+          "name": "TightJoints.Curves.Curve.exists_directionalJet"
+        },
+        {
+          "module": "TightJoints.Curves.MixedJet",
+          "name": "TightJoints.Curves.mixedOperator"
+        },
+        {
+          "module": "TightJoints.Curves.AxisProduct",
+          "name": "TightJoints.Curves.axis_mixed_eq_coeff"
+        }
+      ],
+      "location": "Definition 2.10, p. 8, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "definition2-10-printed",
+      "kind": "definition",
+      "statement": "The pure directional operator can always be chosen to preserve the curve ideal globally.",
+      "assumptions": "An arbitrary field, with regular marked points and independent chosen tangent directions.",
+      "review": "On the regular parabola over the rationals, the horizontal first derivative of its equation restricts to −2x, which a constant multiple of the equation cannot cancel.",
+      "declarations": [],
+      "status": "refuted",
+      "discrepancy": "On the regular parabola over the rationals, the horizontal first derivative of its equation restricts to −2x, which a constant multiple of the equation cannot cancel.",
+      "refutation": {
+        "proposition": {
+          "module": "TightJoints.SourceDefinitions",
+          "name": "TightJoints.Curves.PrintedParabolaOperator"
+        },
+        "theorem": {
+          "module": "TightJoints.SourceDefinitions",
+          "name": "TightJoints.Curves.not_printedParabolaOperator"
+        },
+        "corrected_claim": "definition2-10",
+        "erratum": "ERRATA.md"
+      },
+      "location": "Definition 2.10 (printed formulation), p. 8, arXiv:2307.15380v3",
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "definition2-11",
+      "kind": "definition",
+      "statement": "Multiplicity along an irreducible curve is determined by the Hasse derivatives belonging to its defining ideal.",
+      "assumptions": "An arbitrary field and finitely many ambient coordinates.",
+      "review": "All derivatives of order less than the threshold must vanish on the curve.",
+      "declarations": [
+        {
+          "module": "TightJoints.Curves.Basic",
+          "name": "TightJoints.Curves.Curve.VanishesAlong"
+        }
+      ],
+      "location": "Definition 2.11, p. 8, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "proposition2-12",
+      "kind": "proposition",
+      "statement": "If the sum of point multiplicities exceeds the product of the curve and polynomial degrees, the polynomial vanishes on the curve.",
+      "assumptions": "An irreducible affine curve and distinct rational points on it.",
+      "review": "A Hilbert-function argument gives the intersection upper bound. Powers of point ideals and Chinese remaindering give the local lower bound, including at singular points.",
+      "declarations": [
+        {
+          "module": "TightJoints.Curves.Intersection",
+          "name": "TightJoints.Curves.Curve.proposition2_12"
+        }
+      ],
+      "location": "Proposition 2.12, p. 8, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "proposition2-13",
+      "kind": "proposition",
+      "statement": "A mixed directional jet vanishes at the joint when its transverse order is below the multiplicity along one chosen curve.",
+      "assumptions": "An arbitrary field, with regular marked points and independent chosen tangent directions.",
+      "review": "Commutes the pure operators and applies the chosen jet at the marked point.",
+      "declarations": [
+        {
+          "module": "TightJoints.Curves.MixedJet",
+          "name": "TightJoints.Curves.proposition2_13"
+        }
+      ],
+      "location": "Proposition 2.13, p. 9, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "definition2-10",
+        "definition2-11",
+        "proposition2-5"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "definition2-14",
+      "kind": "definition",
+      "statement": "Entropy in bits is the sum of the probability-weighted negative logarithms.",
+      "assumptions": "Discrete random variables with finite supports.",
+      "review": "The finite-law formula gives zero-mass outcomes contribution zero.",
+      "declarations": [
+        {
+          "module": "TightJoints.CompanionResults",
+          "name": "TightJoints.definition2_14"
+        }
+      ],
+      "location": "Definition 2.14, p. 9, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "definition2-15",
+      "kind": "definition",
+      "statement": "Conditional entropy is the probability-weighted average of the entropies of the conditional distributions.",
+      "assumptions": "Discrete random variables with finite supports.",
+      "review": "Checks both the joint-mass formula and the conditional average in bits.",
+      "declarations": [
+        {
+          "module": "TightJoints.CompanionResults",
+          "name": "TightJoints.definition2_15"
+        },
+        {
+          "module": "TightJoints.CompanionResults",
+          "name": "TightJoints.conditional_average"
+        }
+      ],
+      "location": "Definition 2.15, p. 9, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "definition2-14"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "proposition2-16",
+      "kind": "proposition",
+      "statement": "Joint entropy is the sum of successive conditional entropies.",
+      "assumptions": "Discrete random variables with finite supports.",
+      "review": "Includes the pair identity and induction on a finite list of observations.",
+      "declarations": [
+        {
+          "module": "TightJoints.CompanionResults",
+          "name": "TightJoints.chain_pair"
+        },
+        {
+          "module": "TightJoints.CompanionResults",
+          "name": "TightJoints.proposition2_16"
+        }
+      ],
+      "location": "Proposition 2.16, p. 9, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "definition2-15"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "proposition2-17",
+      "kind": "proposition",
+      "statement": "Joint entropy is at most the sum of the marginal entropies, with equality exactly under mutual independence.",
+      "assumptions": "Discrete random variables with finite supports.",
+      "review": "The equality criterion factors the whole joint probability mass function.",
+      "declarations": [
+        {
+          "module": "TightJoints.CompanionResults",
+          "name": "TightJoints.proposition2_17"
+        }
+      ],
+      "location": "Proposition 2.17, p. 10, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "example1-1",
+      "kind": "example",
+      "statement": "The intersections of d−1 and d members of a general-position hyperplane arrangement give the lines and joints with the two binomial counts.",
+      "assumptions": "An arbitrary field, with M at least d and d at least two for the characterization of every geometric joint.",
+      "review": "Constructs the facet lines, proves the counts and excludes additional joints. In dimension one the ambient line consists entirely of joints.",
+      "declarations": [
+        {
+          "module": "TightJoints.Structural.GenericJoints",
+          "name": "TightJoints.Structural.Generic.Family.example1_1"
+        },
+        {
+          "module": "TightJoints.Structural.GenericJoints",
+          "name": "TightJoints.Structural.Generic.Family.one_dimensional"
+        }
+      ],
+      "location": "Example 1.1, p. 1, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "theorem1-2",
+      "kind": "theorem",
+      "statement": "A configuration with $\\binom{x}{d}$ marked joints has at least $\\binom{x}{d-1}$ lines.",
+      "assumptions": "A finite collection of distinct marked joints with independent chosen line directions. The dimension is positive and x is at least the dimension.",
+      "review": "Uses the polynomial dimension count, a volume inequality, balancing on a critical restriction, and the comparison with the full configuration.",
+      "declarations": [
+        {
+          "module": "TightJoints.CompanionResults",
+          "name": "TightJoints.theorem1_2"
+        }
+      ],
+      "location": "Theorem 1.2, p. 2, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "corollary3-8",
+        "lemma3-9",
+        "lemma3-11"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "lemma3-1",
+      "kind": "lemma",
+      "statement": "The prescribed rectangular families of vanishing directional derivatives force a polynomial of degree below n to be zero.",
+      "assumptions": "A finite collection of distinct marked joints with independent chosen line directions. At least one mark and incidence weights summing to one on each line.",
+      "review": "The difference of a weight and its joint handicap is constant along each marked line. A nonzero jet of least adjusted order gives a contradiction.",
+      "declarations": [
+        {
+          "module": "TightJoints.BoxVanishing",
+          "name": "TightJoints.lemma3_1"
+        }
+      ],
+      "location": "Lemma 3.1, p. 10, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "definition3-2",
+      "kind": "definition",
+      "statement": "Vanishing on a family of tests means that each selected directional derivative vanishes at its marked joint.",
+      "assumptions": "A finite collection of distinct marked joints with independent chosen line directions.",
+      "review": "The family of derivative indices may vary by point.",
+      "declarations": [
+        {
+          "module": "TightJoints.SourceDefinitions",
+          "name": "TightJoints.Lines.VanishesOnTests"
+        }
+      ],
+      "location": "Definition 3.2, p. 11, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "definition2-7"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "lemma3-3",
+      "kind": "lemma",
+      "statement": "Point multiplicity bounds on a marked line force low-order derivatives to vanish along the line.",
+      "assumptions": "An arbitrary field and finitely many ambient coordinates.",
+      "review": "Uses the undivided inequality, which includes one-point lines. Division by the marked count minus one is valid if the line has at least two marks.",
+      "declarations": [
+        {
+          "module": "TightJoints.CompanionResults",
+          "name": "TightJoints.lemma3_3"
+        }
+      ],
+      "location": "Lemma 3.3, p. 12, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "proposition2-3",
+        "corollary2-6"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "definition3-4",
+      "kind": "definition",
+      "statement": "A timestamp orders all joint-order pairs and visits the derivative orders at each joint in increasing order.",
+      "assumptions": "A finite collection of distinct marked joints with independent chosen line directions.",
+      "review": "The timestamp is a bijection to a finite interval. Weighted priorities give such an order after breaking ties.",
+      "declarations": [
+        {
+          "module": "TightJoints.Curves.Stages",
+          "name": "TightJoints.Curves.Timestamp"
+        },
+        {
+          "module": "TightJoints.Timestamp",
+          "name": "TightJoints.timestamp"
+        },
+        {
+          "module": "TightJoints.Timestamp",
+          "name": "TightJoints.stage_increasing"
+        }
+      ],
+      "location": "Definition 3.4, p. 13, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "lemma3-5",
+      "kind": "lemma",
+      "statement": "At every stopping time the recorded derivative conditions guarantee the corresponding point and line multiplicities.",
+      "assumptions": "A finite collection of distinct marked joints with independent chosen line directions.",
+      "review": "Induction handles arbitrary increasing timestamps. The same vanishing conclusions follow from the larger signed test sets for weighted timestamps.",
+      "declarations": [
+        {
+          "module": "TightJoints.LineStages",
+          "name": "TightJoints.Lines.lemma3_5"
+        },
+        {
+          "module": "TightJoints.SignedConsequences",
+          "name": "TightJoints.Lines.signed_vanishing"
+        }
+      ],
+      "location": "Lemma 3.5, p. 13, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "definition3-2",
+        "definition3-4",
+        "lemma3-3",
+        "proposition2-4",
+        "corollary2-9"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "corollary3-6",
+      "kind": "corollary",
+      "statement": "At full time the number of derivative conditions is at least the dimension of the space of polynomials of degree at most n.",
+      "assumptions": "A finite collection of distinct marked joints with independent chosen line directions. At least one mark.",
+      "review": "The evaluation map on all polynomials in the degree range is injective.",
+      "declarations": [
+        {
+          "module": "TightJoints.LineStages",
+          "name": "TightJoints.Lines.corollary3_6"
+        },
+        {
+          "module": "TightJoints.SignedConsequences",
+          "name": "TightJoints.Lines.signed_dimension"
+        }
+      ],
+      "location": "Corollary 3.6, p. 13, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "lemma3-5"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "lemma3-7",
+      "kind": "lemma",
+      "statement": "The signed tests have the printed limiting volume at each joint and stopping fraction. For the original tests the volume is an upper bound.",
+      "assumptions": "A finite collection of distinct marked joints with independent chosen line directions. A weighted priority timestamp with positive weights at every joint. Positive dimension. The normalized visit count at the chosen joint converges.",
+      "review": "The signed inequalities describe exactly the lattice points in the printed polytope subject to the terminating time. The limiting grid count includes zero-volume boundary cases.",
+      "declarations": [
+        {
+          "module": "TightJoints.SignedOrders",
+          "name": "TightJoints.Lines.signedTests_iff"
+        },
+        {
+          "module": "TightJoints.SignedVolume",
+          "name": "TightJoints.Lines.signed_line_limit"
+        },
+        {
+          "module": "TightJoints.StoppingVolume",
+          "name": "TightJoints.Lines.lemma3_7_upper"
+        }
+      ],
+      "location": "Lemma 3.7, p. 14, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "definition3-4"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "corollary3-8",
+      "kind": "corollary",
+      "statement": "The sum of the line polytope volumes is at least the reciprocal factorial of the dimension.",
+      "assumptions": "A finite collection of distinct marked joints with independent chosen line directions. A weighted priority timestamp with positive weights at every joint. At least one mark.",
+      "review": "The dimension estimate and the upper estimate for the normalized original counts suffice.",
+      "declarations": [
+        {
+          "module": "TightJoints.CompanionResults",
+          "name": "TightJoints.corollary3_8"
+        }
+      ],
+      "location": "Corollary 3.8, p. 15, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "corollary3-6",
+        "lemma3-7"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "lemma3-9",
+      "kind": "lemma",
+      "statement": "At a fixed mean parameter the symmetrized polytope maximizes volume. In the positive-mean case equality forces equal parameters.",
+      "assumptions": "Real parameters at most one, with positive ambient dimension.",
+      "review": "Pairwise smoothing and integration yield the inequality and its strictness. Ordered simplex chambers give the uniform-parameter volume.",
+      "declarations": [
+        {
+          "module": "TightJoints.CompanionResults",
+          "name": "TightJoints.lemma3_9"
+        }
+      ],
+      "location": "Lemma 3.9, p. 15, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "claim3-12"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "definition3-10",
+      "kind": "definition",
+      "statement": "A critical line configuration has greater joint-to-line ratio than every configuration with fewer positive marked joints.",
+      "assumptions": "A finite collection of distinct marked joints with independent chosen line directions.",
+      "review": "The global comparison applies in particular to every proper nonempty induced restriction.",
+      "declarations": [
+        {
+          "module": "TightJoints.SourceDefinitions",
+          "name": "TightJoints.Lines.GeometricallyCritical"
+        },
+        {
+          "module": "TightJoints.SourceDefinitions",
+          "name": "TightJoints.Lines.critical_on_restrictions"
+        }
+      ],
+      "location": "Definition 3.10, p. 16, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "lemma3-11",
+      "kind": "lemma",
+      "statement": "A critical configuration admits positive weights that equalize the incidence scores, using the number of selected lines in the average.",
+      "assumptions": "A finite collection of distinct marked joints with independent chosen line directions. Criticality is the geometric comparison in Definition 3.10.",
+      "review": "Restrict to selected lines, apply the strict incidence cuts and use compactness to get positive weights. The selected and original line counts coincide when every line is used.",
+      "declarations": [
+        {
+          "module": "TightJoints.MarkedBalancing",
+          "name": "TightJoints.Lines.lemma3_11_marked"
+        },
+        {
+          "module": "TightJoints.CriticalBalancing",
+          "name": "TightJoints.Configuration.lemma3_11"
+        },
+        {
+          "module": "TightJoints.MassCompact",
+          "name": "TightJoints.Mass.realize"
+        }
+      ],
+      "location": "Lemma 3.11, p. 16, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "definition3-10",
+        "lemma3-13",
+        "lemma3-14"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "claim3-12",
+      "kind": "claim",
+      "statement": "Averaging two parameters with fixed sum increases the area of the two-coordinate section.",
+      "assumptions": "The other coordinates and positive tail parameters are fixed as in the claim.",
+      "review": "The area of the section is computed from its two excluded caps. The strict clause is checked at zero tail.",
+      "declarations": [
+        {
+          "module": "TightJoints.CompanionResults",
+          "name": "TightJoints.claim3_12"
+        },
+        {
+          "module": "TightJoints.CompanionResults",
+          "name": "TightJoints.claim3_12_strict"
+        }
+      ],
+      "location": "Claim 3.12, p. 16, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "lemma3-13",
+      "kind": "lemma",
+      "statement": "For a continuous map satisfying the stated rescaling hypotheses, a sequence of positive inputs makes all output coordinates converge to the same value.",
+      "assumptions": "A finite nonempty index set, constant coordinate sum, monotonicity on each side of a cut and the strict limiting gap.",
+      "review": "Iterates largest-gap rescaling. The common limit is the constant sum divided by the number of coordinates.",
+      "declarations": [
+        {
+          "module": "TightJoints.Equalization",
+          "name": "TightJoints.GapEnergy.lemma3_13"
+        }
+      ],
+      "location": "Lemma 3.13, p. 18, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "lemma3-14",
+      "kind": "lemma",
+      "statement": "The incidence score of a critical configuration satisfies the constant-sum, continuity and two cut hypotheses of Lemma 3.13.",
+      "assumptions": "A finite collection of distinct marked joints with independent chosen line directions. Every counted line has a mark.",
+      "review": "Splits the marked incidences along a cut, computes their limiting mass, and uses the strict density comparison.",
+      "declarations": [
+        {
+          "module": "TightJoints.ScaledMass",
+          "name": "TightJoints.Mass.sum_score"
+        },
+        {
+          "module": "TightJoints.ScaledMass",
+          "name": "TightJoints.Mass.continuous_score"
+        },
+        {
+          "module": "TightJoints.CriticalLimits",
+          "name": "TightJoints.Mass.cut_conditions"
+        },
+        {
+          "module": "TightJoints.CriticalBalancing",
+          "name": "TightJoints.Configuration.lemma3_11"
+        }
+      ],
+      "location": "Lemma 3.14, p. 20, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "definition3-10"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "lemma3-7-printed",
+      "kind": "lemma",
+      "statement": "For the original tests the normalized count always converges to the printed volume.",
+      "assumptions": "A finite collection of distinct marked joints with independent chosen line directions. A weighted priority timestamp with positive weights at every joint. Positive dimension. The normalized visit count at the chosen joint converges.",
+      "review": "A four-by-two grid has no original tests at the chosen joint at a cutoff whose printed polytope has area 1/200.",
+      "declarations": [],
+      "status": "refuted",
+      "discrepancy": "A four-by-two grid has no original tests at the chosen joint at a cutoff whose printed polytope has area 1/200.",
+      "refutation": {
+        "proposition": {
+          "module": "TightJoints.GridFailure",
+          "name": "TightJoints.Grid.PrintedApproximation"
+        },
+        "theorem": {
+          "module": "TightJoints.GridFailure",
+          "name": "TightJoints.Grid.not_printed_lemma3_7"
+        },
+        "corrected_claim": "lemma3-7",
+        "erratum": "ERRATA.md"
+      },
+      "location": "Lemma 3.7 (printed formulation), p. 14, arXiv:2307.15380v3",
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "lemma3-11-printed",
+      "kind": "lemma",
+      "statement": "The mean in the balancing equation counts every supplied line, including those with no chosen incidence.",
+      "assumptions": "A finite collection of distinct marked joints with independent chosen line directions. Criticality is the geometric comparison in Definition 3.10.",
+      "review": "Three concurrent rational lines form one joint. It selects two lines. Each score summand vanishes, while counting all three supplied lines gives a mean of minus one.",
+      "declarations": [],
+      "status": "refuted",
+      "discrepancy": "Three concurrent rational lines form one joint. It selects two lines. Each score summand vanishes, while counting all three supplied lines gives a mean of minus one.",
+      "refutation": {
+        "proposition": {
+          "module": "TightJoints.MarkedBalancing",
+          "name": "TightJoints.Lines.PrintedBalancingAverage"
+        },
+        "theorem": {
+          "module": "TightJoints.MarkedBalancing",
+          "name": "TightJoints.Lines.not_printedBalancingAverage"
+        },
+        "corrected_claim": "lemma3-11",
+        "erratum": "ERRATA.md"
+      },
+      "location": "Lemma 3.11 (printed formulation), p. 16, arXiv:2307.15380v3",
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "theorem1-3",
+      "kind": "theorem",
+      "statement": "A tight line configuration consists of all the indicated intersections of an integral number of hyperplanes in general position.",
+      "assumptions": "An arbitrary field, positive dimension and equality in both binomial counts for a real parameter M ≥ d.",
+      "review": "The local hyperplanes agree along every marked line. The set-family equality classification reconstructs the whole arrangement.",
+      "declarations": [
+        {
+          "module": "TightJoints.Structural.Main",
+          "name": "TightJoints.Structural.theorem1_3"
+        }
+      ],
+      "location": "Theorem 1.3, p. 2, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "lemma4-2"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "definition4-1",
+      "kind": "definition",
+      "statement": "Two joints on a line share all hyperplanes when their d−1 hyperplanes along that line coincide.",
+      "assumptions": "The chosen d directions form a basis at each joint.",
+      "review": "The coordinate hyperplanes omitting the given direction are distinct. Equality of their finite sets expresses sharing.",
+      "declarations": [
+        {
+          "module": "TightJoints.Structural.Hyperplanes",
+          "name": "TightJoints.Structural.linePlanes"
+        },
+        {
+          "module": "TightJoints.Structural.Hyperplanes",
+          "name": "TightJoints.Structural.ShareAll"
+        }
+      ],
+      "location": "Definition 4.1, p. 22, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "lemma4-2",
+      "kind": "lemma",
+      "statement": "In a tight configuration, two joints on the same marked line share all hyperplanes.",
+      "assumptions": "Arbitrary field and positive dimension.",
+      "review": "Transporting the top Taylor terms along the common line identifies the factors. The one-joint case is handled directly.",
+      "declarations": [
+        {
+          "module": "TightJoints.Structural.Main",
+          "name": "TightJoints.Structural.lemma4_2"
+        }
+      ],
+      "location": "Lemma 4.2, p. 22, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "definition4-1",
+        "lemma4-3",
+        "lemma4-4",
+        "lemma4-5",
+        "lemma4-6"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "lemma4-3",
+      "kind": "lemma",
+      "statement": "The parameter M is a positive integer, every line contains M−d+1 marked joints, and the configuration is connected.",
+      "assumptions": "Equality in the point and line counts.",
+      "review": "The conclusion checks all lines. Connectedness means that a marked line crosses every nonempty proper cut.",
+      "declarations": [
+        {
+          "module": "TightJoints.Structural.LineSizes",
+          "name": "TightJoints.Structural.lemma4_3"
+        }
+      ],
+      "location": "Lemma 4.3, p. 23, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "lemma4-4",
+      "kind": "lemma",
+      "statement": "For all sufficiently large degrees there is a nonzero polynomial vanishing on the prescribed jets, with the cutoff shortened at the selected joint.",
+      "assumptions": "A tight configuration, a specified joint, and 0 < ε < 1.",
+      "review": "The removed cap has positive volume. Counting linear conditions leaves a nonzero polynomial for the stated cutoff.",
+      "declarations": [
+        {
+          "module": "TightJoints.Structural.SeparatingPolynomial",
+          "name": "TightJoints.Structural.lemma4_4"
+        }
+      ],
+      "location": "Lemma 4.4, p. 23, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "lemma3-7",
+        "lemma3-9",
+        "lemma4-3"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "lemma4-5",
+      "kind": "lemma",
+      "statement": "The separating polynomial has the stated point and line orders, and has a nonzero new jet at the selected joint.",
+      "assumptions": "The line-order estimate uses M > d.",
+      "review": "The line bound is explicit in M,d,ε. At M=d=2 a separating polynomial can have nonzero restriction to a marked line.",
+      "declarations": [
+        {
+          "module": "TightJoints.Structural.Multiplicity",
+          "name": "TightJoints.Structural.lemma4_5"
+        },
+        {
+          "module": "TightJoints.Structural.Singleton",
+          "name": "TightJoints.Structural.singleton_zero_line_order"
+        }
+      ],
+      "location": "Lemma 4.5, p. 24, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "lemma3-5",
+        "lemma4-4"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "lemma4-6",
+      "kind": "lemma",
+      "statement": "A nonzero derivative of total order near dn/M has every coordinate near n/M.",
+      "assumptions": "The separating polynomial and the line estimates of Lemma 4.5 in the case M > d.",
+      "review": "Individual upper bounds follow from transverse order. Summing the other d−1 upper bounds gives the matching lower bound.",
+      "declarations": [
+        {
+          "module": "TightJoints.Structural.ApexCoordinates",
+          "name": "TightJoints.Structural.lemma4_6"
+        }
+      ],
+      "location": "Lemma 4.6, p. 24, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "lemma4-5"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "example4-7",
+      "kind": "example",
+      "statement": "Six joints in four dimensions attain twelve lines, with a pair sharing only one hyperplane along their line.",
+      "assumptions": "The projected hyperplane arrangement over the reals. The twelve-line lower bound applies over any field.",
+      "review": "The projection, exact incidences, distinct lines and common hyperplane are checked. The sharp line theorem supplies the lower bound.",
+      "declarations": [
+        {
+          "module": "TightJoints.Structural.BollobasEccles",
+          "name": "TightJoints.Structural.BollobasEccles.exact_incidence"
+        },
+        {
+          "module": "TightJoints.Structural.BollobasEccles",
+          "name": "TightJoints.Structural.BollobasEccles.single_shared_plane"
+        },
+        {
+          "module": "TightJoints.Structural.Stability",
+          "name": "TightJoints.Structural.six_joints_lower"
+        }
+      ],
+      "location": "Example 4.7, p. 26, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "conjecture4-8",
+      "kind": "conjecture",
+      "statement": "Does a near-extremal sequence have subfamilies of relative size tending to one that share all hyperplanes along every common marked line?",
+      "assumptions": "A fixed field and dimension, with the binomial line count in the paper.",
+      "review": "Recorded as the paper’s stability conjecture, with both limiting ratios explicit.",
+      "declarations": [
+        {
+          "module": "TightJoints.Structural.Stability",
+          "name": "TightJoints.Structural.Conjecture4_8"
+        }
+      ],
+      "location": "Conjecture 4.8, p. 27, arXiv:2307.15380v3",
+      "status": "statement-only",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "example4-9",
+      "kind": "example",
+      "statement": "The construction by reguli has limiting ratio J/L^(3/2) equal to √(2/27), and no pair on a line shares all hyperplanes.",
+      "assumptions": "The real three-dimensional construction with the specified distinct parameters.",
+      "review": "The intersections, geometric lines, full incidences, common-plane counts and the limit are checked.",
+      "declarations": [
+        {
+          "module": "TightJoints.Structural.RegulusGeometry",
+          "name": "TightJoints.Structural.Regulus.reguli_intersection"
+        },
+        {
+          "module": "TightJoints.Structural.RegulusCount",
+          "name": "TightJoints.Structural.Regulus.incident_iff"
+        },
+        {
+          "module": "TightJoints.Structural.RegulusPlanes",
+          "name": "TightJoints.Structural.Regulus.shared_plane_count"
+        },
+        {
+          "module": "TightJoints.Structural.RegulusCount",
+          "name": "TightJoints.Structural.Regulus.asymptotic"
+        }
+      ],
+      "location": "Example 4.9, p. 27, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "question4-10",
+      "kind": "open-question",
+      "statement": "For a fixed line count, what is the largest joint count when no two distinct joints on a marked line share all hyperplanes?",
+      "assumptions": "A fixed field, dimension and number of lines.",
+      "review": "The set of attainable counts includes the stated pairwise geometric restriction. Its optimum is posed as an open problem.",
+      "declarations": [
+        {
+          "module": "TightJoints.Structural.Stability",
+          "name": "TightJoints.Structural.question4_10_counts"
+        }
+      ],
+      "location": "Question 4.10, p. 28, arXiv:2307.15380v3",
+      "status": "statement-only",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "theorem1-4",
+      "kind": "theorem",
+      "statement": "If the curves form $\\binom{x}{d}$ marked joints, their total degree is at least $\\binom{x}{d-1}$.",
+      "assumptions": "An arbitrary field, with regular marked points and independent chosen tangent directions. Positive ambient dimension and x at least that dimension.",
+      "review": "Chooses an incidence frame at each joint, balances a density-maximizing restriction, applies the volume bound there and lifts it to the original configuration.",
+      "declarations": [
+        {
+          "module": "TightJoints.Curves.Main",
+          "name": "TightJoints.Curves.theorem1_4"
+        },
+        {
+          "module": "TightJoints.Curves.Main",
+          "name": "TightJoints.Curves.sharp_curves"
+        }
+      ],
+      "location": "Theorem 1.4, p. 2, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "corollary5-5",
+        "lemma3-9",
+        "lemma5-7"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "lemma5-1",
+      "kind": "lemma",
+      "statement": "The undivided Bézout inequality forces the specified Hasse derivative to vanish on the curve.",
+      "assumptions": "A degree bound on the polynomial and multiplicity lower bounds at finitely many distinct points of an irreducible curve.",
+      "review": "Works for every number of marked points. Dividing gives the displayed lower bound when the curve has more marked points than its degree.",
+      "declarations": [
+        {
+          "module": "TightJoints.Curves.Intersection",
+          "name": "TightJoints.Curves.Curve.lemma5_1"
+        }
+      ],
+      "location": "Lemma 5.1, p. 28, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "proposition2-12",
+        "corollary2-6"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "lemma5-2",
+      "kind": "lemma",
+      "statement": "Vanishing of the recorded tests gives the point and curve multiplicity bounds at a terminating time.",
+      "assumptions": "An arbitrary field, with regular marked points and independent chosen tangent directions.",
+      "review": "Inducts on the timestamp, with the curve conclusion in undivided Bézout form. The same conclusions hold for the enlarged signed tests.",
+      "declarations": [
+        {
+          "module": "TightJoints.Curves.Vanishing",
+          "name": "TightJoints.Curves.Configuration.lemma5_2"
+        },
+        {
+          "module": "TightJoints.SignedConsequences",
+          "name": "TightJoints.Curves.Configuration.signed_vanishing"
+        }
+      ],
+      "location": "Lemma 5.2, p. 28, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "lemma5-1",
+        "proposition2-13"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "corollary5-3",
+      "kind": "corollary",
+      "statement": "At full time the number of derivative tests is at least the dimension of the space of polynomials of degree at most n.",
+      "assumptions": "An arbitrary field, with regular marked points and independent chosen tangent directions. At least one mark.",
+      "review": "The associated evaluations are injective. Inclusion gives the same count for the signed tests.",
+      "declarations": [
+        {
+          "module": "TightJoints.Curves.Vanishing",
+          "name": "TightJoints.Curves.Configuration.corollary5_3_timed"
+        },
+        {
+          "module": "TightJoints.SignedConsequences",
+          "name": "TightJoints.Curves.Configuration.signed_dimension"
+        }
+      ],
+      "location": "Corollary 5.3, p. 29, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "lemma5-2"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "lemma5-4",
+      "kind": "lemma",
+      "statement": "The modified signed tests have the printed limiting volume at full time. The original tests satisfy the upper estimate.",
+      "assumptions": "An arbitrary field, with regular marked points and independent chosen tangent directions. A weighted priority timestamp with positive weights at every joint.",
+      "review": "The signed Bézout inequalities are the polytope inequalities before rounding. A lattice count proves convergence for the printed degree parameter, including underoccupied curves.",
+      "declarations": [
+        {
+          "module": "TightJoints.Curves.SignedVolume",
+          "name": "TightJoints.Curves.Configuration.lemma5_4_signed"
+        },
+        {
+          "module": "TightJoints.Curves.PrintedVolume",
+          "name": "TightJoints.Curves.Configuration.lemma5_4_upper"
+        }
+      ],
+      "location": "Lemma 5.4, p. 29, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "definition3-4"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "corollary5-5",
+      "kind": "corollary",
+      "statement": "The sum of the curve polytope volumes is at least the reciprocal of the factorial of the ambient dimension.",
+      "assumptions": "An arbitrary field, with regular marked points and independent chosen tangent directions. A weighted priority timestamp with positive weights at every joint. At least one mark.",
+      "review": "Uses the dimension lower bound and the one-sided volume estimate for the actual tests.",
+      "declarations": [
+        {
+          "module": "TightJoints.Curves.PrintedVolume",
+          "name": "TightJoints.Curves.Configuration.corollary5_5_printed"
+        }
+      ],
+      "location": "Corollary 5.5, p. 29, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "corollary5-3",
+        "lemma5-4"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "definition5-6",
+      "kind": "definition",
+      "statement": "A critical geometric curve configuration has higher joint-to-degree ratio than every configuration with fewer positive marked joints.",
+      "assumptions": "An arbitrary field, with regular marked points and independent chosen tangent directions.",
+      "review": "Compares finite sets of rational joints and irreducible curves in the same affine space.",
+      "declarations": [
+        {
+          "module": "TightJoints.SourceDefinitions",
+          "name": "TightJoints.Curves.GeometricallyCritical"
+        }
+      ],
+      "location": "Definition 5.6, p. 30, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "lemma5-7",
+      "kind": "lemma",
+      "statement": "Positive joint weights equalize the incidence scores on a critical configuration.",
+      "assumptions": "An arbitrary field, with regular marked points and independent chosen tangent directions. Each whole curve has at least its degree in marked points.",
+      "review": "On each restriction the cost is the smaller of the curve degree and its remaining marked count. The strict cuts give positive balancing weights.",
+      "declarations": [
+        {
+          "module": "TightJoints.Curves.GeometricBalance",
+          "name": "TightJoints.Curves.lemma5_7"
+        },
+        {
+          "module": "TightJoints.Curves.CostBalance",
+          "name": "TightJoints.Curves.Configuration.lemma5_7"
+        },
+        {
+          "module": "TightJoints.Curves.CriticalRestriction",
+          "name": "TightJoints.Curves.Configuration.balanced_restriction"
+        }
+      ],
+      "location": "Lemma 5.7, p. 30, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "definition5-6",
+        "lemma3-13"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "lemma5-1-printed",
+      "kind": "lemma",
+      "statement": "The divided formula gives a curve multiplicity lower bound for all numbers of marks.",
+      "assumptions": "A degree bound on the polynomial and multiplicity lower bounds at finitely many distinct points of an irreducible curve.",
+      "review": "With one marked point on a parabola the displayed quotient for the constant polynomial one can be positive.",
+      "declarations": [],
+      "status": "refuted",
+      "discrepancy": "With one marked point on a parabola the displayed quotient for the constant polynomial one can be positive.",
+      "refutation": {
+        "proposition": {
+          "module": "TightJoints.Curves.DividedBound",
+          "name": "TightJoints.Curves.PrintedLemma5_1"
+        },
+        "theorem": {
+          "module": "TightJoints.Curves.DividedBound",
+          "name": "TightJoints.Curves.not_printed_lemma5_1"
+        },
+        "corrected_claim": "lemma5-1",
+        "erratum": "ERRATA.md"
+      },
+      "location": "Lemma 5.1 (printed formulation), p. 28, arXiv:2307.15380v3",
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "lemma5-4-printed",
+      "kind": "lemma",
+      "statement": "The full-time count of the original curve tests has the printed limiting volume for every positive weight vector.",
+      "assumptions": "An arbitrary field, with regular marked points and independent chosen tangent directions. A weighted priority timestamp with positive weights at every joint.",
+      "review": "The four-by-two degree-one grid misses a region of positive area even at full time.",
+      "declarations": [],
+      "status": "refuted",
+      "discrepancy": "The four-by-two degree-one grid misses a region of positive area even at full time.",
+      "refutation": {
+        "proposition": {
+          "module": "TightJoints.SourceDefinitions",
+          "name": "TightJoints.Grid.PrintedCurveApproximation"
+        },
+        "theorem": {
+          "module": "TightJoints.SourceDefinitions",
+          "name": "TightJoints.Grid.not_printedCurveApproximation"
+        },
+        "corrected_claim": "lemma5-4",
+        "erratum": "ERRATA.md"
+      },
+      "location": "Lemma 5.4 (printed formulation), p. 29, arXiv:2307.15380v3",
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "theorem1-6",
+      "kind": "theorem",
+      "statement": "The entropy multiplicity satisfies the sharp degree inequality with the explicit factorial constant.",
+      "assumptions": "Finite labeled families of irreducible affine varieties over a field, with independent smooth tangent spaces at marked joints and total multiplicity s greater than one.",
+      "review": "Proves the bound for every admissible configuration and realizes the lower limit for the best constant.",
+      "declarations": [
+        {
+          "module": "TightJoints.GeometryBound",
+          "name": "TightJoints.Varieties.theorem1_6"
+        }
+      ],
+      "location": "Theorem 1.6, p. 4, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "theorem6-6"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "definition6-1",
+      "kind": "definition",
+      "statement": "The edges at a joint are all transverse choices with the prescribed color multiplicities. Its packing number is the largest number of pairwise disjoint such edges.",
+      "assumptions": "Finite labeled families of irreducible affine varieties over a field, with independent smooth tangent spaces at marked joints and total multiplicity s greater than one.",
+      "review": "Labels distinguish repeated varieties, and disjointness counts each labeled copy once.",
+      "declarations": [
+        {
+          "module": "TightJoints.VarietyMultiplicity",
+          "name": "TightJoints.Varieties.edgesAt"
+        },
+        {
+          "module": "TightJoints.EntropyMultiplicity",
+          "name": "TightJoints.Multiplicity.packings"
+        },
+        {
+          "module": "TightJoints.EntropyMultiplicity",
+          "name": "TightJoints.Multiplicity.packingNumber"
+        }
+      ],
+      "location": "Definition 6.1, p. 31, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "theorem6-3",
+      "kind": "theorem",
+      "statement": "The sum of the packing multiplicities to the power s/(s−1) satisfies the sharp degree bound.",
+      "assumptions": "Finite labeled families of irreducible affine varieties over a field, with independent smooth tangent spaces at marked joints and total multiplicity s greater than one.",
+      "review": "The upper estimate and sharpness together determine the least admissible constant.",
+      "declarations": [
+        {
+          "module": "TightJoints.GeometryBound",
+          "name": "TightJoints.Varieties.theorem6_3"
+        }
+      ],
+      "location": "Theorem 6.3, p. 31, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "sec6-entropy-handicap",
+        "proposition6-5"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "definition6-4",
+      "kind": "definition",
+      "statement": "The entropy multiplicity is the maximum weighted product of the vertex marginals over all probability laws on the edges at a joint.",
+      "assumptions": "A finite uniform hypergraph with at least one transverse edge at the marked joint.",
+      "review": "Maximizes a continuous function on the probability simplex. A zero marginal contributes a factor of one.",
+      "declarations": [
+        {
+          "module": "TightJoints.EntropyMultiplicity",
+          "name": "TightJoints.Multiplicity.entropyMultiplicity"
+        },
+        {
+          "module": "TightJoints.EntropyMultiplicity",
+          "name": "TightJoints.Multiplicity.value_product"
+        },
+        {
+          "module": "TightJoints.EntropyMultiplicity",
+          "name": "TightJoints.Multiplicity.exists_optimal"
+        }
+      ],
+      "location": "Definition 6.4, p. 35, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "proposition6-5",
+      "kind": "proposition",
+      "statement": "The entropy multiplicity dominates the packing number and the stated factorial multiple of the edge count to the power 1/s.",
+      "assumptions": "Finite labeled families of irreducible affine varieties over a field, with independent smooth tangent spaces at marked joints and total multiplicity s greater than one.",
+      "review": "Uses a law supported on a maximum packing for the first bound and an edge law with a vertex-entropy estimate for the second.",
+      "declarations": [
+        {
+          "module": "TightJoints.PackingMultiplicity",
+          "name": "TightJoints.Multiplicity.packing_le_entropyMultiplicity"
+        },
+        {
+          "module": "TightJoints.CountingMultiplicity",
+          "name": "TightJoints.Multiplicity.count_le_entropyMultiplicity"
+        }
+      ],
+      "location": "Proposition 6.5, p. 35, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "definition6-1",
+        "definition6-4"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "theorem6-6",
+      "kind": "theorem",
+      "statement": "The entropy multiplicity has the same sharp factorial constant as the packing multiplicity.",
+      "assumptions": "Finite labeled families of irreducible affine varieties over a field, with independent smooth tangent spaces at marked joints and total multiplicity s greater than one.",
+      "review": "The optimized marginal law supplies the weights in the allocation argument. The packing extremizers enforce sharpness.",
+      "declarations": [
+        {
+          "module": "TightJoints.GeometryBound",
+          "name": "TightJoints.Varieties.entropy_upper"
+        },
+        {
+          "module": "TightJoints.GeometryBound",
+          "name": "TightJoints.Varieties.theorem1_6"
+        },
+        {
+          "module": "TightJoints.GeometryBound",
+          "name": "TightJoints.Varieties.theorem6_3"
+        }
+      ],
+      "location": "Theorem 6.6, p. 36, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "sec6-entropy-handicap",
+        "definition6-4"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "corollary6-7",
+      "kind": "corollary",
+      "statement": "The degree bound for selected transverse incidence tuples extends to arbitrary nonnegative real variety weights.",
+      "assumptions": "Finite labeled families of irreducible affine varieties over a field, with independent smooth tangent spaces at marked joints and total multiplicity s greater than one.",
+      "review": "Integer copies establish the positive integral case. Homogeneity and continuity give all real weights including zero.",
+      "declarations": [
+        {
+          "module": "TightJoints.WeightedLimit",
+          "name": "TightJoints.Varieties.corollary6_7"
+        }
+      ],
+      "location": "Corollary 6.7, p. 37, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "theorem6-6"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "corollary6-8",
+      "kind": "corollary",
+      "statement": "The importance bound uses marked incidences divided by degree, or the original incidence count for degree-one varieties.",
+      "assumptions": "Finite labeled families of irreducible affine varieties over a field, with independent smooth tangent spaces at marked joints and total multiplicity s greater than one.",
+      "review": "Apply the weighted inequality to the degree-normalized incidence weights. Each class sum then counts marked incidence slots.",
+      "declarations": [
+        {
+          "module": "TightJoints.Varieties.ImportanceMain",
+          "name": "TightJoints.Varieties.corollary6_8"
+        },
+        {
+          "module": "TightJoints.Varieties.ImportanceMain",
+          "name": "TightJoints.Varieties.corollary6_8_degree_one"
+        }
+      ],
+      "location": "Corollary 6.8, p. 37, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [
+        "corollary6-7"
+      ],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "corollary6-8-printed",
+      "kind": "corollary",
+      "statement": "The importance bound with unnormalized marked incidence counts holds for arbitrary degrees.",
+      "assumptions": "Finite labeled families of irreducible affine varieties over a field, with independent smooth tangent spaces at marked joints and total multiplicity s greater than one.",
+      "review": "The transverse intersections of the rational line y=x and cubic y=x³ give average importance nine against the printed upper bound six.",
+      "declarations": [],
+      "status": "refuted",
+      "discrepancy": "The transverse intersections of the rational line y=x and cubic y=x³ give average importance nine against the printed upper bound six.",
+      "refutation": {
+        "proposition": {
+          "module": "TightJoints.Varieties.IncidenceCounterexample",
+          "name": "TightJoints.Varieties.PrintedCorollary6_8"
+        },
+        "theorem": {
+          "module": "TightJoints.Varieties.IncidenceCounterexample",
+          "name": "TightJoints.Varieties.Incidence.not_printedCorollary6_8"
+        },
+        "corrected_claim": "corollary6-8",
+        "erratum": "ERRATA.md"
+      },
+      "location": "Corollary 6.8 (printed formulation), p. 37, arXiv:2307.15380v3",
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "remark6-8-exponent",
+      "kind": "claim",
+      "statement": "The power-mean exponent is optimal, already for affine flats.",
+      "assumptions": "Positive dimensions and multiplicities with at least two incidence slots in total.",
+      "review": "The construction has sN+1 distinct marked sites. Its central importance is (N+1) to the power s. Every larger exponent eventually violates any fixed linear bound.",
+      "declarations": [
+        {
+          "module": "TightJoints.Varieties.ImportanceJoints",
+          "name": "TightJoints.Varieties.Importance.joint"
+        },
+        {
+          "module": "TightJoints.Varieties.ImportanceJoints",
+          "name": "TightJoints.Varieties.Importance.site_count"
+        },
+        {
+          "module": "TightJoints.Varieties.ImportanceJoints",
+          "name": "TightJoints.Varieties.Importance.central_importance"
+        },
+        {
+          "module": "TightJoints.Varieties.ImportanceExponent",
+          "name": "TightJoints.Varieties.Importance.sharp_exponent"
+        }
+      ],
+      "location": "Remark after Corollary 6.8, p. 38, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "theorem1-5a",
+      "kind": "theorem",
+      "statement": "The number of joints is bounded by the sharp packing constant times the product of the class degrees to the powers mᵢ/(s−1).",
+      "assumptions": "Finite labeled families over an arbitrary field. Dimensions and multiplicities are positive and s = Σᵢ mᵢ > 1. Each selected joint is a distinct rational point where the chosen smooth tangent directions span the ambient space.",
+      "review": "A singleton transverse edge gives packing number at least one. Applying the packing inequality counts every marked point once. The Section 7 form raises both sides to the integer power s−1.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "TightJoints.Varieties.Consequences",
+          "name": "TightJoints.Varieties.theorem1_5a"
+        },
+        {
+          "module": "TightJoints.Varieties.Consequences",
+          "name": "TightJoints.Varieties.geometric_unweighted"
+        },
+        {
+          "module": "TightJoints.Varieties.CountingConsequences",
+          "name": "TightJoints.Varieties.simple_of_packing"
+        }
+      ],
+      "location": "Theorem 1.5(a), p. 3, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "theorem1-5b",
+      "kind": "theorem",
+      "statement": "Summing the number of unordered joint-forming choices at each point to the power 1/(s−1) costs an extra factor (∏ᵢ mᵢᵐⁱ/mᵢ!)^(1/(s−1)) relative to the entropy bound.",
+      "assumptions": "Finite labeled families over an arbitrary field. Dimensions and multiplicities are positive and s = Σᵢ mᵢ > 1. Each selected joint is a distinct rational point where the chosen smooth tangent directions span the ambient space.",
+      "review": "The finite choice family consists of transverse subsets with exactly mᵢ labels of each color. The second inequality in Proposition 6.5 and Theorem 6.6 give the stated bound from [21, Theorem 1.10(b)].",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "TightJoints.Varieties.Consequences",
+          "name": "TightJoints.Varieties.theorem1_5b"
+        },
+        {
+          "module": "TightJoints.Varieties.CountingConsequences",
+          "name": "TightJoints.Varieties.edge_count_weight"
+        },
+        {
+          "module": "TightJoints.Varieties.CountingConsequences",
+          "name": "TightJoints.Varieties.choices_of_entropy"
+        }
+      ],
+      "location": "Theorem 1.5(b), p. 3, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "example6-2",
+      "kind": "example",
+      "statement": "The packing multiplicity is five at a six-fold vertex of the four-wise intersections of hyperplanes in six dimensions.",
+      "assumptions": "The four-wise intersections are nonempty two-flats. Exactly six hyperplanes pass through the point and their independent normals admit dual coordinates there.",
+      "review": "The 15 incident four-subsets are the complements of pairs of the six hyperplanes. Five perfect matchings of K₆ give disjoint transverse triples of planes. Any packing uses three distinct planes per triple, so its size is at most five.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "TightJoints.Varieties.ExampleSixTwo",
+          "name": "TightJoints.Varieties.SixPlanes.example6_2"
+        },
+        {
+          "module": "TightJoints.Varieties.SixPlanes",
+          "name": "TightJoints.Varieties.SixPlanes.packing_five"
+        }
+      ],
+      "location": "Example 6.2, p. 31, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "sec6-variety-jets",
+      "kind": "other",
+      "statement": "Marked point ideals and smooth local Taylor maps supply the order filtrations on each variety. Their normalized dimensions have the degree and factorial specified in the paper.",
+      "assumptions": "An irreducible affine variety is given by its prime ideal and the eventual Hilbert polynomial of its filtered coordinate ring. Smoothness is smoothness over the ground field on a principal neighborhood of the point.",
+      "review": "The coordinate-ring normalization and the local maps are proved independently. The nonconstant Hilbert coefficients and the starting degree are arbitrary. Nilpotent lifting supplies formal parameters for prescribed tangent directions, including over finite fields and in positive characteristic. Reference [21]: https://doi.org/10.1007/s00039-022-00597-5 .",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "TightJoints.Varieties.Basic",
+          "name": "TightJoints.Varieties.Variety"
+        },
+        {
+          "module": "TightJoints.Varieties.Hilbert",
+          "name": "TightJoints.Varieties.Variety.hilbert_scale"
+        },
+        {
+          "module": "TightJoints.Varieties.Hilbert",
+          "name": "TightJoints.Varieties.Variety.hilbert_layer"
+        },
+        {
+          "module": "TightJoints.Varieties.Lifting",
+          "name": "TightJoints.Varieties.Variety.lift_tangent"
+        },
+        {
+          "module": "TightJoints.Varieties.Parametrization",
+          "name": "TightJoints.Varieties.Variety.parameters_respect"
+        }
+      ],
+      "location": "Section 6, smooth jets and Hilbert dimension from [21, §§4–5], p. 32, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "sec6-rank-allocation",
+      "kind": "other",
+      "statement": "Ordered rank increments exhaust the polynomial space. Lowering handicaps across a cut changes normalized ranks by a quantity tending to zero.",
+      "assumptions": "Distinct finite marked points, prescribed tie order and integer handicaps. The exact rank sum uses a variety containing a marked site. Unused varieties require only an upper bound.",
+      "review": "Krull intersection gives a finite cutoff. Multiplication by a separator gives the Hilbert-layer bound. The selected independent local tests detect every ambient polynomial via commuting Hasse operators at a transverse joint.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "TightJoints.Varieties.Ranks",
+          "name": "TightJoints.Varieties.Sites.point_exhaustion"
+        },
+        {
+          "module": "TightJoints.Varieties.Separator",
+          "name": "TightJoints.Varieties.Sites.layer_rank"
+        },
+        {
+          "module": "TightJoints.Varieties.Layers",
+          "name": "TightJoints.Varieties.Sites.order_layer_sum"
+        },
+        {
+          "module": "TightJoints.Varieties.Clock",
+          "name": "TightJoints.Varieties.Sites.assigned_total"
+        },
+        {
+          "module": "TightJoints.Varieties.Variation",
+          "name": "TightJoints.Varieties.Incidences.count_shift"
+        },
+        {
+          "module": "TightJoints.Varieties.Transverse",
+          "name": "TightJoints.Varieties.transverse_detect"
+        },
+        {
+          "module": "TightJoints.Varieties.Ambient",
+          "name": "TightJoints.Varieties.Incidences.spanning"
+        }
+      ],
+      "location": "Section 6, independent interpolation and handicap estimates from [21], p. 32, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "sec6-entropy-handicap",
+      "kind": "other",
+      "statement": "At each connected component there are limiting allocations b and a common positive W with geometric degree capacities, balanced marginal products and the ambient factorial lower bound.",
+      "assumptions": "Use positive weights on the marked points and edge laws supported on smooth transverse tuples. Connectivity refers to shared varieties of positive marginal. A zero marginal contributes a factor one.",
+      "review": "The finite proof balances the weighted objective using local rank changes and lexicographic minimization. Compactness gives a common subsequence. The edge geometric-mean estimate and the full ambient rank bound give a strictly positive W.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "TightJoints.Varieties.WeightedBalance",
+          "name": "TightJoints.Varieties.weighted_handicap"
+        },
+        {
+          "module": "TightJoints.Varieties.EdgeMean",
+          "name": "TightJoints.Varieties.edge_geometric"
+        },
+        {
+          "module": "TightJoints.Varieties.WeightedSpanning",
+          "name": "TightJoints.Varieties.Incidences.weighted_spanning"
+        },
+        {
+          "module": "TightJoints.Varieties.BalancedCounts",
+          "name": "TightJoints.Varieties.Incidences.balanced_counts"
+        },
+        {
+          "module": "TightJoints.Varieties.Connected",
+          "name": "TightJoints.Varieties.connected_degree_allocation"
+        }
+      ],
+      "location": "Section 6.2, weighted modification of [21, Lemma 5.10], p. 36, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "remark6-3-packing",
+      "kind": "claim",
+      "statement": "The interpolation method in [21] proves the optimal uniform constant for packing multiplicity.",
+      "assumptions": "Finite labeled families over an arbitrary field. Dimensions and multiplicities are positive and s = Σᵢ mᵢ > 1. Each selected joint is a distinct rational point where the chosen smooth tangent directions span the ambient space.",
+      "review": "The same geometric allocation and factorial hyperplane packing give the upper bound and optimality. Theorem 1.5(a) follows upon counting each point once.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "TightJoints.GeometryBound",
+          "name": "TightJoints.Varieties.theorem6_3"
+        },
+        {
+          "module": "TightJoints.Varieties.Consequences",
+          "name": "TightJoints.Varieties.theorem1_5a"
+        }
+      ],
+      "location": "Remark after Theorem 6.3, p. 33, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "remark6-6-extremizer",
+      "kind": "claim",
+      "statement": "For the hyperplane arrangement used to prove sharpness of the entropy bound, the unordered-choice expression in Proposition 6.5 is strictly smaller than the factorial packing.",
+      "assumptions": "Theorem 6.3 arrangement with mᵢ kᵢ! (d−kᵢ)! copies of each (d−kᵢ)-fold intersection, at a d-fold vertex. Each kᵢ is positive and s>1.",
+      "review": "All ordered choices from flats inside a fixed hyperplane through the vertex fail the ambient basis test. The ordered count has a strict integer deficit independent of the total number of hyperplanes, while the actual packing supplies d! disjoint transverse tuples.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "TightJoints.Varieties.SharpnessFaces",
+          "name": "TightJoints.Extremizer.hyperplane_obstruction"
+        },
+        {
+          "module": "TightJoints.Varieties.SharpnessCount",
+          "name": "TightJoints.Extremizer.extremizer_ordered_gap"
+        },
+        {
+          "module": "TightJoints.Varieties.SharpnessComparison",
+          "name": "TightJoints.Extremizer.extremizer_count_strict"
+        },
+        {
+          "module": "TightJoints.PackingOptimality",
+          "name": "TightJoints.Extremizer.factorial_packing"
+        }
+      ],
+      "location": "Remark after Theorem 6.6, comparison on the extremal arrangement, p. 37, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "remark6-6-general-position",
+      "kind": "claim",
+      "statement": "For local families where every admissible selection of tangent flats is transverse, Proposition 6.5 can be sharp. With proportional class sizes its counting comparison tends to equality.",
+      "assumptions": "Color i has mᵢ N incident labels, s>0, and every selection of mᵢ labels of each color forms a joint. N tends to infinity.",
+      "review": "The actual number of choices is ∏ᵢ binom(mᵢN,mᵢ). Sampling a vertex of the random edge gives entropy multiplicity at most N. The normalized binomial products tend to one. This asymptotic statement allows a strict finite gap when a color occurs more than once. With one label of each color per edge, the ratio is exactly one at every positive finite class size.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "TightJoints.Varieties.GeneralPositionChoices",
+          "name": "TightJoints.Multiplicity.GeneralPosition.edges_general_position"
+        },
+        {
+          "module": "TightJoints.Varieties.GeneralPositionChoices",
+          "name": "TightJoints.Multiplicity.GeneralPosition.choices_card"
+        },
+        {
+          "module": "TightJoints.Varieties.GeneralPositionChoices",
+          "name": "TightJoints.Multiplicity.GeneralPosition.entropy_cap"
+        },
+        {
+          "module": "TightJoints.Varieties.GeneralPositionLimit",
+          "name": "TightJoints.Multiplicity.GeneralPosition.general_position_sharp"
+        },
+        {
+          "name": "TightJoints.Multiplicity.GeneralPosition.general_position_exact",
+          "module": "TightJoints.Varieties.GeneralPositionLimit"
+        }
+      ],
+      "location": "Remark after Theorem 6.6, local sharpness in general position, p. 37, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "partial-minimum",
+      "kind": "definition",
+      "statement": "The function $f(r,m,k)$ is the minimum size of a family of facets containing at least $r-k$ facets of each of $m$ distinct $r$-sets.",
+      "assumptions": "Finite families of subsets of the natural numbers, with $r>0$ and $0\\le k\\le r$.",
+      "review": "A certificate records both uniformities, the exact size of the top layer and the number of available facets. The minimum is attained.",
+      "declarations": [
+        {
+          "module": "TightJoints.SetTheory.PartialBound",
+          "name": "TightJoints.SetTheory.Certificate"
+        },
+        {
+          "module": "TightJoints.SetTheory.PartialBound",
+          "name": "TightJoints.SetTheory.partialMinimum"
+        },
+        {
+          "module": "TightJoints.SetTheory.PartialBound",
+          "name": "TightJoints.SetTheory.minimum_certified"
+        }
+      ],
+      "location": "§1.5, minimum partial shadow, p. 5, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "theorem1-7",
+      "kind": "theorem",
+      "statement": "If $m=\\binom{x}{r-k}$, then $f(r,m,k)\\ge\\binom{x}{r-k-1}$.",
+      "assumptions": "Positive integers $r,m$, $0\\le k\\le r$, and real $x\\ge r-k$. A negative lower binomial index has value zero.",
+      "review": "The proof on p. 40 maps a partial-shadow certificate to joints and lines and applies the sharp geometric count. Lean uses the independently proved partial-shadow bound in the companion package. The rank-zero endpoint follows directly.",
+      "declarations": [
+        {
+          "module": "TightJoints.SetTheory.PartialBound",
+          "name": "TightJoints.SetTheory.theorem1_7_bound"
+        }
+      ],
+      "dependencies": [
+        "partial-minimum",
+        "line-partial-shadow"
+      ],
+      "location": "Theorem 1.7, lower bound, p. 5, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "theorem1-7-equality",
+      "kind": "theorem",
+      "statement": "Equality forces an integer $x$ and a common $k$-set $Y$. For some $x$-set $X$ disjoint from $Y$, the two families consist precisely of $Y$ adjoined to the $(r-k)$- and $(r-k-1)$-subsets of $X$.",
+      "assumptions": "A partial-shadow certificate, $k<r$, $x\\ge r-k$, and equality in both binomial counts.",
+      "review": "The argument on p. 40 uses the geometric structure theorem. All points on a common line agree on their redundant labels. Connectivity gives a common $Y$, then counting recovers both complete layers.",
+      "declarations": [
+        {
+          "module": "TightJoints.SetTheory.Incidence",
+          "name": "TightJoints.SetTheory.incidence_model"
+        },
+        {
+          "module": "TightJoints.SetTheory.Core",
+          "name": "TightJoints.SetTheory.common_redundant"
+        },
+        {
+          "module": "TightJoints.SetTheory.Core",
+          "name": "TightJoints.SetTheory.equality_finite"
+        },
+        {
+          "module": "TightJoints.SetTheory.Equality",
+          "name": "TightJoints.SetTheory.theorem1_7_equality"
+        }
+      ],
+      "dependencies": [
+        "theorem1-7"
+      ],
+      "location": "Theorem 1.7, equality for positive rank, p. 5, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "partial-equality-printed",
+      "kind": "claim",
+      "statement": "The printed equality characterization also includes $k=r$.",
+      "assumptions": "The hypothesis $x\\ge r-k$ allows a nonintegral $x$ when $k=r$.",
+      "review": "For $r=k=m=1$ a singleton with empty partial shadow attains equality at $x=1/2$. No finite set has that cardinality.",
+      "declarations": [],
+      "status": "refuted",
+      "discrepancy": "The equality characterization needs $k<r$. The numerical bound holds throughout the stated range.",
+      "refutation": {
+        "proposition": {
+          "module": "TightJoints.SetTheory.PrintedStatements",
+          "name": "TightJoints.SetTheory.PrintedPartialEquality"
+        },
+        "theorem": {
+          "module": "TightJoints.SetTheory.PrintedStatements",
+          "name": "TightJoints.SetTheory.not_printedPartialEquality"
+        },
+        "corrected_claim": "theorem1-7-equality",
+        "erratum": "ERRATA.md"
+      },
+      "location": "Theorem 1.7, printed equality endpoint, p. 5, arXiv:2307.15380v3",
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "definition7-1",
+      "kind": "definition",
+      "statement": "An unprojected joint has $m_i$ chosen faces from class $i$. Their complements in its $d$-set partition that set into blocks of the prescribed dimensions.",
+      "assumptions": "Positive dimensions $k_i$ and multiplicities $m_i$, with $d=\\sum_i k_i m_i$. Use the $d$-sets in the preceding geometric description.",
+      "review": "The Lean predicate marks each face by its class and slot. At projection parameter zero, the total complement size equals $d$, so disjointness gives a partition.",
+      "declarations": [
+        {
+          "module": "TightJoints.SetTheory.Systems",
+          "name": "TightJoints.SetTheory.dimension"
+        },
+        {
+          "module": "TightJoints.SetTheory.Systems",
+          "name": "TightJoints.SetTheory.Slot"
+        },
+        {
+          "module": "TightJoints.SetTheory.Systems",
+          "name": "TightJoints.SetTheory.JointSet"
+        },
+        {
+          "module": "TightJoints.SetTheory.Systems",
+          "name": "TightJoints.SetTheory.JointSystem"
+        },
+        {
+          "module": "TightJoints.SetTheory.Systems",
+          "name": "TightJoints.SetTheory.partition_zero"
+        }
+      ],
+      "location": "Definition 7.1, p. 38, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "definition7-2",
+      "kind": "definition",
+      "statement": "A projected joint is a $(d+\\delta)$-set containing the chosen $(d+\\delta-k_i)$-faces. Their complements are pairwise disjoint.",
+      "assumptions": "The positive dimensions and multiplicities of Definition 7.1 and $\\delta\\ge0$.",
+      "review": "Containment gives each complement size $k_i$. The $\\delta$ unused labels are the redundant part of the joint.",
+      "declarations": [
+        {
+          "module": "TightJoints.SetTheory.Systems",
+          "name": "TightJoints.SetTheory.JointSet"
+        },
+        {
+          "module": "TightJoints.SetTheory.Systems",
+          "name": "TightJoints.SetTheory.JointSystem"
+        },
+        {
+          "module": "TightJoints.SetTheory.Systems",
+          "name": "TightJoints.SetTheory.partition_zero"
+        }
+      ],
+      "dependencies": [
+        "definition7-1"
+      ],
+      "location": "Definition 7.2, projected joint sets, p. 39, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "facet-interpretation-printed",
+      "kind": "claim",
+      "statement": "The disjoint-complement condition printed in Definition 7.2 is claimed to yield $d$ contained facets in the line specialization.",
+      "assumptions": "A $(d+\\delta)$-set, a family of $(d+\\delta-1)$-sets, and $d$ distinct selected members.",
+      "review": "Take the marked set $\\{0,1,2\\}$ and faces $\\{0,1\\}$ and $\\{2,3\\}$. The two complements are disjoint and only the first face is contained.",
+      "declarations": [],
+      "status": "refuted",
+      "discrepancy": "Require each chosen face to be contained in the marked set in Definition 7.2.",
+      "refutation": {
+        "proposition": {
+          "module": "TightJoints.SetTheory.PrintedStatements",
+          "name": "TightJoints.SetTheory.PrintedFacetInterpretation"
+        },
+        "theorem": {
+          "module": "TightJoints.SetTheory.PrintedStatements",
+          "name": "TightJoints.SetTheory.not_printedFacetInterpretation"
+        },
+        "corrected_claim": "line-partial-shadow",
+        "erratum": "ERRATA.md"
+      },
+      "location": "Definition 7.2 and the facet interpretation in §7.1, p. 39, arXiv:2307.15380v3",
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "projection-realization",
+      "kind": "construction",
+      "statement": "Each projected joint set system gives distinct marked geometric joints with the specified incident flats in dimension $d$.",
+      "assumptions": "A field sufficiently large in terms of the finite support and $d$. Every infinite field qualifies.",
+      "review": "The construction uses intersections of evaluation hyperplanes and one common projection. An explicit basis proves transversality at every marked joint. Proper flat labels in each class give distinct affine flats.",
+      "declarations": [
+        {
+          "module": "TightJoints.SetTheory.Hyperplanes",
+          "name": "TightJoints.SetTheory.Projected.projection_of_intersection"
+        },
+        {
+          "module": "TightJoints.SetTheory.FlatSeparation",
+          "name": "TightJoints.SetTheory.Projected.flat_injective"
+        },
+        {
+          "module": "TightJoints.SetTheory.FlatModel",
+          "name": "TightJoints.SetTheory.FlatModel"
+        },
+        {
+          "module": "TightJoints.SetTheory.FiniteGround",
+          "name": "TightJoints.SetTheory.realize_system"
+        },
+        {
+          "module": "TightJoints.SetTheory.FiniteGround",
+          "name": "TightJoints.SetTheory.realize_infinite"
+        }
+      ],
+      "dependencies": [
+        "definition7-2"
+      ],
+      "location": "§7, realization by projected hyperplanes, p. 39, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "joint-constants",
+      "kind": "claim",
+      "statement": "The optimal unprojected, projected and geometric constants exist and satisfy $C^G\\le C^P\\le C$.",
+      "assumptions": "Positive dimensions and multiplicities and $s=\\sum_i m_i\\ge2$.",
+      "review": "The projected flats give smooth, degree-one varieties with the same incidence and tangent spaces. The Section 6 estimate supplies an admissible geometric constant. Closedness gives attainment of each infimum.",
+      "declarations": [
+        {
+          "module": "TightJoints.SetTheory.ConstructionsConstants",
+          "name": "TightJoints.SetTheory.genericConstant"
+        },
+        {
+          "module": "TightJoints.SetTheory.ConstructionsConstants",
+          "name": "TightJoints.SetTheory.projectedConstant"
+        },
+        {
+          "module": "TightJoints.SetTheory.ConstructionsConstants",
+          "name": "TightJoints.SetTheory.geometricConstant"
+        },
+        {
+          "module": "TightJoints.SetTheory.CoordinateJoints",
+          "name": "TightJoints.SetTheory.FlatModel.algebraic_joint"
+        },
+        {
+          "module": "TightJoints.SetTheory.ConstructionsConstants",
+          "name": "TightJoints.SetTheory.projected_of_geometric"
+        },
+        {
+          "module": "TightJoints.SetTheory.BestConstants",
+          "name": "TightJoints.SetTheory.best_constants"
+        }
+      ],
+      "dependencies": [
+        "projection-realization"
+      ],
+      "location": "§7, comparison of the three constants, p. 39, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "line-partial-shadow",
+      "kind": "claim",
+      "statement": "For lines, a projected joint contains at least $d$ distinct codimension-one faces. The minimum possible family size is $f(d+\\delta,J,\\delta)$.",
+      "assumptions": "Dimension $d>0$, projection parameter $\\delta\\ge0$, and $J$ marked sets. Each selected face lies in its marked set.",
+      "review": "The positions in a joint correspond to distinct omitted labels. At $\\delta=0$ all $d$ facets must occur, giving the ordinary lower shadow.",
+      "declarations": [
+        {
+          "module": "TightJoints.SetTheory.Systems",
+          "name": "TightJoints.SetTheory.line_joint_iff"
+        },
+        {
+          "module": "TightJoints.SetTheory.ProjectionMinimum",
+          "name": "TightJoints.SetTheory.line_system_iff"
+        },
+        {
+          "module": "TightJoints.SetTheory.PartialBound",
+          "name": "TightJoints.SetTheory.minimum_certified"
+        }
+      ],
+      "dependencies": [
+        "definition7-2",
+        "partial-minimum"
+      ],
+      "location": "§7.1, lines and partial shadows, p. 39, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "six-set-comparison",
+      "kind": "example",
+      "statement": "The example has $f(5,6,1)\\le12<13=f(4,6,0)$ and gives six joints on twelve lines in four dimensions.",
+      "assumptions": "Six marked sets. The geometric realization is over the reals.",
+      "review": "The projected family uses all five-subsets of a six-set and twelve of its four-subsets. A separate finite shadow argument proves the exact value 13 in the unprojected case.",
+      "declarations": [
+        {
+          "module": "TightJoints.SetTheory.SixSets",
+          "name": "TightJoints.SetTheory.six_set_comparison"
+        },
+        {
+          "module": "TightJoints.SetTheory.Questions",
+          "name": "TightJoints.SetTheory.example4_7"
+        }
+      ],
+      "dependencies": [
+        "line-partial-shadow",
+        "projection-realization"
+      ],
+      "location": "§7.1, the Bollobás–Eccles example, p. 39, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "projection-monotone",
+      "kind": "claim",
+      "statement": "For every $\\delta\\ge0$, $f(d+\\delta,J,\\delta)\\le f(d,J,0)$. In particular the maximum over $\\delta$ always equals the unprojected value.",
+      "assumptions": "Positive dimension $d$ and any number $J$ of marked sets.",
+      "review": "Adjoin the same $\\delta$ fresh labels to every member of both families. The value at zero attains the maximum. The six-set comparison shows that a projection can improve on it.",
+      "declarations": [
+        {
+          "module": "TightJoints.SetTheory.ProjectionMinimum",
+          "name": "TightJoints.SetTheory.projection_le_unprojected"
+        },
+        {
+          "module": "TightJoints.SetTheory.Questions",
+          "name": "TightJoints.SetTheory.maximum_not_geometric_minimum"
+        }
+      ],
+      "dependencies": [
+        "partial-minimum",
+        "six-set-comparison"
+      ],
+      "location": "§7.1, adjoining redundant labels, p. 39, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "question7-3",
+      "kind": "open-question",
+      "statement": "Can a projected generically induced configuration attain the minimum number of geometric lines forming $J$ joints?",
+      "assumptions": "Fix a field, positive dimension $d$ and positive $J$.",
+      "review": "The existential formulation compares a projected realization against all geometric configurations. The intended minimization problem is open.",
+      "declarations": [
+        {
+          "module": "TightJoints.SetTheory.Questions",
+          "name": "TightJoints.SetTheory.Possible"
+        },
+        {
+          "module": "TightJoints.SetTheory.Questions",
+          "name": "TightJoints.SetTheory.Question7_3"
+        }
+      ],
+      "status": "statement-only",
+      "dependencies": [
+        "line-partial-shadow"
+      ],
+      "location": "Question 7.3, optimum projected construction, p. 39, arXiv:2307.15380v3",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "maximum-formula-printed",
+      "kind": "claim",
+      "statement": "The first sentence asks whether the geometric minimum equals the maximum of $f(d+\\delta,J,\\delta)$ over $\\delta$.",
+      "assumptions": "Fix a field and positive $d,J$.",
+      "review": "At $d=4,J=6$ the indicated maximum is 13 and twelve real lines suffice.",
+      "declarations": [],
+      "status": "refuted",
+      "discrepancy": "The displayed maximum fails. Minimization expresses the projected optimum asked about in the second sentence.",
+      "refutation": {
+        "proposition": {
+          "module": "TightJoints.SetTheory.PrintedStatements",
+          "name": "TightJoints.SetTheory.PrintedMaximumFormula"
+        },
+        "theorem": {
+          "module": "TightJoints.SetTheory.PrintedStatements",
+          "name": "TightJoints.SetTheory.not_printedMaximumFormula"
+        },
+        "corrected_claim": "projection-monotone",
+        "erratum": "ERRATA.md"
+      },
+      "location": "Question 7.3, printed maximum, p. 39, arXiv:2307.15380v3",
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "question7-4",
+      "kind": "open-question",
+      "statement": "For fixed $d$, are at least $f(d,J,0)$ lines needed for $J$ joints whenever $J$ is sufficiently large?",
+      "assumptions": "Fix the field and a positive dimension. The threshold may depend on these parameters.",
+      "review": "The statement retains the eventual quantifier over $J$ and the comparison with all geometric realizations.",
+      "declarations": [
+        {
+          "module": "TightJoints.SetTheory.Questions",
+          "name": "TightJoints.SetTheory.Question7_4"
+        }
+      ],
+      "status": "statement-only",
+      "dependencies": [
+        "partial-minimum"
+      ],
+      "location": "Question 7.4, p. 39, arXiv:2307.15380v3",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "two-complete-graphs",
+      "kind": "construction",
+      "statement": "There are $14n^4$ planes in six dimensions with at least $28n^6$ joints, giving $C_{2;3}\\ge C^G_{2;3}\\ge\\sqrt{2/7}>\\sqrt2/3$.",
+      "assumptions": "Positive integer $n$. The construction is available over every infinite field.",
+      "review": "The base family uses two colored copies of the complete graph on four vertices. Its fourteen faces certify all twenty-eight six-sets. Copying the vertices gives the fixed ratio along an unbounded sequence, contradicting the conjectured leading coefficient even with an error tending to zero.",
+      "declarations": [
+        {
+          "module": "TightJoints.SetTheory.Constructions",
+          "name": "TightJoints.SetTheory.two_K4_system"
+        },
+        {
+          "module": "TightJoints.SetTheory.Constructions",
+          "name": "TightJoints.SetTheory.two_K4_blowup"
+        },
+        {
+          "module": "TightJoints.SetTheory.Constructions",
+          "name": "TightJoints.SetTheory.two_K4_ratio"
+        },
+        {
+          "module": "TightJoints.SetTheory.Constructions",
+          "name": "TightJoints.SetTheory.two_K4_strict"
+        },
+        {
+          "module": "TightJoints.SetTheory.ConstructionsBounds",
+          "name": "TightJoints.SetTheory.two_K4_refutes_asymptotic"
+        },
+        {
+          "module": "TightJoints.SetTheory.ConstructionsGrowth",
+          "name": "TightJoints.SetTheory.two_K4_geometric"
+        },
+        {
+          "module": "TightJoints.SetTheory.BestConstants",
+          "name": "TightJoints.SetTheory.section7_2"
+        }
+      ],
+      "dependencies": [
+        "projection-realization",
+        "joint-constants"
+      ],
+      "location": "§7.2, counterexample to the plane-joints conjecture of [21], p. 40, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "blowup-ratio",
+      "kind": "claim",
+      "statement": "Replacing each vertex by $n$ copies preserves joint systems. For an unprojected system the normalized joint count stays constant.",
+      "assumptions": "Positive copy number and $s\\ge2$ for the ratio.",
+      "review": "A face of size $a$ has exactly $n^a$ lifts. The total contribution of the face degrees to the denominator is $d(s-1)$.",
+      "declarations": [
+        {
+          "module": "TightJoints.SetTheory.Blowup",
+          "name": "TightJoints.SetTheory.blowup_card"
+        },
+        {
+          "module": "TightJoints.SetTheory.Blowup",
+          "name": "TightJoints.SetTheory.blowup_system"
+        },
+        {
+          "module": "TightJoints.SetTheory.BlowupRatio",
+          "name": "TightJoints.SetTheory.blowup_ratio"
+        }
+      ],
+      "dependencies": [
+        "definition7-2"
+      ],
+      "location": "§7.2, blowup remark, p. 41, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "colored-product",
+      "kind": "construction",
+      "statement": "The product of $k$ colored complete graphs gives $2^{k/2}\\le C^G_{k,k,k;1,1,1}\\le C_{k,k,k;1,1,1}\\le\\sqrt{(3k)!/(k!)^3}$.",
+      "assumptions": "Positive $k$ and positive copy number $n$.",
+      "review": "Each block supplies a rainbow triangle and one matching edge of each color. The counts are $4^kn^{3k}$ joints and $2^kn^{2k}$ faces in each class. The Section 6 geometric upper bound and an elementary factorial estimate establish exponential growth.",
+      "declarations": [
+        {
+          "module": "TightJoints.SetTheory.ConstructionsProduct",
+          "name": "TightJoints.SetTheory.K4.colored_system"
+        },
+        {
+          "module": "TightJoints.SetTheory.ConstructionsBounds",
+          "name": "TightJoints.SetTheory.K4.colored_blowup"
+        },
+        {
+          "module": "TightJoints.SetTheory.ConstructionsGrowth",
+          "name": "TightJoints.SetTheory.K4.colored_ratio"
+        },
+        {
+          "module": "TightJoints.SetTheory.ConstructionsGrowth",
+          "name": "TightJoints.SetTheory.K4.exponential_envelope"
+        },
+        {
+          "module": "TightJoints.SetTheory.BestConstants",
+          "name": "TightJoints.SetTheory.section7_3_colored"
+        }
+      ],
+      "dependencies": [
+        "joint-constants",
+        "blowup-ratio"
+      ],
+      "location": "§7.3, three classes of $k$-flats, p. 41, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "uncolored-product",
+      "kind": "construction",
+      "statement": "Merging the three classes gives $C_{k;3}\\ge C^G_{k;3}\\ge 2^{k/2}/(3\\sqrt3)$.",
+      "assumptions": "Positive $k$ and positive copy number $n$.",
+      "review": "For $k>0$ the three face families are disjoint. Their union has $3\\cdot 2^k n^{2k}$ members, with the same marked joints.",
+      "declarations": [
+        {
+          "module": "TightJoints.SetTheory.ConstructionsProduct",
+          "name": "TightJoints.SetTheory.K4.flats_disjoint"
+        },
+        {
+          "module": "TightJoints.SetTheory.ConstructionsProduct",
+          "name": "TightJoints.SetTheory.K4.uncolored_system"
+        },
+        {
+          "module": "TightJoints.SetTheory.ConstructionsBounds",
+          "name": "TightJoints.SetTheory.K4.uncolored_blowup"
+        },
+        {
+          "module": "TightJoints.SetTheory.ConstructionsGrowth",
+          "name": "TightJoints.SetTheory.K4.uncolored_ratio"
+        },
+        {
+          "module": "TightJoints.SetTheory.BestConstants",
+          "name": "TightJoints.SetTheory.section7_3_uncolored"
+        }
+      ],
+      "dependencies": [
+        "colored-product"
+      ],
+      "location": "§7.3, one class of $k$-flats, p. 41, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "conjecture7-5",
+      "kind": "conjecture",
+      "statement": "The optimal unprojected set-system constant equals the geometric constant.",
+      "assumptions": "Positive parameters and $s=\\sum_i m_i\\ge2$, so the exponent $1/(s-1)$ is defined.",
+      "review": "The conjecture is recorded as a proposition. Section 7 proves the inequality from the set-system constant to the geometric constant.",
+      "declarations": [
+        {
+          "module": "TightJoints.SetTheory.ConstructionsConstants",
+          "name": "TightJoints.SetTheory.Conjecture7_5"
+        },
+        {
+          "module": "TightJoints.SetTheory.BestConstants",
+          "name": "TightJoints.SetTheory.best_constants"
+        }
+      ],
+      "status": "statement-only",
+      "dependencies": [
+        "joint-constants"
+      ],
+      "location": "Conjecture 7.5, p. 42, arXiv:2307.15380v3",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "triangle-disjoint",
+      "kind": "claim",
+      "statement": "For three pairwise disjoint classes of pairs, the least constant in the triangle bound is $\\sqrt2$.",
+      "assumptions": "Pairwise disjoint edge families in this sentence of Section 7.4, as clarified by the author and required by [5, Theorem 1.1].",
+      "review": "The entropy bound for simply colored graphs gives the upper estimate. A single colored complete graph on four vertices attains it.",
+      "declarations": [
+        {
+          "module": "TightJoints.SetTheory.ConstructionsRainbow",
+          "name": "TightJoints.SetTheory.simple_triangle_constant"
+        },
+        {
+          "module": "TightJoints.SetTheory.ConstructionsColors",
+          "name": "TightJoints.SetTheory.disjoint_triangle_constant"
+        }
+      ],
+      "dependencies": [
+        "colored-product"
+      ],
+      "location": "§7.4, three disjoint color classes, p. 42, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "three-line-constants",
+      "kind": "claim",
+      "statement": "For three line classes, the geometric constant is at most $\\sqrt6$ and the optimal packing-multiplicity constant is exactly $\\sqrt6$.",
+      "assumptions": "Three one-dimensional classes and one chosen line from each class.",
+      "review": "Substitution into the Section 6 formula gives the packing constant. Every joint has positive packing number, giving the geometric upper bound.",
+      "declarations": [
+        {
+          "module": "TightJoints.SetTheory.BestConstants",
+          "name": "TightJoints.SetTheory.section7_4_geometric"
+        }
+      ],
+      "dependencies": [
+        "joint-constants"
+      ],
+      "location": "§7.4, geometric and packing comparisons, p. 42, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "rainbow-parity",
+      "kind": "claim",
+      "statement": "For $r$ line classes the unprojected constant is at least $(2^r/(r+1))^{1/(r-1)}$ for odd $r$ and $(2^{r-1}/r)^{1/(r-1)}$ for even $r$.",
+      "assumptions": "Integer $r\\ge2$ and one line chosen in each class.",
+      "review": "Every rainbow simplex gives a joint set. The independently proved rainbow construction in [5, Theorem 3.6] supplies the two ratios.",
+      "declarations": [
+        {
+          "module": "TightJoints.SetTheory.ConstructionsRainbow",
+          "name": "TightJoints.SetTheory.rainbow_system"
+        },
+        {
+          "module": "TightJoints.SetTheory.ConstructionsRainbow",
+          "name": "TightJoints.SetTheory.rainbow_constant_le"
+        },
+        {
+          "module": "TightJoints.SetTheory.ConstructionsRainbow",
+          "name": "TightJoints.SetTheory.colored_lines_lower"
+        },
+        {
+          "module": "TightJoints.SetTheory.BestConstants",
+          "name": "TightJoints.SetTheory.section7_4_parity"
+        }
+      ],
+      "dependencies": [
+        "joint-constants"
+      ],
+      "location": "§7.4, parity-dependent lower bound, p. 42, arXiv:2307.15380v3",
+      "status": "fidelity-reviewed",
+      "conditional": false,
+      "discrepancy": null
+    }
+  ]
+}

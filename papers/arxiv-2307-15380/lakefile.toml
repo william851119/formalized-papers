@@ -1,0 +1,15 @@
+name = "tightjoints"
+version = "0.1.0"
+license = "CC-BY-NC-SA-4.0"
+licenseFiles = ["../LICENSE"]
+defaultTargets = ["TightJoints"]
+
+[[require]]
+name = "kkentropy"
+git = "https://github.com/william851119/formalized-papers.git"
+rev = "1a3dc1ed2635ced691d2a78a68e02e460e6cddec"
+subDir = "papers/arxiv-2307-15379"
+
+[[lean_lib]]
+name = "TightJoints"
+globs = ["TightJoints", "TightJoints.+"]
