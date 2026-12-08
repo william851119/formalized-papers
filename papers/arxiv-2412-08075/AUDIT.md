@@ -21,3 +21,5 @@ The partial-forest sampling theorem preserves the law on every face. Its two app
 ## Build
 
 Run `lake build` in this directory with Lean 4.31.0. The manifest pins Mathlib and the companion entropy package, which supplies finite-law entropy, conditioning and independent proofs of the entropy identities used in Section 3. The portfolio verifier checks the elaborated declarations against the ledger, audits the axioms of every local declaration, and replays every local module in Lean’s kernel. [Configuration](lakefile.toml) · [Manifest](lake-manifest.json) · [Companion entropy package](https://github.com/william851119/formalized-papers/tree/1a3dc1ed2635ced691d2a78a68e02e460e6cddec/papers/arxiv-2307-15379) · [Verification script](../../scripts/verify.py)
+
+Lean replayed all 89 modules from the archived source commit. All 50 entries in the statement index passed the declaration checks, including the bound and its equality case in Section 9.2. The transitive axiom check passed for all local declarations. [Verified source revision](https://github.com/william851119/formalized-papers/commit/8bcea0fe9a843626c044c6b3af2feb52beaf990e)
