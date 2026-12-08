@@ -6,10 +6,12 @@ The source PDF bears a 2022 Elsevier copyright notice reserving all rights. The 
 
 ## Reproducing the checks
 
+On December 8, 2026, a source-only package build with Lean 4.31.0 completed 3,234 Lake jobs. Lean’s kernel then replayed all 67 package modules. The audit checked 149 distinct source-to-Lean references across 38 ledger entries, including the refutation of the maximum-degree implication. The package guides passed 123 local link checks. A separate checkout of the exact Git archive repeated the package verification, the transitive axiom checks and all 67 kernel replays. Codex agents compared the Lean statements and their hypotheses with the journal article. [Tested source revision](https://github.com/william851119/formalized-papers/commit/0e5edfedd634824953cdb890d32b20db9d024eb7) · [Statement and proof index](README.md)
+
 The package pins Lean 4.31.0 and Mathlib. An ordinary `lake build` builds the umbrella library. From the collection root, the following command runs the declaration checks, axiom audit and independent kernel replay.
 
 ```shell
-python scripts/verify.py dm-2023-graph-polynomial-normality --inspect
+python scripts/verify.py dm-2023-graph-polynomial-normality --inspect --fetch-cache
 ```
 
 The audit checks project declarations for dependencies on axioms other than Lean’s standard propositional extensionality, classical choice and quotient soundness. The source index distinguishes author statements, a cited normality theorem, cited conjectures and their counterexamples, and corrections to proof steps. [Verification script](../../scripts/verify.py) · [Dependency lock](lake-manifest.json) · [Errata](ERRATA.md)
