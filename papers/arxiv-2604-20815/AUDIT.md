@@ -11,3 +11,5 @@ For Theorem 3.2 and Lemma 4.3, Lean proves the incidence bound by sweeping the h
 Run `lake build` in the package to build the library. The collection verifier checks the declaration kinds and axioms recorded in the ledger and replays the compiled proof objects. [Verification script](../../scripts/verify.py)
 
 The original Lean code uses the collection's Creative Commons Attribution–NonCommercial–ShareAlike 4.0 license. Third-party sources and dependencies retain their own licenses. [Collection license](../LICENSE) · [Code license terms](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Lean replayed all 73 modules from the archived source commit. The verifier checked 24 ledger entries and the transitive axioms of every local declaration. The statement index covers all 19 numbered items, including the three open questions. [Verified source revision](https://github.com/william851119/formalized-papers/commit/fa543d7d4383b2664d573fccd4c1c0e660304a47)
