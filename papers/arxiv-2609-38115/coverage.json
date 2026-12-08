@@ -1,0 +1,1647 @@
+{
+  "paper_id": "arxiv-2609-38115",
+  "source_version": "arXiv:2609.38115v1",
+  "source_url": "https://arxiv.org/pdf/2609.38115v1",
+  "retrieved": "2026-12-06",
+  "sha256": "ae450d87ec8bdc8d30e4d180c6638cf9894e5d8ee54850aab603e45e268951d7",
+  "source_license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "inventory_complete": true,
+  "coverage_note": null,
+  "inventory_note": "The index covers the 42 numbered entries in the pinned arXiv version, including the open value problem in Section 5. Equation (3) is indexed separately.",
+  "review_method": "The hypotheses, source pages and proof steps were compared with arXiv v1. Each declaration link resolves to the corresponding source line. The three main theorems include proofs of their ordinary limits. The dependent sampling, conflict-free packing, and exceptional triple-system convergence used to prove them are formalized in this package.",
+  "coverage_targets": {
+    "main_theorems": [
+      "thm1-1",
+      "thm1-2",
+      "thm1-3"
+    ],
+    "proof_strategy": [
+      "def2-1",
+      "def2-2",
+      "thm2-3",
+      "thm2-4",
+      "claim2-5",
+      "thm2-6",
+      "claim2-7",
+      "claim2-8",
+      "claim2-9",
+      "claim2-10",
+      "claim2-11",
+      "claim2-12",
+      "claim2-13",
+      "cor2-14",
+      "claim2-15",
+      "eq3",
+      "def3-1",
+      "def3-2",
+      "def3-3",
+      "lem3-4",
+      "lem3-5",
+      "thm3-6",
+      "prop3-7",
+      "lem3-8",
+      "fact3-9",
+      "def3-10",
+      "def3-11",
+      "def3-12",
+      "lem3-13",
+      "def3-14",
+      "fact3-15",
+      "fact3-16",
+      "fact3-17",
+      "fact3-18",
+      "def3-19",
+      "prop3-20",
+      "lem4-1",
+      "lem4-2",
+      "claim4-3",
+      "section5-bounds"
+    ]
+  },
+  "claims": [
+    {
+      "id": "thm1-1",
+      "kind": "theorem",
+      "statement": "For odd $k$ the limit is $2/[t!(2\\binom rt-1)]$. For even $k$ and $r\\ge4$ it is $1/[t!\\binom rt]$.",
+      "assumptions": "Fix $r>t\\ge2$ and $k\\ge2$. The extremum counts distinct edges of a simple uniform hypergraph.",
+      "review": "The cleanup and shadow bounds control the upper limit. The odd friendly seeds and the even partial Steiner systems bound the strict lower limit. Squeezing proves ordinary convergence in each stated case.",
+      "dependencies": [
+        "thm2-3",
+        "thm2-4",
+        "thm2-6",
+        "thm3-6",
+        "eq3"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.IntegerExponents",
+          "name": "BrownErdosSos.theorem1_1"
+        },
+        {
+          "module": "BrownErdosSos.UpperLimits",
+          "name": "BrownErdosSos.odd_limsup"
+        },
+        {
+          "module": "BrownErdosSos.UpperLimits",
+          "name": "BrownErdosSos.even_limsup"
+        },
+        {
+          "module": "BrownErdosSos.DensityAssembly",
+          "name": "BrownErdosSos.density_converges"
+        }
+      ],
+      "location": "Theorem 1.1, p. 2, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "BrownErdosSos.Basic",
+          "name": "BrownErdosSos.f"
+        },
+        {
+          "module": "BrownErdosSos.Densities",
+          "name": "BrownErdosSos.density"
+        }
+      ]
+    },
+    {
+      "id": "thm1-2",
+      "kind": "theorem",
+      "statement": "For every even integer $k\\ge4$, the ordinary triple-system limit exists and is strictly greater than $1/6$.",
+      "assumptions": "Simple 3-graphs with exactly k forbidden edges spanning at most k+2 vertices.",
+      "review": "The explicit seed at level ⌈k/4⌉ has ratio greater than 1/3. Lemma 3.4 gives the strict lower bound after division by 2!. The ordinary-limit argument independently specializes Delcourt and Postle [8]. Choose a deficient subgraph of maximal edge count. The projected outside pairs in each connected component cannot outnumber its vertices. Removing the core costs at most n−s+l edges, where s≥4 is the number of removed vertices and l<k is its edge count. Summing the cost and reserving all pairs of the remaining strict system bounds the upper limit by the lower limit.",
+      "dependencies": [
+        "lem3-4",
+        "prop3-20"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.TripleTheorem",
+          "name": "BrownErdosSos.theorem1_2"
+        },
+        {
+          "module": "BrownErdosSos.TripleTransfer",
+          "name": "BrownErdosSos.Triple.theorem1_2_of_packing"
+        },
+        {
+          "module": "BrownErdosSos.TripleTransfer",
+          "name": "BrownErdosSos.Triple.seed_bounds"
+        },
+        {
+          "module": "BrownErdosSos.TripleFamily",
+          "name": "BrownErdosSos.Triple.seed_for_even"
+        },
+        {
+          "module": "BrownErdosSos.TriplePeel",
+          "name": "BrownErdosSos.Triple.project_size"
+        },
+        {
+          "module": "BrownErdosSos.TriplePeel",
+          "name": "BrownErdosSos.Triple.project_inj"
+        },
+        {
+          "module": "BrownErdosSos.TriplePeel",
+          "name": "BrownErdosSos.Triple.no_extension"
+        },
+        {
+          "module": "BrownErdosSos.TriplePeel",
+          "name": "BrownErdosSos.Triple.no_full_extension"
+        },
+        {
+          "module": "BrownErdosSos.TriplePeelCount",
+          "name": "BrownErdosSos.Triple.component_fewer"
+        },
+        {
+          "module": "BrownErdosSos.TriplePeelCount",
+          "name": "BrownErdosSos.Triple.touching_count"
+        },
+        {
+          "module": "BrownErdosSos.TriplePeelCount",
+          "name": "BrownErdosSos.Triple.peel_count"
+        },
+        {
+          "module": "BrownErdosSos.TripleAllPairs",
+          "name": "BrownErdosSos.Triple.strict_density_bound"
+        },
+        {
+          "module": "BrownErdosSos.TripleLimit",
+          "name": "BrownErdosSos.Triple.global_cap"
+        },
+        {
+          "module": "BrownErdosSos.TripleLimit",
+          "name": "BrownErdosSos.Triple.extremal_cap"
+        },
+        {
+          "module": "BrownErdosSos.TripleLimit",
+          "name": "BrownErdosSos.Triple.ordinary_limit_of_seed_bound"
+        }
+      ],
+      "location": "Theorem 1.2, p. 2, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "BrownErdosSos.TripleAllPairs",
+          "name": "BrownErdosSos.Triple.allPairSeed"
+        }
+      ]
+    },
+    {
+      "id": "thm1-3",
+      "kind": "theorem",
+      "statement": "At $p=r(k+1)$ and $q=\\binom{p}{r}-k+1$, the limiting coloring coefficient is $\\frac{1}{r!}(1-2/(2\\binom{2r}{r}-1))$ for odd $k$ and $\\frac{1}{r!}(1-1/\\binom{2r}{r})$ for even $k$.",
+      "assumptions": "Fixed integers $r,k\\ge2$. Colors are counted on all r-subsets of the labelled n-set.",
+      "review": "The two finite comparisons give opposite asymptotic inequalities. With uniformity 2r and shadow size r, the ordinary upper estimate and the strict lower estimate coincide for each parity.",
+      "dependencies": [
+        "lem4-1",
+        "lem4-2",
+        "thm1-1",
+        "thm3-6"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.RamseyTheorem",
+          "name": "BrownErdosSos.theorem1_3"
+        },
+        {
+          "module": "BrownErdosSos.RamseyColor",
+          "name": "BrownErdosSos.Ramsey.ES_attained"
+        },
+        {
+          "module": "BrownErdosSos.RamseyLimits",
+          "name": "BrownErdosSos.Ramsey.color_limit"
+        },
+        {
+          "module": "BrownErdosSos.RamseyCoefficients",
+          "name": "BrownErdosSos.Ramsey.theorem1_3_of_density_bounds"
+        }
+      ],
+      "location": "Theorem 1.3, p. 3, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "BrownErdosSos.RamseyColor",
+          "name": "BrownErdosSos.Ramsey.Valid"
+        },
+        {
+          "module": "BrownErdosSos.RamseyColor",
+          "name": "BrownErdosSos.Ramsey.colors"
+        },
+        {
+          "module": "BrownErdosSos.RamseyColor",
+          "name": "BrownErdosSos.Ramsey.ES"
+        },
+        {
+          "module": "BrownErdosSos.RamseyColor",
+          "name": "BrownErdosSos.Ramsey.parameter"
+        },
+        {
+          "module": "BrownErdosSos.RamseyColor",
+          "name": "BrownErdosSos.Ramsey.quota"
+        },
+        {
+          "module": "BrownErdosSos.RamseyLimits",
+          "name": "BrownErdosSos.Ramsey.colorDensity"
+        },
+        {
+          "module": "BrownErdosSos.RamseyCoefficients",
+          "name": "BrownErdosSos.Ramsey.saving"
+        }
+      ]
+    },
+    {
+      "id": "def2-1",
+      "kind": "definition",
+      "statement": "A subfamily realizes a positive size when a subset of that many edges spans at most the prescribed number of vertices.",
+      "assumptions": "The ambient family is finite and the realized size is positive.",
+      "review": "The predicate quantifies over actual edge subsets.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.Basic",
+          "name": "BrownErdosSos.Realizes"
+        }
+      ],
+      "location": "Definition 2.1, p. 5, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "def2-2",
+      "kind": "definition",
+      "statement": "A block has fewer than d times its size plus t vertices and realizes the positive remainder of k modulo its size. A root is a (t−1)-subset of the vertices of a subfamily realizing that remainder.",
+      "assumptions": "The block has between one and k−1 edges.",
+      "review": "The remainder uses the representative in [1,b]. Uniformity provides enough vertices to choose the root.",
+      "dependencies": [
+        "def2-1"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.Basic",
+          "name": "BrownErdosSos.Block"
+        },
+        {
+          "module": "BrownErdosSos.Basic",
+          "name": "BrownErdosSos.remSize"
+        },
+        {
+          "module": "BrownErdosSos.CleanupPacking",
+          "name": "BrownErdosSos.remSize_spec"
+        },
+        {
+          "module": "BrownErdosSos.CleanupPacking",
+          "name": "BrownErdosSos.block_root"
+        }
+      ],
+      "location": "Definition 2.2, p. 5, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm2-3",
+      "kind": "theorem",
+      "statement": "Removing blocks loses at most (k−1)² times binomial(n,t−1) edges.",
+      "assumptions": "2 ≤ t < r and k ≥ 2.",
+      "review": "Greedy deletion gives pairwise edge-disjoint removed blocks. For each root and size, their realized remainders would otherwise form a forbidden k-edge family.",
+      "dependencies": [
+        "def2-2"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.CleanupPacking",
+          "name": "BrownErdosSos.delete_blocks"
+        },
+        {
+          "module": "BrownErdosSos.CleanupFiber",
+          "name": "BrownErdosSos.block_fiber"
+        },
+        {
+          "module": "BrownErdosSos.Cleanup",
+          "name": "BrownErdosSos.theorem2_3"
+        },
+        {
+          "module": "BrownErdosSos.UpperLimits",
+          "name": "BrownErdosSos.cleanup_error_limit"
+        }
+      ],
+      "location": "Theorem 2.3, p. 5, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm2-4",
+      "kind": "theorem",
+      "statement": "The number of edges after block removal is at most twice binomial(n,t) divided by 2 binomial(r,t)−1.",
+      "assumptions": "2 ≤ t < r and k ≥ 2.",
+      "review": "The overlap graph partitions the edges into connected trees. The crossing t-sets and the ordinary shadow contribute to a common incidence forest.",
+      "dependencies": [
+        "claim2-5",
+        "thm2-3"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.Components",
+          "name": "BrownErdosSos.exists_components"
+        },
+        {
+          "module": "BrownErdosSos.Tree",
+          "name": "BrownErdosSos.TConnected.shadow_count"
+        },
+        {
+          "module": "BrownErdosSos.Forest",
+          "name": "BrownErdosSos.component_forest"
+        },
+        {
+          "module": "BrownErdosSos.OddUpper",
+          "name": "BrownErdosSos.theorem2_4"
+        },
+        {
+          "module": "BrownErdosSos.UpperLimits",
+          "name": "BrownErdosSos.odd_limsup"
+        }
+      ],
+      "location": "Theorem 2.4, p. 6, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim2-5",
+      "kind": "claim",
+      "statement": "The pieces around an incidence cycle realize every positive size up to their total.",
+      "assumptions": "Adjacent connector sets have size t and lie in the corresponding vertex unions. Pieces have disjoint edges and connected prefixes.",
+      "review": "The proof chooses a consecutive interval and trims the two end pieces.",
+      "dependencies": [
+        "def2-1"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.CycleRealization",
+          "name": "BrownErdosSos.claim2_5"
+        }
+      ],
+      "location": "Claim 2.5, p. 6, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm2-6",
+      "kind": "theorem",
+      "statement": "For even k the cleaned family has at most binomial(n,t) divided by binomial(r,t) edges.",
+      "assumptions": "2 ≤ t < r, r ≥ 4, and even k ≥ 2.",
+      "review": "The shadow count is supplemented by enough missing t-sets to pay for the nontrivial tree components. Two different missing sets per diamond and acyclicity give the count.",
+      "dependencies": [
+        "thm2-4",
+        "claim2-15"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.DiamondMarks",
+          "name": "BrownErdosSos.EvenUpper.two_missing"
+        },
+        {
+          "module": "BrownErdosSos.DiamondMarks",
+          "name": "BrownErdosSos.EvenUpper.exists_markedDiamond"
+        },
+        {
+          "module": "BrownErdosSos.EvenUpper",
+          "name": "BrownErdosSos.EvenUpper.clean_even_upper"
+        },
+        {
+          "module": "BrownErdosSos.EvenUpper",
+          "name": "BrownErdosSos.theorem2_6"
+        },
+        {
+          "module": "BrownErdosSos.UpperLimits",
+          "name": "BrownErdosSos.even_limsup"
+        }
+      ],
+      "location": "Theorem 2.6, p. 7, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim2-7",
+      "kind": "claim",
+      "statement": "A configuration grown from a diamond has fewer than k edges.",
+      "assumptions": "Positive k, uniformity d+t, and the forbidden k-edge condition.",
+      "review": "The new edge pairs have an ordering whose initial segments meet the vertex bound.",
+      "dependencies": [
+        "def2-1"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.DiamondGrowth",
+          "name": "BrownErdosSos.EvenUpper.Legal.terminal"
+        },
+        {
+          "module": "BrownErdosSos.DiamondGrowth",
+          "name": "BrownErdosSos.EvenUpper.claim2_7"
+        }
+      ],
+      "location": "Claim 2.7, p. 7, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim2-8",
+      "kind": "claim",
+      "statement": "The specified initial and extended configurations meet their vertex bound with equality.",
+      "assumptions": "A legal diamond growth in a uniform, block-free family avoiding the forbidden k-edge configuration.",
+      "review": "A strict improvement produces a block because connected growth realizes the required remainder.",
+      "dependencies": [
+        "claim2-7",
+        "def2-2"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.DiamondGrowth",
+          "name": "BrownErdosSos.EvenUpper.claim2_8"
+        },
+        {
+          "module": "BrownErdosSos.DiamondGrowth",
+          "name": "BrownErdosSos.EvenUpper.claim2_8_next"
+        }
+      ],
+      "location": "Claim 2.8, p. 8, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim2-9",
+      "kind": "claim",
+      "statement": "Every nonempty subfamily satisfies the lower vertex estimate. A nonsingleton equality contains the initial diamond, whose connected subfamilies realize the required sizes.",
+      "assumptions": "The family arises from the diamond growth, with the standing uniformity and avoidance assumptions.",
+      "review": "The two conclusions are checked separately.",
+      "dependencies": [
+        "claim2-8"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.DiamondSparse",
+          "name": "BrownErdosSos.EvenUpper.claim2_9_one"
+        },
+        {
+          "module": "BrownErdosSos.DiamondSparse",
+          "name": "BrownErdosSos.EvenUpper.claim2_9_two"
+        }
+      ],
+      "location": "Claim 2.9, p. 8, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim2-10",
+      "kind": "claim",
+      "statement": "Pieces rooted at distinct diamonds have at most one edge in common.",
+      "assumptions": "Two legal runs in the same uniform, block-free family, with different initial diamonds.",
+      "review": "The common-edge count and an anchor at the first shared edge give the forbidden block if there is a second common edge.",
+      "dependencies": [
+        "claim2-9"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.DiamondOverlap",
+          "name": "BrownErdosSos.EvenUpper.claim2_10"
+        }
+      ],
+      "location": "Claim 2.10, p. 8, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim2-11",
+      "kind": "claim",
+      "statement": "A walk of pairwise edge-disjoint pieces realizes every allowable positive even size.",
+      "assumptions": "A diamond walk and a positive even requested size at most the total.",
+      "review": "A consecutive interval allocates sizes to the two ends and keeps the intermediate pieces.",
+      "dependencies": [
+        "claim2-9"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.WalkSelection",
+          "name": "BrownErdosSos.EvenUpper.claim2_11"
+        }
+      ],
+      "location": "Claim 2.11, p. 9, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim2-12",
+      "kind": "claim",
+      "statement": "If the two end pieces alone share a single edge, each of the stated size alternatives is realized.",
+      "assumptions": "A walk with exactly the described end overlap and positive requested size.",
+      "review": "The endpoint selections and their union use the strict vertex gain in equation (1).",
+      "dependencies": [
+        "claim2-9",
+        "claim2-10",
+        "claim2-11"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.WalkOverlap",
+          "name": "BrownErdosSos.EvenUpper.EndOverlap.strict_span"
+        },
+        {
+          "module": "BrownErdosSos.WalkSizes",
+          "name": "BrownErdosSos.EvenUpper.claim2_12"
+        }
+      ],
+      "location": "Claim 2.12, p. 9, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim2-13",
+      "kind": "claim",
+      "statement": "The four arithmetic alternatives cover every positive size below the total.",
+      "assumptions": "Positive integral half-sizes of the walk pieces.",
+      "review": "A minimal consecutive interval handles the generic cases. A suffix argument covers the exceptional odd endpoint.",
+      "dependencies": [
+        "claim2-12"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.IntervalAlternatives",
+          "name": "BrownErdosSos.EvenUpper.Alternatives"
+        },
+        {
+          "module": "BrownErdosSos.IntervalAlternatives",
+          "name": "BrownErdosSos.EvenUpper.claim2_13"
+        }
+      ],
+      "location": "Claim 2.13, p. 10, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "cor2-14",
+      "kind": "corollary",
+      "statement": "Distinct edges of an auxiliary walk have pairwise edge-disjoint associated pieces.",
+      "assumptions": "A diamond walk in the uniform family avoiding blocks and forbidden k-sets.",
+      "review": "The shortest counterexample is an end-overlap walk, forcing a forbidden set or a block.",
+      "dependencies": [
+        "claim2-10",
+        "claim2-12",
+        "claim2-13"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.WalkDisjoint",
+          "name": "BrownErdosSos.EvenUpper.corollary2_14"
+        }
+      ],
+      "location": "Corollary 2.14, p. 11, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim2-15",
+      "kind": "claim",
+      "statement": "The auxiliary multigraph is simple and acyclic.",
+      "assumptions": "Two distinct chosen missing t-sets per diamond, with the hypotheses of Theorem 2.6.",
+      "review": "The incidence graph retains one node per diamond. Parallel edges would create a four-cycle. Odd exceptional sizes are excluded by the even closed-walk count.",
+      "dependencies": [
+        "claim2-11",
+        "cor2-14"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.EvenCycle",
+          "name": "BrownErdosSos.EvenUpper.MarkedDiamond.ends_card"
+        },
+        {
+          "module": "BrownErdosSos.EvenCycle",
+          "name": "BrownErdosSos.EvenUpper.even_closed_impossible"
+        },
+        {
+          "module": "BrownErdosSos.EvenCycle",
+          "name": "BrownErdosSos.EvenUpper.claim2_15"
+        }
+      ],
+      "location": "Claim 2.15, p. 11, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "eq3",
+      "kind": "claim",
+      "statement": "The lower limit of $\\xi^{(r)}(n;(r-t)k+t,k)/n^t$ is at least $1/(t!\\binom rt)$. For any $\\varepsilon>0$, all sufficiently large hosts admit a partial Steiner system with at least $(1-\\varepsilon)\\binom nt/\\binom rt$ edges and with girth greater than $k$.",
+      "assumptions": "The integers $r>t\\ge2$ and $k\\ge2$ are fixed. Every configuration of $i$ edges spans more than $(r-t)i+t$ vertices for $2\\le i\\le k$.",
+      "review": "Use one r-edge as the seed and reserve all its t-subsets. The matching theorem then gives the packing. Two edges sharing a t-set would violate the girth condition at size two. The cited theorem gives a polynomial rate of convergence. This paper uses the vanishing relative error proved here. [Delcourt–Postle, Theorem 1.3](https://arxiv.org/html/2204.08981v4).",
+      "dependencies": [
+        "lem3-4"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.PackingLower",
+          "name": "BrownErdosSos.Packing.equation3"
+        },
+        {
+          "module": "BrownErdosSos.PackingLower",
+          "name": "BrownErdosSos.Packing.high_girth_steiner"
+        },
+        {
+          "module": "BrownErdosSos.PackingCoverage",
+          "name": "BrownErdosSos.Packing.steiner_of_supply"
+        },
+        {
+          "module": "BrownErdosSos.SingleEdgePacking",
+          "name": "BrownErdosSos.Packing.oneEdge"
+        },
+        {
+          "module": "BrownErdosSos.SingleEdgePacking",
+          "name": "BrownErdosSos.Packing.oneEdge_ratio"
+        },
+        {
+          "module": "BrownErdosSos.SingleEdgePacking",
+          "name": "BrownErdosSos.Packing.oneEdge_girth"
+        },
+        {
+          "module": "BrownErdosSos.SingleEdgePacking",
+          "name": "BrownErdosSos.Packing.oneEdge_strict"
+        },
+        {
+          "module": "BrownErdosSos.SingleEdgePacking",
+          "name": "BrownErdosSos.Packing.oneEdge_high_girth"
+        }
+      ],
+      "location": "Equation (3) and the high-girth partial Steiner packing, p. 11, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "def3-1",
+      "kind": "definition",
+      "statement": "A tight edge family is nonempty and spans at most its prescribed vertex bound. The minimum counts edges of a tight subfamily covering a specified set.",
+      "assumptions": "A covered set lies in the union of the vertices of the subfamily.",
+      "review": "The minimum belongs to the natural numbers with infinity. The strict lower bound on the minimum is equivalent to a universal assertion about covering subfamilies.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.Seeds",
+          "name": "BrownErdosSos.Tight"
+        },
+        {
+          "module": "BrownErdosSos.Seeds",
+          "name": "BrownErdosSos.mu"
+        },
+        {
+          "module": "BrownErdosSos.Seeds",
+          "name": "BrownErdosSos.lt_mu_iff"
+        }
+      ],
+      "location": "Definition 3.1, p. 12, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "def3-2",
+      "kind": "definition",
+      "statement": "A seed has a spanning uniform edge family and reserved t-sets containing its shadow. Its ratio is the edge count divided by the number of reserved sets.",
+      "assumptions": "The edge family is nonempty. The girth condition concerns unreserved t-sets.",
+      "review": "The record requires every vertex to be used. Its girth predicate compares the covering minimum of each unreserved t-set with the specified threshold.",
+      "dependencies": [
+        "def3-1"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.Seeds",
+          "name": "BrownErdosSos.Seed"
+        },
+        {
+          "module": "BrownErdosSos.Seeds",
+          "name": "BrownErdosSos.Seed.ratio"
+        },
+        {
+          "module": "BrownErdosSos.Seeds",
+          "name": "BrownErdosSos.GirthAbove"
+        }
+      ],
+      "location": "Definition 3.2, p. 12, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "def3-3",
+      "kind": "definition",
+      "statement": "Friendly seeds exclude small subfamilies below the tight vertex threshold, exclude tight odd sizes in the stated range, and have the prescribed girth.",
+      "assumptions": "The sparse condition begins at two edges and the odd condition at three.",
+      "review": "Each finite forbidden size and endpoint is explicit. Weaker friendliness parameters follow by inclusion of the quantified ranges.",
+      "dependencies": [
+        "def3-2"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.Seeds",
+          "name": "BrownErdosSos.Friendly"
+        },
+        {
+          "module": "BrownErdosSos.Seeds",
+          "name": "BrownErdosSos.Friendly.mono"
+        },
+        {
+          "module": "BrownErdosSos.Seeds",
+          "name": "BrownErdosSos.Friendly.strictFree"
+        }
+      ],
+      "location": "Definition 3.3, p. 12, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem3-4",
+      "kind": "lemma",
+      "statement": "A fixed seed of packing ratio $\\gamma$ gives $\\liminf f/n^t\\ge\\liminf \\xi/n^t\\ge\\gamma/t!$.",
+      "assumptions": "Fix $r>t\\ge2$, $k\\ge2$ and $d=r-t$. The seed is $(dk+t,k)$-free, is $(di+t-1,i)$-free for every $2\\le i<k$, and has non-edge girth greater than $k/2$.",
+      "review": "Color the ambient t-sets and retain seed copies with the prescribed colors. Count completions of forbidden configurations, thin the copies and remove the bounded dense configurations responsible for short incidence cycles. A finite randomized matching procedure equalizes copy acceptance probabilities while avoiding every conflict. Its expected size gives the coverage of reserved sets. Any tight configuration in the union belongs to one copy, so the resulting graph satisfies the required freeness conditions. [Glock et al., Theorem 3.1](https://doi.org/10.1090/bproc/170).",
+      "dependencies": [
+        "def3-1",
+        "def3-2"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.PackingLower",
+          "name": "BrownErdosSos.Packing.lemma3_4"
+        },
+        {
+          "module": "BrownErdosSos.PackingLower",
+          "name": "BrownErdosSos.Packing.packing_lower"
+        },
+        {
+          "module": "BrownErdosSos.PackingConflicts",
+          "name": "BrownErdosSos.Packing.finite_packing_bound"
+        },
+        {
+          "module": "BrownErdosSos.PackingCoverage",
+          "name": "BrownErdosSos.Packing.reserved_coverage"
+        },
+        {
+          "module": "BrownErdosSos.ColorRegularity",
+          "name": "BrownErdosSos.Packing.blue_regular"
+        },
+        {
+          "module": "BrownErdosSos.PackingOverlap",
+          "name": "BrownErdosSos.Packing.two_copy_overlap"
+        },
+        {
+          "module": "BrownErdosSos.PackingExtensions",
+          "name": "BrownErdosSos.Packing.extension_bound"
+        },
+        {
+          "module": "BrownErdosSos.PackingDegrees",
+          "name": "BrownErdosSos.Packing.conflict_degree"
+        },
+        {
+          "module": "BrownErdosSos.PackingDegrees",
+          "name": "BrownErdosSos.Packing.pair_degree"
+        },
+        {
+          "module": "BrownErdosSos.PackingShortCycles",
+          "name": "BrownErdosSos.Packing.no_short_cycle"
+        },
+        {
+          "module": "BrownErdosSos.PackingPruningTheorem",
+          "name": "BrownErdosSos.Packing.pruned_supply"
+        },
+        {
+          "module": "BrownErdosSos.NibbleSeparation",
+          "name": "BrownErdosSos.Nibble.Factors.separated_of_girth"
+        },
+        {
+          "module": "BrownErdosSos.NibbleMatching",
+          "name": "BrownErdosSos.Nibble.near_perfect"
+        },
+        {
+          "module": "BrownErdosSos.NibbleEqualization",
+          "name": "BrownErdosSos.Nibble.equalized_run"
+        },
+        {
+          "module": "BrownErdosSos.Densities",
+          "name": "BrownErdosSos.packing_liminf"
+        }
+      ],
+      "location": "Lemma 3.4, p. 12, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem3-5",
+      "kind": "lemma",
+      "statement": "For odd k, a (k,k)-friendly seed gives its packing ratio divided by t! as a lower bound for both extremal densities.",
+      "assumptions": "$r>t\\ge2$ and odd $k\\ge3$.",
+      "review": "Friendliness gives strict freeness and the required lower bound for girth. The packing theorem applies to the same seed.",
+      "dependencies": [
+        "lem3-4",
+        "def3-3"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.IntegerExponents",
+          "name": "BrownErdosSos.lemma3_5"
+        }
+      ],
+      "location": "Lemma 3.5, p. 12, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm3-6",
+      "kind": "theorem",
+      "statement": "For odd $k\\ge3$, the strict lower limit is at least $2/[t!(2\\binom rt-1)]$.",
+      "assumptions": "Fix $r>t\\ge2$ and odd k.",
+      "review": "For each positive loss, take a friendly seed approximating the diamond ratio. Apply the strict packing lower bound and let the loss decrease to zero.",
+      "dependencies": [
+        "lem3-5",
+        "prop3-7"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.IntegerExponents",
+          "name": "BrownErdosSos.theorem3_6"
+        },
+        {
+          "module": "BrownErdosSos.DensityAssembly",
+          "name": "BrownErdosSos.approximate_friendly_lower"
+        }
+      ],
+      "location": "Theorem 3.6, p. 12, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "prop3-7",
+      "kind": "proposition",
+      "statement": "A friendly seed exists for every pair of parameters, with ratio arbitrarily close from below to the diamond ratio.",
+      "assumptions": "$r>t\\ge2$ and positive allowable loss. Lean also permits a zero friendliness parameter by monotonicity.",
+      "review": "The initial seed is an actual pair of r-edges with t shared vertices. The induction raises the odd girth parameter by two and controls the total loss.",
+      "dependencies": [
+        "def3-3",
+        "lem3-8"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.FriendlySeeds",
+          "name": "BrownErdosSos.proposition3_7"
+        },
+        {
+          "module": "BrownErdosSos.DiamondSeed",
+          "name": "BrownErdosSos.Diamond.seed_ratio"
+        },
+        {
+          "module": "BrownErdosSos.DiamondSeed",
+          "name": "BrownErdosSos.Diamond.seed_friendly"
+        },
+        {
+          "module": "BrownErdosSos.FriendlyIteration",
+          "name": "BrownErdosSos.friendly_iteration"
+        }
+      ],
+      "location": "Proposition 3.7, p. 13, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem3-8",
+      "kind": "lemma",
+      "statement": "Raise the second friendliness parameter by two with arbitrarily small loss of packing ratio.",
+      "assumptions": "The old parameter $\\beta$ is odd and $\\beta+2\\le\\alpha$. The seed is finite.",
+      "review": "For an empty dangerous family the old seed works. Otherwise the alteration supplies surviving copies. Their union uses exactly the vertices in the new seed. Its edge and reserved-set counts give the ratio. A tight configuration meeting several copies is controlled by the excluded supercritical and exact conflicts.",
+      "dependencies": [
+        "lem3-13",
+        "fact3-9",
+        "def3-12"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.FriendlySeeds",
+          "name": "BrownErdosSos.lemma3_8"
+        },
+        {
+          "module": "BrownErdosSos.ConflictDeletion",
+          "name": "BrownErdosSos.Alteration.delete_conflicts"
+        },
+        {
+          "module": "BrownErdosSos.AlteredCounts",
+          "name": "BrownErdosSos.Alteration.seed_sizes"
+        },
+        {
+          "module": "BrownErdosSos.AlteredParts",
+          "name": "BrownErdosSos.Alteration.mixed_parts"
+        },
+        {
+          "module": "BrownErdosSos.SurvivingSeed",
+          "name": "BrownErdosSos.Alteration.survivors_mixed"
+        },
+        {
+          "module": "BrownErdosSos.AlteredFriendly",
+          "name": "BrownErdosSos.Alteration.single_tight_reserved"
+        },
+        {
+          "module": "BrownErdosSos.SurvivingSeed",
+          "name": "BrownErdosSos.Alteration.seed_of_realization"
+        }
+      ],
+      "location": "Lemma 3.8, p. 13, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "BrownErdosSos.AlteredSeed",
+          "name": "BrownErdosSos.Alteration.alteredSeed"
+        }
+      ]
+    },
+    {
+      "id": "fact3-9",
+      "kind": "claim",
+      "statement": "The minimum tight size for every dangerous set is exactly $\\beta+1$.",
+      "assumptions": "The seed is friendly, β is odd, and β+2 is in the size range.",
+      "review": "The old girth excludes smaller values. A witness of size β+2 would be an odd tight subfamily forbidden by friendliness.",
+      "dependencies": [
+        "def3-3"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.Dangerous",
+          "name": "BrownErdosSos.dangerous"
+        },
+        {
+          "module": "BrownErdosSos.Dangerous",
+          "name": "BrownErdosSos.fact3_9"
+        }
+      ],
+      "location": "Fact 3.9, p. 13, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "def3-10",
+      "kind": "definition",
+      "statement": "The junctions of a tuple are the labelled dangerous-set restrictions which occur in at least two rows.",
+      "assumptions": "The tuple orders distinct transversal maps. Each junction retains its original dangerous set and its chosen labels.",
+      "review": "The finite junction family filters the distinct attained restrictions by their scope cardinality. Two marks can have the same incidence set.",
+      "dependencies": [
+        "def3-1",
+        "fact3-9"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.Transversal",
+          "name": "BrownErdosSos.Alteration.Mark"
+        },
+        {
+          "module": "BrownErdosSos.Transversal",
+          "name": "BrownErdosSos.Alteration.junctionScope"
+        },
+        {
+          "module": "BrownErdosSos.Transversal",
+          "name": "BrownErdosSos.Alteration.junctions"
+        },
+        {
+          "module": "BrownErdosSos.Conflicts",
+          "name": "BrownErdosSos.Alteration.junctionGraph"
+        }
+      ],
+      "location": "Definition 3.10, p. 14, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "def3-11",
+      "kind": "definition",
+      "statement": "A Berge cycle has distinct rows and distinct labelled junctions, with cyclic adjacency and length at least two.",
+      "assumptions": "The junction hypergraph can have repeated supports.",
+      "review": "A cycle code recovers each full mark from its row and old label. The conversion gives an actual Berge cycle. In the other direction a graph cycle gives a smaller tuple and a recorded cycle; this is the implication used after deletion.",
+      "dependencies": [
+        "def3-10"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.IncidenceCycle",
+          "name": "BrownErdosSos.IncidenceCycle"
+        },
+        {
+          "module": "BrownErdosSos.IncidenceCycle",
+          "name": "BrownErdosSos.exists_incidenceCycle_of_not_acyclic"
+        },
+        {
+          "module": "BrownErdosSos.JunctionCycles",
+          "name": "BrownErdosSos.Alteration.CycleFits.to_cycle"
+        },
+        {
+          "module": "BrownErdosSos.Conflicts",
+          "name": "BrownErdosSos.Alteration.forest_of_no_recorded_cycle"
+        }
+      ],
+      "location": "Definition 3.11, p. 14, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "def3-12",
+      "kind": "definition",
+      "statement": "The four recorded objects are a colliding pair, a labelled junction cycle, a supercritical union, and an exact union meeting either of the forbidden size conditions.",
+      "assumptions": "The last two sorts use nonempty subfamilies of distinct, collision-free copies. Exact unions also have an acyclic junction graph.",
+      "review": "Each old subfamily is stored before relabelling. Cycle positions store their row order and dangerous-set labels, which recover all full marks. The finite set of possible decorations for a given arity is independent of N.",
+      "dependencies": [
+        "def3-10",
+        "def3-11"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.Conflicts",
+          "name": "BrownErdosSos.Alteration.ConflictCode"
+        },
+        {
+          "module": "BrownErdosSos.Conflicts",
+          "name": "BrownErdosSos.Alteration.ValidParts"
+        },
+        {
+          "module": "BrownErdosSos.Conflicts",
+          "name": "BrownErdosSos.Alteration.Recorded"
+        },
+        {
+          "module": "BrownErdosSos.ConflictDichotomy",
+          "name": "BrownErdosSos.Alteration.Recorded.arity"
+        }
+      ],
+      "location": "Definition 3.12, p. 14, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem3-13",
+      "kind": "lemma",
+      "statement": "One realization simultaneously leaves many selected maps after charging for conflicts and bounds the total auxiliary support.",
+      "assumptions": "The dangerous family is nonempty. First fix the positive parameter Λ, then choose δ sufficiently small and the blow-up size sufficiently large.",
+      "review": "The random map coins and dangerous-set coins are independent. The expected conflict bound splits by vertex and dangerous-set overlaps. A single first-moment inequality for the number of maps, conflicts and auxiliary edges gives both bounds in (6).",
+      "dependencies": [
+        "fact3-15",
+        "fact3-16",
+        "fact3-17",
+        "fact3-18"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.FriendlySeeds",
+          "name": "BrownErdosSos.lemma3_13"
+        },
+        {
+          "module": "BrownErdosSos.AlterationAverages",
+          "name": "BrownErdosSos.Alteration.expected_X"
+        },
+        {
+          "module": "BrownErdosSos.AlterationAverages",
+          "name": "BrownErdosSos.Alteration.expected_Z"
+        },
+        {
+          "module": "BrownErdosSos.ConflictBounds",
+          "name": "BrownErdosSos.Alteration.expected_conflicts_le"
+        },
+        {
+          "module": "BrownErdosSos.AlterationChoice",
+          "name": "BrownErdosSos.Alteration.simultaneous_choice"
+        }
+      ],
+      "location": "Lemma 3.13, p. 14, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "BrownErdosSos.RandomAlteration",
+          "name": "BrownErdosSos.Alteration.Realizes"
+        }
+      ]
+    },
+    {
+      "id": "def3-14",
+      "kind": "definition",
+      "statement": "The vertex overlap counts repeated vertices in the tuple, and dangerous-set overlap counts repeated full marks for each old dangerous set.",
+      "assumptions": "The source fixes q ≥ 2. The definitions also make sense at smaller arities.",
+      "review": "Double counting proves that dangerous-set overlap is the sum of the sizes of all labelled junctions less one per junction. The analogous vertex identity counts each vertex according to its number of carriers.",
+      "dependencies": [
+        "def3-10"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.Transversal",
+          "name": "BrownErdosSos.Alteration.vertexOverlap"
+        },
+        {
+          "module": "BrownErdosSos.Transversal",
+          "name": "BrownErdosSos.Alteration.dangerousOverlap"
+        },
+        {
+          "module": "BrownErdosSos.JunctionForest",
+          "name": "BrownErdosSos.Alteration.overlap_eq_junction_sum"
+        },
+        {
+          "module": "BrownErdosSos.SharedVertices",
+          "name": "BrownErdosSos.Alteration.excess_copyPoints"
+        }
+      ],
+      "location": "Definition 3.14, p. 15, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "fact3-15",
+      "kind": "claim",
+      "statement": "Bound the expected number of selected ordered tuples satisfying the vertex-overlap and dangerous-set-overlap constraints.",
+      "assumptions": "The tuple consists of distinct maps. The sampling rates are probabilities and N is sufficiently large for the fixed tuple length and seed.",
+      "review": "Count tuples with bounded vertex support, then multiply the independent map and dangerous-set inclusion probabilities. Writing the N-power as a quotient also covers negative exponents.",
+      "dependencies": [
+        "def3-14"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.TupleEstimate",
+          "name": "BrownErdosSos.Alteration.fact3_15"
+        },
+        {
+          "module": "BrownErdosSos.TransversalCount",
+          "name": "BrownErdosSos.Alteration.overlap_count"
+        },
+        {
+          "module": "BrownErdosSos.AlterationSample",
+          "name": "BrownErdosSos.Alteration.tuple_probability"
+        }
+      ],
+      "location": "Fact 3.15, p. 16, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "fact3-16",
+      "kind": "claim",
+      "statement": "Each collision, junction-cycle or supercritical conflict has vertex overlap at least tq−t+1.",
+      "assumptions": "A friendly seed, positive t < r, and a recorded conflict of one of the first three sorts.",
+      "review": "A cyclic list adds the copies in order. The final copy meets the accumulated union in two distinct t-sets, also for a cycle of length two. For supercritical unions, the actual edge families are disjoint and the summed vertex bounds yield the surplus.",
+      "dependencies": [
+        "def3-12",
+        "def3-14"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.ConflictDichotomy",
+          "name": "BrownErdosSos.Alteration.pair_overlap"
+        },
+        {
+          "module": "BrownErdosSos.CyclicOverlap",
+          "name": "BrownErdosSos.Alteration.markSet_injective"
+        },
+        {
+          "module": "BrownErdosSos.CyclicOverlap",
+          "name": "BrownErdosSos.Alteration.cycle_overlap"
+        },
+        {
+          "module": "BrownErdosSos.ConflictParts",
+          "name": "BrownErdosSos.Alteration.supercritical_overlap"
+        },
+        {
+          "module": "BrownErdosSos.ConflictDichotomy",
+          "name": "BrownErdosSos.Alteration.fact3_16"
+        }
+      ],
+      "location": "Fact 3.16, p. 16, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "fact3-17",
+      "kind": "claim",
+      "statement": "A junction forest has dangerous-set overlap at most q−1; equality gives a tree, and each copy belongs to a junction.",
+      "assumptions": "The forest count holds for q ≥ 1. The last conclusion uses q ≥ 2 as fixed in Definition 3.14.",
+      "review": "The incidence graph includes isolated rows, and its edge count is exactly the number of junctions plus the overlap. At equality, it has as many edges as its spanning tree extension.",
+      "dependencies": [
+        "def3-10",
+        "def3-14"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.JunctionForest",
+          "name": "BrownErdosSos.Alteration.junction_edges"
+        },
+        {
+          "module": "BrownErdosSos.JunctionForest",
+          "name": "BrownErdosSos.Alteration.fact3_17"
+        },
+        {
+          "module": "BrownErdosSos.JunctionForest",
+          "name": "BrownErdosSos.Alteration.junction_at_equality"
+        }
+      ],
+      "location": "Fact 3.17, p. 16, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "fact3-18",
+      "kind": "claim",
+      "statement": "When a tight union has minimum vertex overlap tq−t and maximum forest overlap q−1, each participating piece is even and has at least β+1 edges. The union is even and has more than β+2 edges.",
+      "assumptions": "A friendly seed, odd β with β+2 ≤ α, q ≥ 2 distinct collision-free copies, acyclic junctions, and positive subfamilies of total size at most α.",
+      "review": "Equality in the vertex excess forces every shared vertex to survive in every corresponding piece. Each piece therefore contains a dangerous set and is tight. Fact 3.9 and friendliness give the cardinality and parity constraints, excluding the critical case for an exact conflict.",
+      "dependencies": [
+        "fact3-9",
+        "fact3-17",
+        "def3-12",
+        "def3-14"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.SharedVertices",
+          "name": "BrownErdosSos.Alteration.shared_retained"
+        },
+        {
+          "module": "BrownErdosSos.ExactConflict",
+          "name": "BrownErdosSos.Alteration.shared_mark_retained"
+        },
+        {
+          "module": "BrownErdosSos.ExactConflict",
+          "name": "BrownErdosSos.Alteration.fact3_18"
+        },
+        {
+          "module": "BrownErdosSos.ExactConflict",
+          "name": "BrownErdosSos.Alteration.exact_dichotomy"
+        },
+        {
+          "module": "BrownErdosSos.ConflictDichotomy",
+          "name": "BrownErdosSos.Alteration.recorded_dichotomy"
+        }
+      ],
+      "location": "Fact 3.18, p. 16, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "def3-19",
+      "kind": "definition",
+      "statement": "The initial seed is the displayed seven triples on nine vertices. At each later level, add a private pair for every unreserved old pair, the two corresponding triples, and all six pairs of the four-vertex block.",
+      "assumptions": "Integer level $\\ell\\ge1$. The Lean sequence at index j is the paper’s seed at level j+1.",
+      "review": "Disjoint sum labels keep the two new vertices for each unreserved pair distinct. The reserved family at the base is its actual two-shadow. The recursive definition proves that every new seed is uniform, spans its stated ground set and reserves its full two-shadow.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.TripleInitial",
+          "name": "BrownErdosSos.Triple.core0"
+        },
+        {
+          "module": "BrownErdosSos.TripleInitial",
+          "name": "BrownErdosSos.Triple.edges0"
+        },
+        {
+          "module": "BrownErdosSos.TripleInitial",
+          "name": "BrownErdosSos.Triple.pairs0"
+        },
+        {
+          "module": "BrownErdosSos.TripleInitial",
+          "name": "BrownErdosSos.Triple.initial"
+        },
+        {
+          "module": "BrownErdosSos.TripleGrowth",
+          "name": "BrownErdosSos.Triple.missing"
+        },
+        {
+          "module": "BrownErdosSos.TripleGrowth",
+          "name": "BrownErdosSos.Triple.Next"
+        },
+        {
+          "module": "BrownErdosSos.TripleGrowth",
+          "name": "BrownErdosSos.Triple.block"
+        },
+        {
+          "module": "BrownErdosSos.TripleGrowth",
+          "name": "BrownErdosSos.Triple.diamond"
+        },
+        {
+          "module": "BrownErdosSos.TripleGrowth",
+          "name": "BrownErdosSos.Triple.nextEdges"
+        },
+        {
+          "module": "BrownErdosSos.TripleGrowth",
+          "name": "BrownErdosSos.Triple.nextPairs"
+        },
+        {
+          "module": "BrownErdosSos.TripleSeed",
+          "name": "BrownErdosSos.Triple.grow"
+        },
+        {
+          "module": "BrownErdosSos.TripleFamily",
+          "name": "BrownErdosSos.Triple.stage"
+        }
+      ],
+      "location": "Definition 3.19 and Figure 3.1, p. 17, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "prop3-20",
+      "kind": "proposition",
+      "statement": "Every recursive seed has ratio $1/3+1/|J_\\ell|$, has no h edges on at most h+1 vertices, and its tight subgraphs with three or more edges contain the original central triple and have odd size. Every unreserved pair has covering minimum at least $2\\ell+1$.",
+      "assumptions": "All positive integer levels and all positive integers h. Tightness means at most two more vertices than edges.",
+      "review": "The kernel checks all subfamilies of the seven specified initial triples. Each added whole diamond contributes two triples and six new reserved pairs. Equation (11) counts old vertices, newly used endpoints and one-edge diamonds. A tight family with old edges must contain whole diamonds whose old ends lie in its tight old part. The covering minimum therefore increases by at least two at each step.",
+      "dependencies": [
+        "def3-19"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.TripleGrowth",
+          "name": "BrownErdosSos.Triple.next_edge_card"
+        },
+        {
+          "module": "BrownErdosSos.TripleGrowth",
+          "name": "BrownErdosSos.Triple.next_pair_card"
+        },
+        {
+          "module": "BrownErdosSos.TripleGrowth",
+          "name": "BrownErdosSos.Triple.all_old_pairs"
+        },
+        {
+          "module": "BrownErdosSos.TripleInitial",
+          "name": "BrownErdosSos.Triple.initial_properties"
+        },
+        {
+          "module": "BrownErdosSos.TripleCounting",
+          "name": "BrownErdosSos.Triple.edges_decompose"
+        },
+        {
+          "module": "BrownErdosSos.TripleCounting",
+          "name": "BrownErdosSos.Triple.count_edges"
+        },
+        {
+          "module": "BrownErdosSos.TripleCounting",
+          "name": "BrownErdosSos.Triple.count_vertices"
+        },
+        {
+          "module": "BrownErdosSos.TripleCounting",
+          "name": "BrownErdosSos.Triple.equation11"
+        },
+        {
+          "module": "BrownErdosSos.TripleNewOnly",
+          "name": "BrownErdosSos.Triple.new_only"
+        },
+        {
+          "module": "BrownErdosSos.TripleInduction",
+          "name": "BrownErdosSos.Triple.mixed_tight"
+        },
+        {
+          "module": "BrownErdosSos.TripleInduction",
+          "name": "BrownErdosSos.Triple.old_delay"
+        },
+        {
+          "module": "BrownErdosSos.TripleInduction",
+          "name": "BrownErdosSos.Triple.grow_properties"
+        },
+        {
+          "module": "BrownErdosSos.TripleFamily",
+          "name": "BrownErdosSos.Triple.ratio_formula"
+        },
+        {
+          "module": "BrownErdosSos.TripleFamily",
+          "name": "BrownErdosSos.Triple.sparse_all"
+        },
+        {
+          "module": "BrownErdosSos.TripleFamily",
+          "name": "BrownErdosSos.Triple.delay_girth"
+        },
+        {
+          "module": "BrownErdosSos.TripleFamily",
+          "name": "BrownErdosSos.Triple.proposition3_20"
+        }
+      ],
+      "location": "Proposition 3.20 and equation (11), p. 18, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem4-1",
+      "kind": "lemma",
+      "statement": "The coloring number is at most $\\binom{n}{r}-\\xi^{(2r)}(n;p,k)$. Its upper limit after division by $n^r$ is at most $1/r!$ minus the corresponding lower limit for the strict extremum.",
+      "assumptions": "Fixed $r,k\\ge2$ and $n\\ge p=r(k+1)$, with the quota from Theorem 1.3.",
+      "review": "Grow each r-component by adjacent 2r-edges. The exact vertex counts provide r new vertices at every attachment. Both halves of the partition meet the new vertices, and disjoint component shadows keep all the selected halves distinct. Identifying the two halves as one color loses one color in a local palette exactly when both halves are present.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.RamseySplits",
+          "name": "BrownErdosSos.Ramsey.strict_clean"
+        },
+        {
+          "module": "BrownErdosSos.RamseySplits",
+          "name": "BrownErdosSos.Ramsey.fresh_split"
+        },
+        {
+          "module": "BrownErdosSos.RamseySplits",
+          "name": "BrownErdosSos.Ramsey.connected_splits"
+        },
+        {
+          "module": "BrownErdosSos.RamseySplits",
+          "name": "BrownErdosSos.Ramsey.distinct_splits"
+        },
+        {
+          "module": "BrownErdosSos.RamseyPairedColors",
+          "name": "BrownErdosSos.Ramsey.Splits.palette"
+        },
+        {
+          "module": "BrownErdosSos.RamseyPairedColors",
+          "name": "BrownErdosSos.Ramsey.Splits.full_card"
+        },
+        {
+          "module": "BrownErdosSos.RamseyUpper",
+          "name": "BrownErdosSos.Ramsey.coloring_of_graph"
+        },
+        {
+          "module": "BrownErdosSos.RamseyUpper",
+          "name": "BrownErdosSos.Ramsey.ES_add_xi_le"
+        },
+        {
+          "module": "BrownErdosSos.RamseyUpper",
+          "name": "BrownErdosSos.Ramsey.lemma4_1"
+        },
+        {
+          "module": "BrownErdosSos.RamseyLimits",
+          "name": "BrownErdosSos.Ramsey.normalized_upper"
+        },
+        {
+          "module": "BrownErdosSos.RamseyLimits",
+          "name": "BrownErdosSos.Ramsey.lemma4_1_limsup"
+        }
+      ],
+      "location": "Lemma 4.1, p. 19, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "BrownErdosSos.RamseyPairedColors",
+          "name": "BrownErdosSos.Ramsey.Splits.relabel"
+        }
+      ]
+    },
+    {
+      "id": "lem4-2",
+      "kind": "lemma",
+      "statement": "The coloring number is at least $\\binom{n}{r}-f^{(2r)}(n;p,k)-(k-2)$. Its lower limit after division by $n^r$ is at least $1/r!$ minus the corresponding upper limit for the ordinary extremum.",
+      "assumptions": "Fixed $r,k\\ge2$ and $n\\ge p=r(k+1)$. The proof works for every coloring meeting the quota.",
+      "review": "Choose a representative per color and pad its union with each other set of that color to 2r vertices. If there were enough repeated supports, at most ⌈k/2⌉ of them would carry k labels on at most p vertices. Passing to the simple hypergraph loses at most k−2 labels.",
+      "dependencies": [
+        "claim4-3"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.RamseyRepresentatives",
+          "name": "BrownErdosSos.Ramsey.select_preimages"
+        },
+        {
+          "module": "BrownErdosSos.RamseyRepresentatives",
+          "name": "BrownErdosSos.Ramsey.LabelFree.simple"
+        },
+        {
+          "module": "BrownErdosSos.RamseyMultiplicity",
+          "name": "BrownErdosSos.Ramsey.few_supports"
+        },
+        {
+          "module": "BrownErdosSos.RamseyMultiplicity",
+          "name": "BrownErdosSos.Ramsey.discard_bound"
+        },
+        {
+          "module": "BrownErdosSos.RamseyLower",
+          "name": "BrownErdosSos.Ramsey.graph_of_coloring"
+        },
+        {
+          "module": "BrownErdosSos.RamseyLower",
+          "name": "BrownErdosSos.Ramsey.lemma4_2"
+        },
+        {
+          "module": "BrownErdosSos.RamseyLimits",
+          "name": "BrownErdosSos.Ramsey.normalized_lower"
+        },
+        {
+          "module": "BrownErdosSos.RamseyLimits",
+          "name": "BrownErdosSos.Ramsey.lemma4_2_liminf"
+        }
+      ],
+      "location": "Lemma 4.2, p. 19, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim4-3",
+      "kind": "claim",
+      "statement": "Counting multiplicities, no k labelled supports together span at most p vertices.",
+      "assumptions": "Each nonstandard r-set is paired with a standard set of its color. Each support contains the two r-sets and n is at least p.",
+      "review": "Inside a p-set the deletion of k nonstandard r-sets preserves their colors through the standard representatives. This would leave too few colors for the required quota. Equal supports still have distinct labels at this step.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.RamseyColor",
+          "name": "BrownErdosSos.Ramsey.repetitions"
+        },
+        {
+          "module": "BrownErdosSos.RamseyColor",
+          "name": "BrownErdosSos.Ramsey.quota_iff"
+        },
+        {
+          "module": "BrownErdosSos.RamseyRepresentatives",
+          "name": "BrownErdosSos.Ramsey.local_repetitions"
+        },
+        {
+          "module": "BrownErdosSos.RamseyRepresentatives",
+          "name": "BrownErdosSos.Ramsey.LabelFree"
+        },
+        {
+          "module": "BrownErdosSos.RamseyRepresentatives",
+          "name": "BrownErdosSos.Ramsey.claim4_3"
+        }
+      ],
+      "location": "Claim 4.3, p. 20, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "section5-bounds",
+      "kind": "claim",
+      "statement": "For $\\ell\\ge2$, the exceptional coefficient lies in $(1/6,1/5]$.",
+      "assumptions": "Triple systems with 2ℓ forbidden edges.",
+      "review": "Theorem 1.2 supplies convergence and the strict lower endpoint. The general upper bound specializes to 1/5.",
+      "dependencies": [
+        "thm1-2",
+        "thm2-3",
+        "thm2-4"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.RemainingCoefficients",
+          "name": "BrownErdosSos.section5_bounds"
+        }
+      ],
+      "location": "Section 5, bounds preceding Question 5.1, p. 20, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "q5-1",
+      "kind": "open-question",
+      "statement": "Determine the value of the even triple-system coefficient for $\\ell\\ge4$.",
+      "assumptions": "The question asks for its exact value. Section 5 gives bounds.",
+      "review": "The indexed relation specifies the ordinary limit that the question asks to evaluate.",
+      "dependencies": [
+        "section5-bounds"
+      ],
+      "declarations": [
+        {
+          "module": "BrownErdosSos.RemainingCoefficients",
+          "name": "BrownErdosSos.EvenTripleCoefficient"
+        }
+      ],
+      "location": "Question 5.1, p. 20, arXiv:2609.38115v1",
+      "conditional": false,
+      "status": "statement-only",
+      "discrepancy": null
+    }
+  ]
+}

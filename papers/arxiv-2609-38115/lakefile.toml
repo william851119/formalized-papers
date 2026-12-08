@@ -1,0 +1,20 @@
+name = "brownerdossos"
+version = "0.1.0"
+license = "CC-BY-NC-SA-4.0"
+licenseFiles = ["../LICENSE"]
+defaultTargets = ["BrownErdosSos"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f"
+
+[[require]]
+name = "evendegeneracy"
+git = "https://github.com/william851119/formalized-papers.git"
+rev = "942b2518efd34c2499bba91b941b76bd085bb9aa"
+subDir = "papers/arxiv-2506-01021"
+
+[[lean_lib]]
+name = "BrownErdosSos"
+globs = ["BrownErdosSos", "BrownErdosSos.+"]

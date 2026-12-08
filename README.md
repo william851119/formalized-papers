@@ -18,7 +18,7 @@ For corrections to a paper and their effect on the proofs, check `ERRATA.md` in 
 | [Vertex-minor universality of a random graph](https://arxiv.org/abs/2603.13600v3) | [Lean package](papers/arxiv-2603-13600/) | — | Done · The bound in Theorem 2.2 applies to positive rank. [Errata](papers/arxiv-2603-13600/ERRATA.md) |
 | [A dichotomy for hypergraph Zarankiewicz problems on axis-parallel boxes](https://arxiv.org/abs/2604.20815v1) | [Lean package](papers/arxiv-2604-20815/) | — | Done · In the 2-coherent case, the construction works for all $n \ge n_0(t)$. [Errata](papers/arxiv-2604-20815/ERRATA.md) |
 | [Asymptotically sharp bounds for affine subspace statistics in F₂ⁿ](https://arxiv.org/abs/2607.25920v1) | [Lean package](papers/arxiv-2607-25920/) | [formal-papers-2026 (unaudited)](https://github.com/google-deepmind/formal-papers-2026/tree/8cd73ceae7ea5b64c09aafdc37ce69971b5175cc/arxiv/2607.25920) | Done |
-| [Asymptotics of the Brown–Erdős–Sós problem at integer exponents](https://arxiv.org/abs/2609.38115v1) | — | — | Queued |
+| [Asymptotics of the Brown–Erdős–Sós problem at integer exponents](https://arxiv.org/abs/2609.38115v1) | [Lean package](papers/arxiv-2609-38115/) | — | Done |
 | [On Colorful Kruskal–Katona Theorems](https://arxiv.org/abs/2610.02165v1) | — | — | Queued |
 | [A nearly tight bound on the probability G(n,p) is even-degenerate](https://arxiv.org/abs/2611.03444v1) | — | — | Queued |
 | [The Nikodym Set problem over finite fields](https://arxiv.org/abs/2612.02415v1) | [Lean package](papers/arxiv-2612-02415/) | [Nikodym (unaudited)](https://github.com/ShengtongZhang-alt/Nikodym/tree/0cd3550000630f4653fac67db43c2d264a0ca426) | Done |
