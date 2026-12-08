@@ -1,0 +1,1799 @@
+{
+  "paper_id": "arxiv-2509-24064",
+  "source_version": "arXiv:2509.24064v1",
+  "source_url": "https://arxiv.org/pdf/2509.24064v1",
+  "retrieved": "2026-12-06",
+  "sha256": "41b87cb2eaf12517a0c6fd5030afa9f7358f2dcc0f1f6219cc54e10bb9ec194a",
+  "source_license": "https://creativecommons.org/licenses/by/4.0/",
+  "inventory_complete": true,
+  "coverage_note": "Lemma 4.10 requires compatible signs in the blowup. The bound in Theorem 1.5 applies for k ≥ 2.",
+  "inventory_note": "The 23-page arXiv v1 has 40 numbered items, including five questions and conjectures. The index also covers Table 1, the source constructions and the proved closing remarks.",
+  "review_method": "The item labels, page numbers and hypotheses were compared with the versioned PDF. Each Lean link resolves to its named declaration. The source and corrected formulations of Lemma 4.10 have separate records.",
+  "coverage_targets": {
+    "main_theorems": [
+      "thm1-4",
+      "thm1-5",
+      "thm1-6",
+      "thm1-8",
+      "thm3-2",
+      "thm4-12",
+      "thm5-1"
+    ],
+    "proof_strategy": [
+      "intro-vertex",
+      "thm1-1",
+      "def1-3",
+      "cycle-lower",
+      "fractional-counts",
+      "def2-1",
+      "prop2-2",
+      "prop2-3",
+      "prop2-4",
+      "prop2-5",
+      "def2-6",
+      "prop2-7",
+      "lem2-8",
+      "cor2-9",
+      "ex3-1",
+      "def4-1",
+      "def4-2",
+      "def4-3",
+      "def4-4",
+      "double-split",
+      "def4-5",
+      "closed-walk-twice",
+      "prop4-6",
+      "def4-7",
+      "prop4-8",
+      "prop4-9",
+      "lem4-10",
+      "def4-11",
+      "even-paths",
+      "local-path-upper",
+      "thm4-13",
+      "local-path-construction",
+      "rem5-isolates",
+      "claim5-2",
+      "table-biclique",
+      "table-clique",
+      "table-matching",
+      "table-path",
+      "table-paw",
+      "table-star",
+      "table-split",
+      "claim5-3",
+      "claim5-4",
+      "conj6-1-equivalence",
+      "cyclefour-path",
+      "matching-tightness",
+      "thmA-1"
+    ]
+  },
+  "claims": [
+    {
+      "id": "intro-vertex",
+      "kind": "claim",
+      "statement": "The maximum induced density on n vertices has a limit. For a pattern of order k ≥ 2, this limit is at least k!/(kᵏ − k).",
+      "assumptions": "Finite simple graphs. The limit also exists for patterns of order zero or one.",
+      "review": "Deleting a uniformly chosen vertex gives the finite averaging inequality. Iterated blowups supply the lower bound, with the labelled local graph translated back to an ordinary graph.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.Counts",
+          "name": "EdgeInducibility.vertexExtremum"
+        },
+        {
+          "module": "EdgeInducibility.Counts",
+          "name": "EdgeInducibility.vertexInducibility"
+        },
+        {
+          "module": "EdgeInducibility.VertexLimit",
+          "name": "EdgeInducibility.vertex_deletion"
+        },
+        {
+          "module": "EdgeInducibility.VertexLimit",
+          "name": "EdgeInducibility.vertex_density_tendsto"
+        },
+        {
+          "module": "EdgeInducibility.VertexLimit",
+          "name": "EdgeInducibility.vertex_iterated_lower"
+        }
+      ],
+      "dependencies": [],
+      "location": "Vertex inducibility and the iterated blowup, p. 1, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm1-1",
+      "kind": "theorem",
+      "statement": "For ordinary copies in an m-edge host, the fractional independence number gives the exponent in the asymptotic lower bound and the finite upper bound.",
+      "assumptions": "A fixed finite simple pattern without isolated vertices. The upper bound holds for every nonnegative integer m.",
+      "review": "The entropy of a uniform labelled copy bounds the number of injective homomorphisms. Division by the automorphism count gives the upper bound. The same fractional blowup used for induced copies proves the ordinary lower bound.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.GeneralBounds",
+          "name": "EdgeInducibility.theorem1_1"
+        },
+        {
+          "module": "EdgeInducibility.EmbeddingEntropy",
+          "name": "EdgeInducibility.embedding_entropy_bound"
+        },
+        {
+          "module": "EdgeInducibility.GeneralBounds",
+          "name": "EdgeInducibility.theorem1_1_upper"
+        },
+        {
+          "module": "EdgeInducibility.FractionalBlowup",
+          "name": "EdgeInducibility.lemma2_8_lower"
+        }
+      ],
+      "dependencies": [],
+      "location": "Theorem 1.1, p. 2, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "q1-2",
+      "kind": "open-question",
+      "statement": "Determine the asymptotic maximum number of induced copies of a fixed graph in a host with m edges.",
+      "assumptions": "A finite pattern and a prescribed nonnegative host edge count.",
+      "review": "The definition gives the extremal quantity, and Lemma 2.8 bounds its growth for patterns without isolated vertices. The paper treats selected exact constants.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.Counts",
+          "name": "EdgeInducibility.edgeExtremum"
+        }
+      ],
+      "dependencies": [],
+      "status": "statement-only",
+      "location": "Question 1.2, p. 2, arXiv:2509.24064v1",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "def1-3",
+      "kind": "definition",
+      "statement": "Edge inducibility is the limit superior of the maximum induced count times the automorphism count, divided by (2m) to the fractional independence number.",
+      "assumptions": "Finite simple pattern without isolated vertices.",
+      "review": "The supremum over hosts uses all orders. The maximum is attained for each m. Corollary 2.9 proves the normalization bounds.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.Counts",
+          "name": "EdgeInducibility.edgeInducibility"
+        },
+        {
+          "module": "EdgeInducibility.Counts",
+          "name": "EdgeInducibility.edgeExtremum"
+        },
+        {
+          "module": "EdgeInducibility.Extrema",
+          "name": "EdgeInducibility.edgeExtremum_attained"
+        }
+      ],
+      "dependencies": [],
+      "location": "Definition 1.3, p. 2, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm1-4",
+      "kind": "theorem",
+      "statement": "Every $n$-vertex graph $G$ has a graph $G′$ with $\\operatorname{ind}(G)/(2^n n!)=\\operatorname{eind}(G′)/|\\operatorname{Aut}(G′)|$.",
+      "assumptions": "Any finite simple graph.",
+      "review": "Attach a pendant edge at each vertex. Theorem 3.2 gives the claimed identity for this witness.",
+      "dependencies": [
+        "thm3-2"
+      ],
+      "declarations": [
+        {
+          "module": "EdgeInducibility.Corona",
+          "name": "EdgeInducibility.theorem1_4"
+        }
+      ],
+      "location": "Theorem 1.4, p. 3, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "EdgeInducibility.Plain",
+          "name": "EdgeInducibility.corona"
+        }
+      ]
+    },
+    {
+      "id": "thm1-5",
+      "kind": "theorem",
+      "statement": "A unique fractional perfect matching of size $k\\ge2$ gives $\\operatorname{eind}(G)\\ge |\\operatorname{Aut}(G)|/[2^k(k^k-k)]$.",
+      "assumptions": "The perfect matching is the unique fractional perfect matching. The displayed bound has positive denominator for k ≥ 2.",
+      "review": "An acyclic iterated blowup gives k!/(k^k−k) as the lower bound for the acyclic local density. Proposition 4.9, Theorem 4.12 and the explicitly aligned substitution identify the claimed edge density. The empty graph also satisfies the formula under the empty-power convention.",
+      "dependencies": [
+        "lem4-10",
+        "prop4-9",
+        "thm4-12"
+      ],
+      "declarations": [
+        {
+          "module": "EdgeInducibility.IteratedCopies",
+          "name": "EdgeInducibility.LocalGraph.lex_copies"
+        },
+        {
+          "module": "EdgeInducibility.IteratedBound",
+          "name": "EdgeInducibility.LocalGraph.acyclic_iterated_bound"
+        },
+        {
+          "module": "EdgeInducibility.MatchingBounds",
+          "name": "EdgeInducibility.theorem1_5"
+        },
+        {
+          "module": "EdgeInducibility.MatchingBoundary",
+          "name": "EdgeInducibility.theorem1_5_of_ne_one"
+        }
+      ],
+      "location": "Theorem 1.5, p. 3, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm1-6",
+      "kind": "theorem",
+      "statement": "The paw and the four-vertex path both have edge inducibility $1/4$. The six-vertex path has edge inducibility between $5/372$ and $1/36$.",
+      "assumptions": "Finite simple graphs; induced copies use distinct vertices.",
+      "review": "The four-vertex results specialize the local-density bounds to their unique fractional perfect matchings. The six-vertex path uses the signed three-vertex path and its two local density estimates.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.SmallGraphs",
+          "name": "EdgeInducibility.theorem1_6"
+        },
+        {
+          "module": "EdgeInducibility.SmallGraphs",
+          "name": "EdgeInducibility.path_four_density"
+        },
+        {
+          "module": "EdgeInducibility.Paw",
+          "name": "EdgeInducibility.Paw.density"
+        },
+        {
+          "module": "EdgeInducibility.SixPath",
+          "name": "EdgeInducibility.LocalGraph.theorem4_13"
+        }
+      ],
+      "dependencies": [],
+      "location": "Theorem 1.6, p. 3, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "cycle-lower",
+      "kind": "claim",
+      "statement": "The balanced blowup of the k-cycle gives edge inducibility at least 2k/(2k)^(k/2).",
+      "assumptions": "k ≥ 3.",
+      "review": "Summing consecutive edge inequalities gives the fractional number k/2. The cycle has k edges and admits k rotations and k reflections. Specializing Corollary 2.9 gives the displayed bound.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.CycleLower",
+          "name": "EdgeInducibility.Cycle.cycle_lower"
+        }
+      ],
+      "dependencies": [
+        "cor2-9"
+      ],
+      "location": "Cycle lower bound before Conjecture 1.7, p. 3, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "conj1-7",
+      "kind": "conjecture",
+      "statement": "For every cycle of order k ≥ 4, the balanced-blowup lower bound is the exact edge inducibility.",
+      "assumptions": "k ≥ 4.",
+      "review": "The equality is recorded as a proposition. Table 1 gives the four-cycle case.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.CycleLower",
+          "name": "EdgeInducibility.Cycle.conjecture1_7"
+        }
+      ],
+      "dependencies": [],
+      "status": "statement-only",
+      "location": "Conjecture 1.7, p. 3, arXiv:2509.24064v1",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "thm1-8",
+      "kind": "theorem",
+      "statement": "The five-cycle has edge inducibility at most $1/\\sqrt{250}$.",
+      "assumptions": "Finite simple hosts, with no assumption that an induced five-cycle exists.",
+      "review": "For a host with $m$ edges and $E$ labelled induced five-cycles, the cyclic chain rule and Claims 5.3 and 5.4 imply $250E^2\\le(2m)^5$. The fractional independence number of the cycle is $5/2$. Maximizing over hosts and taking the limit superior gives the stated constant.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.CycleBound",
+          "name": "EdgeInducibility.theorem1_8"
+        },
+        {
+          "module": "EdgeInducibility.CycleBound",
+          "name": "EdgeInducibility.Cycle.fractional"
+        },
+        {
+          "module": "EdgeInducibility.CycleEntropy",
+          "name": "EdgeInducibility.Cycle.entropy_ratio"
+        },
+        {
+          "module": "EdgeInducibility.CycleEntropy",
+          "name": "EdgeInducibility.Cycle.finite_bound"
+        },
+        {
+          "module": "EdgeInducibility.CycleSample",
+          "name": "EdgeInducibility.Cycle.entropy_law"
+        }
+      ],
+      "dependencies": [
+        "claim5-3",
+        "claim5-4"
+      ],
+      "location": "Theorem 1.8, p. 4, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "fractional-counts",
+      "kind": "claim",
+      "statement": "A fractional independent set attains the maximum total vertex weight. The number of induced embeddings is the number of induced copies times the order of the pattern’s automorphism group.",
+      "assumptions": "Finite simple graphs. Fractional matchings assign nonnegative weights to edges.",
+      "review": "Compactness gives a maximizing vertex weight. Each fibre of the image-set map is the set of isomorphisms to the induced copy, and has the cardinality of the automorphism group.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.Counts",
+          "name": "EdgeInducibility.FractionalIndependent"
+        },
+        {
+          "module": "EdgeInducibility.Counts",
+          "name": "EdgeInducibility.fractionalNumber"
+        },
+        {
+          "module": "EdgeInducibility.Fractional",
+          "name": "EdgeInducibility.fractional_attained"
+        },
+        {
+          "module": "EdgeInducibility.LocalMatching",
+          "name": "EdgeInducibility.FractionalMatching"
+        },
+        {
+          "module": "EdgeInducibility.LocalMatching",
+          "name": "EdgeInducibility.FractionalPerfect"
+        },
+        {
+          "module": "EdgeInducibility.Counts",
+          "name": "EdgeInducibility.labelled"
+        },
+        {
+          "module": "EdgeInducibility.CopyCounting",
+          "name": "EdgeInducibility.imageFiber"
+        },
+        {
+          "module": "EdgeInducibility.CopyCounting",
+          "name": "EdgeInducibility.labelled_eq"
+        }
+      ],
+      "dependencies": [],
+      "location": "Fractional parameters and labelled copies, p. 4, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "def2-1",
+      "kind": "definition",
+      "statement": "Shannon entropy in bits is the sum of −p log₂ p over the support of the law.",
+      "assumptions": "A finite probability law.",
+      "review": "The finite sum extends over all outcomes, since a zero mass contributes zero.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.Entropy",
+          "name": "EdgeInducibility.definition2_1"
+        }
+      ],
+      "dependencies": [],
+      "location": "Definition 2.1, p. 4, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "prop2-2",
+      "kind": "proposition",
+      "statement": "Entropy is at most the logarithm of the support size, with equality exactly for the uniform law on that support.",
+      "assumptions": "A finite probability law.",
+      "review": "The equality criterion fixes the mass of each point of the support to its reciprocal size.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.Entropy",
+          "name": "EdgeInducibility.proposition2_2"
+        }
+      ],
+      "dependencies": [
+        "def2-1"
+      ],
+      "location": "Proposition 2.2, p. 5, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "prop2-3",
+      "kind": "proposition",
+      "statement": "The joint entropy of a sequence is the sum of successive conditional entropies.",
+      "assumptions": "A finite tuple of observations with finite alphabets.",
+      "review": "The conditioning at each coordinate is on its whole preceding prefix. The zero-length tuple is included.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.Entropy",
+          "name": "EdgeInducibility.proposition2_3"
+        }
+      ],
+      "dependencies": [
+        "def2-1"
+      ],
+      "location": "Proposition 2.3, p. 5, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "prop2-4",
+      "kind": "proposition",
+      "statement": "Conditioning on an additional observation can only decrease conditional entropy.",
+      "assumptions": "Three finite random variables on a common probability space.",
+      "review": "The finer observation is the pair, and projection recovers the coarser observation.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.Entropy",
+          "name": "EdgeInducibility.proposition2_4"
+        }
+      ],
+      "dependencies": [
+        "def2-1"
+      ],
+      "location": "Proposition 2.4, p. 5, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "prop2-5",
+      "kind": "proposition",
+      "statement": "The conditional entropy of a pair is bounded by the sum of the two individual conditional entropies.",
+      "assumptions": "Three finite random variables on a common probability space.",
+      "review": "Both sides condition on the same third observation and are expressed in bits.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.Entropy",
+          "name": "EdgeInducibility.proposition2_5"
+        }
+      ],
+      "dependencies": [
+        "def2-1"
+      ],
+      "location": "Proposition 2.5, p. 5, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "def2-6",
+      "kind": "definition",
+      "statement": "A mixture samples a component according to an independent selector and returns a sample from that component.",
+      "assumptions": "Finite selector and outcome spaces.",
+      "review": "The outcome law is the marginal of the joint selector and component sample.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.Entropy",
+          "name": "EdgeInducibility.definition2_6"
+        }
+      ],
+      "dependencies": [],
+      "location": "Definition 2.6, p. 5, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "prop2-7",
+      "kind": "proposition",
+      "statement": "For distributions with pairwise disjoint supports, some mixture has entropy power at least the sum of their base-two entropy powers.",
+      "assumptions": "A nonempty finite family of finite probability laws.",
+      "review": "Disjointness bounds the overlap at each outcome by one. The independently proved entropy mixture inequality provides the weights.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.Entropy",
+          "name": "EdgeInducibility.proposition2_7"
+        }
+      ],
+      "dependencies": [
+        "def2-6"
+      ],
+      "location": "Proposition 2.7, p. 5, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem2-8",
+      "kind": "lemma",
+      "statement": "The two bounds from Theorem 1.1 also hold for induced copies.",
+      "assumptions": "A fixed finite simple graph without isolated vertices.",
+      "review": "For the upper bound, every induced copy yields an ordinary copy. For the lower bound, round down the part sizes from an optimal fractional independent set, count transversals, and add disjoint edges to reach the prescribed edge count. The relative loss tends to zero.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.GeneralBounds",
+          "name": "EdgeInducibility.lemma2_8"
+        },
+        {
+          "module": "EdgeInducibility.GeneralBounds",
+          "name": "EdgeInducibility.edgeExtremum_le_ordinary"
+        },
+        {
+          "module": "EdgeInducibility.FractionalBlowup",
+          "name": "EdgeInducibility.finite_fractional_blowup"
+        },
+        {
+          "module": "EdgeInducibility.FractionalBlowup",
+          "name": "EdgeInducibility.fractional_blowup_limit"
+        }
+      ],
+      "dependencies": [
+        "thm1-1",
+        "fractional-counts"
+      ],
+      "location": "Lemma 2.8, p. 5, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "cor2-9",
+      "kind": "corollary",
+      "statement": "Edge inducibility is at least the automorphism count divided by (2e(G)) to the fractional independence number, and at most one.",
+      "assumptions": "Finite simple pattern without isolated vertices.",
+      "review": "The finite and asymptotic estimates bound the normalized limit superior from both sides.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.GeneralBounds",
+          "name": "EdgeInducibility.corollary2_9"
+        }
+      ],
+      "dependencies": [
+        "lem2-8",
+        "def1-3"
+      ],
+      "location": "Corollary 2.9, p. 6, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "ex3-1",
+      "kind": "example",
+      "statement": "The four-vertex path has edge inducibility $1/4$.",
+      "assumptions": "Finite simple hosts, counting induced copies.",
+      "review": "Attaching s leaves to each vertex of a complete graph gives the exact number of labelled paths. In every m-edge host there are at most m(m−1) labelled paths by recording the alternate edges. The pendant-edge identity recovers the same value.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "EdgeInducibility.PathExample",
+          "name": "EdgeInducibility.StarExpansion.path_count"
+        },
+        {
+          "module": "EdgeInducibility.PathExample",
+          "name": "EdgeInducibility.StarExpansion.path_upper"
+        },
+        {
+          "module": "EdgeInducibility.StarExpansion",
+          "name": "EdgeInducibility.StarExpansion.edge_count"
+        },
+        {
+          "module": "EdgeInducibility.CoronaExample",
+          "name": "EdgeInducibility.example3_1"
+        }
+      ],
+      "location": "Example 3.1, p. 6, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm3-2",
+      "kind": "theorem",
+      "statement": "Attaching one new leaf to every vertex of $G$ produces a graph $G′$ with $\\operatorname{eind}(G′)/|\\operatorname{Aut}(G′)|=\\operatorname{ind}(G)/(2^n n!)$.",
+      "assumptions": "A finite simple graph on n vertices.",
+      "review": "Pinching pendant edges gives an induced core copy on the edges of an arbitrary host. Conversely attach s leaves to each vertex of an extremal core H. There are e(H)+s|V(H)| edges and at least sⁿ extensions of each G-copy. The normalized bounds coincide. Section 4.3 also recovers the result from the matching sandwich.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "EdgeInducibility.Corona",
+          "name": "EdgeInducibility.corona_pinch"
+        },
+        {
+          "module": "EdgeInducibility.Corona",
+          "name": "EdgeInducibility.star_copies"
+        },
+        {
+          "module": "EdgeInducibility.StarExpansion",
+          "name": "EdgeInducibility.StarExpansion.edge_count"
+        },
+        {
+          "module": "EdgeInducibility.CoronaProof",
+          "name": "EdgeInducibility.theorem3_2_direct"
+        },
+        {
+          "module": "EdgeInducibility.Corona",
+          "name": "EdgeInducibility.theorem3_2"
+        }
+      ],
+      "location": "Theorem 3.2, p. 7, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "def4-1",
+      "kind": "definition",
+      "statement": "A loopless local multigraph assigns a sign to every edge at each endpoint. An isomorphism preserves which incident edges have equal signs.",
+      "assumptions": "Arbitrary parallel edges and independent sign changes at each vertex are allowed.",
+      "review": "A multiplicity is indexed by two signed endpoints. A sign permutation at each vertex preserves the local equality of signs. Identical parallel copies are counted by their multiplicity.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.LocalGraph",
+          "name": "EdgeInducibility.LocalGraph"
+        },
+        {
+          "module": "EdgeInducibility.LocalGraph",
+          "name": "EdgeInducibility.LocalGraph.Iso"
+        }
+      ],
+      "dependencies": [],
+      "location": "Definition 4.1, p. 8, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "def4-2",
+      "kind": "definition",
+      "statement": "Graphification replaces each vertex with its two signed endpoints and retains every edge at its specified signs.",
+      "assumptions": "A loopless locally directed multigraph.",
+      "review": "The graphification records all four multiplicities between each pair of distinct vertices.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.LocalGraph",
+          "name": "EdgeInducibility.LocalGraph.graphification"
+        }
+      ],
+      "dependencies": [
+        "def4-1"
+      ],
+      "location": "Definition 4.2, p. 8, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "def4-3",
+      "kind": "definition",
+      "statement": "Contract a perfect matching to local vertices while recording which endpoint each remaining edge uses.",
+      "assumptions": "A simple graph and a perfect-matching subgraph.",
+      "review": "Choose labels on the two endpoints of each matching edge. The recovered graph has a vertical edge at each signed pair and is isomorphic to the original graph.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.MatchingCoordinates",
+          "name": "EdgeInducibility.MatchingCoordinates.equivalence"
+        },
+        {
+          "module": "EdgeInducibility.MatchingCoordinates",
+          "name": "EdgeInducibility.MatchingCoordinates.matching_iff"
+        },
+        {
+          "module": "EdgeInducibility.MatchingCoordinates",
+          "name": "EdgeInducibility.MatchingCoordinates.localGraph"
+        },
+        {
+          "module": "EdgeInducibility.MatchingCoordinates",
+          "name": "EdgeInducibility.MatchingCoordinates.graphIso"
+        },
+        {
+          "module": "EdgeInducibility.LocalMatching",
+          "name": "EdgeInducibility.LocalGraph.contract"
+        },
+        {
+          "module": "EdgeInducibility.LocalMatching",
+          "name": "EdgeInducibility.LocalGraph.matched_contract"
+        }
+      ],
+      "dependencies": [
+        "def4-2"
+      ],
+      "location": "Definition 4.3, p. 8, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "def4-4",
+      "kind": "definition",
+      "statement": "A local edge generates two directed arcs. Each uses the tail's sign and the opposite of the head's sign.",
+      "assumptions": "A loopless locally directed multigraph.",
+      "review": "Both the directed relation and its multiplicities are recorded.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.LocalGraph",
+          "name": "EdgeInducibility.LocalGraph.doubleMultiplicity"
+        },
+        {
+          "module": "EdgeInducibility.LocalGraph",
+          "name": "EdgeInducibility.LocalGraph.Arc"
+        }
+      ],
+      "dependencies": [
+        "def4-1"
+      ],
+      "location": "Definition 4.4, p. 9, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "double-split",
+      "kind": "claim",
+      "statement": "The double cover splits into two layers exactly when one can choose signs so that every original edge is oriented from an outgoing endpoint to an incoming endpoint.",
+      "assumptions": "A loopless locally directed multigraph. At each vertex the two signed copies belong to opposite layers.",
+      "review": "Read the outgoing sign from the layer label of the positive copy. Staying in the same layer along an arc is equivalent to having opposite outgoing status at its endpoints.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.DoubleLayers",
+          "name": "EdgeInducibility.LocalGraph.SplitLayers"
+        },
+        {
+          "module": "EdgeInducibility.DoubleLayers",
+          "name": "EdgeInducibility.LocalGraph.ComesFromDigraph"
+        },
+        {
+          "module": "EdgeInducibility.DoubleLayers",
+          "name": "EdgeInducibility.LocalGraph.double_splits_iff"
+        }
+      ],
+      "dependencies": [
+        "def4-4"
+      ],
+      "location": "Section 4.1, the two layers of a double cover, p. 9, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "def4-5",
+      "kind": "definition",
+      "statement": "A locally directed closed walk traverses at least one edge and switches signs between every arrival and departure, including the closing step. An LDAG has no such walk.",
+      "assumptions": "Walks may repeat edges and vertices.",
+      "review": "A cyclic sequence indexes actual positive edge multiplicities and enforces opposite signs at every transition.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.LocalGraph",
+          "name": "EdgeInducibility.LocalGraph.AlternatingClosed"
+        },
+        {
+          "module": "EdgeInducibility.LocalGraph",
+          "name": "EdgeInducibility.LocalGraph.Acyclic"
+        }
+      ],
+      "dependencies": [
+        "def4-1"
+      ],
+      "location": "Definition 4.5, p. 9, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "closed-walk-twice",
+      "kind": "claim",
+      "statement": "A locally directed closed walk yields one that visits each vertex at most twice.",
+      "assumptions": "The original closed walk has positive length.",
+      "review": "If a closed walk repeats a signed vertex, the segment between its repeated visits is shorter. In the double cover a simple closed walk can visit at most two signed copies above any original vertex. Each arc of the shorter walk belongs to the input walk, and its length is at most the original length.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.ClosedWalkReduction",
+          "name": "EdgeInducibility.LocalGraph.simple_cycle_of_closed"
+        },
+        {
+          "module": "EdgeInducibility.ClosedWalkReduction",
+          "name": "EdgeInducibility.LocalGraph.closed_walk_twice"
+        },
+        {
+          "module": "EdgeInducibility.WalkWithin",
+          "name": "EdgeInducibility.LocalGraph.reduce_given_walk"
+        }
+      ],
+      "dependencies": [
+        "def4-5",
+        "prop4-6"
+      ],
+      "location": "Section 4.2, reducing a closed walk, p. 9, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "prop4-6",
+      "kind": "proposition",
+      "statement": "A local graph is acyclic exactly when its double cover is acyclic.",
+      "assumptions": "A loopless locally directed multigraph.",
+      "review": "Lift a local walk using each outgoing sign. In the reverse direction, the incoming sign is the opposite of the next signed vertex.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.LocalGraph",
+          "name": "EdgeInducibility.LocalGraph.alternating_iff_double"
+        },
+        {
+          "module": "EdgeInducibility.LocalGraph",
+          "name": "EdgeInducibility.LocalGraph.proposition4_6"
+        }
+      ],
+      "dependencies": [
+        "def4-4",
+        "def4-5"
+      ],
+      "location": "Proposition 4.6, p. 9, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "def4-7",
+      "kind": "definition",
+      "statement": "A topological ordering has one forward sign at every vertex. Every edge to a later vertex uses this sign at its earlier endpoint.",
+      "assumptions": "A finite locally directed graph.",
+      "review": "An injective natural-valued rank encodes the ordering.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.LocalGraph",
+          "name": "EdgeInducibility.LocalGraph.TopologicalOrder"
+        }
+      ],
+      "dependencies": [
+        "def4-1"
+      ],
+      "location": "Definition 4.7, p. 10, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "prop4-8",
+      "kind": "proposition",
+      "statement": "Every finite LDAG admits a topological ordering. A graph with such an ordering is acyclic.",
+      "assumptions": "A finite loopless locally directed multigraph.",
+      "review": "Rank the signed double cover and keep the earlier signed copy at each vertex. The converse follows by comparing both incident steps at a minimum-rank vertex of a putative local walk.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.LocalOrder",
+          "name": "EdgeInducibility.LocalGraph.exists_directed_order"
+        },
+        {
+          "module": "EdgeInducibility.LocalOrder",
+          "name": "EdgeInducibility.LocalGraph.proposition4_8"
+        },
+        {
+          "module": "EdgeInducibility.LocalOrder",
+          "name": "EdgeInducibility.LocalGraph.TopologicalOrder.acyclic"
+        }
+      ],
+      "dependencies": [
+        "prop4-6",
+        "def4-7"
+      ],
+      "location": "Proposition 4.8, p. 10, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "prop4-9",
+      "kind": "proposition",
+      "statement": "A perfect matching is the unique fractional perfect matching exactly when its local contraction is acyclic.",
+      "assumptions": "An arbitrary finite simple graph with a specified perfect matching. Fractional matching weights are nonnegative, symmetric, supported on edges and sum to one at each vertex.",
+      "review": "The first deficient matching edge in a topological ordering would need positive external weight at both signs. Conversely, the occurrence counts on a closed walk give symmetric edge weights whose two rows above each vertex have equal total. Subtracting that total at the matching edge yields a distinct fractional perfect matching.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.MatchingCoordinates",
+          "name": "EdgeInducibility.MatchingCoordinates.proposition4_9"
+        },
+        {
+          "module": "EdgeInducibility.LocalUnique",
+          "name": "EdgeInducibility.LocalGraph.proposition4_9"
+        },
+        {
+          "module": "EdgeInducibility.LocalUnique",
+          "name": "EdgeInducibility.LocalGraph.unique_of_acyclic"
+        },
+        {
+          "module": "EdgeInducibility.LocalCirculation",
+          "name": "EdgeInducibility.LocalGraph.not_unique_of_closed"
+        }
+      ],
+      "dependencies": [
+        "def4-3",
+        "prop4-8"
+      ],
+      "location": "Proposition 4.9, p. 11, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "EdgeInducibility.LocalMatching",
+          "name": "EdgeInducibility.FractionalPerfect"
+        }
+      ]
+    },
+    {
+      "id": "lem4-10",
+      "kind": "lemma",
+      "statement": "When a vertex is replaced by an acyclic local graph, one can choose the signs of the inserted copy so that the result is acyclic.",
+      "assumptions": "The old graph and inserted graphs are finite LDAGs. At each new vertex align the inner forward sign with the forward sign of its old vertex.",
+      "review": "Concatenate the outer and inner topological orders. The implementation allows an arbitrary finite family of vertex fibers. The resulting sign choices suffice for both recursive lower bounds.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.LocalSubstitution",
+          "name": "EdgeInducibility.LocalGraph.lemma4_10"
+        },
+        {
+          "module": "EdgeInducibility.LocalSubstitution",
+          "name": "EdgeInducibility.LocalGraph.acyclic_lexProduct"
+        }
+      ],
+      "dependencies": [
+        "prop4-8"
+      ],
+      "location": "Lemma 4.10, compatible signs, p. 11, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "EdgeInducibility.LocalSubstitution",
+          "name": "EdgeInducibility.LocalGraph.substitute"
+        },
+        {
+          "module": "EdgeInducibility.LocalSubstitution",
+          "name": "EdgeInducibility.LocalGraph.substituteOrder"
+        }
+      ]
+    },
+    {
+      "id": "lem4-10-printed",
+      "kind": "lemma",
+      "statement": "An arbitrary insertion into a blown-up vertex preserves acyclicity.",
+      "assumptions": "Both inputs are finite LDAGs. The signs on the two inputs are fixed.",
+      "review": "Two parallel edges have equal signs at the blown-up vertex and opposite signs at its neighbor. An inner edge using the opposite sign at both ends produces a locally directed triangle.",
+      "declarations": [],
+      "dependencies": [
+        "lem4-10"
+      ],
+      "status": "refuted",
+      "discrepancy": "An arbitrary choice of signs inside the blown-up vertex can create a locally directed cycle.",
+      "refutation": {
+        "proposition": {
+          "module": "EdgeInducibility.LocalSubstitutionBoundary",
+          "name": "EdgeInducibility.LocalGraph.PrintedLemma4_10"
+        },
+        "theorem": {
+          "module": "EdgeInducibility.LocalSubstitutionBoundary",
+          "name": "EdgeInducibility.LocalGraph.SubstitutionBoundary.not_printedLemma4_10"
+        },
+        "corrected_claim": "lem4-10",
+        "erratum": "ERRATA.md"
+      },
+      "location": "Lemma 4.10, unrestricted sign choice, p. 11, arXiv:2509.24064v1",
+      "conditional": false
+    },
+    {
+      "id": "def4-11",
+      "kind": "definition",
+      "statement": "Local inducibility maximizes induced-copy density over all hosts of each order. Acyclic inducibility restricts those hosts to acyclic local digraphs. A cyclic pattern has acyclic inducibility zero.",
+      "assumptions": "Finite local multigraphs, with independent sign switches allowed at vertices.",
+      "review": "Copies are vertex subsets up to local isomorphism. Both densities use the limsup in v1. An alternating closed walk in a pattern lifts to every host containing it.",
+      "dependencies": [
+        "def4-1",
+        "def4-5"
+      ],
+      "declarations": [
+        {
+          "module": "EdgeInducibility.LocalDensity",
+          "name": "EdgeInducibility.LocalGraph.copySets"
+        },
+        {
+          "module": "EdgeInducibility.LocalDensity",
+          "name": "EdgeInducibility.LocalGraph.inducibility"
+        },
+        {
+          "module": "EdgeInducibility.ClosingQuestions",
+          "name": "EdgeInducibility.LocalGraph.nonacyclic_aind_zero"
+        }
+      ],
+      "location": "Definition 4.11, p. 12, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm4-12",
+      "kind": "theorem",
+      "statement": "For $L=\\operatorname{ldg}(G,M)$, the quantity $2^k k!\\operatorname{eind}(G)/|\\operatorname{Aut}(G)|$ lies between the acyclic and unrestricted inducibilities of $L$.",
+      "assumptions": "M is a perfect matching on k edges and is the unique fractional perfect matching in G.",
+      "review": "Pinching matched edges maps induced G-copies injectively to local copies. In the reverse direction a topological order assigns complementary integer exponents to both sides of each vertex. Every matching edge has product tᴰ, while the cross edges contribute O(tᴰ⁻¹). The proof counts all transverse copies and passes to the normalized limsup.",
+      "dependencies": [
+        "def4-3",
+        "prop4-8",
+        "def4-11"
+      ],
+      "declarations": [
+        {
+          "module": "EdgeInducibility.PinchMatched",
+          "name": "EdgeInducibility.Pinch.copies_le"
+        },
+        {
+          "module": "EdgeInducibility.PowerBlowup",
+          "name": "EdgeInducibility.LocalGraph.TopologicalOrder.edges_between"
+        },
+        {
+          "module": "EdgeInducibility.Sandwich",
+          "name": "EdgeInducibility.LocalGraph.fixed_host_lower"
+        },
+        {
+          "module": "EdgeInducibility.MatchingBounds",
+          "name": "EdgeInducibility.theorem4_12"
+        }
+      ],
+      "location": "Theorem 4.12, p. 12, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "even-paths",
+      "kind": "claim",
+      "statement": "The improved lower bound for $\\operatorname{eind}(P_{2t})$ exceeds the Wang–Zhao–Lu conjectured value for every $t\\ge2$. The upper bound is $1/[2^t(t-1)^{t-1}]$ and the bounds differ by a factor at most $et$.",
+      "assumptions": "t ≥ 2. The ordinary and locally directed paths use t vertices after matching contraction.",
+      "review": "The proof contracts alternate path edges, forgets signs for the upper bound, and bounds induced ordinary paths by counting ordered paths in the extension tree and applying AM–GM to disjoint extension sets. The lower bound is 1/[2^(t−1)(t^t−t)].",
+      "dependencies": [
+        "thm1-5",
+        "thm4-12"
+      ],
+      "declarations": [
+        {
+          "module": "EdgeInducibility.PathContract",
+          "name": "EdgeInducibility.evenPathIso"
+        },
+        {
+          "module": "EdgeInducibility.PathUpper",
+          "name": "EdgeInducibility.labelled_path_upper"
+        },
+        {
+          "module": "EdgeInducibility.EvenPaths",
+          "name": "EdgeInducibility.ordinary_path_bound"
+        },
+        {
+          "module": "EdgeInducibility.EvenPaths",
+          "name": "EdgeInducibility.even_path_bounds"
+        },
+        {
+          "module": "EdgeInducibility.EvenPaths",
+          "name": "EdgeInducibility.even_path_comparison"
+        },
+        {
+          "module": "EdgeInducibility.PathRatio",
+          "name": "EdgeInducibility.even_path_ratio"
+        }
+      ],
+      "location": "Section 4.3, even paths, p. 13, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "local-path-upper",
+      "kind": "claim",
+      "statement": "Every local host on $n$ vertices has at most $n^3/9$ induced copies of the locally directed three-vertex path. Its unrestricted inducibility is at most $2/3$.",
+      "assumptions": "A finite loopless local multigraph, with arbitrary edge multiplicities.",
+      "review": "Encoding copies by the middle vertex gives the signed-wedge bound. Encoding each endpoint separately gives the edge–nonedge bound. Combine and complete the square at every vertex.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.LocalPathUpper",
+          "name": "EdgeInducibility.LocalGraph.path_count_upper"
+        },
+        {
+          "module": "EdgeInducibility.LocalPathUpper",
+          "name": "EdgeInducibility.LocalGraph.path_inducibility_upper"
+        }
+      ],
+      "dependencies": [],
+      "location": "Theorem 4.13, signed-path upper bound, p. 14, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm4-13",
+      "kind": "theorem",
+      "statement": "The six-vertex path satisfies $5/372\\leq\\operatorname{eind}(P_6)\\leq 1/36$.",
+      "assumptions": "Finite simple host graphs in the edge-inducibility limit.",
+      "review": "The three matching edges of $P_6$ contract to the locally directed path. Proposition 4.9 gives uniqueness of the vertical fractional perfect matching, and the six-vertex path has two automorphisms. Substitution in Theorem 4.12 gives both bounds.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.SixPath",
+          "name": "EdgeInducibility.LocalGraph.pathThree_acyclic"
+        },
+        {
+          "module": "EdgeInducibility.SixPath",
+          "name": "EdgeInducibility.LocalGraph.theorem4_13"
+        },
+        {
+          "module": "EdgeInducibility.PathSymmetry",
+          "name": "EdgeInducibility.path_aut"
+        }
+      ],
+      "dependencies": [
+        "prop4-9",
+        "local-path-upper",
+        "local-path-construction"
+      ],
+      "location": "Theorem 4.13, p. 14, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "EdgeInducibility.SixPath",
+          "name": "EdgeInducibility.LocalGraph.sixPathIso"
+        }
+      ]
+    },
+    {
+      "id": "local-path-construction",
+      "kind": "claim",
+      "statement": "The alternating string and two late vertex classes give an asymptotic contribution of $5/16$ before recursion. Inserting a previous host inside each late class gives acyclic inducibility at least $10/31$.",
+      "assumptions": "The base host has $4k$ vertices. Both inserted hosts are acyclic and have $k$ vertices.",
+      "review": "Count induced paths using distinct early indices, which preserves the leading term. The remaining terms count paths with a late middle and copies inside each inserted graph. After normalizing by $k^3$, the finite recurrence and its limit give the claimed density. The uniterated graphs have exactly (10k³−k)/3 copies and density tending to 5/16. The recursive construction has an exact recurrence and limiting density 10/31. Its first step decreases, correcting the word “increases” on page 15.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.LocalPathHost",
+          "name": "EdgeInducibility.LocalGraph.PathHost.skeleton"
+        },
+        {
+          "module": "EdgeInducibility.LocalPathHost",
+          "name": "EdgeInducibility.LocalGraph.PathHost.enlarge"
+        },
+        {
+          "module": "EdgeInducibility.LocalPathHost",
+          "name": "EdgeInducibility.LocalGraph.PathHost.enlarge_acyclic"
+        },
+        {
+          "module": "EdgeInducibility.LocalPathCounting",
+          "name": "EdgeInducibility.LocalGraph.PathHost.four_class_count"
+        },
+        {
+          "module": "EdgeInducibility.LocalPathLower",
+          "name": "EdgeInducibility.LocalGraph.PathHost.host_recurrence"
+        },
+        {
+          "module": "EdgeInducibility.LocalPathLower",
+          "name": "EdgeInducibility.LocalGraph.PathHost.path_inducibility_lower"
+        },
+        {
+          "module": "EdgeInducibility.LocalPathBase",
+          "name": "EdgeInducibility.LocalGraph.PathHost.base_count_exact"
+        },
+        {
+          "module": "EdgeInducibility.LocalPathIteration",
+          "name": "EdgeInducibility.LocalGraph.PathHost.exact_enlarge"
+        },
+        {
+          "module": "EdgeInducibility.LocalPathSequence",
+          "name": "EdgeInducibility.LocalGraph.PathHost.stage"
+        },
+        {
+          "module": "EdgeInducibility.LocalPathSequence",
+          "name": "EdgeInducibility.LocalGraph.PathHost.stage_closed_form"
+        },
+        {
+          "module": "EdgeInducibility.LocalPathSequence",
+          "name": "EdgeInducibility.LocalGraph.PathHost.stage_density_limit"
+        },
+        {
+          "module": "EdgeInducibility.LocalPathSequence",
+          "name": "EdgeInducibility.LocalGraph.PathHost.base_density_limit"
+        },
+        {
+          "module": "EdgeInducibility.LocalPathSequence",
+          "name": "EdgeInducibility.LocalGraph.PathHost.first_drop"
+        }
+      ],
+      "dependencies": [
+        "lem4-10"
+      ],
+      "location": "Theorem 4.13, the four-class construction, p. 15, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "rem5-isolates",
+      "kind": "claim",
+      "statement": "A pattern with an isolated vertex has arbitrarily many induced copies in hosts with a fixed feasible edge budget.",
+      "assumptions": "The pattern is finite and the budget is at least its number of edges.",
+      "review": "Replace an isolated vertex by arbitrarily many isolated twins and complete the edge budget. This explains the restriction to patterns without isolated vertices in Table 1.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.IsolatedVertices",
+          "name": "EdgeInducibility.unbounded_of_isolated"
+        }
+      ],
+      "dependencies": [],
+      "location": "Section 5.1, remark on isolated vertices, p. 16, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm5-1",
+      "kind": "theorem",
+      "statement": "The edge inducibilities of $K_{1,2}$, $K_{1,3}$, $C_4$, two disjoint edges, $K_2$, $K_3$, $K_4$, $P_4$, the paw and $K_4$ minus an edge are respectively $1/4,1/8,1/2,1,1,1,1,1/4,1/4,1/4$.",
+      "assumptions": "Nonempty finite simple patterns on at most four vertices and without isolated vertices.",
+      "review": "The classification checks every isomorphism type on two, three and four vertices. The ten numerical conclusions use the host constructions and upper bounds in the seven proof paragraphs of Section 5.1.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.SmallGraphs",
+          "name": "EdgeInducibility.theorem5_1"
+        },
+        {
+          "module": "EdgeInducibility.SmallTable",
+          "name": "EdgeInducibility.SmallOrders.classified"
+        },
+        {
+          "module": "EdgeInducibility.PatternIso",
+          "name": "EdgeInducibility.edgeInducibility_iso"
+        }
+      ],
+      "dependencies": [
+        "claim5-2",
+        "table-star",
+        "table-biclique",
+        "table-matching",
+        "table-clique",
+        "table-path",
+        "table-paw",
+        "table-split"
+      ],
+      "location": "Theorem 5.1 and Table 1, p. 16, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim5-2",
+      "kind": "claim",
+      "statement": "The number of perfect matchings of $G$ times the maximum number of its induced copies in an $m$-edge host is at most $\\binom{m}{\\lfloor |V(G)|/2\\rfloor}$.",
+      "assumptions": "The divided form in the paper assumes a positive number of perfect matchings.",
+      "review": "Double-count an induced copy together with a spanning matching in that copy. The selected host edges recover the entire vertex set. A zero matching count is also allowed in the multiplicative statement.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.EdgeSelections",
+          "name": "EdgeInducibility.claim5_2"
+        },
+        {
+          "module": "EdgeInducibility.EdgeSelections",
+          "name": "EdgeInducibility.perfectMatchings"
+        },
+        {
+          "module": "EdgeInducibility.EdgeSelections",
+          "name": "EdgeInducibility.perfect_spans"
+        },
+        {
+          "module": "EdgeInducibility.EdgeSelections",
+          "name": "EdgeInducibility.spanning_count"
+        }
+      ],
+      "dependencies": [],
+      "location": "Claim 5.2, p. 16, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "table-biclique",
+      "kind": "claim",
+      "statement": "For positive $t$, the balanced biclique $K_{t,t}$ has edge inducibility $2^{1-t}$. Equal-sized growing host parts attain this value.",
+      "assumptions": "For $t=1$ the graph is one edge. The finite two-part count and the general proof apply for $t\\ge2$.",
+      "review": "The two parts of a copy determine its vertex set. Bijections across the parts give $t!$ perfect matchings for the upper estimate. Its fractional independence number is $t$ and it has $2(t!)^2$ automorphisms.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.SmallFamilies",
+          "name": "EdgeInducibility.TwoParts.balanced_density"
+        },
+        {
+          "module": "EdgeInducibility.TwoPartCopyExact",
+          "name": "EdgeInducibility.TwoParts.balanced_copies_exact"
+        },
+        {
+          "module": "EdgeInducibility.TwoPartCopyExact",
+          "name": "EdgeInducibility.TwoParts.balanced_biclique_limit"
+        },
+        {
+          "module": "EdgeInducibility.TwoPartCopyExact",
+          "name": "EdgeInducibility.TwoParts.single_edge_density"
+        },
+        {
+          "module": "EdgeInducibility.TwoPartAutomorphisms",
+          "name": "EdgeInducibility.TwoParts.aut_balanced"
+        },
+        {
+          "module": "EdgeInducibility.TwoPartMatchings",
+          "name": "EdgeInducibility.TwoParts.fractional_balanced"
+        },
+        {
+          "module": "EdgeInducibility.TwoPartMatchings",
+          "name": "EdgeInducibility.TwoParts.balanced_count"
+        }
+      ],
+      "dependencies": [
+        "claim5-2"
+      ],
+      "location": "Section 5.1(2), balanced complete bipartite graphs, p. 17, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "table-clique",
+      "kind": "claim",
+      "statement": "The clique $K_t$ has edge inducibility 1 for $t\\ge2$.",
+      "assumptions": "The pattern has no isolated vertices, as stipulated in Section 5.1.",
+      "review": "In a complete host every set of $t$ vertices spans the clique. The fractional independence number and edge count give the stated limiting density.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.CliqueDensity",
+          "name": "EdgeInducibility.clique_density"
+        },
+        {
+          "module": "EdgeInducibility.CliqueDensity",
+          "name": "EdgeInducibility.fractional_clique"
+        }
+      ],
+      "dependencies": [],
+      "location": "Section 5.1(4), complete graphs, p. 17, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "table-matching",
+      "kind": "claim",
+      "statement": "A matching of $t$ edges has edge inducibility 1.",
+      "assumptions": "Finite matchings.",
+      "review": "A matching host supplies the lower bound by choosing $t$ edges. The universal upper bound gives equality.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.MatchingDensity",
+          "name": "EdgeInducibility.matching_density"
+        },
+        {
+          "module": "EdgeInducibility.GeneralBounds",
+          "name": "EdgeInducibility.corollary2_9"
+        }
+      ],
+      "dependencies": [],
+      "location": "Section 5.1(3), matchings, p. 17, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "table-path",
+      "kind": "claim",
+      "statement": "The unique perfect matching of the four-vertex path reduces its edge inducibility to the local density of an unsigned edge, giving $1/4$.",
+      "assumptions": "The path has four vertices.",
+      "review": "The proof identifies the standard path with the one-edge corona and applies Theorem 4.12. The direct computation on private-leaf hosts is checked at Example 3.1.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.SmallGraphs",
+          "name": "EdgeInducibility.path_four_density"
+        },
+        {
+          "module": "EdgeInducibility.SmallGraphs",
+          "name": "EdgeInducibility.pathFourIso"
+        },
+        {
+          "module": "EdgeInducibility.CoronaExample",
+          "name": "EdgeInducibility.example3_1"
+        }
+      ],
+      "dependencies": [],
+      "location": "Section 5.1(5), the four-vertex path, p. 17, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "table-paw",
+      "kind": "claim",
+      "statement": "The paw has edge inducibility $1/4$. Its matched local graph has density 1 in both the unrestricted and acyclic problems.",
+      "assumptions": "The graph consists of a triangle with one pendant edge.",
+      "review": "The ordered signed host makes each pair a copy and is acyclic. The matched pattern has two automorphisms. The unique fractional perfect matching allows application of the local-density bounds.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.Paw",
+          "name": "EdgeInducibility.Paw.density"
+        },
+        {
+          "module": "EdgeInducibility.Paw",
+          "name": "EdgeInducibility.Paw.host"
+        },
+        {
+          "module": "EdgeInducibility.Paw",
+          "name": "EdgeInducibility.Paw.acyclic"
+        },
+        {
+          "module": "EdgeInducibility.Paw",
+          "name": "EdgeInducibility.Paw.local_density"
+        },
+        {
+          "module": "EdgeInducibility.Paw",
+          "name": "EdgeInducibility.Paw.aut_graph"
+        }
+      ],
+      "dependencies": [],
+      "location": "Section 5.1(6), the triangle with a pendant edge, p. 17, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "table-star",
+      "kind": "claim",
+      "statement": "For $t\\ge2$, the star $K_{1,t}$ has edge inducibility $2^{-t}$. A star host attains the exact extremal count $\\binom{m}{t}$.",
+      "assumptions": "The finite star count holds for $t\\ge1$. At $t=1$ the edge inducibility is 1.",
+      "review": "The image edge set recovers the copy. Every choice of $t$ edges in a star contributes one copy. The automorphism and fractional-independence calculations give the limiting normalization.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.SmallFamilies",
+          "name": "EdgeInducibility.TwoParts.star_density"
+        },
+        {
+          "module": "EdgeInducibility.SmallFamilies",
+          "name": "EdgeInducibility.TwoParts.star_extremum"
+        },
+        {
+          "module": "EdgeInducibility.TwoPartCopyExact",
+          "name": "EdgeInducibility.TwoParts.star_copies_exact"
+        },
+        {
+          "module": "EdgeInducibility.SmallFamilies",
+          "name": "EdgeInducibility.TwoParts.star_fractional"
+        },
+        {
+          "module": "EdgeInducibility.TwoPartCopyExact",
+          "name": "EdgeInducibility.TwoParts.single_edge_density"
+        }
+      ],
+      "dependencies": [],
+      "location": "Section 5.1(1), stars, p. 17, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "table-split",
+      "kind": "claim",
+      "statement": "Joining a clique on $t$ vertices to an independent set on $t$ vertices gives edge inducibility $2^{-t}$ for $t\\ge2$. At $t=2$ this is the diamond graph.",
+      "assumptions": "The density formula requires $t\\ge2$. At $t=1$ the graph is a single edge.",
+      "review": "The lower construction joins a growing clique of order $n$ to an independent set of order $n^2$. Exact induced-copy and edge counts give the lower limit. Cross-part matchings give the upper bound, and the degree distinction yields $(t!)^2$ automorphisms.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.SmallFamilies",
+          "name": "EdgeInducibility.TwoParts.balanced_density"
+        },
+        {
+          "module": "EdgeInducibility.TwoPartCopyExact",
+          "name": "EdgeInducibility.TwoParts.balanced_copies_exact"
+        },
+        {
+          "module": "EdgeInducibility.SmallGraphLimits",
+          "name": "EdgeInducibility.TwoParts.balanced_raw"
+        },
+        {
+          "module": "EdgeInducibility.TwoParts",
+          "name": "EdgeInducibility.TwoParts.edges"
+        },
+        {
+          "module": "EdgeInducibility.TwoPartAutomorphisms",
+          "name": "EdgeInducibility.TwoParts.aut_degrees"
+        },
+        {
+          "module": "EdgeInducibility.TwoPartMatchings",
+          "name": "EdgeInducibility.TwoParts.matchings_le"
+        },
+        {
+          "module": "EdgeInducibility.TwoPartCopyExact",
+          "name": "EdgeInducibility.TwoParts.single_edge_density"
+        }
+      ],
+      "dependencies": [
+        "claim5-2"
+      ],
+      "location": "Section 5.1(7), balanced split graphs, p. 18, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim5-3",
+      "kind": "claim",
+      "statement": "For a uniformly sampled labelled induced five-cycle, $H(X_1\\mid X_2,X_3,X_4,X_5)\\le H(X_1\\mid X_2,X_3,X_5)\\le H(X_1\\mid X_2)-\\log 2$.",
+      "assumptions": "The host contains an induced five-cycle. The logarithm uses the same base as the entropy.",
+      "review": "Swapping two coordinates produces disjoint supports because one pair is adjacent and the other is a nonedge. The conditioned marginals agree by reflection. The two-component mixture bound and dropping conditioning give both inequalities.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.CycleSwap",
+          "name": "EdgeInducibility.Cycle.claim5_3"
+        },
+        {
+          "module": "EdgeInducibility.CycleSwap",
+          "name": "EdgeInducibility.Cycle.swap_bound"
+        },
+        {
+          "module": "EdgeInducibility.CycleSample",
+          "name": "EdgeInducibility.Cycle.symmetry"
+        },
+        {
+          "module": "EdgeInducibility.CycleResampling",
+          "name": "EdgeInducibility.Cycle.disjoint_gain"
+        }
+      ],
+      "dependencies": [],
+      "location": "Claim 5.3, p. 18, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim5-4",
+      "kind": "claim",
+      "statement": "For the same cycle sample, $H(X_1\\mid X_2,X_3,X_4)\\le H(X_1)-\\log 5$.",
+      "assumptions": "The host contains an induced five-cycle. Indices are cyclic.",
+      "review": "Resample each coordinate conditionally on its three successors. Edge and nonedge requirements separate the five joint supports, while rotations identify the marginals. Apply the disjoint-support mixture inequality to these five resamplings.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.CycleSample",
+          "name": "EdgeInducibility.Cycle.claim5_4"
+        },
+        {
+          "module": "EdgeInducibility.CycleResampling",
+          "name": "EdgeInducibility.Cycle.resample_bound"
+        },
+        {
+          "module": "EdgeInducibility.CycleSample",
+          "name": "EdgeInducibility.Cycle.cond_eq"
+        },
+        {
+          "module": "EdgeInducibility.CycleSample",
+          "name": "EdgeInducibility.Cycle.value_eq"
+        }
+      ],
+      "dependencies": [],
+      "location": "Claim 5.4, p. 19, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "conj6-1",
+      "kind": "conjecture",
+      "statement": "Open. A 3-uniform hypergraph with a bipartite link at every vertex has asymptotic edge density at most $1/4$.",
+      "assumptions": "All finite link-bipartite 3-uniform hypergraphs.",
+      "review": "The Lean proposition states the epsilon bound. The equivalence with the local triangle claim is proved separately.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "EdgeInducibility.LinkExtremum",
+          "name": "EdgeInducibility.LocalGraph.erdosSos"
+        }
+      ],
+      "status": "statement-only",
+      "location": "Conjecture 6.1, p. 20, arXiv:2509.24064v1",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "conj6-1-equivalence",
+      "kind": "claim",
+      "statement": "Conjecture 6.1 is equivalent to $\\operatorname{ind}(\\mathrm{LDC}_3)=1/4$.",
+      "assumptions": "The extremum is over unrestricted finite local multigraphs.",
+      "review": "Induced cyclic triangles have bipartite links. Conversely the link bipartitions determine signs in a complete local graph containing every hyperedge as a cyclic triangle. This identifies the finite extrema. Iteration gives the limiting lower bound. Cyclicity precludes this triangle from the matching hypothesis of Theorem 4.12.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "EdgeInducibility.LinkTriangles",
+          "name": "EdgeInducibility.LocalGraph.cycleThree_links"
+        },
+        {
+          "module": "EdgeInducibility.LinkTriangles",
+          "name": "EdgeInducibility.LocalGraph.link_family_embeds"
+        },
+        {
+          "module": "EdgeInducibility.LinkExtremum",
+          "name": "EdgeInducibility.LocalGraph.linkExtremum_eq"
+        },
+        {
+          "module": "EdgeInducibility.LinkExtremum",
+          "name": "EdgeInducibility.LocalGraph.cycleThree_lower"
+        },
+        {
+          "module": "EdgeInducibility.LinkExtremum",
+          "name": "EdgeInducibility.LocalGraph.erdosSos_iff"
+        },
+        {
+          "module": "EdgeInducibility.ClosingQuestions",
+          "name": "EdgeInducibility.LocalGraph.cycleThree_not_contracted"
+        }
+      ],
+      "location": "Section 6.1, the local triangle equivalence, p. 20, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "cyclefour-path",
+      "kind": "construction",
+      "statement": "Blowing up the locally directed 4-cycle iteratively gives $\\operatorname{ind}(\\mathrm{LDP}_3)\\ge 2/5$.",
+      "assumptions": "Unrestricted local hosts.",
+      "review": "All four triples of the cycle are induced locally directed paths. At each substitution one counts the transverse copies and the copies in each of the four clusters. The resulting recurrence gives 4·3!/(4³−4)=2/5.",
+      "dependencies": [
+        "def4-11"
+      ],
+      "declarations": [
+        {
+          "module": "EdgeInducibility.CycleFour",
+          "name": "EdgeInducibility.LocalGraph.cycleFour_copies"
+        },
+        {
+          "module": "EdgeInducibility.TemplateCopies",
+          "name": "EdgeInducibility.LocalGraph.template_copies"
+        },
+        {
+          "module": "EdgeInducibility.CycleFour",
+          "name": "EdgeInducibility.LocalGraph.cycleFour_path_lower"
+        }
+      ],
+      "location": "Section 6.1, the four-cycle construction, p. 20, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "matching-tightness",
+      "kind": "claim",
+      "statement": "The lower bound of Theorem 4.12 is exact when the two local inducibilities coincide.",
+      "assumptions": "The hypotheses of Theorem 4.12.",
+      "review": "Specialize both inequalities to the common endpoint.",
+      "dependencies": [
+        "thm4-12"
+      ],
+      "declarations": [
+        {
+          "module": "EdgeInducibility.ClosingQuestions",
+          "name": "EdgeInducibility.tight_of_equal_inducibilities"
+        }
+      ],
+      "location": "Section 6.2, sufficient condition for equality, p. 20, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "q6-2",
+      "kind": "open-question",
+      "statement": "Open. Does the lower inequality of Theorem 4.12 always give equality?",
+      "assumptions": "A finite simple graph whose perfect matching is the unique fractional perfect matching.",
+      "review": "Question 6.2 names the proposed equality. It holds if the acyclic and unrestricted densities of the contracted pattern coincide.",
+      "dependencies": [
+        "thm4-12"
+      ],
+      "declarations": [
+        {
+          "module": "EdgeInducibility.ClosingQuestions",
+          "name": "EdgeInducibility.question6_2"
+        }
+      ],
+      "status": "statement-only",
+      "location": "Question 6.2, p. 20, arXiv:2509.24064v1",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "conj6-3",
+      "kind": "conjecture",
+      "statement": "Open. The conjectured edge inducibility of $P_6$ is $5/372$.",
+      "assumptions": "The ordinary six-vertex path.",
+      "review": "Theorem 4.13 gives this value as a lower bound and 1/36 as an upper bound.",
+      "dependencies": [
+        "thm4-13"
+      ],
+      "declarations": [
+        {
+          "module": "EdgeInducibility.ClosingQuestions",
+          "name": "EdgeInducibility.conjecture6_3"
+        }
+      ],
+      "status": "statement-only",
+      "location": "Conjecture 6.3, p. 20, arXiv:2509.24064v1",
+      "conditional": false,
+      "discrepancy": null
+    },
+    {
+      "id": "thmA-1",
+      "kind": "theorem",
+      "statement": "The acyclic vertex inducibility of the ordinary directed path with three vertices is $1/4$.",
+      "assumptions": "Ordinary directed host graphs are finite and acyclic. Copies are induced.",
+      "review": "The lower construction replaces each of three vertices by a copy of the preceding DAG. For the upper bound, reverse every missing pair in topological order to form a tournament. The appendix's signed score is twice its cyclic-triple indicator. Counting all other triples by their unique source and completing the degree square gives $24N\\le n^3-n$.",
+      "declarations": [
+        {
+          "module": "EdgeInducibility.DirectedPaths",
+          "name": "EdgeInducibility.DAG.local_paths"
+        },
+        {
+          "module": "EdgeInducibility.DirectedTournament",
+          "name": "EdgeInducibility.DAG.score_indicator"
+        },
+        {
+          "module": "EdgeInducibility.DirectedTournament",
+          "name": "EdgeInducibility.DAG.finite_path_upper"
+        },
+        {
+          "module": "EdgeInducibility.DirectedBlowup",
+          "name": "EdgeInducibility.DAG.iterated_recurrence"
+        },
+        {
+          "module": "EdgeInducibility.DirectedBlowup",
+          "name": "EdgeInducibility.DAG.density_lower"
+        },
+        {
+          "module": "EdgeInducibility.DirectedPathLimit",
+          "name": "EdgeInducibility.DAG.theoremA_1"
+        }
+      ],
+      "dependencies": [],
+      "location": "Theorem A.1, p. 22, arXiv:2509.24064v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "EdgeInducibility.DirectedPaths",
+          "name": "EdgeInducibility.DAG.pathSets"
+        },
+        {
+          "module": "EdgeInducibility.DirectedPaths",
+          "name": "EdgeInducibility.DAG.inducibility"
+        }
+      ]
+    }
+  ]
+}
