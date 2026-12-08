@@ -1,5 +1,7 @@
 # Audit of Digital almost nets
 
+A December 8, 2026 Git comparison confirmed that the current Lean sources, compiler pin, Lake configuration, dependency lock and claim ledger match revision `b3422246577c97160d061db81d88cdf67474450d`. At that revision the Linux proof job passed the build, transitive axiom audit and kernel replay. This check includes the updated proofs in `Sampling.lean` and `TruncatedTypes.lean`. [Verified revision](https://github.com/william851119/formalized-papers/commit/b3422246577c97160d061db81d88cdf67474450d) · [Linux verification](https://github.com/william851119/formalized-papers/actions/runs/48001366414)
+
 Boris Bukh and Ting-Wei Chao prove an existence theorem for digital almost nets and lower bounds on their multiplicity. The versioned arXiv text and the journal article use different numbers for their intermediate results. The proof index maps both editions to Lean declarations. The ledger identifies the exact PDFs by SHA-256. [arXiv v3](https://arxiv.org/abs/2102.12872v3) · [Journal](https://doi.org/10.37236/10791) · [Proof index](README.md) · [Ledger](coverage.json)
 
 ## Construction in Theorem 1

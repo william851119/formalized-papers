@@ -1,5 +1,7 @@
 # Verification and fidelity record
 
+A December 8, 2026 Git comparison confirmed that the current Lean sources, compiler pin, Lake configuration, dependency lock and claim ledger match revision `b3422246577c97160d061db81d88cdf67474450d`. Both the entropy proof and the counting proof passed the Linux build, transitive axiom audit and kernel replay at that revision. [Verified revision](https://github.com/william851119/formalized-papers/commit/b3422246577c97160d061db81d88cdf67474450d) · [Linux verification](https://github.com/william851119/formalized-papers/actions/runs/48001366414)
+
 ## Reproduced entropy proof
 
 On December 6, 2026 a fresh Windows clone of code revision `9ee0f601b8d40de31b175e33e2456455481effec` passed `python scripts/verify.py --fetch-cache`. The checkout started without paper build artifacts. It reused the external dependency cache, and the verifier checked all 12 dependency repositories against the Lake manifest. Lake rebuilt all 23 paper modules, the axiom audit checked all their local declarations and reported 129 ledger declarations, and Lean's bundled checker replayed all 23 modules. The checkout remained clean. [Tested code](https://github.com/william851119/formalized-papers/commit/9ee0f601b8d40de31b175e33e2456455481effec)
