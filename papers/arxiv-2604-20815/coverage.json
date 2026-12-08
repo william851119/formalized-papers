@@ -1,0 +1,911 @@
+{
+  "paper_id": "arxiv-2604-20815",
+  "source_version": "arXiv:2604.20815v1",
+  "source_url": "https://arxiv.org/pdf/2604.20815v1",
+  "retrieved": "2026-12-06",
+  "sha256": "bedf520580c24cf669c4bedd5bf3aab972e9c3b333d61da84a9afe9588cd2245",
+  "source_license": "https://creativecommons.org/licenses/by/4.0/",
+  "inventory_complete": true,
+  "coverage_note": "In the 2-coherent case, the construction works for all $n \\ge n_0(t)$.",
+  "inventory_note": "The index covers the nineteen numbered statements and questions of arXiv v1, including the interval estimates in Appendix A.",
+  "review_method": "The hypotheses, source pages and proof steps were compared with arXiv v1. Each declaration link resolves to the corresponding source line. The ledger records the quantifiers in the constructive lower bound and identifies all external estimates used in the proof.",
+  "coverage_targets": {
+    "main_theorems": [
+      "thm1-1"
+    ],
+    "proof_strategy": [
+      "directions",
+      "origin",
+      "thm2-1",
+      "thm2-2",
+      "sharp",
+      "thm3-1",
+      "thm3-2",
+      "obs4-2",
+      "prop4-1",
+      "lem4-3",
+      "lem4-5",
+      "prop4-4",
+      "prop4-6",
+      "lem4-7",
+      "claim4-8",
+      "slicing",
+      "canonical-transfer",
+      "propA-1",
+      "propA-2",
+      "propA-3"
+    ]
+  },
+  "claims": [
+    {
+      "id": "directions",
+      "kind": "definition",
+      "statement": "Labels index closed real boxes in each part. An edge chooses one label per part with a common point. The extremal number maximizes the number of edges in a family avoiding the complete $t$-by-$\\cdots$-by-$t$ hypergraph.",
+      "assumptions": "A direction belongs to a box exactly when the interval in that coordinate has positive length.",
+      "review": "Each occurrence has a separate label. The supremum is over attainable integral counts, bounded by the product of all part sizes.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.Basic",
+          "name": "BoxDichotomy.Box"
+        },
+        {
+          "module": "BoxDichotomy.Basic",
+          "name": "BoxDichotomy.Box.directions"
+        },
+        {
+          "module": "BoxDichotomy.Basic",
+          "name": "BoxDichotomy.HasDirections"
+        },
+        {
+          "module": "BoxDichotomy.Basic",
+          "name": "BoxDichotomy.Edge"
+        },
+        {
+          "module": "BoxDichotomy.Basic",
+          "name": "BoxDichotomy.Free"
+        },
+        {
+          "module": "BoxDichotomy.Basic",
+          "name": "BoxDichotomy.z"
+        },
+        {
+          "module": "BoxDichotomy.Basic",
+          "name": "BoxDichotomy.TwoCoherent"
+        },
+        {
+          "module": "BoxDichotomy.Basic",
+          "name": "BoxDichotomy.attained_bdd"
+        }
+      ],
+      "location": "Section 1, boxes and direction vectors, p. 3, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "origin",
+      "kind": "construction",
+      "statement": "Placing $t-1$ labels from one part and every label from the other parts at a common point gives at least $(t-1)n^{r-1}$ edges.",
+      "assumptions": "At least two parts, positive dimension and $n\\ge t-1$.",
+      "review": "The remaining labels are moved beyond all the boxes that contain the origin. One part then has fewer than t active labels.",
+      "dependencies": [
+        "directions"
+      ],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.OriginConstruction",
+          "name": "BoxDichotomy.origin_edge"
+        },
+        {
+          "module": "BoxDichotomy.OriginConstruction",
+          "name": "BoxDichotomy.origin_lower"
+        },
+        {
+          "module": "BoxDichotomy.OriginConstruction",
+          "name": "BoxDichotomy.balanced_lower"
+        }
+      ],
+      "location": "Section 1, elementary lower bound, p. 3, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm1-1",
+      "kind": "theorem",
+      "statement": "For non-2-coherent directions the balanced extremal number has order $t n^{r-1}$ with constants depending only on $r$. In the 2-coherent case the construction gains a factor $\\log n/\\log\\log n$ for all $n\\ge n_0(t)$.",
+      "assumptions": "At least two parts, positive dimension, an integer t at least two and a prescribed direction vector.",
+      "review": "The proof combines the unbalanced upper bound in Theorem 3.1, the elementary origin construction, and the constructive lower bound in Theorem 2.1. The coherent threshold can be chosen using only t, and the constant 1/32 is absolute.",
+      "dependencies": [
+        "thm3-1",
+        "origin",
+        "thm2-1"
+      ],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.Dichotomy",
+          "name": "BoxDichotomy.theorem1_1"
+        },
+        {
+          "module": "BoxDichotomy.Lower",
+          "name": "BoxDichotomy.coherent_construction_threshold"
+        }
+      ],
+      "location": "Theorem 1.1, p. 4, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm2-1",
+      "kind": "theorem",
+      "statement": "For each fixed $t\\ge 2$, two-coherence gives a lower bound of $(t/32)n^{r-1}\\log n/\\log\\log n$ for all sufficiently large $n$.",
+      "assumptions": "At least two parts. Two distinct coordinates occur in every direction set except possibly one. The threshold may depend on t. Vertex labels distinguish repeated boxes.",
+      "review": "The construction uses the point family for one exceptional part, thickening each point in its required directions. A second part supplies full planar rectangles. The remaining parts use large boxes on the two chosen axes. In each additional coordinate all boxes include zero. Tuples are edges precisely when their distinguished planar pair is incident, so the exact number of edges multiplies by n^(r−2), and a forbidden product would project to a forbidden planar biclique.",
+      "dependencies": [
+        "thm2-2"
+      ],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.Lower",
+          "name": "BoxDichotomy.theorem2_1"
+        },
+        {
+          "module": "BoxDichotomy.Lower",
+          "name": "BoxDichotomy.coherent_construction_threshold"
+        },
+        {
+          "module": "BoxDichotomy.CoherentLift",
+          "name": "BoxDichotomy.Grid.family_directions"
+        },
+        {
+          "module": "BoxDichotomy.CoherentLift",
+          "name": "BoxDichotomy.Grid.family_edge"
+        },
+        {
+          "module": "BoxDichotomy.CoherentCount",
+          "name": "BoxDichotomy.Grid.family_free"
+        },
+        {
+          "module": "BoxDichotomy.CoherentCount",
+          "name": "BoxDichotomy.Grid.family_count"
+        }
+      ],
+      "location": "Theorem 2.1, p. 5, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm2-2",
+      "kind": "theorem",
+      "statement": "For fixed $t\\ge 2$ and all sufficiently large $n$, there are $n$ points and $n$ full closed planar rectangles with no $K_{t,t}$ and at least $(t/32)n\\log n/\\log\\log n$ incidences. [Basit et al., §3](https://arxiv.org/abs/2009.02922)",
+      "assumptions": "The quantitative proof suffices when $(t-1)^2\\le n$, log n > 0 and log log n ≥ 1. The asymptotic constant 1/32 is absolute.",
+      "review": "An independent planar construction places each base-q word of length q in two opposite digit orders. A coordinate line becomes the intersection of a block in each order, giving q incidences per point. Two distinct words share at most one such line. Translated disjoint copies, t−1 duplicates on each side and isolated padding attain both prescribed cardinalities. Scaling separates all distinct integer endpoints, yielding full closed rectangles with the same incidences. Along t=n the cap n² excludes a lower bound with one threshold uniform in every t.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.Lower",
+          "name": "BoxDichotomy.theorem2_2"
+        },
+        {
+          "module": "BoxDichotomy.PlanarGrid",
+          "name": "BoxDichotomy.DigitLines.hit_grid"
+        },
+        {
+          "module": "BoxDichotomy.DigitLines",
+          "name": "BoxDichotomy.DigitLines.no_square"
+        },
+        {
+          "module": "BoxDichotomy.PlanarCopies",
+          "name": "BoxDichotomy.Grid.replicate_avoids"
+        },
+        {
+          "module": "BoxDichotomy.PlanarCount",
+          "name": "BoxDichotomy.DigitLines.finite_planar"
+        },
+        {
+          "module": "BoxDichotomy.PlanarScale",
+          "name": "BoxDichotomy.DigitLines.finite_grid_bound"
+        },
+        {
+          "module": "BoxDichotomy.LowerRange",
+          "name": "BoxDichotomy.diagonal_lower_range"
+        }
+      ],
+      "location": "Theorem 2.2, p. 5, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "sharp",
+      "kind": "claim",
+      "statement": "If each part has at least $t-1$ boxes, the maximum is at least $g_t(\\vec n)/(2r)$.",
+      "assumptions": "At least two parts, positive dimension and $t\\ge2$.",
+      "review": "Use the origin construction in turn with each possible exceptional part, and sum its r inequalities. If a part is smaller than t, the exact maximum is the full product of part sizes. This also handles the rounding implicit in the grouped construction.",
+      "dependencies": [
+        "origin"
+      ],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.Sharpness",
+          "name": "BoxDichotomy.unbalanced_lower"
+        },
+        {
+          "module": "BoxDichotomy.Sharpness",
+          "name": "BoxDichotomy.z_eq_product_of_small"
+        },
+        {
+          "module": "BoxDichotomy.Sharpness",
+          "name": "BoxDichotomy.unbalanced_lower_capped"
+        }
+      ],
+      "location": "Section 3, sharpness for unequal sizes, p. 7, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm3-1",
+      "kind": "theorem",
+      "statement": "For every $r\\ge2$ there is a constant $M_r>0$ such that every non-2-coherent direction vector satisfies $z(\\vec n;t)\\le M_r g_t(\\vec n)$.",
+      "assumptions": "The number of parts is fixed before choosing the constant. All positive dimensions and all integers t at least two are allowed.",
+      "review": "Induct on the ambient dimension. Two parts fixed in the same coordinate lead to a sum over lower-dimensional slices. In the other case embed in the canonical family. The one-dimensional and canonical bounds determine one constant for the full induction.",
+      "dependencies": [
+        "prop4-6",
+        "lem4-7",
+        "slicing",
+        "canonical-transfer"
+      ],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.GeneralBound",
+          "name": "BoxDichotomy.theorem3_1"
+        },
+        {
+          "module": "BoxDichotomy.DimensionInduction",
+          "name": "BoxDichotomy.upper_induction"
+        },
+        {
+          "module": "BoxDichotomy.Basic",
+          "name": "BoxDichotomy.g_const"
+        }
+      ],
+      "location": "Theorem 3.1, p. 7, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "BoxDichotomy.Basic",
+          "name": "BoxDichotomy.g"
+        }
+      ]
+    },
+    {
+      "id": "thm3-2",
+      "kind": "theorem",
+      "statement": "For $m$ horizontal and $n$ vertical segments, the extremal edge count is of order $t(m+n)$ once $m,n\\ge t-1$. The upper bound holds for all part sizes.",
+      "assumptions": "Closed segments with repeated occurrences allowed, $t\\ge2$ and no complete bipartite graph with t labels from each part.",
+      "review": "A canonical two-part box family is precisely a pair of vertical and horizontal segment families. Its edge count equals the sum of crossing degrees. Complete bipartite constructions with one part of size t−1 give the matching lower order.",
+      "dependencies": [
+        "lem4-3",
+        "origin"
+      ],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.PlanarBound",
+          "name": "BoxDichotomy.theorem3_2"
+        },
+        {
+          "module": "BoxDichotomy.PlanarSegments",
+          "name": "BoxDichotomy.planar_edge"
+        },
+        {
+          "module": "BoxDichotomy.PlanarSegments",
+          "name": "BoxDichotomy.planar_free"
+        },
+        {
+          "module": "BoxDichotomy.PlanarSegments",
+          "name": "BoxDichotomy.planar_count"
+        },
+        {
+          "module": "BoxDichotomy.PlanarSegments",
+          "name": "BoxDichotomy.planar_lower"
+        }
+      ],
+      "location": "Theorem 3.2, p. 7, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "obs4-2",
+      "kind": "claim",
+      "statement": "A nonempty finite collection of pairwise intersecting closed boxes has a common point.",
+      "assumptions": "Every coordinate is a closed real interval. Degenerate intervals are allowed.",
+      "review": "The largest lower endpoint in each coordinate lies below every upper endpoint by pairwise intersection. Together the chosen endpoints give a common point.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.BoxHelly",
+          "name": "BoxDichotomy.observation4_2"
+        },
+        {
+          "module": "BoxDichotomy.LineThickening",
+          "name": "BoxDichotomy.edge_iff_bounds"
+        }
+      ],
+      "location": "Observation 4.2, p. 9, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "prop4-1",
+      "kind": "proposition",
+      "statement": "The restricted extremal count is at most $27g_t(\\vec n)$.",
+      "assumptions": "At least two parts and $t\\ge2$. All box labels in each part have distinct fixed coordinates, and every transversal of the first $d-1$ parts intersects.",
+      "review": "The first parts are ordered by their fixed coordinates. Subtracting the least coordinate from a grid point selects its unique diagonal and boundary point. Each diagonal gives a planar segment family with exactly the original incidences on that slice. A biclique would supply t distinct labels in every part and every mixed choice would intersect. Summing Lemma 4.3 over the diagonals proves the constant 27, including the illustrated three-part case.",
+      "dependencies": [
+        "lem4-3",
+        "obs4-2"
+      ],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.RestrictedBound",
+          "name": "BoxDichotomy.proposition4_1"
+        },
+        {
+          "module": "BoxDichotomy.RestrictedBound",
+          "name": "BoxDichotomy.restricted_extremum"
+        },
+        {
+          "module": "BoxDichotomy.RestrictedGeometry",
+          "name": "BoxDichotomy.RestrictedProof.restricted_edge"
+        },
+        {
+          "module": "BoxDichotomy.RestrictedGeometry",
+          "name": "BoxDichotomy.RestrictedProof.restricted_free"
+        },
+        {
+          "module": "BoxDichotomy.RestrictedGeometry",
+          "name": "BoxDichotomy.RestrictedProof.restricted_count"
+        },
+        {
+          "module": "BoxDichotomy.DiagonalGrid",
+          "name": "BoxDichotomy.Diagonal.boundary_card"
+        },
+        {
+          "module": "BoxDichotomy.DiagonalGrid",
+          "name": "BoxDichotomy.Diagonal.slice_count"
+        },
+        {
+          "module": "BoxDichotomy.DiagonalSegments",
+          "name": "BoxDichotomy.Diagonal.Axes.crossing_iff"
+        },
+        {
+          "module": "BoxDichotomy.DiagonalCount",
+          "name": "BoxDichotomy.Diagonal.Axes.slice_free"
+        },
+        {
+          "module": "BoxDichotomy.DiagonalCount",
+          "name": "BoxDichotomy.Diagonal.Axes.decompose"
+        },
+        {
+          "module": "BoxDichotomy.DiagonalPlanar",
+          "name": "BoxDichotomy.Diagonal.Axes.slice_bound"
+        }
+      ],
+      "location": "Proposition 4.1, p. 9, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "BoxDichotomy.RestrictedBound",
+          "name": "BoxDichotomy.restrictedZ"
+        }
+      ]
+    },
+    {
+      "id": "lem4-3",
+      "kind": "lemma",
+      "statement": "The number of horizontal–vertical segment intersections in a $K_{t,t}$-free graph is at most $27t(m+n)$. [Chan, Keller and Smorodinsky, Proposition 2.4](https://arxiv.org/html/2412.06490v2#S2)",
+      "assumptions": "The segments are labelled and may repeat. Incidence includes endpoints.",
+      "review": "Sweep the endpoints of the vertical segments and maintain blocks of consecutive active segments. A block stable on t segments can be covered by fewer than t horizontal queries over its lifetime. Each query meets at most two partial blocks. Rebuilding after local changes bounds the total number of block lifetimes.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.SegmentBound",
+          "name": "BoxDichotomy.lemma4_3"
+        },
+        {
+          "module": "BoxDichotomy.SegmentQueries",
+          "name": "BoxDichotomy.segment_queries"
+        },
+        {
+          "module": "BoxDichotomy.SegmentStream",
+          "name": "BoxDichotomy.Sweep.endpoint_stream"
+        },
+        {
+          "module": "BoxDichotomy.SweepCount",
+          "name": "BoxDichotomy.Sweep.sweep_count"
+        },
+        {
+          "module": "BoxDichotomy.SweepMaintenance",
+          "name": "BoxDichotomy.Sweep.makeCover"
+        },
+        {
+          "module": "BoxDichotomy.SweepStep",
+          "name": "BoxDichotomy.Sweep.advance"
+        },
+        {
+          "module": "BoxDichotomy.SweepRebuild",
+          "name": "BoxDichotomy.Sweep.choose_retire"
+        },
+        {
+          "module": "BoxDichotomy.SweepRanges",
+          "name": "BoxDichotomy.Sweep.newborn_split"
+        }
+      ],
+      "location": "Lemma 4.3, p. 10, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem4-5",
+      "kind": "lemma",
+      "statement": "The bipartite intersection graph of two labelled box families admits a cover by $O_d(b(\\log b)^{d-1})$ induced tiles. Each tile is complete or has at most $\\lfloor m/b\\rfloor$ and $\\lfloor n/b\\rfloor$ vertices on its two sides.",
+      "assumptions": "The logarithmic formula uses $2\\le b\\le\\min(m,n)$. At $b=1$ the full graph is a single partial tile.",
+      "review": "An independent dyadic decomposition orders lower endpoints, covers intervals by maximal dyadic nodes, and recurses on the tested coordinates. The final coordinate incurs no logarithmic factor. This proof permits coincident endpoints. The positive-radius enlargement on pages 13–14 separately proves the paper’s reduction to general position and preserves each pairwise intersection. [Original Lemma 11](https://doi.org/10.4230/LIPIcs.SoCG.2025.33) · [Full proof in Lemma 2.7 and Claim 2.8](https://arxiv.org/pdf/2412.06490#page=9).",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.BicliqueCover",
+          "name": "BoxDichotomy.lemma4_5"
+        },
+        {
+          "module": "BoxDichotomy.BicliqueCover",
+          "name": "BoxDichotomy.Cover.box_cover"
+        },
+        {
+          "module": "BoxDichotomy.BicliqueCover",
+          "name": "BoxDichotomy.Cover.countBound_le"
+        },
+        {
+          "module": "BoxDichotomy.CoverRanges",
+          "name": "BoxDichotomy.Cover.interval_ranks"
+        },
+        {
+          "module": "BoxDichotomy.CoverNodes",
+          "name": "BoxDichotomy.Cover.node_or_boundary"
+        },
+        {
+          "module": "BoxDichotomy.CoverNodes",
+          "name": "BoxDichotomy.Cover.point_total"
+        },
+        {
+          "module": "BoxDichotomy.CoverNodes",
+          "name": "BoxDichotomy.Cover.interval_total"
+        },
+        {
+          "module": "BoxDichotomy.CoverOrientation",
+          "name": "BoxDichotomy.Cover.last_orientation"
+        },
+        {
+          "module": "BoxDichotomy.CoverOrientation",
+          "name": "BoxDichotomy.Cover.next_orientation"
+        },
+        {
+          "module": "BoxDichotomy.CoverAxes",
+          "name": "BoxDichotomy.Cover.all_axes"
+        },
+        {
+          "module": "BoxDichotomy.CoverPerturbation",
+          "name": "BoxDichotomy.Cover.general_position"
+        },
+        {
+          "module": "BoxDichotomy.CoverPerturbation",
+          "name": "BoxDichotomy.Cover.scale_one"
+        }
+      ],
+      "location": "Lemma 4.5 (Chan, Keller and Smorodinsky), p. 13, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "BoxDichotomy.CoverCertificate",
+          "name": "BoxDichotomy.Cover.Certificate"
+        }
+      ]
+    },
+    {
+      "id": "prop4-4",
+      "kind": "proposition",
+      "statement": "For every dimension $d\\ge2$, there is a constant $M_d>0$ such that the number of incidences in every separated, forbidden-complete-hypergraph-free family is at most $M_d g_t(\\vec n)$.",
+      "assumptions": "The $d$ parts and $d$ coordinates have the canonical direction pattern. Each part has distinct fixed-coordinate values and $t\\ge2$.",
+      "review": "The auxiliary graph records pairs of parts that fail to intersect completely. A star gives a restricted family. Two disjoint constraints reduce the size expression by a factor of at least $b^3$ along an all-partial branch, and a triangle reduces it by at least $b^4$. Complete tiles remove a constraint. The proof sums the induced covers by choosing a tile containing at least the average number of surviving hyperedges, then inducts on the constraint count and total part size.",
+      "dependencies": [
+        "prop4-1",
+        "lem4-5"
+      ],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.SeparatedBound",
+          "name": "BoxDichotomy.proposition4_4"
+        },
+        {
+          "module": "BoxDichotomy.SeparatedBound",
+          "name": "BoxDichotomy.Constraints.separated_induction"
+        },
+        {
+          "module": "BoxDichotomy.ConstraintPlan",
+          "name": "BoxDichotomy.Constraints.constraint_plan"
+        },
+        {
+          "module": "BoxDichotomy.ConstraintPieces",
+          "name": "BoxDichotomy.Constraints.star_restricted"
+        },
+        {
+          "module": "BoxDichotomy.ConstraintPieces",
+          "name": "BoxDichotomy.Constraints.heavy_tile"
+        },
+        {
+          "module": "BoxDichotomy.ConstraintPath",
+          "name": "BoxDichotomy.Constraints.tile_path"
+        },
+        {
+          "module": "BoxDichotomy.ConstraintDescent",
+          "name": "BoxDichotomy.Constraints.size_descent"
+        },
+        {
+          "module": "BoxDichotomy.ConstraintSizes",
+          "name": "BoxDichotomy.Constraints.g_contraction"
+        },
+        {
+          "module": "BoxDichotomy.ConstraintSizes",
+          "name": "BoxDichotomy.Constraints.small_product"
+        },
+        {
+          "module": "BoxDichotomy.CoverScale",
+          "name": "BoxDichotomy.Cover.exists_scale"
+        }
+      ],
+      "location": "Proposition 4.4, p. 13, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "prop4-6",
+      "kind": "proposition",
+      "statement": "The canonical and separated extremal numbers are equal. The bound from Proposition 4.4 therefore holds for every canonical family.",
+      "assumptions": "At least two parts. Each box is fixed in the coordinate belonging to its part.",
+      "review": "Order all endpoints in each coordinate, expand each rank into consecutive slots and place the labelled fixed levels in those slots. The comparisons determining a common point remain unchanged. Every separated family is itself canonical.",
+      "dependencies": [
+        "prop4-4"
+      ],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.CanonicalBound",
+          "name": "BoxDichotomy.proposition4_6"
+        },
+        {
+          "module": "BoxDichotomy.CanonicalExtremum",
+          "name": "BoxDichotomy.proposition4_6_eq"
+        },
+        {
+          "module": "BoxDichotomy.Separation",
+          "name": "BoxDichotomy.separate_separated"
+        },
+        {
+          "module": "BoxDichotomy.Separation",
+          "name": "BoxDichotomy.canonical_edge"
+        },
+        {
+          "module": "BoxDichotomy.Separation",
+          "name": "BoxDichotomy.separate_edge"
+        }
+      ],
+      "location": "Proposition 4.6, p. 17, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem4-7",
+      "kind": "lemma",
+      "statement": "For a one-dimensional direction vector, the extremal count is strictly less than $4^{r-1}g_t(\\vec n)$.",
+      "assumptions": "At least two parts, $t\\ge2$ and a positive size vector. The non-strict inequality also holds when some part is empty.",
+      "review": "Choose a positive expansion smaller than one third of the least positive gap between any two endpoints. It makes every interval nondegenerate, including all point boxes, and preserves each transversal's intersection. Apply Proposition A.3 to the full-direction family. The zero-size form is used when taking slices.",
+      "dependencies": [
+        "propA-3"
+      ],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.LineThickening",
+          "name": "BoxDichotomy.thicken_intervals"
+        },
+        {
+          "module": "BoxDichotomy.LineThickening",
+          "name": "BoxDichotomy.full_directions_bound"
+        },
+        {
+          "module": "BoxDichotomy.LineThickening",
+          "name": "BoxDichotomy.lemma4_7"
+        },
+        {
+          "module": "BoxDichotomy.LineBound",
+          "name": "BoxDichotomy.theorem4_7_strict"
+        },
+        {
+          "module": "BoxDichotomy.LineBound",
+          "name": "BoxDichotomy.theorem4_7"
+        }
+      ],
+      "location": "Lemma 4.7, p. 18, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim4-8",
+      "kind": "claim",
+      "statement": "Deleting a coordinate preserves non-2-coherence.",
+      "assumptions": "Non-2-coherent directions in the original ambient space.",
+      "review": "Two distinct coherent coordinates in the projection would already have been present in all the required original parts.",
+      "dependencies": [
+        "directions"
+      ],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.Slices",
+          "name": "BoxDichotomy.claim4_8"
+        },
+        {
+          "module": "BoxDichotomy.Slices",
+          "name": "BoxDichotomy.cutDir"
+        }
+      ],
+      "location": "Claim 4.8, p. 19, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "slicing",
+      "kind": "claim",
+      "statement": "Summing the bounds on all relevant coordinate slices gives the same constant times the original size function.",
+      "assumptions": "Two distinct parts omit the same coordinate.",
+      "review": "Each intersection tuple belongs to a suitable slice. The two fixed parts partition into disjoint levels. In each monomial of g at least one of these two parts remains, so its cardinalities can be summed while the other factors are bounded by the initial part sizes.",
+      "dependencies": [
+        "claim4-8"
+      ],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.Slices",
+          "name": "BoxDichotomy.slice_edge"
+        },
+        {
+          "module": "BoxDichotomy.Slices",
+          "name": "BoxDichotomy.slice_free"
+        },
+        {
+          "module": "BoxDichotomy.Slices",
+          "name": "BoxDichotomy.sum_fixed_card"
+        },
+        {
+          "module": "BoxDichotomy.SliceCount",
+          "name": "BoxDichotomy.slice_covers"
+        },
+        {
+          "module": "BoxDichotomy.SliceCount",
+          "name": "BoxDichotomy.slice_transfer"
+        },
+        {
+          "module": "BoxDichotomy.SliceSize",
+          "name": "BoxDichotomy.slice_size"
+        }
+      ],
+      "location": "Section 4.4, slices with two fixed parts, p. 19, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "canonical-transfer",
+      "kind": "claim",
+      "statement": "If every coordinate is omitted by at most one part, the non-2-coherent extremal number is bounded by its canonical counterpart.",
+      "assumptions": "At least two coordinates, nonempty part set and non-2-coherent directions.",
+      "review": "The omitted coordinates have distinct owners. Relabel and extend the coordinate space, thickening each newly available direction other than the owning part's fixed coordinate. Common points extend with zeroes and project back.",
+      "dependencies": [
+        "directions"
+      ],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.Canonical",
+          "name": "BoxDichotomy.canonical_coordinates"
+        },
+        {
+          "module": "BoxDichotomy.Canonical",
+          "name": "BoxDichotomy.completeBox_dir"
+        },
+        {
+          "module": "BoxDichotomy.Canonical",
+          "name": "BoxDichotomy.completeBox_edge"
+        },
+        {
+          "module": "BoxDichotomy.CanonicalExtremum",
+          "name": "BoxDichotomy.canonical_transfer"
+        }
+      ],
+      "location": "Section 4.4, embedding into the canonical family, p. 20, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "q5-1",
+      "kind": "open-question",
+      "statement": "Determine the asymptotic order for a 2-coherent direction vector.",
+      "assumptions": "Arbitrary 2-coherent directions. The asymptotic variable is n for a fixed t.",
+      "review": "The definition specifies which candidate rates would have the same asymptotic order. The question remains open in the paper.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.Questions",
+          "name": "BoxDichotomy.question5_1"
+        }
+      ],
+      "location": "Question 5.1, p. 21, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "statement-only",
+      "discrepancy": null
+    },
+    {
+      "id": "q5-2",
+      "kind": "open-question",
+      "statement": "Determine the order in dimension three for the complementary direction sets of sizes one and two.",
+      "assumptions": "Two parts in three dimensions. The asymptotic variable is n for a fixed t.",
+      "review": "The definition specifies which candidate rates would have the same asymptotic order. The question remains open in the paper.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.Questions",
+          "name": "BoxDichotomy.question5_2"
+        }
+      ],
+      "location": "Question 5.2, p. 21, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "statement-only",
+      "discrepancy": null
+    },
+    {
+      "id": "q5-3",
+      "kind": "open-question",
+      "statement": "Determine the order in dimension four for the two disjoint pairs of coordinate directions.",
+      "assumptions": "Two parts in four dimensions. The asymptotic variable is n for a fixed t.",
+      "review": "The definition specifies which candidate rates would have the same asymptotic order. The question remains open in the paper.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.Questions",
+          "name": "BoxDichotomy.question5_3"
+        }
+      ],
+      "location": "Question 5.3, p. 21, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "statement-only",
+      "discrepancy": null
+    },
+    {
+      "id": "propA-1",
+      "kind": "proposition",
+      "statement": "A $K_{s,t}$-free incidence graph of $m$ labelled points and $n$ labelled segments has fewer than $mt+3ns$ edges.",
+      "assumptions": "The s vertices lie on the point side. The sizes s,t are positive and m+n>0, as for the paper's positive size vectors.",
+      "review": "Sort the point labels by coordinate and divide them into consecutive blocks of s. A segment touching two sides of a block covers that entire block, and fewer than t segments can cover it. Each segment has at most two partially covered end blocks. The proof handles coincident coordinates.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.PointSegments",
+          "name": "BoxDichotomy.Intervals.propositionA_1"
+        },
+        {
+          "module": "BoxDichotomy.PointSegments",
+          "name": "BoxDichotomy.Intervals.point_degree"
+        },
+        {
+          "module": "BoxDichotomy.PointSegments",
+          "name": "BoxDichotomy.Intervals.incidences_sorted"
+        },
+        {
+          "module": "BoxDichotomy.AppendixBlocks",
+          "name": "BoxDichotomy.Intervals.middle_degree"
+        },
+        {
+          "module": "BoxDichotomy.AppendixBlocks",
+          "name": "BoxDichotomy.Intervals.boundary_degree"
+        }
+      ],
+      "location": "Proposition A.1, p. 23, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "propA-2",
+      "kind": "proposition",
+      "statement": "Two interval families whose intersection graph avoids $K_{s,t}$ have fewer than $4(mt+ns)$ incidences.",
+      "assumptions": "The first family has m labels and supplies s vertices of any forbidden biclique. The second has n labels and would supply t. The bound is strict for m+n>0 and positive s,t.",
+      "review": "Replace each interval by its two labelled endpoints. At least two endpoint incidences witness each overlap, also when endpoints coincide. A biclique involving 2s−1 endpoint labels on one side must use at least s distinct original intervals. Applying the point–segment estimate in both directions yields the strict bound.",
+      "dependencies": [
+        "propA-1"
+      ],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.IntervalPairs",
+          "name": "BoxDichotomy.Intervals.endpoints_free"
+        },
+        {
+          "module": "BoxDichotomy.IntervalPairs",
+          "name": "BoxDichotomy.Intervals.propositionA_2"
+        }
+      ],
+      "location": "Proposition A.2, p. 24, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "BoxDichotomy.IntervalPairs",
+          "name": "BoxDichotomy.Intervals.overlaps"
+        }
+      ]
+    },
+    {
+      "id": "propA-3",
+      "kind": "proposition",
+      "statement": "For r interval families with a $K^{(r)}_{t,\\ldots,t}$-free intersection hypergraph, the number of edges is less than $4^{r-1}g_t(\\vec n)$.",
+      "assumptions": "At least two parts, $t\\ge2$, a positive size vector and labelled intervals. The proof permits point intervals.",
+      "review": "Represent each intersecting transversal of the first r−1 parts by its interval of common points. It retains its tuple label, including when intervals coincide. If T such labels meet each of t intervals from the final part, induction on their projected families gives a complete (r−1)-partite hypergraph. Each mixed choice meets each last interval by the interval intersection criterion, contradicting freeness. Apply Proposition A.2 and split the size expression at the last part.",
+      "dependencies": [
+        "propA-2"
+      ],
+      "declarations": [
+        {
+          "module": "BoxDichotomy.LineBound",
+          "name": "BoxDichotomy.propositionA_3"
+        },
+        {
+          "module": "BoxDichotomy.IntervalFamily",
+          "name": "BoxDichotomy.Intervals.System.adjacent_iff"
+        },
+        {
+          "module": "BoxDichotomy.IntervalFamily",
+          "name": "BoxDichotomy.Intervals.System.number_adjacent"
+        },
+        {
+          "module": "BoxDichotomy.IntervalInduction",
+          "name": "BoxDichotomy.Intervals.System.partial_free"
+        },
+        {
+          "module": "BoxDichotomy.IntervalMain",
+          "name": "BoxDichotomy.Intervals.System.positive_bound"
+        },
+        {
+          "module": "BoxDichotomy.SizeSplit",
+          "name": "BoxDichotomy.g_split"
+        }
+      ],
+      "location": "Proposition A.3, p. 24, arXiv:2604.20815v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    }
+  ]
+}
