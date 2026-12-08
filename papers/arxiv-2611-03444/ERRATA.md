@@ -1,0 +1,5 @@
+# Errata for arXiv v1
+
+- **Abstract, page 1.** Insert “not” before “even-degenerate” in the sentence giving the probability estimate. Theorem 1.1 and its proof give the decay rate for failure. [Abstract](https://arxiv.org/abs/2611.03444v1) · [Theorem 1.1](https://arxiv.org/pdf/2611.03444v1#page=1)
+- **Labels after the first pair, page 2.** Delete the closing square bracket after $d_{\{v_1,v_2\}}(v)$ in the formula for $\lambda(v)$. [Source formula](https://arxiv.org/pdf/2611.03444v1#page=2) · [Lean proof](NearlyEven/FirstPair.lean)
+- **Claim 2.8, page 7.** In the last paragraph of the proof, describe the labels on the vertices still present. After the original vertices are selected, each remaining matched leaf has label one and the optional isolated vertex has label zero. The leaves' labels cancel their incident edges in the total parity, so the center has label zero and can be selected. [Source proof](https://arxiv.org/pdf/2611.03444v1#page=7) · [Lean proof](NearlyEven/CompletionModel.lean)

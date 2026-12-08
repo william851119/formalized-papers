@@ -1,0 +1,557 @@
+{
+  "paper_id": "arxiv-2611-03444",
+  "source_version": "arXiv:2611.03444v1",
+  "source_url": "https://arxiv.org/pdf/2611.03444v1",
+  "retrieved": "2026-12-06",
+  "sha256": "b7f8d534fd8fd193e38cee74ee37c21dcc2ce910b37bdfe0e18b02b635cd71bf",
+  "source_license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "inventory_complete": true,
+  "inventory_note": "All eleven numbered entries are indexed, together with the parity obstruction, the fixed-prefix equivalence and the greedy scan.",
+  "review_method": "The assumptions, finite probability laws, adaptive queries, two recursions and asymptotic estimates were checked against the pinned PDF.",
+  "coverage_targets": {
+    "main_theorems": [
+      "thm1-1"
+    ],
+    "proof_strategy": [
+      "intro-lower",
+      "intro-labels",
+      "def2-1",
+      "lem2-2",
+      "lem2-3",
+      "scan-greedy",
+      "lem2-4",
+      "lem2-5",
+      "claim2-6",
+      "claim2-7",
+      "claim2-8",
+      "prop2-9",
+      "prop2-10"
+    ]
+  },
+  "claims": [
+    {
+      "id": "intro-lower",
+      "kind": "corollary",
+      "statement": "For fixed 0 < p < 1 the probability of failing even-degeneracy is at least exp(−Cₚn) for all sufficiently large n.",
+      "assumptions": "The explicit bound uses n ≥ 5 and q = min(p,1−p).",
+      "review": "When the vertex count is even, reserving a star allows the degree parities on every other vertex to be odd. Handshaking gives odd parity at the center too. For odd order, isolate one vertex and apply the same construction to the remaining even core. Every prescribed edge bit has conditional mass at least q, giving q^(2n). The independent proof is shared with the earlier even-degeneracy package. [Janzer and Yip, ref. 4](https://arxiv.org/abs/2409.11152)",
+      "location": "Exponential lower bound in the introduction, p. 1, arXiv:2611.03444v1",
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "NearlyEven.LowerBound",
+          "name": "NearlyEven.lower_obstruction"
+        },
+        {
+          "module": "NearlyEven.LowerBound",
+          "name": "NearlyEven.exponential_lower"
+        }
+      ],
+      "external_declarations": [
+        {
+          "module": "EvenDegeneracy.Random.Obstruction",
+          "name": "EvenDegeneracy.Random.Obstruction.complete_obstruction"
+        },
+        {
+          "module": "EvenDegeneracy.Random.LowerTheorem",
+          "name": "EvenDegeneracy.Random.Obstruction.core_failure_probability"
+        }
+      ]
+    },
+    {
+      "id": "thm1-1",
+      "kind": "theorem",
+      "statement": "For every fixed p in (0,1), the probability that G(n,p) fails to be even-degenerate is at most exp(−c n/log log n) for some c > 0 and every sufficiently large n.",
+      "assumptions": "The graph is undirected and simple. All unordered edges on n labeled vertices are present independently with probability p.",
+      "review": "The proof on pages 8–9 first exposes the star of one fixed vertex. For each available value of its incident edge, it chooses a second vertex from the exposed information. Conditional on the star, the induced graph and its flipped vertex bits have exactly the product law of an instance on n−2 vertices. Matching the first edge with the whole graph's edge parity gives an even instance. A union bound over the two possible second vertices and Proposition 2.10 give the result.",
+      "location": "Theorem 1.1, p. 1, arXiv:2611.03444v1",
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "NearlyEven.Main",
+          "name": "NearlyEven.theorem1_1"
+        },
+        {
+          "module": "NearlyEven.GraphTransfer",
+          "name": "NearlyEven.Prefix.graph_transfer"
+        },
+        {
+          "module": "NearlyEven.PrefixLaw",
+          "name": "NearlyEven.Prefix.tape_law"
+        },
+        {
+          "module": "NearlyEven.PrefixInstance",
+          "name": "NearlyEven.Prefix.failure_witness"
+        },
+        {
+          "module": "NearlyEven.GraphUpper",
+          "name": "NearlyEven.graph_upper_of_recursion"
+        },
+        {
+          "module": "NearlyEven.GraphUpper",
+          "name": "NearlyEven.graph_upper_of_decay"
+        }
+      ]
+    },
+    {
+      "id": "intro-labels",
+      "kind": "lemma",
+      "statement": "Selecting a zero-labeled vertex preserves the total parity. A prescribed ordered pair begins an even-degeneracy order exactly when the labels inherited by the other vertices admit a good order.",
+      "assumptions": "The two prescribed vertices are distinct. The parity is the edge count plus the sum of the live labels, reduced modulo two.",
+      "review": "A run flips each neighbor of the selected vertex. The new live labels account for exactly the discarded incident edges. An ordered completion reads as a legal sequence after the fixed pair, and reversing its list gives the collection’s even-degeneracy order.",
+      "location": "Labeled selections and the first two vertices, p. 2, arXiv:2611.03444v1",
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "NearlyEven.Basic",
+          "name": "NearlyEven.Run.labels"
+        },
+        {
+          "module": "NearlyEven.LabelParity",
+          "name": "NearlyEven.Run.parity"
+        },
+        {
+          "module": "NearlyEven.FirstPair",
+          "name": "NearlyEven.good_after_pair_iff"
+        },
+        {
+          "module": "NearlyEven.FirstPair",
+          "name": "NearlyEven.evenDegenerate_of_good_pair"
+        }
+      ],
+      "related_definitions": [
+        {
+          "module": "NearlyEven.Basic",
+          "name": "NearlyEven.labelAfter"
+        },
+        {
+          "module": "NearlyEven.Basic",
+          "name": "NearlyEven.Run"
+        },
+        {
+          "module": "NearlyEven.Basic",
+          "name": "NearlyEven.Good"
+        }
+      ]
+    },
+    {
+      "id": "def2-1",
+      "kind": "definition",
+      "statement": "An instance fixes the graph on X and a family of possible leftovers. All other edges are sampled independently with parameter p. Failure means that one permitted leftover has even parity and lacks a good ordering.",
+      "assumptions": "The reserve B contains n vertices, |X| ≤ n² and the leftover family has at most exp(n³⁄⁴) members. Each reserve bit is independent, with rate between min(p,1−p) and max(p,1−p).",
+      "review": "The failure probability is taken under a finite product law. The extremum over all admissible instances of a given size is attained. Moving one bit rate at a time to an interval endpoint preserves or increases the failure probability. There are finitely many resulting probability values because the number of sampled bits is bounded in terms of n.",
+      "location": "Definition 2.1, p. 2, arXiv:2611.03444v1",
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "NearlyEven.BitProduct",
+          "name": "NearlyEven.bitPi"
+        },
+        {
+          "module": "NearlyEven.Instance",
+          "name": "NearlyEven.Instance"
+        },
+        {
+          "module": "NearlyEven.Instance",
+          "name": "NearlyEven.Instance.labels"
+        },
+        {
+          "module": "NearlyEven.Instance",
+          "name": "NearlyEven.Instance.fails"
+        },
+        {
+          "module": "NearlyEven.Instance",
+          "name": "NearlyEven.failureRate"
+        },
+        {
+          "module": "NearlyEven.Maximum",
+          "name": "NearlyEven.failureRate_attained"
+        }
+      ]
+    },
+    {
+      "id": "lem2-2",
+      "kind": "lemma",
+      "statement": "Write n=s+bm and ε=exp(2n^(3/4))(1−q)^(s/2). Then f(n)≤f(m)^b+ε and 1−f(n)≥(1−f(m))(1−ε).",
+      "assumptions": "Fix p in (0,1) and q=min(p,1−p). The positive integers s, m and b satisfy s₀≤s≤m^(4/3), where s₀ depends only on p.",
+      "review": "The proof partitions the unused vertices into a scan set of size s and b reserve blocks of size m. Conditioning on the common revealed edges and bits leaves disjoint independent coordinates for the children. An even failed parent either has an exceptional scan or yields a failed child. The union bound controls the exceptional scans for the first inequality. The second uses only one block, whose scan is determined outside that block.",
+      "location": "Lemma 2.2, p. 3, arXiv:2611.03444v1",
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "NearlyEven.Recursion",
+          "name": "NearlyEven.lemma2_2"
+        },
+        {
+          "module": "NearlyEven.RecursionSizes",
+          "name": "NearlyEven.Sizes.child_eventually"
+        },
+        {
+          "module": "NearlyEven.RecursionSizes",
+          "name": "NearlyEven.Sizes.union_eventually"
+        },
+        {
+          "module": "NearlyEven.BlockConditional",
+          "name": "NearlyEven.fixed_product"
+        },
+        {
+          "module": "NearlyEven.ChildSlice",
+          "name": "NearlyEven.ChildSpec.child_slice_cap"
+        },
+        {
+          "module": "NearlyEven.ChildDepends",
+          "name": "NearlyEven.BlockPartition.child_depends"
+        },
+        {
+          "module": "NearlyEven.BlockAssembly",
+          "name": "NearlyEven.block_assembly"
+        },
+        {
+          "module": "NearlyEven.ScanBlock",
+          "name": "NearlyEven.Scan.badScan_depends"
+        },
+        {
+          "module": "NearlyEven.ScanBlock",
+          "name": "NearlyEven.Scan.parent_step"
+        },
+        {
+          "module": "NearlyEven.ChildReduction",
+          "name": "NearlyEven.ChildSpec.child_fails_of_parent"
+        },
+        {
+          "module": "NearlyEven.FamilyScan",
+          "name": "NearlyEven.Scan.family_scan"
+        },
+        {
+          "module": "NearlyEven.InstanceScan",
+          "name": "NearlyEven.Scan.instance_scan"
+        }
+      ],
+      "related_definitions": [
+        {
+          "module": "NearlyEven.PrivateBlocks",
+          "name": "NearlyEven.privateBlock"
+        },
+        {
+          "module": "NearlyEven.RecursionSetup",
+          "name": "NearlyEven.BlockPartition.spec"
+        }
+      ]
+    },
+    {
+      "id": "lem2-3",
+      "kind": "lemma",
+      "statement": "The maximum failure probability is strictly less than one for every sufficiently large n.",
+      "assumptions": "The edge probability p lies strictly between zero and one.",
+      "review": "A common successful scan on roughly half of the reserve leaves all previous instances inside A. A single choice of the matched star on the remaining vertices then succeeds for every leftover simultaneously. Each coordinate of this successful tape has probability at least q, giving a strictly positive success bound uniform in the instance.",
+      "location": "Lemma 2.3, p. 3, arXiv:2611.03444v1",
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "NearlyEven.CompletionTape",
+          "name": "NearlyEven.Completion.good_tape_of_scans"
+        },
+        {
+          "module": "NearlyEven.InstanceMass",
+          "name": "NearlyEven.Instance.failure_le_of_success"
+        },
+        {
+          "module": "NearlyEven.BaseBound",
+          "name": "NearlyEven.failure_lt_of_scans"
+        },
+        {
+          "module": "NearlyEven.OrderLast",
+          "name": "NearlyEven.Scan.orderLast_before"
+        },
+        {
+          "module": "NearlyEven.BaseExistence",
+          "name": "NearlyEven.lemma2_3"
+        }
+      ]
+    },
+    {
+      "id": "scan-greedy",
+      "kind": "definition",
+      "statement": "In each round select the first remaining vertex labeled zero. The algorithm ends with a legal prefix and label one at every remaining vertex.",
+      "assumptions": "The order puts every vertex of W before every vertex of A. Unrevealed edges and labels touching A have both bit outcomes of probability at least q.",
+      "review": "The algorithm stores its selected set. Each query sums the initial bit and the incident edge bits to that set. A fresh bit bounds the conditional probability of each query outcome after any earlier observations independent of that bit.",
+      "location": "Greedy scanning algorithm, p. 3, arXiv:2611.03444v1",
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "NearlyEven.Greedy",
+          "name": "NearlyEven.Scan.choice"
+        },
+        {
+          "module": "NearlyEven.ScanPrefix",
+          "name": "NearlyEven.Scan.transcript"
+        },
+        {
+          "module": "NearlyEven.Greedy",
+          "name": "NearlyEven.Scan.remaining"
+        },
+        {
+          "module": "NearlyEven.Greedy",
+          "name": "NearlyEven.Scan.run"
+        },
+        {
+          "module": "NearlyEven.Greedy",
+          "name": "NearlyEven.Scan.terminal"
+        },
+        {
+          "module": "NearlyEven.QueryExposure",
+          "name": "NearlyEven.Scan.query_probability"
+        }
+      ]
+    },
+    {
+      "id": "lem2-4",
+      "kind": "lemma",
+      "statement": "The family of subsets within symmetric-difference distance 2t of a suffix of A has at most (s+1)^(2t+1) members.",
+      "assumptions": "A is a finite linearly ordered set of cardinality s and t is a natural number.",
+      "review": "A suffix and at most 2t discrepancies specify the set. There are at most s+1 suffixes. The discrepancy bound follows by adjoining at most one vertex at each step.",
+      "location": "Lemma 2.4, p. 3, arXiv:2611.03444v1",
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "NearlyEven.Suffixes",
+          "name": "NearlyEven.Scan.mem_family"
+        },
+        {
+          "module": "NearlyEven.Suffixes",
+          "name": "NearlyEven.Scan.errors_card"
+        },
+        {
+          "module": "NearlyEven.Suffixes",
+          "name": "NearlyEven.Scan.lemma2_4"
+        }
+      ],
+      "related_definitions": [
+        {
+          "module": "NearlyEven.Suffixes",
+          "name": "NearlyEven.Scan.family"
+        }
+      ]
+    },
+    {
+      "id": "lem2-5",
+      "kind": "lemma",
+      "statement": "For t = ⌈√s⌉ the probability that the greedy leftover is outside the suffix family is at most N²(1−q)^(s/2).",
+      "assumptions": "The random part A has s vertices, the full scan has N vertices, and s is sufficiently large depending only on q.",
+      "review": "A leftover outside the family contains an old survivor or gives two separating sets of size t+1. The union bound from Claims 2.6 and 2.7 has at most s^(2t+2) terms for these ordered pairs of sets. The logarithmic estimate absorbs their contribution.",
+      "location": "Lemma 2.5, p. 4, arXiv:2611.03444v1",
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "NearlyEven.Inversions",
+          "name": "NearlyEven.Scan.ordered_obstruction"
+        },
+        {
+          "module": "NearlyEven.ScanEstimate",
+          "name": "NearlyEven.Scan.scan_union"
+        },
+        {
+          "module": "NearlyEven.ScanScale",
+          "name": "NearlyEven.Scan.eventual_choices"
+        },
+        {
+          "module": "NearlyEven.ScanEstimate",
+          "name": "NearlyEven.Scan.lemma2_5"
+        }
+      ]
+    },
+    {
+      "id": "claim2-6",
+      "kind": "claim",
+      "statement": "Each x in W survives with probability at most N(1−q)^s.",
+      "assumptions": "W precedes A in the scan. The graph and labels on W may be fixed arbitrarily.",
+      "review": "Fix the terminal round and omit x from the scan. On survival the reduced pivot sequence agrees with the original. At successive selected A vertices and at termination, the label equations for x determine one previously free edge per selected A vertex. Each remaining A vertex has a fresh edge to the last pivot, or its own initial bit if no pivot was selected. Summing over the disjoint reduced prefixes and terminal rounds gives the bound.",
+      "location": "Claim 2.6, p. 4, arXiv:2611.03444v1",
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "NearlyEven.ScanFibers",
+          "name": "NearlyEven.Scan.fiber_bound"
+        },
+        {
+          "module": "NearlyEven.ScanPrefix",
+          "name": "NearlyEven.Scan.prefix_shrink"
+        },
+        {
+          "module": "NearlyEven.ScanCheckpoints",
+          "name": "NearlyEven.Scan.checkpoints_unique"
+        },
+        {
+          "module": "NearlyEven.TerminalQueries",
+          "name": "NearlyEven.Scan.terminal_cost"
+        },
+        {
+          "module": "NearlyEven.SurvivorBound",
+          "name": "NearlyEven.Scan.stopped_bound"
+        },
+        {
+          "module": "NearlyEven.SurvivorBound",
+          "name": "NearlyEven.Scan.claim2_6"
+        }
+      ]
+    },
+    {
+      "id": "claim2-7",
+      "kind": "claim",
+      "statement": "If each Q₁ vertex precedes every Q₂ vertex, the probability of retaining all of Q₁ and selecting all of Q₂ is at most (1−q)^((t+1)²).",
+      "assumptions": "Q₁ and Q₂ are subsets of A and each contains at least t+1 vertices.",
+      "review": "Delete Q₁ when recording the reduced scan. On the event under consideration its pivot sequence agrees with the full scan. The label equations at successive Q₂ selections and at termination determine every Q₁–Q₂ edge. The product law gives the exponent |Q₁||Q₂|.",
+      "location": "Claim 2.7, p. 4, arXiv:2611.03444v1",
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "NearlyEven.ScanCheckpoints",
+          "name": "NearlyEven.Scan.checks_of_run"
+        },
+        {
+          "module": "NearlyEven.ScanCheckpoints",
+          "name": "NearlyEven.Scan.checkpoints_unique"
+        },
+        {
+          "module": "NearlyEven.SelectedBound",
+          "name": "NearlyEven.Scan.claim2_7"
+        }
+      ]
+    },
+    {
+      "id": "claim2-8",
+      "kind": "claim",
+      "statement": "There is a single assignment of the reserved edges and bits that completes every even-parity surviving instance, simultaneously for every R ⊆ A and every graph inside A.",
+      "assumptions": "The reserve has at least |A|+1 vertices. Match the |A| original vertices to distinct helpers and choose a distinct center.",
+      "review": "All reserve bits may be zero. A live original with label one can be preceded by its matched helper. A live original with label zero is immediately legal. After the originals disappear, each live helper has label one, and parity makes the center legal. What remains is an edgeless graph with zero labels.",
+      "location": "Claim 2.8, p. 6, arXiv:2611.03444v1",
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "NearlyEven.CompletionGraph",
+          "name": "NearlyEven.Completion.exists_matching"
+        },
+        {
+          "module": "NearlyEven.CompletionGraph",
+          "name": "NearlyEven.Completion.attach"
+        },
+        {
+          "module": "NearlyEven.CompletionGraph",
+          "name": "NearlyEven.Completion.attach_gadget"
+        },
+        {
+          "module": "NearlyEven.CompletionGraph",
+          "name": "NearlyEven.Completion.Gadget.labels_left"
+        },
+        {
+          "module": "NearlyEven.CompletionModel",
+          "name": "NearlyEven.Completion.finish_star"
+        },
+        {
+          "module": "NearlyEven.CompletionRun",
+          "name": "NearlyEven.Completion.claim2_8"
+        },
+        {
+          "module": "NearlyEven.CompletionTape",
+          "name": "NearlyEven.Completion.good_tape_of_scans"
+        }
+      ]
+    },
+    {
+      "id": "prop2-9",
+      "kind": "proposition",
+      "statement": "There is a positive constant c₀ such that f(n) ≤ 1 − c₀ for every n ≥ n₀.",
+      "assumptions": "The edge probability is fixed in (0,1). Choose n₀ ≥ 16 with f(n) < 1 for every n ≥ n₀, using Lemma 2.3. The proof applies to every [0,1]-valued sequence satisfying the two estimates of Lemma 2.2.",
+      "review": "The second inequality of Lemma 2.2 is applied with one block and reserve ⌈n^(4/5)⌉. Strong induction telescopes the factors 1 − 1/n² down to a finite interval where Lemma 2.3 supplies a positive minimum.",
+      "location": "Proposition 2.9, p. 7, arXiv:2611.03444v1",
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "NearlyEven.ScalarGap",
+          "name": "NearlyEven.Scalar.proposition2_9"
+        }
+      ],
+      "related_definitions": [
+        {
+          "module": "NearlyEven.ScalarRecurrence",
+          "name": "NearlyEven.Scalar.Recurrence"
+        },
+        {
+          "module": "NearlyEven.ScalarRecurrence",
+          "name": "NearlyEven.Scalar.shrink"
+        }
+      ]
+    },
+    {
+      "id": "prop2-10",
+      "kind": "proposition",
+      "statement": "There is a positive constant c such that f(n) ≤ exp(−cn/log log n) for every n ≥ n₀.",
+      "assumptions": "The edge probability is fixed in (0,1). Choose n₀ ≥ 16 with f(n) < 1 for every n ≥ n₀, using Lemma 2.3. The proof applies to every [0,1]-valued sequence satisfying the two estimates of Lemma 2.2.",
+      "review": "With block size ⌈n^(3/4)⌉, the reserve lies between n/(16 log log n) and that quantity plus one block. The exponent available from the blocks covers the target exponent and one additional block, which absorbs the additive error in Lemma 2.2. Proposition 2.9 gives the finite base of the induction.",
+      "location": "Proposition 2.10, p. 7, arXiv:2611.03444v1",
+      "discrepancy": null,
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "NearlyEven.ScalarDecay",
+          "name": "NearlyEven.Scalar.proposition2_10"
+        },
+        {
+          "module": "NearlyEven.ScalarBlocks",
+          "name": "NearlyEven.Scalar.scalar_reduction"
+        },
+        {
+          "module": "NearlyEven.ScalarRecurrence",
+          "name": "NearlyEven.Scalar.error_exp"
+        }
+      ],
+      "related_definitions": [
+        {
+          "module": "NearlyEven.ScalarRecurrence",
+          "name": "NearlyEven.Scalar.block"
+        }
+      ]
+    }
+  ]
+}
