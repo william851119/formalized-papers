@@ -1,0 +1,2305 @@
+{
+  "paper_id": "arxiv-2610-02165",
+  "source_version": "arXiv:2610.02165v1",
+  "source_url": "https://arxiv.org/pdf/2610.02165v1",
+  "retrieved": "2026-12-06",
+  "sha256": "29ed6e1f420c965122106d91261a82161cccd5816c3047f4d39fba511f007a4d",
+  "source_license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "inventory_complete": true,
+  "coverage_note": "Proposition 6.16 needs an extra term for the total variation distance between the laws of B and B′. The main theorems hold as stated.",
+  "inventory_note": "The source index covers 68 numbered entries. Theorem 1.7 is a historical reference unused in the proofs. The four open questions or conjectures in Section 7 have separate statements.",
+  "review_method": "The hypotheses, source pages and proof steps were compared with arXiv v1. Each declaration link resolves to the corresponding source line. The seven main conclusions follow from the entropy, incidence and counting arguments. The quantitative stability proof uses the corrected gluing estimate in Proposition 6.16.",
+  "coverage_targets": {
+    "main_theorems": [
+      "thm1-1",
+      "thm1-2",
+      "thm1-3",
+      "thm1-4",
+      "thm1-5",
+      "cor1-6",
+      "thm1-8"
+    ],
+    "proof_strategy": [
+      "intro-three-sharp",
+      "intro-plane-sharp",
+      "def2-1",
+      "prop2-2",
+      "def2-3",
+      "prop2-4",
+      "prop2-5",
+      "prop2-6",
+      "prop2-7",
+      "thm3-1",
+      "claim3-2",
+      "remark3-3",
+      "lem3-4",
+      "thm3-5",
+      "claim4-1",
+      "claim4-2",
+      "claim4-3",
+      "claim4-4",
+      "thm5-1",
+      "claim5-2",
+      "claim5-3",
+      "claim5-4",
+      "claim5-5",
+      "lem6-1",
+      "lem6-2",
+      "lem6-3",
+      "lem6-4",
+      "lem6-5",
+      "def6-6",
+      "def6-7",
+      "prop6-8",
+      "prop6-9",
+      "cor6-10",
+      "cor6-11",
+      "prop6-12",
+      "prop6-13",
+      "prop6-14",
+      "cor6-15",
+      "prop6-16",
+      "lem6-17",
+      "prop6-18",
+      "thm6-19",
+      "lem6-20",
+      "lem6-21",
+      "lem6-22",
+      "lem6-23",
+      "lem6-24",
+      "lem6-25",
+      "lem6-26",
+      "lem6-27",
+      "lem6-28",
+      "lem6-29",
+      "lem6-30",
+      "lem6-31",
+      "lem6-32",
+      "lem6-33",
+      "lem6-34",
+      "lem6-35",
+      "sec7-1-colors",
+      "sec7-1-product",
+      "sec7-1-bounds",
+      "sec7-2-lower",
+      "affine-rainbow-four",
+      "sec7-4-cayley",
+      "sec7-4-six",
+      "obs7-4-six",
+      "sec7-5"
+    ]
+  },
+  "claims": [
+    {
+      "id": "intro-three-sharp",
+      "kind": "construction",
+      "statement": "The order-two plane is a properly colored K₄ with four rainbow triangles and two edges per color. Its balanced blowups attain the product bound.",
+      "assumptions": "The input is a finite simple graph. An absent edge has no color.",
+      "review": "On four vertices each of the three directions is a matching. Replacing each point by b vertices gives 4b³ triangles and 2b² edges per color.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.PlaneEdgeColors",
+          "name": "ColorfulKK.Graph.PlaneColoring.blowup_color_count"
+        },
+        {
+          "module": "ColorfulKK.PlaneEdgeColors",
+          "name": "ColorfulKK.three_color_sharp"
+        }
+      ],
+      "location": "Three-color sharpness construction, p. 2, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "thm1-1",
+      "kind": "theorem",
+      "statement": "The square of the number of rainbow triangles is at most twice the product of the three color-class sizes.",
+      "assumptions": "The input is a finite simple graph. An absent edge has no color.",
+      "review": "The proof conditions an oriented edge on its color. Each color has probability one third in a symmetric triangle, and a color with m edges has at most 2m oriented realizations. The source attributes the statement to [Chao and Yu, ref. 9](https://arxiv.org/abs/2307.15379).",
+      "declarations": [
+        {
+          "module": "ColorfulKK.ColorCounts",
+          "name": "ColorfulKK.ThreeColors.color_mass"
+        },
+        {
+          "module": "ColorfulKK.ColorCounts",
+          "name": "ColorfulKK.ThreeColors.color_pair_bound"
+        },
+        {
+          "module": "ColorfulKK.ThreeEntropy",
+          "name": "ColorfulKK.ThreeColors.theorem3_5"
+        },
+        {
+          "module": "ColorfulKK.ThreeCounts",
+          "name": "ColorfulKK.theorem1_1_squared"
+        },
+        {
+          "module": "ColorfulKK.ThreeCounts",
+          "name": "ColorfulKK.theorem1_1"
+        }
+      ],
+      "location": "Theorem 1.1, p. 1, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [],
+      "related_definitions": [
+        {
+          "module": "ColorfulKK.ColorCounts",
+          "name": "ColorfulKK.Graph.colorEdges"
+        }
+      ]
+    },
+    {
+      "id": "thm1-2",
+      "kind": "theorem",
+      "statement": "An r-colored graph with m edges has at most √(2(r−2)/(9r)) m^(3/2) rainbow triangles.",
+      "assumptions": "There are at least three available colors. Zero edges and zero triangles are included.",
+      "review": "For the uniform law on ordered triangles, there are 6T possible triples and at most 2m possible ordered pairs. Substitution in Theorem 1.3 gives the stated coefficient.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.Basic",
+          "name": "ColorfulKK.Graph.uniform_symmetric"
+        },
+        {
+          "module": "ColorfulKK.Basic",
+          "name": "ColorfulKK.Graph.uniform_entropy"
+        },
+        {
+          "module": "ColorfulKK.EdgeCounts",
+          "name": "ColorfulKK.Graph.pair_entropy_bound"
+        },
+        {
+          "module": "ColorfulKK.TriangleCount",
+          "name": "ColorfulKK.triangle_count_squared"
+        },
+        {
+          "module": "ColorfulKK.TriangleCount",
+          "name": "ColorfulKK.theorem1_2"
+        }
+      ],
+      "location": "Theorem 1.2, p. 2, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "intro-plane-sharp",
+      "kind": "construction",
+      "statement": "Affine planes realize equality. Finite fields give examples of every prime-power order, and deleting a line supplies the construction from a finite projective plane.",
+      "assumptions": "The finite projective plane has order q ≥ 2, and r = q + 1.",
+      "review": "Edges receive their slope, or equivalently the point where their projective line meets the line at infinity. A pair extends to a rainbow triangle at each point off its affine line. The edge and triangle counts give equality for unbounded edge counts under balanced blowup.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.ProjectiveModel",
+          "name": "ColorfulKK.ProjectiveIncidence"
+        },
+        {
+          "module": "ColorfulKK.ProjectiveAffine",
+          "name": "ColorfulKK.ProjectiveIncidence.affineGraph"
+        },
+        {
+          "module": "ColorfulKK.ProjectiveAffine",
+          "name": "ColorfulKK.ProjectiveIncidence.affine_lineModel"
+        },
+        {
+          "module": "ColorfulKK.FieldPlane",
+          "name": "ColorfulKK.FieldPlane.slope"
+        },
+        {
+          "module": "ColorfulKK.FieldPlane",
+          "name": "ColorfulKK.FieldPlane.graph"
+        },
+        {
+          "module": "ColorfulKK.FieldPlane",
+          "name": "ColorfulKK.FieldPlane.planeColoring"
+        },
+        {
+          "module": "ColorfulKK.AffineDirections",
+          "name": "ColorfulKK.Graph.LineModel.rainbow_iff"
+        },
+        {
+          "module": "ColorfulKK.PlaneTriangles",
+          "name": "ColorfulKK.Graph.PlaneColoring.edge_triangle_counts"
+        },
+        {
+          "module": "ColorfulKK.PlaneSharpness",
+          "name": "ColorfulKK.projective_sharp"
+        },
+        {
+          "module": "ColorfulKK.PlaneSharpness",
+          "name": "ColorfulKK.field_sharp"
+        },
+        {
+          "module": "ColorfulKK.PlaneSharpness",
+          "name": "ColorfulKK.plane_sharp"
+        },
+        {
+          "module": "ColorfulKK.PlaneOrders",
+          "name": "ColorfulKK.plane_sharp_unbounded"
+        },
+        {
+          "module": "ColorfulKK.PlaneOrders",
+          "name": "ColorfulKK.prime_power_sharp"
+        }
+      ],
+      "location": "Affine and projective plane constructions for Theorem 1.2, p. 2, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "thm1-3",
+      "kind": "theorem",
+      "statement": "Twice the joint triangle entropy in bits is at most three times the ordered-edge entropy plus log₂((r−2)/r).",
+      "assumptions": "The law on ordered rainbow triangles is invariant under all coordinate permutations. The existence of this law implies that at least three colors are available.",
+      "review": "The full and two-component mixtures give distinct bounds on the last conditional entropy. Their logarithmic factors multiply to (r−2)/r.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.Triangle",
+          "name": "ColorfulKK.Graph.pair_symmetric"
+        },
+        {
+          "module": "ColorfulKK.Triangle",
+          "name": "ColorfulKK.Triangle.full_entropy"
+        },
+        {
+          "module": "ColorfulKK.TriangleEntropy",
+          "name": "ColorfulKK.theorem1_3_nats"
+        },
+        {
+          "module": "ColorfulKK.TriangleEntropy",
+          "name": "ColorfulKK.theorem1_3"
+        },
+        {
+          "module": "ColorfulKK.TriangleLaw",
+          "name": "ColorfulKK.palette_of_triangle_law"
+        },
+        {
+          "module": "ColorfulKK.TriangleLaw",
+          "name": "ColorfulKK.theorem1_3_all"
+        }
+      ],
+      "location": "Theorem 1.3, p. 3, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "thm1-4",
+      "kind": "theorem",
+      "statement": "Every equality case is a balanced blowup of the parallel-class coloring of an affine plane of order r−1, with possible additional isolated vertices.",
+      "assumptions": "Finite simple r-edge-colored graph, r ≥ 3, at least one edge, equality in Theorem 1.2. The ordered triangle is uniform.",
+      "review": "Every edge lies in a rainbow triangle. The partition from Lemma 6.2 has equal-sized parts, and the colors between the parts define a complete graph. Counting the three types of replacement cells gives the two hypotheses of Lemma 6.4.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.EqualityTheorem",
+          "name": "ColorfulKK.theorem1_4"
+        },
+        {
+          "module": "ColorfulKK.EqualityInput",
+          "name": "ColorfulKK.Triangle.edge_state"
+        },
+        {
+          "module": "ColorfulKK.CompleteParts",
+          "name": "ColorfulKK.Triangle.isolated_outside"
+        },
+        {
+          "module": "ColorfulKK.QuotientPlane",
+          "name": "ColorfulKK.Triangle.quotient_classes"
+        },
+        {
+          "module": "ColorfulKK.QuotientPlane",
+          "name": "ColorfulKK.Triangle.quotient_counts"
+        }
+      ],
+      "location": "Theorem 1.4, p. 3, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [],
+      "related_definitions": [
+        {
+          "module": "ColorfulKK.EqualityTheorem",
+          "name": "ColorfulKK.Graph.BalancedPlaneBlowup"
+        }
+      ]
+    },
+    {
+      "id": "thm1-5",
+      "kind": "theorem",
+      "statement": "An entropy deficit below an absolute constant times $r^{-16}$ forces an affine-plane approximation.",
+      "assumptions": "The law on ordered rainbow triangles of the finite simple graph is symmetric, and r ≥ 3.",
+      "review": "Apply Theorem 6.19 with the actual deficit in bits. Its conclusion supplies both probability estimates.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.StabilityTheorem",
+          "name": "ColorfulKK.theorem1_5"
+        }
+      ],
+      "dependencies": [
+        "thm6-19"
+      ],
+      "location": "Theorem 1.5, p. 4, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "ColorfulKK.StabilityThreshold",
+          "name": "ColorfulKK.bitDeficit"
+        },
+        {
+          "module": "ColorfulKK.StabilityConclusion",
+          "name": "ColorfulKK.Stability.AffineApproximation"
+        }
+      ]
+    },
+    {
+      "id": "cor1-6",
+      "kind": "corollary",
+      "statement": "If there is no projective plane of order $r-1$, the coefficient in Theorem 1.2 decreases by a positive absolute constant times $r^{-16}$.",
+      "assumptions": "A finite simple r-edge-colored graph and r ≥ 3. The bound also holds for an empty graph.",
+      "review": "Complete the affine plane from stability by adjoining its parallel classes at infinity. The resulting entropy gap for uniform triangles gives the stated saving outside the square root.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.StabilityTheorem",
+          "name": "ColorfulKK.corollary1_6"
+        },
+        {
+          "module": "ColorfulKK.ProjectiveGap",
+          "name": "ColorfulKK.projective_of_approximation"
+        },
+        {
+          "module": "ColorfulKK.ProjectiveGap",
+          "name": "ColorfulKK.count_of_uniform_gap"
+        }
+      ],
+      "dependencies": [
+        "thm6-19"
+      ],
+      "location": "Corollary 1.6, p. 4, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "ColorfulKK.PlaneCompletion",
+          "name": "ColorfulKK.Stability.projectiveCompletion"
+        }
+      ]
+    },
+    {
+      "id": "thm1-8",
+      "kind": "theorem",
+      "statement": "The number of properly colored $K_d$ is at most $\\binom{r+1}{d}(m/\\binom{r+1}{2})^{d/2}$. Balanced blowups attain the bound for odd $r$.",
+      "assumptions": "The graph is finite and simple, d ≥ 4 and r ≥ d−1.",
+      "review": "Apply Theorem 5.1 to a uniform ordered clique and bound the pair entropy by the logarithm of the number of directed edges. The round-robin coloring gives a proper complete graph for every odd r.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.CliqueCount",
+          "name": "ColorfulKK.Clique.theorem1_8"
+        },
+        {
+          "module": "ColorfulKK.CompleteColoring",
+          "name": "ColorfulKK.Clique.roundRobin_proper"
+        },
+        {
+          "module": "ColorfulKK.CliqueBlowup",
+          "name": "ColorfulKK.Clique.blowup_count"
+        },
+        {
+          "module": "ColorfulKK.CliqueBlowup",
+          "name": "ColorfulKK.Clique.odd_sharpness"
+        }
+      ],
+      "dependencies": [
+        "thm5-1"
+      ],
+      "location": "Theorem 1.8, p. 4, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "def2-1",
+      "kind": "definition",
+      "statement": "Shannon entropy in bits is the sum of −p log₂ p over the support.",
+      "assumptions": "All probability laws have finite support.",
+      "review": "Restricting the sum to the positive masses gives the printed convention. The cited background is [Alon and Spencer, second edition](https://doi.org/10.1002/0471722154).",
+      "declarations": [
+        {
+          "module": "ColorfulKK.EntropyBasics",
+          "name": "ColorfulKK.Entropy.definition2_1"
+        }
+      ],
+      "location": "Definition 2.1, p. 6, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "prop2-2",
+      "kind": "proposition",
+      "statement": "Entropy is at most the logarithm of the support size, with equality precisely for a uniform law on the support.",
+      "assumptions": "All probability laws have finite support.",
+      "review": "The checked Gibbs inequality supplies the equality criterion, including laws with zero masses outside the support.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.EntropyBasics",
+          "name": "ColorfulKK.Entropy.proposition2_2"
+        }
+      ],
+      "location": "Proposition 2.2, p. 6, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "def2-3",
+      "kind": "definition",
+      "statement": "Conditional entropy is the difference of joint and marginal entropy and equals the weighted mean of the fiber entropies.",
+      "assumptions": "All probability laws have finite support.",
+      "review": "A zero-mass observation contributes zero to the average.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.EntropyBasics",
+          "name": "ColorfulKK.Entropy.definition2_3"
+        }
+      ],
+      "location": "Definition 2.3, p. 6, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "prop2-4",
+      "kind": "proposition",
+      "statement": "The entropy of a tuple is the sum of its successive conditional entropies.",
+      "assumptions": "All probability laws have finite support.",
+      "review": "The chain rule permits a different finite alphabet in every coordinate and includes the empty tuple.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.EntropyBasics",
+          "name": "ColorfulKK.Entropy.proposition2_4"
+        }
+      ],
+      "location": "Proposition 2.4, p. 7, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "prop2-5",
+      "kind": "proposition",
+      "statement": "Subadditivity holds with and without conditioning. Equality characterizes independence and conditional independence, respectively.",
+      "assumptions": "All probability laws have finite support.",
+      "review": "The joint law is compared by Gibbs’ inequality to the product of its marginal laws, or to the law using the conditional distribution given the observed value.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.EntropyEquality",
+          "name": "ColorfulKK.Entropy.proposition2_5_pair"
+        },
+        {
+          "module": "ColorfulKK.EntropyEquality",
+          "name": "ColorfulKK.Entropy.proposition2_5_conditional"
+        }
+      ],
+      "location": "Proposition 2.5, p. 7, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [],
+      "related_definitions": [
+        {
+          "module": "ColorfulKK.EntropyEquality",
+          "name": "ColorfulKK.Entropy.Independent"
+        },
+        {
+          "module": "ColorfulKK.EntropyEquality",
+          "name": "ColorfulKK.Entropy.CondIndependent"
+        }
+      ]
+    },
+    {
+      "id": "prop2-6",
+      "kind": "proposition",
+      "statement": "Dropping a condition can only increase entropy. Equality characterizes the corresponding independence.",
+      "assumptions": "All probability laws have finite support.",
+      "review": "Regrouping tuples in the subadditivity equality criterion gives both versions.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.EntropyEquality",
+          "name": "ColorfulKK.Entropy.proposition2_6_pair"
+        },
+        {
+          "module": "ColorfulKK.EntropyEquality",
+          "name": "ColorfulKK.Entropy.proposition2_6_conditional"
+        }
+      ],
+      "location": "Proposition 2.6, p. 7, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "prop2-7",
+      "kind": "proposition",
+      "statement": "A deterministic function of an observation has conditional entropy zero given that observation.",
+      "assumptions": "All probability laws have finite support.",
+      "review": "The observation alone and the pair with its function have the same fibers.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.EntropyEquality",
+          "name": "ColorfulKK.Entropy.proposition2_7"
+        }
+      ],
+      "location": "Proposition 2.7, p. 7, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "thm3-1",
+      "kind": "theorem",
+      "statement": "A graph with m edges in three colors has at most √(2/27) m^(3/2) rainbow triangles.",
+      "assumptions": "The input is a finite simple graph. An absent edge has no color.",
+      "review": "The proof chooses a uniformly random ordered triangle, a uniformly random index and an independent ordering of the fresh edge. Recovering all six choices gives the log₂ 6 term. The earlier result appears in [Chao and Yu, ref. 9](https://arxiv.org/abs/2307.15379).",
+      "declarations": [
+        {
+          "module": "ColorfulKK.ThreeResample",
+          "name": "ColorfulKK.ThreeColors.first_entropy"
+        },
+        {
+          "module": "ColorfulKK.ThreePairs",
+          "name": "ColorfulKK.ThreeColors.second_entropy"
+        },
+        {
+          "module": "ColorfulKK.ThreePairs",
+          "name": "ColorfulKK.ThreeColors.output_entropy"
+        },
+        {
+          "module": "ColorfulKK.ThreeEntropy",
+          "name": "ColorfulKK.disjoint_mix_entropy"
+        },
+        {
+          "module": "ColorfulKK.ThreeEntropy",
+          "name": "ColorfulKK.ThreeColors.uniform_choice_bound"
+        },
+        {
+          "module": "ColorfulKK.ThreeCounts",
+          "name": "ColorfulKK.theorem3_1"
+        }
+      ],
+      "location": "Theorem 3.1, p. 8, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "claim3-2",
+      "kind": "claim",
+      "statement": "The six ordered quintuples have pairwise disjoint supports.",
+      "assumptions": "The old triangle and the ordered new pair are observed. There are three available colors.",
+      "review": "A replacement preserves both incident colors. The remaining color possibilities of the new triangle determine its ordering and which old vertex was resampled.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.SixSupports",
+          "name": "ColorfulKK.ThreeColors.claim3_2_decode"
+        },
+        {
+          "module": "ColorfulKK.ThreeResample",
+          "name": "ColorfulKK.ThreeColors.first_colors"
+        },
+        {
+          "module": "ColorfulKK.ThreePairs",
+          "name": "ColorfulKK.ThreeColors.second_spec"
+        },
+        {
+          "module": "ColorfulKK.ThreeSupports",
+          "name": "ColorfulKK.ThreeColors.second_fits"
+        },
+        {
+          "module": "ColorfulKK.ThreeSupports",
+          "name": "ColorfulKK.ThreeColors.claim3_2"
+        }
+      ],
+      "location": "Claim 3.2, p. 9, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "remark3-3",
+      "kind": "claim",
+      "statement": "Given the original triangle, the unordered new edge determines the resampling index and the two new vertices in order.",
+      "assumptions": "The resampling choices have positive probability.",
+      "review": "Equality of two unordered pairs allows two orderings. The opposite ordering contradicts Claim 3.2. The fixed old triangle is the conditioning used in the source proof.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.ThreeSupports",
+          "name": "ColorfulKK.ThreeColors.remark3_3"
+        }
+      ],
+      "location": "Remark 3.3, p. 10, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "lem3-4",
+      "kind": "lemma",
+      "statement": "A mixture has entropy power at least the sum of component entropy powers divided by the maximum support overlap. For disjoint supports, equality is attained.",
+      "assumptions": "All probability laws have finite support. The family of component laws is nonempty, and the overlap ceiling is positive.",
+      "review": "Selector probabilities are proportional to component entropy powers. The pinned independent proof of the inequality follows [Chao and Yu, ref. 11](https://arxiv.org/abs/2412.08075). The package proves the additional equality and the version relative to shared observations.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.Mixture",
+          "name": "ColorfulKK.lemma3_4"
+        },
+        {
+          "module": "ColorfulKK.Mixture",
+          "name": "ColorfulKK.lemma3_4_bits"
+        },
+        {
+          "module": "ColorfulKK.ExtensionMixture",
+          "name": "ColorfulKK.extension_gain"
+        }
+      ],
+      "location": "Lemma 3.4, p. 11, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "thm3-5",
+      "kind": "theorem",
+      "statement": "For three colors, twice the joint entropy is at most three times the ordered-edge entropy minus log₂ 3.",
+      "assumptions": "The law on ordered rainbow triangles is invariant under all coordinate permutations.",
+      "review": "The proof constructs six resampling laws with a common ordered-edge marginal and applies the entropy-weighted mixture from Lemma 3.4. It retains the fresh first vertex when sampling the last vertex.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.ThreePairs",
+          "name": "ColorfulKK.ThreeColors.output_old"
+        },
+        {
+          "module": "ColorfulKK.ThreePairs",
+          "name": "ColorfulKK.ThreeColors.output_pair"
+        },
+        {
+          "module": "ColorfulKK.ThreeEntropy",
+          "name": "ColorfulKK.ThreeColors.theorem3_5_nats"
+        },
+        {
+          "module": "ColorfulKK.ThreeEntropy",
+          "name": "ColorfulKK.ThreeColors.theorem3_5"
+        }
+      ],
+      "location": "Theorem 3.5, p. 12, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "claim4-1",
+      "kind": "claim",
+      "statement": "The three extensions obtained by conditioning on two, one or zero incident colors have pairwise disjoint supports.",
+      "assumptions": "The law on ordered rainbow triangles is invariant under all coordinate permutations.",
+      "review": "The membership test uses the actual support of each conditional law and the color restrictions all of its positive atoms satisfy.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.Resampling",
+          "name": "ColorfulKK.resample"
+        },
+        {
+          "module": "ColorfulKK.Resampling",
+          "name": "ColorfulKK.resample_pos_iff"
+        },
+        {
+          "module": "ColorfulKK.TriangleExtensions",
+          "name": "ColorfulKK.Triangle.extension"
+        },
+        {
+          "module": "ColorfulKK.TriangleExtensions",
+          "name": "ColorfulKK.Triangle.candidate_unique"
+        },
+        {
+          "module": "ColorfulKK.TriangleExtensions",
+          "name": "ColorfulKK.Triangle.claim4_1"
+        }
+      ],
+      "location": "Claim 4.1, p. 13, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "claim4-2",
+      "kind": "claim",
+      "statement": "The extension with no fixed color gains the last conditional entropy. Fixing one or two incident colors costs at most log₂(r−1) or log₂((r−1)(r−2)), respectively.",
+      "assumptions": "The law on ordered rainbow triangles is invariant under all coordinate permutations.",
+      "review": "The untouched edge excludes one color, and a pair of incident colors must be distinct. The formal statements use natural logarithms and the entropy in nats.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.ColorInformation",
+          "name": "ColorfulKK.Triangle.colorInfo_zero"
+        },
+        {
+          "module": "ColorfulKK.ColorInformation",
+          "name": "ColorfulKK.Triangle.colorInfo_one"
+        },
+        {
+          "module": "ColorfulKK.ColorInformation",
+          "name": "ColorfulKK.Triangle.colorInfo_two"
+        },
+        {
+          "module": "ColorfulKK.TriangleExtensions",
+          "name": "ColorfulKK.Triangle.extension_entropy"
+        },
+        {
+          "module": "ColorfulKK.TriangleEntropy",
+          "name": "ColorfulKK.Triangle.claim4_2"
+        }
+      ],
+      "location": "Claim 4.2, p. 14, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "claim4-3",
+      "kind": "claim",
+      "statement": "The last conditional entropy is at most the one-vertex entropy plus log₂((r−2)/(r−1)).",
+      "assumptions": "The law on ordered rainbow triangles is invariant under all coordinate permutations. There are at least three colors.",
+      "review": "Mixing all three extensions preserves the one-vertex marginal. Their gains give the logarithmic factor.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.TriangleMixtures",
+          "name": "ColorfulKK.Triangle.full_mix_power"
+        },
+        {
+          "module": "ColorfulKK.TriangleMixtures",
+          "name": "ColorfulKK.Triangle.full_mix_bound"
+        },
+        {
+          "module": "ColorfulKK.TriangleEntropy",
+          "name": "ColorfulKK.Triangle.claim4_3"
+        }
+      ],
+      "location": "Claim 4.3, p. 15, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "claim4-4",
+      "kind": "claim",
+      "statement": "The last conditional entropy is at most the second conditional entropy plus log₂((r−1)/r).",
+      "assumptions": "The law on ordered rainbow triangles is invariant under all coordinate permutations. There are at least three colors.",
+      "review": "The final two extensions share the ordered old–fresh pair law. Conditioning on its old coordinate bounds the entropy gain.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.TriangleMixtures",
+          "name": "ColorfulKK.Triangle.tail_pair"
+        },
+        {
+          "module": "ColorfulKK.TriangleMixtures",
+          "name": "ColorfulKK.Triangle.tail_mix_power"
+        },
+        {
+          "module": "ColorfulKK.TriangleMixtures",
+          "name": "ColorfulKK.Triangle.tail_mix_bound"
+        },
+        {
+          "module": "ColorfulKK.TriangleEntropy",
+          "name": "ColorfulKK.Triangle.claim4_4"
+        }
+      ],
+      "location": "Claim 4.4, p. 15, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "thm5-1",
+      "kind": "theorem",
+      "statement": "The entropy of the ordered clique is bounded in terms of its pair entropy and the product of the remaining color counts.",
+      "assumptions": "The ordered properly colored d-clique has a symmetric law in a finite simple r-edge-colored graph. Here d ≥ 4 and r ≥ d−1.",
+      "review": "Use Claim 5.2 for the third coordinate, Claim 5.3 for the fourth, and both for every subsequent coordinate. The chain rule then gives the product in the logarithm. Dividing natural entropy units by ln 2 gives bits.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.CliqueEntropy",
+          "name": "ColorfulKK.Clique.theorem5_1"
+        }
+      ],
+      "dependencies": [
+        "claim5-2",
+        "claim5-3"
+      ],
+      "location": "Theorem 5.1, p. 16, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim5-2",
+      "kind": "claim",
+      "statement": "The conditional entropy of the kth vertex is at most the conditional entropy of the second given the first plus the logarithm of $(r-k+2)/r$.",
+      "assumptions": "The ordered properly colored d-clique has a symmetric law in a finite simple r-edge-colored graph. Here 3 ≤ k ≤ d ≤ r+1.",
+      "review": "Fix a coordinate. The support of one vertex resampling is disjoint from those of the color-conditioned resamplings at the remaining indices.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.CliqueStep",
+          "name": "ColorfulKK.Clique.claim5_2"
+        },
+        {
+          "module": "ColorfulKK.CliqueStep",
+          "name": "ColorfulKK.Clique.fixed_disjoint"
+        }
+      ],
+      "dependencies": [
+        "claim5-4",
+        "claim5-5"
+      ],
+      "location": "Claim 5.2, p. 16, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim5-3",
+      "kind": "claim",
+      "statement": "For $k\\ge4$ the kth conditional entropy is at most the first vertex entropy plus the logarithm of $(r-k+2)/(r+1)$.",
+      "assumptions": "The ordered properly colored d-clique has a symmetric law in a finite simple r-edge-colored graph. Here 4 ≤ k ≤ d ≤ r+1.",
+      "review": "Index the components by two positions. Each output lies in at most k component supports, giving the mixture estimate used in the proof.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.CliqueAllSteps",
+          "name": "ColorfulKK.Clique.claim5_3"
+        },
+        {
+          "module": "ColorfulKK.CliqueOverlap",
+          "name": "ColorfulKK.Clique.component_overlap"
+        }
+      ],
+      "dependencies": [
+        "claim5-4",
+        "claim5-5"
+      ],
+      "location": "Claim 5.3, p. 16, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim5-4",
+      "kind": "claim",
+      "statement": "Ordinary resampling gives the kth conditional entropy. Conditioning also on an edge color costs at most the logarithm of $r-k+2$.",
+      "assumptions": "The ordered properly colored d-clique has a symmetric law in a finite simple r-edge-colored graph. The two positions are distinct.",
+      "review": "Count the available colors at the retained endpoint and apply the entropy support bound on each conditional law.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.CliqueStep",
+          "name": "ColorfulKK.Clique.claim5_4"
+        },
+        {
+          "module": "ColorfulKK.CliqueColors",
+          "name": "ColorfulKK.Clique.available_card"
+        },
+        {
+          "module": "ColorfulKK.CliqueColors",
+          "name": "ColorfulKK.Clique.resampling_entropies"
+        }
+      ],
+      "dependencies": [],
+      "location": "Claim 5.4, p. 17, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim5-5",
+      "kind": "claim",
+      "statement": "Color-conditioned resampling and ordinary resampling at a third index have disjoint supports.",
+      "assumptions": "The three indices are pairwise distinct and the sampled tuple is properly colored.",
+      "review": "The two support conditions would force two incident edges both to have the same color and to have different colors.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.CliqueSupport",
+          "name": "ColorfulKK.Clique.claim5_5"
+        }
+      ],
+      "dependencies": [],
+      "location": "Claim 5.5, p. 18, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem6-1",
+      "kind": "lemma",
+      "statement": "At equality the full replacement is independent, the last two replacements together follow the fresh-neighbor law, the three weights have the displayed values, and the two refined sets of colors are uniform.",
+      "assumptions": "Finite simple r-edge-colored graph, r ≥ 3, at least one edge, equality in Theorem 1.2. The ordered triangle is uniform.",
+      "review": "The Lean result applies to any symmetric triangle law with zero entropy deficit. It states the two independence conclusions as equalities of joint laws and the two color conclusions as uniform conditional laws over the permitted colors.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.PaletteUniform",
+          "name": "ColorfulKK.Triangle.lemma6_1"
+        },
+        {
+          "module": "ColorfulKK.Independence",
+          "name": "ColorfulKK.Triangle.full_close"
+        },
+        {
+          "module": "ColorfulKK.Independence",
+          "name": "ColorfulKK.Triangle.tail_close"
+        },
+        {
+          "module": "ColorfulKK.PaletteUniform",
+          "name": "ColorfulKK.Triangle.onePalette_close"
+        },
+        {
+          "module": "ColorfulKK.PaletteUniform",
+          "name": "ColorfulKK.Triangle.twoPalette_close"
+        }
+      ],
+      "location": "Lemma 6.1, p. 20, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [],
+      "related_definitions": [
+        {
+          "module": "ColorfulKK.PaletteUniform",
+          "name": "ColorfulKK.Triangle.ExactProperties"
+        }
+      ]
+    },
+    {
+      "id": "lem6-2",
+      "kind": "lemma",
+      "statement": "The old first vertex and its first replacement come from two independent uniform draws in one uniformly chosen part. The family of color-refined parts is the same for every ordered rainbow triangle.",
+      "assumptions": "Finite simple r-edge-colored graph, r ≥ 3, at least one edge, equality in Theorem 1.2. The ordered triangle is uniform.",
+      "review": "The first conditional row is constant for a given apex. Each refined cell is a first-replacement fiber after reordering, and every permitted color mark has positive probability. The cells are disjoint, each has marginal probability 1/(r−1)², and they form the same partition for every ordered triangle.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.PairSamplingTheorems",
+          "name": "ColorfulKK.Triangle.lemma6_2"
+        },
+        {
+          "module": "ColorfulKK.ExactRows",
+          "name": "ColorfulKK.Triangle.first_row_constant"
+        },
+        {
+          "module": "ColorfulKK.SplitFibers",
+          "name": "ColorfulKK.Triangle.splitFiber_eq"
+        },
+        {
+          "module": "ColorfulKK.ExactCells",
+          "name": "ColorfulKK.Triangle.split_family"
+        },
+        {
+          "module": "ColorfulKK.Classes",
+          "name": "ColorfulKK.Triangle.part_weight"
+        },
+        {
+          "module": "ColorfulKK.Classes",
+          "name": "ColorfulKK.Triangle.parts_card"
+        }
+      ],
+      "location": "Lemma 6.2, p. 21, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [],
+      "related_definitions": [
+        {
+          "module": "ColorfulKK.PartSampling",
+          "name": "ColorfulKK.Triangle.drawPair"
+        }
+      ]
+    },
+    {
+      "id": "lem6-3",
+      "kind": "lemma",
+      "statement": "The first two vertices come from uniform independent draws in two uniformly chosen distinct parts. All parts have equal size, and each pair spans a complete monochromatic bipartite graph.",
+      "assumptions": "Finite simple r-edge-colored graph, r ≥ 3, at least one edge, equality in Theorem 1.2. The ordered triangle is uniform.",
+      "review": "Decompose the independent replacement into the first replacement and the neighbor replacement. On distinct parts the joint probability is proportional to the product of the marginal probabilities. Uniform mass on directed edges forces equal part sizes. Preserving the color of the edge in the first replacement and using symmetry gives monochromaticity.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.PairSamplingTheorems",
+          "name": "ColorfulKK.Triangle.lemma6_3"
+        },
+        {
+          "module": "ColorfulKK.PairLaw",
+          "name": "ColorfulKK.Triangle.pair_split"
+        },
+        {
+          "module": "ColorfulKK.PairLaw",
+          "name": "ColorfulKK.Triangle.cross_mass"
+        },
+        {
+          "module": "ColorfulKK.PairLaw",
+          "name": "ColorfulKK.Triangle.same_mass"
+        },
+        {
+          "module": "ColorfulKK.CompleteParts",
+          "name": "ColorfulKK.Triangle.parts_balanced"
+        },
+        {
+          "module": "ColorfulKK.CompleteParts",
+          "name": "ColorfulKK.Triangle.biclique"
+        }
+      ],
+      "location": "Lemma 6.3, p. 22, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "lem6-4",
+      "kind": "lemma",
+      "statement": "The specified vertex, degree and rainbow-completion counts force the complete colored graph to arise from an affine plane of order r−1.",
+      "assumptions": "Complete r-colored simple graph on (r−1)² vertices with r ≥ 3. For each ordered edge xy, exactly r−2 edges from x have its color, and exactly (r−1)(r−2) vertices complete xy to a rainbow triangle.",
+      "review": "The count exhausts the other points. Each monochromatic path of length two closes to a monochromatic triangle. The resulting lines partition the points in each direction. Lines of distinct directions meet at exactly one point.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.AffinePlane",
+          "name": "ColorfulKK.Graph.lemma6_4"
+        },
+        {
+          "module": "ColorfulKK.PlaneCounts",
+          "name": "ColorfulKK.Graph.saturated"
+        },
+        {
+          "module": "ColorfulKK.PlaneCounts",
+          "name": "ColorfulKK.Graph.monochrome"
+        },
+        {
+          "module": "ColorfulKK.AffinePlane",
+          "name": "ColorfulKK.Graph.class_size"
+        },
+        {
+          "module": "ColorfulKK.AffinePlane",
+          "name": "ColorfulKK.Graph.line_intersection_le"
+        }
+      ],
+      "location": "Lemma 6.4, p. 22, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [],
+      "related_definitions": [
+        {
+          "module": "ColorfulKK.AffinePlane",
+          "name": "ColorfulKK.Graph.PlaneColoring"
+        },
+        {
+          "module": "ColorfulKK.PlaneCounts",
+          "name": "ColorfulKK.Graph.PlaneCounts"
+        }
+      ]
+    },
+    {
+      "id": "lem6-5",
+      "kind": "lemma",
+      "statement": "Seven deficit estimates bound the full and tail replacement entropies, their mixing weights, the two color entropies, the edge-color entropy and the entropy of the second replacement.",
+      "assumptions": "Finite r-colored graph with r ≥ 3 and a symmetric law on ordered rainbow triangles. All seven estimates hold for every entropy deficit.",
+      "review": "The entropy inequalities give a nonnegative deficit. Bounds on the inverse entropy powers control the three mixture weights. Color-conditioned resampling and the entropy chain rule give the four color estimates. Dividing natural entropy by ln 2 converts to bits. The sign in the final explanation of (g) is recorded in the errata.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.TriangleDeficit",
+          "name": "ColorfulKK.Triangle.lemma6_5ab"
+        },
+        {
+          "module": "ColorfulKK.TriangleDeficit",
+          "name": "ColorfulKK.Triangle.lemma6_5c"
+        },
+        {
+          "module": "ColorfulKK.FullWeightBounds",
+          "name": "ColorfulKK.Triangle.lemma6_5c_global"
+        },
+        {
+          "module": "ColorfulKK.EntropyInput",
+          "name": "ColorfulKK.Triangle.lemma6_5de"
+        },
+        {
+          "module": "ColorfulKK.EntropyInput",
+          "name": "ColorfulKK.Triangle.lemma6_5fg"
+        },
+        {
+          "module": "ColorfulKK.EntropyInput",
+          "name": "ColorfulKK.Triangle.given_edge_color"
+        }
+      ],
+      "location": "Lemma 6.5, p. 23, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "def6-6",
+      "kind": "definition",
+      "statement": "Relative entropy in bits is the sum of each mass times the base-two logarithm of its likelihood ratio.",
+      "assumptions": "The support of the first law is contained in the support of the second.",
+      "review": "Zero masses of the first law contribute zero. The proof uses natural logarithms and divides by log 2 to recover bits.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.RelativeEntropy",
+          "name": "ColorfulKK.absContinuous"
+        },
+        {
+          "module": "ColorfulKK.RelativeEntropy",
+          "name": "ColorfulKK.klBits"
+        }
+      ],
+      "location": "Definition 6.6, p. 25, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "def6-7",
+      "kind": "definition",
+      "statement": "Total variation is one half of the sum of the absolute mass differences. It is also the largest absolute discrepancy over events.",
+      "assumptions": "Probability laws on finite sets.",
+      "review": "The event consisting of points where the first mass is at least the second attains the maximum.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.Variation",
+          "name": "ColorfulKK.tv"
+        },
+        {
+          "module": "ColorfulKK.Variation",
+          "name": "ColorfulKK.tv_event_max"
+        }
+      ],
+      "location": "Definition 6.7, p. 26, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "prop6-8",
+      "kind": "proposition",
+      "statement": "Pinsker’s inequality bounds total variation by the square root of the relative entropy in bits times (log 2)/2.",
+      "assumptions": "The first law is supported on the support of the second.",
+      "review": "An independent log-sum argument reduces to Bernoulli laws. Differentiation proves the binary bound, including the endpoint cases. [Tsybakov, Lemma 2.5](https://link.springer.com/book/10.1007/b13794).",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.RelativeEntropy",
+          "name": "ColorfulKK.restricted_kl"
+        },
+        {
+          "module": "ColorfulKK.Pinsker",
+          "name": "ColorfulKK.pinsker_nats"
+        },
+        {
+          "module": "ColorfulKK.Pinsker",
+          "name": "ColorfulKK.proposition6_8"
+        }
+      ],
+      "location": "Proposition 6.8, p. 26, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "prop6-9",
+      "kind": "proposition",
+      "statement": "For two joint laws with the same first marginal, relative entropy is the average relative entropy of their conditional rows.",
+      "assumptions": "The full joint support is included in that of the comparison law.",
+      "review": "Expand the product of each marginal and its conditional mass, then sum. Rows with zero weight make no contribution.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.RelativeEntropy",
+          "name": "ColorfulKK.kl_chain"
+        },
+        {
+          "module": "ColorfulKK.RelativeEntropy",
+          "name": "ColorfulKK.proposition6_9"
+        }
+      ],
+      "location": "Proposition 6.9, p. 26, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "cor6-10",
+      "kind": "corollary",
+      "statement": "The joint law is within the square root of half its entropy deficit in nats of the law obtained by conditionally independent resampling.",
+      "assumptions": "The resampling preserves the original observed pair marginal.",
+      "review": "The relative entropy equals the difference between the resampled and original joint entropies. Pinsker gives the total variation estimate.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.EntropyVariation",
+          "name": "ColorfulKK.resample_gap"
+        },
+        {
+          "module": "ColorfulKK.EntropyVariation",
+          "name": "ColorfulKK.corollary6_10"
+        }
+      ],
+      "location": "Corollary 6.10, p. 26, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "cor6-11",
+      "kind": "corollary",
+      "statement": "A conditional distribution nearly attaining the logarithm of its permitted row size is close in total variation to a uniform conditional distribution.",
+      "assumptions": "Every positive row is supported on an allowed set of the same positive size.",
+      "review": "Compute the relative entropy to the rowwise uniform law, then apply Pinsker.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.EntropyVariation",
+          "name": "ColorfulKK.corollary6_11"
+        }
+      ],
+      "location": "Corollary 6.11, p. 27, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "prop6-12",
+      "kind": "proposition",
+      "statement": "There is a coupling whose mismatch probability equals the total variation distance.",
+      "assumptions": "Probability laws on finite sets.",
+      "review": "Match the pointwise common mass on the diagonal and couple the residuals. Equality characterizes pointwise saturation on the diagonal.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.MaximalCoupling",
+          "name": "ColorfulKK.proposition6_12"
+        },
+        {
+          "module": "ColorfulKK.MaximalCoupling",
+          "name": "ColorfulKK.Couples.maximal_iff"
+        }
+      ],
+      "location": "Proposition 6.12, p. 28, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "prop6-13",
+      "kind": "proposition",
+      "statement": "If the selector laws and all corresponding component laws differ by at most ε, the two mixtures differ by at most 2ε.",
+      "assumptions": "The component law is sampled according to the independent selector.",
+      "review": "Use the common-selector weighted average of the component distances, followed by the change of selector.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.JointVariation",
+          "name": "ColorfulKK.tv_mixtures"
+        },
+        {
+          "module": "ColorfulKK.JointVariation",
+          "name": "ColorfulKK.proposition6_13"
+        }
+      ],
+      "location": "Proposition 6.13, p. 28, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "prop6-14",
+      "kind": "proposition",
+      "statement": "If two binary mixtures and their second components each differ by at most ε, their first components differ by at most 2ε/p.",
+      "assumptions": "The shared first-component weight p is positive.",
+      "review": "Subtract the contribution of the second component and sum absolute values.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.MixtureVariation",
+          "name": "ColorfulKK.proposition6_14"
+        }
+      ],
+      "location": "Proposition 6.14, p. 28, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "cor6-15",
+      "kind": "corollary",
+      "statement": "With first-component weights p and q, the corresponding recovery bound is 2(ε+|p−q|)/p.",
+      "assumptions": "The weight p is positive, the two mixtures are ε-close, and their second components are ε-close.",
+      "review": "Changing the weight changes total variation by at most |p−q|. Apply the common-weight estimate.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.MixtureVariation",
+          "name": "ColorfulKK.tv_change_weight"
+        },
+        {
+          "module": "ColorfulKK.MixtureVariation",
+          "name": "ColorfulKK.corollary6_15"
+        }
+      ],
+      "location": "Corollary 6.15, p. 29, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "refuted6-16",
+      "kind": "proposition",
+      "statement": "The sum of the two adjacent-pair distances alone can underestimate the distance between conditionally independent triples.",
+      "assumptions": "Both triples are finite and their outer variables are conditionally independent given their respective centers.",
+      "review": "A binary counterexample has both adjacent-pair distances equal to 1/5 and joint distance 7/15.",
+      "declarations": [],
+      "dependencies": [],
+      "status": "refuted",
+      "discrepancy": "The coupling constructed in the proof need not have the required triple marginals. The correction adds the total variation distance between the center laws.",
+      "refutation": {
+        "proposition": {
+          "module": "ColorfulKK.PrintedGluing",
+          "name": "ColorfulKK.printedProposition6_16"
+        },
+        "theorem": {
+          "module": "ColorfulKK.PrintedGluing",
+          "name": "ColorfulKK.printedProposition6_16_false"
+        },
+        "corrected_claim": "prop6-16",
+        "erratum": "ERRATA.md"
+      },
+      "location": "Proposition 6.16 (printed bound), p. 29, arXiv:2610.02165v1",
+      "conditional": false
+    },
+    {
+      "id": "prop6-16",
+      "kind": "proposition",
+      "statement": "The stated ε₁+ε₂ bound for conditionally independent triples has a finite counterexample. Adding the variation of the center marginal gives a valid bound.",
+      "assumptions": "Within each of the two triples the outer variables are independent conditional on the center.",
+      "review": "On binary alphabets both pair distances are 1/5 while the triple distance is 7/15. The added center term is at most min(ε₁,ε₂). The repaired estimate suffices for every subsequent stability argument.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.CouplingBoundary",
+          "name": "ColorfulKK.proposition6_16_printed_false"
+        },
+        {
+          "module": "ColorfulKK.CouplingBoundary",
+          "name": "ColorfulKK.proposition6_16_counterexample"
+        },
+        {
+          "module": "ColorfulKK.JointVariation",
+          "name": "ColorfulKK.proposition6_16"
+        },
+        {
+          "module": "ColorfulKK.JointVariation",
+          "name": "ColorfulKK.proposition6_16_bound"
+        }
+      ],
+      "location": "Proposition 6.16, p. 29, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem6-17",
+      "kind": "lemma",
+      "statement": "Every maximal coupling of the center marginals extends to a maximal coupling of the two joint laws.",
+      "assumptions": "A prescribed coupling of the two center variables already has the minimum mismatch probability.",
+      "review": "Place the joint common masses on the corresponding diagonal blocks and fill the residual rows while preserving the prescribed center coupling.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.LiftCoupling",
+          "name": "ColorfulKK.lemma6_17"
+        }
+      ],
+      "location": "Lemma 6.17, p. 29, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "prop6-18",
+      "kind": "proposition",
+      "statement": "With probability at least 1−p, the conditional row distance is at most the joint distance divided by p.",
+      "assumptions": "The first marginal is shared and 0<p<1. The printed strict cutoff additionally requires positive joint distance.",
+      "review": "The joint distance is the mean conditional distance. When it vanishes every positive row has distance zero, so the weak cutoff includes all such rows.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.JointVariation",
+          "name": "ColorfulKK.tv_common_base"
+        },
+        {
+          "module": "ColorfulKK.MixtureVariation",
+          "name": "ColorfulKK.proposition6_18"
+        },
+        {
+          "module": "ColorfulKK.MixtureVariation",
+          "name": "ColorfulKK.proposition6_18_strict"
+        },
+        {
+          "module": "ColorfulKK.MixtureVariation",
+          "name": "ColorfulKK.proposition6_18_zero_case"
+        }
+      ],
+      "location": "Proposition 6.18, p. 30, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm6-19",
+      "kind": "theorem",
+      "statement": "Small entropy deficit yields $(r-1)^2$ disjointly supported laws. Between distinct parts the color error is $O(r^6\\sqrt{\\varepsilon})$. Their colors form an affine plane, and its uniform rainbow-triangle mixture is $O(r^2\\sqrt{\\varepsilon})$ from the original law.",
+      "assumptions": "The law on ordered rainbow triangles of the finite simple graph is symmetric, and r ≥ 3. The deficit in bits is less than the explicit stability threshold.",
+      "review": "Select and split the color classes, recover their pair colors by majority, round the color degrees, and use the positive mass of every wedge to force the affine incidence axioms.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.StabilityTheorem",
+          "name": "ColorfulKK.theorem6_19"
+        },
+        {
+          "module": "ColorfulKK.StabilityTheorem",
+          "name": "ColorfulKK.near_extremal_plane"
+        },
+        {
+          "module": "ColorfulKK.ApproximateModel",
+          "name": "ColorfulKK.Triangle.approximate_model"
+        },
+        {
+          "module": "ColorfulKK.StabilityConclusion",
+          "name": "ColorfulKK.Stability.affineApproximation_of_models"
+        },
+        {
+          "module": "ColorfulKK.PlaneWedges",
+          "name": "ColorfulKK.Stability.uniform_rainbow_indices"
+        }
+      ],
+      "dependencies": [
+        "lem6-33",
+        "lem6-34",
+        "lem6-35"
+      ],
+      "location": "Theorem 6.19, p. 30, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem6-20",
+      "kind": "lemma",
+      "statement": "The full extension mixture, its resampling given the first vertex, and its independent resampling are pairwise O(√ε)-close.",
+      "assumptions": "A symmetric law on ordered rainbow triangles in a simple graph with r ≥ 3 edge colors.",
+      "review": "Compare the full mixture entropy to both resampling entropies and use the triangle inequality.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.TriangleRefresh",
+          "name": "ColorfulKK.Triangle.lemma6_20"
+        },
+        {
+          "module": "ColorfulKK.Independence",
+          "name": "ColorfulKK.Triangle.full_close"
+        }
+      ],
+      "location": "Lemma 6.20, p. 31, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem6-21",
+      "kind": "lemma",
+      "statement": "The mixture of the last two vertex extensions is O(√ε)-close to its resampling conditional on the first vertex.",
+      "assumptions": "A symmetric law on ordered rainbow triangles in a simple graph with r ≥ 3 edge colors.",
+      "review": "The first vertex and mixture vertex have the same pair law as the first two triangle vertices.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.TriangleRefresh",
+          "name": "ColorfulKK.Triangle.lemma6_21"
+        },
+        {
+          "module": "ColorfulKK.Independence",
+          "name": "ColorfulKK.Triangle.tail_close"
+        }
+      ],
+      "location": "Lemma 6.21, p. 31, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem6-22",
+      "kind": "lemma",
+      "statement": "The one-color and ordered two-color observations are O(r√ε)-close to their respective conditionally uniform palette laws.",
+      "assumptions": "A symmetric law on ordered rainbow triangles in a simple graph with r ≥ 3 edge colors.",
+      "review": "The allowed palettes have r−2 and (r−1)(r−2) elements. Apply the conditional nearly uniform estimate to the two entropy deficits.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.PaletteUniform",
+          "name": "ColorfulKK.Triangle.onePalette_close"
+        },
+        {
+          "module": "ColorfulKK.PaletteUniform",
+          "name": "ColorfulKK.Triangle.twoPalette_close"
+        },
+        {
+          "module": "ColorfulKK.CellPalette",
+          "name": "ColorfulKK.Triangle.palette_close"
+        }
+      ],
+      "location": "Lemma 6.22, p. 31, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem6-23",
+      "kind": "lemma",
+      "statement": "The first vertex extension is O(r²√ε)-close to resampling it conditional only on the first vertex.",
+      "assumptions": "A symmetric law on ordered rainbow triangles in a simple graph with r ≥ 3 edge colors. The entropy deficit is at most a sufficiently small absolute constant times r⁻¹⁶.",
+      "review": "Decompose the full mixture into its first component and its tail. The same decomposition holds after the resampling and the first weight is at least 1/(2r²).",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.TriangleRefresh",
+          "name": "ColorfulKK.Triangle.full_split"
+        },
+        {
+          "module": "ColorfulKK.TriangleRefresh",
+          "name": "ColorfulKK.Triangle.lemma6_23"
+        },
+        {
+          "module": "ColorfulKK.StabilityScale",
+          "name": "ColorfulKK.Triangle.first_weight_bounds"
+        }
+      ],
+      "location": "Lemma 6.23, p. 32, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem6-24",
+      "kind": "lemma",
+      "statement": "The joint law of the triangle and the refined replacement pair is O(r²√ε)-close to the law with an independent triangle.",
+      "assumptions": "A symmetric law on ordered rainbow triangles in a simple graph with r ≥ 3 edge colors. The entropy deficit is at most a sufficiently small absolute constant times r⁻¹⁶.",
+      "review": "Draw the old triangle back from the triangle centered at the replacement vertex, keeping the recorded incident colors. Appending this same conditional law contracts total variation and proves the claimed comparison.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.ReverseSampling",
+          "name": "ColorfulKK.appendOld_contraction"
+        },
+        {
+          "module": "ColorfulKK.TriangleCompanion",
+          "name": "ColorfulKK.Triangle.lemma6_24"
+        },
+        {
+          "module": "ColorfulKK.StabilityCells",
+          "name": "ColorfulKK.Triangle.companion_cells"
+        }
+      ],
+      "location": "Lemma 6.24, p. 32, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem6-25",
+      "kind": "lemma",
+      "statement": "A uniform choice among (r−1)² disjoint vertex laws and two independent draws from that law approximate the original same-class pair to O(r²√ε).",
+      "assumptions": "A symmetric law on ordered rainbow triangles in a simple graph with r ≥ 3 edge colors. The entropy deficit is at most a sufficiently small absolute constant times r⁻¹⁶.",
+      "review": "Fix one supported triangle with small total conditional errors. Its refined color classes all have positive mass. Replacing the class weights by uniform weights gives an explicit TV bound of 18r²√ε in natural entropy units.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.GoodTriangle",
+          "name": "ColorfulKK.Triangle.choose_triangle"
+        },
+        {
+          "module": "ColorfulKK.CellSupports",
+          "name": "ColorfulKK.Triangle.good_mark_positive"
+        },
+        {
+          "module": "ColorfulKK.CellSupports",
+          "name": "ColorfulKK.Triangle.cellRow_subset"
+        },
+        {
+          "module": "ColorfulKK.CellWeights",
+          "name": "ColorfulKK.Triangle.uniform_cells"
+        },
+        {
+          "module": "ColorfulKK.StabilityPairs",
+          "name": "ColorfulKK.Triangle.lemma6_25"
+        }
+      ],
+      "location": "Lemma 6.25, p. 33, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem6-26",
+      "kind": "lemma",
+      "statement": "The original edge pair is O(r²√ε)-close to independent draws from two uniformly chosen distinct classes.",
+      "assumptions": "A symmetric law on ordered rainbow triangles in a simple graph with r ≥ 3 edge colors. The entropy deficit is at most a sufficiently small absolute constant times r⁻¹⁶.",
+      "review": "Subtract the same-class component from the pair of unrestricted independent classes. Recover the remaining component using the two slightly different mixture weights.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.DistinctPairModel",
+          "name": "ColorfulKK.Stability.independent_split"
+        },
+        {
+          "module": "ColorfulKK.StabilityPairs",
+          "name": "ColorfulKK.Triangle.lemma6_26"
+        }
+      ],
+      "location": "Lemma 6.26, p. 34, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem6-27",
+      "kind": "lemma",
+      "statement": "Two independent samples of the same ordered pair of distinct classes give two present edges of the same color with probability 1−O(r²√ε).",
+      "assumptions": "A symmetric law on ordered rainbow triangles in a simple graph with r ≥ 3 edge colors. The entropy deficit is at most a sufficiently small absolute constant times r⁻¹⁶.",
+      "review": "First resample the first endpoint, using Lemma 6.23 to condition only on its vertex. The corrected conditional-triple estimate bounds this change. Swap the ordered classes to resample the other endpoint and sum the two failure probabilities.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.ColorAgreement",
+          "name": "ColorfulKK.Triangle.first_clone"
+        },
+        {
+          "module": "ColorfulKK.StabilityMajority",
+          "name": "ColorfulKK.Stability.square_split"
+        },
+        {
+          "module": "ColorfulKK.StabilityMajority",
+          "name": "ColorfulKK.Stability.lemma6_27"
+        }
+      ],
+      "location": "Lemma 6.27, p. 34, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem6-28",
+      "kind": "lemma",
+      "statement": "For uniformly chosen distinct classes, the edge has its class pair’s most frequent present color with probability 1−O(r²√ε).",
+      "assumptions": "A symmetric law on ordered rainbow triangles in a simple graph with r ≥ 3 edge colors. The entropy deficit is at most a sufficiently small absolute constant times r⁻¹⁶.",
+      "review": "For a fixed class pair, collision probability in an actual color is at most the largest mass of an actual color. The symmetric choice of a maximizing color gives a complete colored quotient.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.ColorMajority",
+          "name": "ColorfulKK.Stability.mode_bound"
+        },
+        {
+          "module": "ColorfulKK.StabilityMajority",
+          "name": "ColorfulKK.Stability.lemma6_28"
+        },
+        {
+          "module": "ColorfulKK.StabilityMajority",
+          "name": "ColorfulKK.Stability.wrong_le_average"
+        }
+      ],
+      "location": "Lemma 6.28, p. 35, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "ColorfulKK.ColorMajority",
+          "name": "ColorfulKK.Stability.majority"
+        }
+      ]
+    },
+    {
+      "id": "lem6-29",
+      "kind": "lemma",
+      "statement": "The triangle’s first two vertices and tail replacement approximate the model in which two neighbor classes are drawn independently given the first class, with TV error O(r²√ε).",
+      "assumptions": "A symmetric law on ordered rainbow triangles in a simple graph with r ≥ 3 edge colors. The entropy deficit is at most a sufficiently small absolute constant times r⁻¹⁶.",
+      "review": "Apply Lemma 6.21 and compare the two resampling laws using the corrected conditional-triple inequality. Disjoint supports make the first class a function of its sampled vertex.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.TripleKernels",
+          "name": "ColorfulKK.Stability.model_false"
+        },
+        {
+          "module": "ColorfulKK.StabilityTriples",
+          "name": "ColorfulKK.Triangle.lemma6_29"
+        }
+      ],
+      "location": "Lemma 6.29, p. 35, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem6-30",
+      "kind": "lemma",
+      "statement": "The law of the first two vertices and their edge color is O(r²√ε)-close to the class-pair model with its assigned color.",
+      "assumptions": "A symmetric law on ordered rainbow triangles in a simple graph with r ≥ 3 edge colors. The entropy deficit is at most a sufficiently small absolute constant times r⁻¹⁶.",
+      "review": "Push the edge-pair comparison through the actual coloring map and then bound the mismatch with the assigned color by Lemma 6.28.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.StabilityTags",
+          "name": "ColorfulKK.Stability.tag_model"
+        },
+        {
+          "module": "ColorfulKK.StabilityTags",
+          "name": "ColorfulKK.Triangle.lemma6_30"
+        }
+      ],
+      "location": "Lemma 6.30, p. 35, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem6-31",
+      "kind": "lemma",
+      "statement": "The second extension is O(√(rε))-close to resampling it conditional only on the first vertex and its edge color to the second vertex.",
+      "assumptions": "A symmetric law on ordered rainbow triangles in a simple graph with r ≥ 3 edge colors.",
+      "review": "The pair of retained observations and the replacement vertex has the required marginal. The entropy deficit in Lemma 6.5(g) controls total variation.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.ColoredRefresh",
+          "name": "ColorfulKK.Triangle.color_pair"
+        },
+        {
+          "module": "ColorfulKK.ColoredRefresh",
+          "name": "ColorfulKK.Triangle.lemma6_31"
+        }
+      ],
+      "location": "Lemma 6.31, p. 36, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem6-32",
+      "kind": "lemma",
+      "statement": "The first two vertices and the second replacement approximate the three-class model with the third class redrawn conditional on the first class and the assigned edge color, with TV error O(r²√ε).",
+      "assumptions": "A symmetric law on ordered rainbow triangles in a simple graph with r ≥ 3 edge colors. The entropy deficit is at most a sufficiently small absolute constant times r⁻¹⁶.",
+      "review": "Disintegrate uniform neighbor sampling on its color fibers. Use Lemmas 6.30 and 6.31 and the repaired conditional-triple comparison to obtain the joint law. A single model realizes all bounds through this lemma.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.NeighborRows",
+          "name": "ColorfulKK.Stability.neighbor_disintegration"
+        },
+        {
+          "module": "ColorfulKK.TripleKernels",
+          "name": "ColorfulKK.Stability.model_true"
+        },
+        {
+          "module": "ColorfulKK.StabilityTriples",
+          "name": "ColorfulKK.Triangle.lemma6_32"
+        },
+        {
+          "module": "ColorfulKK.ApproximateModel",
+          "name": "ColorfulKK.Triangle.approximate_model"
+        }
+      ],
+      "location": "Lemma 6.32, p. 36, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem6-33",
+      "kind": "lemma",
+      "statement": "Every vertex of the quotient has exactly $r-2$ neighbors of each color.",
+      "assumptions": "The law on ordered rainbow triangles of the finite simple graph is symmetric, and r ≥ 3. The classes are the disjointly supported laws constructed in Section 6.4.",
+      "review": "Recover the index from a sampled vertex and compare the joint index-color law with the uniform-color law. The error is smaller than the mass of one ordered edge, so each integer degree is determined exactly.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.DegreeTransfer",
+          "name": "ColorfulKK.Stability.lemma6_33"
+        },
+        {
+          "module": "ColorfulKK.DegreeTransfer",
+          "name": "ColorfulKK.Stability.tag_mass"
+        },
+        {
+          "module": "ColorfulKK.PlaneRounding",
+          "name": "ColorfulKK.Stability.round_degree"
+        }
+      ],
+      "dependencies": [],
+      "location": "Lemma 6.33, p. 36, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem6-34",
+      "kind": "lemma",
+      "statement": "The ordered triangle law is close in total variation to the quotient sampler with two different incident colors.",
+      "assumptions": "The law on ordered rainbow triangles of the finite simple graph is symmetric, and r ≥ 3. The quotient has the degrees given by Lemma 6.33.",
+      "review": "Split off the same-color component from both triple laws, control the change in its weight and apply Corollary 6.15.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.TriangleTransfer",
+          "name": "ColorfulKK.Triangle.lemma6_34"
+        },
+        {
+          "module": "ColorfulKK.TriangleTransfer",
+          "name": "ColorfulKK.Triangle.tail_weight_error"
+        }
+      ],
+      "dependencies": [
+        "lem6-33"
+      ],
+      "location": "Lemma 6.34, p. 37, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "lem6-35",
+      "kind": "lemma",
+      "statement": "Every pair of differently colored edges incident to the same vertex of the quotient extends to a rainbow triangle on their three endpoints.",
+      "assumptions": "The law on ordered rainbow triangles of the finite simple graph is symmetric, and r ≥ 3. The entropy deficit is below the stability threshold.",
+      "review": "Each such ordered triple of indices has positive mass. A failed extension would contribute more bad-triangle mass than is allowed by the triangle distance and the three edge-color errors.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.PlaneWedges",
+          "name": "ColorfulKK.Stability.lemma6_35"
+        },
+        {
+          "module": "ColorfulKK.PlaneWedges",
+          "name": "ColorfulKK.Stability.differentIndices_mass"
+        },
+        {
+          "module": "ColorfulKK.PlaneRounding",
+          "name": "ColorfulKK.Stability.plane_of_rainbow_extensions"
+        }
+      ],
+      "dependencies": [
+        "lem6-33",
+        "lem6-34"
+      ],
+      "location": "Lemma 6.35, p. 37, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "sec7-1-colors",
+      "kind": "claim",
+      "statement": "For two leading colors with the printed size hypotheses, replace the total edge count in Theorem 1.2 by three times the geometric mean of the leading two sizes and the total remaining size. When each color has at most one third of all edges, the color-frequency optimization gives the unrestricted entropy bound.",
+      "assumptions": "Simple r-edge-colored graph, r ≥ 3. Write the sizes in decreasing order. The printed refinement assumes m₁ ≥ m/3 and m₂ ≥ (m−m₁)/2.",
+      "review": "In a symmetric ordered rainbow triangle, the first edge has each particular color with probability at most one third. Group the first two colors separately, bound conditional entropy by the logarithm of the number of possible directed edges in the group, and optimize the group average under these two constraints. When all color frequencies meet the cap, the uniform distribution on the oriented-edge slots attains log(2m).",
+      "declarations": [
+        {
+          "module": "ColorfulKK.PrintedColorRefinement",
+          "name": "ColorfulKK.ColorSizes.printed_refinement"
+        },
+        {
+          "module": "ColorfulKK.ColorOptimization",
+          "name": "ColorfulKK.ColorSizes.group_entropy"
+        },
+        {
+          "module": "ColorfulKK.ColorGroups",
+          "name": "ColorfulKK.ColorSizes.color_cap"
+        },
+        {
+          "module": "ColorfulKK.BalancedOptimization",
+          "name": "ColorfulKK.ColorSizes.balanced_optimizer"
+        }
+      ],
+      "location": "Section 7.1. Prescribed color sizes, p. 38, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "sec7-1-product",
+      "kind": "claim",
+      "statement": "For four or more colors, no constant times the product of all color-class sizes to the power 3/(2r) bounds the rainbow triangle count.",
+      "assumptions": "A palette of r ≥ 4 colors may contain unused colors.",
+      "review": "Use the paper’s obstruction directly. A triangle with three different edge colors retains its triangle after enlarging the palette, while a fourth color has no edges.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.UnusedColor",
+          "name": "ColorfulKK.ColorSizes.no_product_bound"
+        }
+      ],
+      "location": "Section 7.1. The all-colors product, p. 38, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "q7-1",
+      "kind": "open-question",
+      "statement": "Determine the least asymptotic rainbow triangle constant for three prescribed positive fractions of the edge budget.",
+      "assumptions": "The three fractions sum to one. The upper bound ranges uniformly over finite simple three-colored graphs satisfying all three separate edge budgets.",
+      "review": "The statement names the extremal function. Its general value remains open. The asymptotic definition is equivalent to an upper bound allowing every positive additive error in the constant. The least admissible constant exists.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.ColorConstant",
+          "name": "ColorfulKK.ColorSizes.AdmissibleColorConstant"
+        },
+        {
+          "module": "ColorfulKK.ColorConstant",
+          "name": "ColorfulKK.ColorSizes.bestColorConstant"
+        },
+        {
+          "module": "ColorfulKK.LeastColorConstant",
+          "name": "ColorfulKK.ColorSizes.least_color_constant"
+        }
+      ],
+      "status": "statement-only",
+      "location": "Question 7.1, p. 38, arXiv:2610.02165v1",
+      "conditional": false,
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "sec7-1-bounds",
+      "kind": "claim",
+      "statement": "The asymptotic constant is at least 1 and at most √2. At equal color shares it equals √2.",
+      "assumptions": "Three positive color shares summing to one.",
+      "review": "The three-color product inequality gives the upper bound. For arbitrary shares select three real side sizes whose pairwise products are the shares. Rounding their multiples down gives tripartite blowups respecting the edge budgets, and their normalized triangle counts converge to one. Balanced blowups of the three-colored K₄ attain the upper bound at equal shares. The suggested further optimization of unbalanced K₄ blowups has no claimed value in the source.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.ColorConstantLower",
+          "name": "ColorfulKK.ColorSizes.question7_1_bounds"
+        },
+        {
+          "module": "ColorfulKK.TriangleBlowup",
+          "name": "ColorfulKK.ColorSizes.tripartite_edges"
+        },
+        {
+          "module": "ColorfulKK.TriangleBlowup",
+          "name": "ColorfulKK.ColorSizes.tripartite_triangles"
+        },
+        {
+          "module": "ColorfulKK.EqualColorShares",
+          "name": "ColorfulKK.ColorSizes.question7_1_equal"
+        },
+        {
+          "module": "ColorfulKK.PlaneEdgeColors",
+          "name": "ColorfulKK.three_color_sharp"
+        }
+      ],
+      "location": "Bounds following Question 7.1, p. 38, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "sec7-2-lower",
+      "kind": "construction",
+      "statement": "For an affine plane of order r−1, the rainbow-triangle density of its iterated balanced blowups approaches (r−1)(r−2)/(r²−2r+2) when normalized by n³/6.",
+      "assumptions": "The finite projective plane has order q ≥ 2, and r = q + 1.",
+      "review": "In a lexicographic product, a rainbow triangle either lies inside one block or meets three blocks whose base vertices form a rainbow triangle. Counting both cases gives an exact recurrence and its limit. The matching general upper bound is conjectural.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.LexTriangles",
+          "name": "ColorfulKK.Graph.lexProduct"
+        },
+        {
+          "module": "ColorfulKK.LexTriangles",
+          "name": "ColorfulKK.Graph.lex_rainbow"
+        },
+        {
+          "module": "ColorfulKK.LexTriangles",
+          "name": "ColorfulKK.Graph.lex_count"
+        },
+        {
+          "module": "ColorfulKK.IteratedPlanes",
+          "name": "ColorfulKK.Iterated.power"
+        },
+        {
+          "module": "ColorfulKK.IteratedPlanes",
+          "name": "ColorfulKK.Iterated.count_eq"
+        },
+        {
+          "module": "ColorfulKK.IteratedPlanes",
+          "name": "ColorfulKK.Iterated.plane_limit"
+        }
+      ],
+      "location": "Construction following Conjecture 7.2, p. 38, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "conj7-2",
+      "kind": "conjecture",
+      "statement": "For a fixed vertex count, the proposed rainbow-triangle density is at most $(r-1)(r-2)/(r^2-2r+2)$ when normalized by $n^3/6$.",
+      "assumptions": "Finite simple graphs with r ≥ 3 colors.",
+      "review": "The conjecture quantifies over all finite labeled graphs. The iterated affine-plane construction proves the matching lower bound when the plane exists.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.VertexConjecture",
+          "name": "ColorfulKK.conjecture7_2"
+        }
+      ],
+      "dependencies": [],
+      "location": "Conjecture 7.2, p. 38, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "statement-only",
+      "discrepancy": null
+    },
+    {
+      "id": "q7-3",
+      "kind": "open-question",
+      "statement": "Determine the best coefficient of $m^2$ for properly colored four-cliques in a four-color graph.",
+      "assumptions": "Finite simple four-edge-colored graphs.",
+      "review": "The infimum quantifies over all finite labeled graphs.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.CayleyComparison",
+          "name": "ColorfulKK.question7_3"
+        }
+      ],
+      "dependencies": [],
+      "location": "Question 7.3, p. 39, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "statement-only",
+      "discrepancy": null
+    },
+    {
+      "id": "affine-rainbow-four",
+      "kind": "construction",
+      "statement": "A plane over a field of order q uses r = q + 1 colors. The normalized count 24N₄/(2m)² is (q−3)²/[q(q+1)] for odd q and (q−2)(q−4)/[q(q+1)] for even q.",
+      "assumptions": "Edges between distinct points receive their affine direction. All six edge colors of a counted four-set are distinct.",
+      "review": "A change of affine coordinates sends any ordered rainbow base triangle to the standard triangle. A fourth point (x,y) is allowed exactly when x, y and x+y all avoid 0 and 1. Counting the allowed y for each x gives (q−3)² or (q−2)(q−4). Multiplying by the ordered base-triangle count gives 24N₄. The field of order two is included.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.FieldFrame",
+          "name": "ColorfulKK.FieldPlane.slope_eq_iff_cross"
+        },
+        {
+          "module": "ColorfulKK.FieldFrame",
+          "name": "ColorfulKK.FieldPlane.frameEquiv"
+        },
+        {
+          "module": "ColorfulKK.FourDirections",
+          "name": "ColorfulKK.FieldPlane.legal_standard"
+        },
+        {
+          "module": "ColorfulKK.FieldFourSets",
+          "name": "ColorfulKK.FieldPlane.four_set_iff"
+        },
+        {
+          "module": "ColorfulKK.FourFibers",
+          "name": "ColorfulKK.FieldPlane.allowed_count"
+        },
+        {
+          "module": "ColorfulKK.FieldFourCount",
+          "name": "ColorfulKK.FieldPlane.fourthChoices"
+        },
+        {
+          "module": "ColorfulKK.FieldFourCount",
+          "name": "ColorfulKK.FieldPlane.rainbow_four_counts"
+        },
+        {
+          "module": "ColorfulKK.FieldFourRatios",
+          "name": "ColorfulKK.FieldPlane.rainbow_four_ratio"
+        }
+      ],
+      "location": "Section 7.4, rainbow four-cliques in a finite affine plane, p. 39, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "q7-4",
+      "kind": "open-question",
+      "statement": "For sufficiently large $k$, does the Cayley coloring on $\\mathbb F_2^k$ maximize both rainbow four-cliques and rainbow six-cliques at its edge count?",
+      "assumptions": "Comparison is among simple graphs with the same edge count and palette size $2^k-1$.",
+      "review": "The two inequalities are formulated with the common count of edges and the two actual finite rainbow-clique families.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.CayleyComparison",
+          "name": "ColorfulKK.Cayley.question7_4"
+        },
+        {
+          "module": "ColorfulKK.RainbowFamilies",
+          "name": "ColorfulKK.Graph.rainbowCliques"
+        }
+      ],
+      "dependencies": [],
+      "location": "Question 7.4, p. 40, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "statement-only",
+      "discrepancy": null
+    },
+    {
+      "id": "sec7-4-cayley",
+      "kind": "construction",
+      "statement": "In the binary Cayley coloring, the rainbow four- and six-clique counts are determined by the forbidden sums at each insertion.",
+      "assumptions": "Edge colors are sums of endpoints in the binary vector space of dimension k.",
+      "review": "For a rainbow prefix of at most five vertices, forbidden new vertices are the old points and their three-point sums. Double-count one-vertex extensions to obtain the product formulas.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.CayleyGraph",
+          "name": "ColorfulKK.Cayley.graph"
+        },
+        {
+          "module": "ColorfulKK.CayleyComparison",
+          "name": "ColorfulKK.Cayley.graph_counts"
+        },
+        {
+          "module": "ColorfulKK.CayleyCounts",
+          "name": "ColorfulKK.Cayley.recurrence"
+        },
+        {
+          "module": "ColorfulKK.RainbowRatios",
+          "name": "ColorfulKK.cayley_ratios"
+        },
+        {
+          "module": "ColorfulKK.RainbowRates",
+          "name": "ColorfulKK.four_ratio_comparison"
+        }
+      ],
+      "dependencies": [],
+      "location": "Section 7.4, Cayley coloring, p. 39, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "sec7-4-six",
+      "kind": "construction",
+      "statement": "The normalized six-clique counts have deficits of orders $1/r$ for the Cayley graph and $1/\\sqrt r$ for a rainbow complete graph. At 15 colors the ratios are $7/300$ and $8/300$.",
+      "assumptions": "The Cayley graph has $r=2^k-1$. The rainbow complete graph has $r=\\binom n2$.",
+      "review": "Count six-vertex subsets in the complete rainbow graph. Compare the two rational expressions using explicit two-sided bounds for their deficits.",
+      "declarations": [
+        {
+          "module": "ColorfulKK.CompleteRainbow",
+          "name": "ColorfulKK.CompleteRainbow.rainbow_counts"
+        },
+        {
+          "module": "ColorfulKK.CompleteRainbow",
+          "name": "ColorfulKK.CompleteRainbow.fifteen_color_comparison"
+        },
+        {
+          "module": "ColorfulKK.RainbowRatios",
+          "name": "ColorfulKK.complete_six_ratio"
+        },
+        {
+          "module": "ColorfulKK.RainbowRates",
+          "name": "ColorfulKK.cayley_six_rate"
+        },
+        {
+          "module": "ColorfulKK.RainbowRates",
+          "name": "ColorfulKK.complete_six_rate"
+        }
+      ],
+      "dependencies": [],
+      "location": "Section 7.4, six-clique comparison, p. 40, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "obs7-4-six",
+      "kind": "claim",
+      "statement": "In every binary vector space of dimension k ≥ 6, two rainbow six-cliques in the Cayley coloring admit 2ᵏ−16 and 2ᵏ−26 rainbow seven-clique extensions, respectively.",
+      "assumptions": "The color of xy is the sum x+y, with distinct vertices and a color for every nonzero vector.",
+      "review": "Take five coordinate vectors together with their sum, and take six coordinate vectors. Both examples have fifteen distinct pair sums. A kernel computation counts ten distinct triple sums in the first case and twenty in the second. The insertion criterion excludes these sums and the original six vertices. Zero-padding gives both counts in every larger dimension. Question 7.4 remains open.",
+      "dependencies": [],
+      "declarations": [
+        {
+          "module": "ColorfulKK.CayleySix",
+          "name": "ColorfulKK.Cayley.six_extension_variation"
+        },
+        {
+          "module": "ColorfulKK.CayleyInsertion",
+          "name": "ColorfulKK.Cayley.insert_safe"
+        },
+        {
+          "module": "ColorfulKK.CayleyGraph",
+          "name": "ColorfulKK.Cayley.rainbow_colors"
+        }
+      ],
+      "location": "Rainbow six-clique extensions after Question 7.4, p. 40, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "sec7-5",
+      "kind": "claim",
+      "statement": "The number of rainbow tetrahedra in a simple four-colored 3-uniform hypergraph is at most the cube root of (5/16)m⁴. Positive edge count makes the printed inequality strict.",
+      "assumptions": "A tetrahedron consists of four vertices whose four triples are present with distinct colors.",
+      "review": "The four distinct triples of every counted tetrahedron belong to the shadow. Applying the independently formalized finite entropy shadow inequality gives (24T)³ ≤ (6m)⁴, so T³ ≤ (3/32)m⁴. This proves the printed upper bound and positive-edge nonattainment directly. The published argument sketches a necessary equality condition on vertex links. The extremal question in general uniformity remains open. [Chao and Yu, ref. 9](https://arxiv.org/abs/2307.15379).",
+      "declarations": [
+        {
+          "module": "ColorfulKK.HypergraphRemark",
+          "name": "ColorfulKK.Hypergraph.edges"
+        },
+        {
+          "module": "ColorfulKK.HypergraphRemark",
+          "name": "ColorfulKK.Hypergraph.tetrahedra"
+        },
+        {
+          "module": "ColorfulKK.HypergraphRemark",
+          "name": "ColorfulKK.Hypergraph.tetrahedron_entropy_bound"
+        },
+        {
+          "module": "ColorfulKK.HypergraphRemark",
+          "name": "ColorfulKK.Hypergraph.section7_5_root"
+        }
+      ],
+      "location": "Section 7.5. Four-color rainbow tetrahedra, p. 40, arXiv:2610.02165v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    }
+  ]
+}
