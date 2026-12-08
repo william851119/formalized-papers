@@ -4,7 +4,7 @@ Zhibin Du, Ting-Wei Chao and Yeong-Nan Yeh. *Discrete Mathematics* **346** (2023
 
 <!-- coverage:start -->
 
-**Coverage** — Done · The maximum-degree criterion stated on p. 5 fails. Corollary 4.1 requires eventually at least two vertices, and the tree corollaries assume growing order. [Errata](ERRATA.md)
+**Coverage** — Done · Corollary 4.1 requires eventually at least two vertices, and the tree corollaries assume growing order. [Errata](ERRATA.md)
 
 <!-- coverage:end -->
 

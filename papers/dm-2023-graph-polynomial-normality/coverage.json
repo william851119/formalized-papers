@@ -9,7 +9,7 @@
   "inventory_complete": true,
   "inventory_note": "The index includes the 25 decimal-numbered entries, Theorem A, and the auxiliary arguments and qualifications listed in the guide.",
   "review_method": "The 11-page author-supplied version of record was compared with the hypotheses, coefficient conventions, probability laws and graph constructions of the Lean declarations.",
-  "coverage_note": "The maximum-degree criterion stated on p. 5 fails. Corollary 4.1 requires eventually at least two vertices, and the tree corollaries assume growing order.",
+  "coverage_note": "Corollary 4.1 requires eventually at least two vertices, and the tree corollaries assume growing order.",
   "coverage_targets": {
     "main_theorems": [
       "thm1-1",
