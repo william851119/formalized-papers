@@ -28,3 +28,5 @@ Lean 4.31.0 and the Mathlib revision are pinned. From the repository root, run t
 ```sh
 python scripts/verify.py arxiv-2307-15379 --fetch-cache --inspect
 ```
+
+A clean checkout of the [published source revision](https://github.com/william851119/formalized-papers/commit/1a3dc1ed2635ced691d2a78a68e02e460e6cddec) passed the declaration, refutation and transitive axiom checks. Lean replayed all 141 package modules in the kernel.
