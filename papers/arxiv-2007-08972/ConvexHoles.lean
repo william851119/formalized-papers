@@ -10,3 +10,4 @@ import ConvexHoles.ExactGood
 import ConvexHoles.PositiveWeights
 import ConvexHoles.CornerHole
 import ConvexHoles.ChartHole.StageInduction
+import ConvexHoles.DimensionFiveImproved
