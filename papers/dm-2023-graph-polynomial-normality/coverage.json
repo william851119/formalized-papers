@@ -1,0 +1,1281 @@
+{
+  "paper_id": "dm-2023-graph-polynomial-normality",
+  "source_version": "Discrete Mathematics 346(5), article 113303 (2023), version of record",
+  "source_url": "https://doi.org/10.1016/j.disc.2022.113303",
+  "retrieved": "2026-12-07",
+  "sha256": "f9bc588a6ee269947e57bd1162db3f31448b90a6651e865ab80a49071dadeb5c",
+  "source_license": "© 2022 Elsevier B.V. All rights reserved.",
+  "original_code_license": "CC-BY-NC-SA-4.0",
+  "inventory_complete": true,
+  "inventory_note": "The index includes the 25 decimal-numbered entries, Theorem A, and the auxiliary arguments and qualifications listed in the guide.",
+  "review_method": "The 11-page author-supplied version of record was compared with the hypotheses, coefficient conventions, probability laws and graph constructions of the Lean declarations.",
+  "coverage_note": "The maximum-degree criterion stated on p. 5 fails. Corollary 4.1 requires eventually at least two vertices, and the tree corollaries assume growing order.",
+  "coverage_targets": {
+    "main_theorems": [
+      "thm1-1",
+      "thm3-1",
+      "thm4-1"
+    ],
+    "proof_strategy": [
+      "def1-1",
+      "theorem-a",
+      "bernoulli-factorization",
+      "remark1-1",
+      "equation3",
+      "lemma2-1",
+      "equation4",
+      "lem3-1",
+      "thm3-2",
+      "conj3-1",
+      "conj3-2",
+      "cor3-1",
+      "star-example",
+      "rem3-1-i",
+      "rem3-1-ii",
+      "thm3-3",
+      "rem3-2",
+      "thm3-4",
+      "rem3-3",
+      "thm4-2",
+      "cor4-1",
+      "remark4-1",
+      "complete-graph-poisson",
+      "sharpness-edges",
+      "remark4-2i",
+      "remark4-2ii",
+      "cor4-2",
+      "cor4-3",
+      "thm4-3",
+      "subdivision-schur",
+      "subdivision-index",
+      "edgeless-boundary",
+      "thm4-4",
+      "remark4-3"
+    ]
+  },
+  "claims": [
+    {
+      "id": "def1-1",
+      "kind": "definition",
+      "statement": "The standardized distribution of the coefficient index converges uniformly to the standard normal distribution.",
+      "assumptions": "Each polynomial row has nonnegative coefficients and positive total weight. The variance is eventually positive.",
+      "review": "Dividing each coefficient by the sum of its row gives a probability distribution. Equation (1) identifies uniform convergence with convergence of the supremum of the CDF error to zero. A positive rescaling of an entire row leaves the distribution unchanged.",
+      "location": "Definition 1.1, journal p. 2",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.Normal",
+          "name": "GraphPolyNormal.Normal"
+        },
+        {
+          "module": "GraphPolyNormal.Normal",
+          "name": "GraphPolyNormal.mass"
+        },
+        {
+          "module": "GraphPolyNormal.Normal",
+          "name": "GraphPolyNormal.mean"
+        },
+        {
+          "module": "GraphPolyNormal.Normal",
+          "name": "GraphPolyNormal.variance"
+        },
+        {
+          "module": "GraphPolyNormal.Normal",
+          "name": "GraphPolyNormal.coefficientCDF"
+        },
+        {
+          "module": "GraphPolyNormal.Normal",
+          "name": "GraphPolyNormal.standardCDF"
+        },
+        {
+          "module": "GraphPolyNormal.CDFDistance",
+          "name": "GraphPolyNormal.equation_one"
+        },
+        {
+          "module": "GraphPolyNormal.RowNormalization",
+          "name": "GraphPolyNormal.row_normalization"
+        },
+        {
+          "module": "GraphPolyNormal.RowNormalization",
+          "name": "GraphPolyNormal.rescale_normal"
+        }
+      ]
+    },
+    {
+      "id": "theorem-a",
+      "kind": "theorem",
+      "statement": "For products of linear factors with nonpositive real roots, asymptotic normality of the coefficient index is equivalent to divergence of the variance computed from the roots.",
+      "assumptions": "The leading coefficient is positive and roots are counted with multiplicity. Zero roots are allowed.",
+      "review": "The normalized product gives independent Bernoulli factors in the characteristic function. A uniform error estimate and the continuity theorem give the Gaussian limit as the variance diverges. Conversely, a lattice distribution approaching a continuous Gaussian must have diverging standard deviation. The variance formula identifies each root’s contribution.",
+      "source_url": "https://doi.org/10.1214/aoms/1177698956",
+      "location": "Theorem A, journal p. 2",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.Harper",
+          "name": "GraphPolyNormal.harper"
+        },
+        {
+          "module": "GraphPolyNormal.Harper",
+          "name": "GraphPolyNormal.harper_of_variance"
+        },
+        {
+          "module": "GraphPolyNormal.BernoulliArray",
+          "name": "GraphPolyNormal.bernoulli_array_limit"
+        },
+        {
+          "module": "GraphPolyNormal.LevyTransfer",
+          "name": "GraphPolyNormal.normal_of_characteristics"
+        },
+        {
+          "module": "GraphPolyNormal.LatticeVariance",
+          "name": "GraphPolyNormal.variance_diverges"
+        },
+        {
+          "module": "GraphPolyNormal.ProductMoments",
+          "name": "GraphPolyNormal.coeff_variance_product"
+        }
+      ]
+    },
+    {
+      "id": "bernoulli-factorization",
+      "kind": "other",
+      "statement": "The normalized coefficients have the mean, variance and centered characteristic function of a sum of independent Bernoulli variables with probabilities 1/(1+r).",
+      "assumptions": "A positive scalar times a product of x+r over a finite index type, with r nonnegative; repeated and zero roots are allowed.",
+      "review": "The Euler derivative gives additive moments under products. Evaluation at a complex exponential gives the characteristic function, which factors into one centered Bernoulli transform per root.",
+      "location": "Bernoulli representation used by Theorem A, journal p. 2",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.ProductMoments",
+          "name": "GraphPolyNormal.row_eval_positive"
+        },
+        {
+          "module": "GraphPolyNormal.ProductMoments",
+          "name": "GraphPolyNormal.coeff_mass_nonneg"
+        },
+        {
+          "module": "GraphPolyNormal.CoefficientMoments",
+          "name": "GraphPolyNormal.coeff_mass_sum"
+        },
+        {
+          "module": "GraphPolyNormal.ProductMoments",
+          "name": "GraphPolyNormal.coeff_mean_product"
+        },
+        {
+          "module": "GraphPolyNormal.ProductMoments",
+          "name": "GraphPolyNormal.coeff_variance_product"
+        },
+        {
+          "module": "GraphPolyNormal.CoefficientProduct",
+          "name": "GraphPolyNormal.coeff_characteristic_product"
+        }
+      ]
+    },
+    {
+      "id": "thm1-1",
+      "kind": "theorem",
+      "statement": "For a monic polynomial row with real roots and nonnegative integral coefficients, the penultimate coefficient being little-o of the square of the nonzero-root count implies asymptotic normality.",
+      "assumptions": "The index in the penultimate coefficient is the actual degree. For the quotient interpretation of little-o, the nonzero-root count is eventually positive.",
+      "review": "The two relevant coefficients give the sum and the product of the magnitudes of the nonzero roots. The product is a positive integer, and the penultimate coefficient is at least one on rows having a nonzero root. Its little-o bound forces the number of nonzero roots to grow. Lemma 2.1 then gives the variance divergence required by Theorem A.",
+      "location": "Theorem 1.1, journal p. 3",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": "The ratio test requires an eventually positive denominator. With the norm-inequality convention for little-o, monomials give a zero-variance exception.",
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.Criteria",
+          "name": "GraphPolyNormal.theorem1_1"
+        },
+        {
+          "module": "GraphPolyNormal.MonicCriterion",
+          "name": "GraphPolyNormal.monic_variance"
+        },
+        {
+          "module": "GraphPolyNormal.Factors",
+          "name": "GraphPolyNormal.factor_next"
+        },
+        {
+          "module": "GraphPolyNormal.Factors",
+          "name": "GraphPolyNormal.factor_nonzero_product"
+        },
+        {
+          "module": "GraphPolyNormal.Factors",
+          "name": "GraphPolyNormal.factor_count"
+        },
+        {
+          "module": "GraphPolyNormal.CriterionBoundaries",
+          "name": "GraphPolyNormal.monomial_boundary"
+        }
+      ]
+    },
+    {
+      "id": "remark1-1",
+      "kind": "other",
+      "statement": "The root count in the criterion can be recovered from the coefficients, without locating the roots.",
+      "assumptions": "The polynomial splits over the reals. The degree and least exponent having a nonzero coefficient are read from its support.",
+      "review": "Subtracting the multiplicity of zero from the degree counts all nonzero roots with multiplicities. The multiplicity of zero is the least exponent with a nonzero coefficient.",
+      "location": "Remark 1.1, journal p. 3",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.CriterionBoundaries",
+          "name": "GraphPolyNormal.nonzeroCount_from_degrees"
+        },
+        {
+          "module": "GraphPolyNormal.Factors",
+          "name": "GraphPolyNormal.factor_count"
+        },
+        {
+          "module": "GraphPolyNormal.Criteria",
+          "name": "GraphPolyNormal.theorem1_1"
+        }
+      ]
+    },
+    {
+      "id": "equation3",
+      "kind": "other",
+      "statement": "The variance is obtained from the values at one of the polynomial and its first two derivatives.",
+      "assumptions": "The row has nonzero total mass. The normality equivalence uses the hypotheses of Theorem A.",
+      "review": "Multiplying the derivative by x multiplies each coefficient by its index. A second application gives the uncentered second moment, and subtracting the square of the mean gives the expression in the paper.",
+      "location": "Equation (3), journal p. 3",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.CoefficientMoments",
+          "name": "GraphPolyNormal.variance_derivatives"
+        },
+        {
+          "module": "GraphPolyNormal.CoefficientMoments",
+          "name": "GraphPolyNormal.coeff_mean_euler"
+        },
+        {
+          "module": "GraphPolyNormal.CoefficientMoments",
+          "name": "GraphPolyNormal.coeff_variance_euler"
+        }
+      ]
+    },
+    {
+      "id": "lemma2-1",
+      "kind": "lemma",
+      "statement": "A positive row with length s tending to infinity, product bounded below by a positive constant and sum little-o of s² has divergent sum of x/(1+x)².",
+      "assumptions": "Entries are strictly positive on each indexed row. A uniform positive lower bound for the products is needed only eventually.",
+      "review": "Our independent proof uses logarithms to bound from below the number of entries at least 1/√s. Cauchy–Schwarz on those entries bounds the reciprocal of the requested sum by a quantity tending to zero. The paper cites Zhibin Du, Linear Algebra and its Applications 656, Lemma 2.1.",
+      "source_url": "https://doi.org/10.1016/j.laa.2022.10.002",
+      "location": "Lemma 2.1, journal p. 3",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.RootInequality",
+          "name": "GraphPolyNormal.lemma2_1"
+        },
+        {
+          "module": "GraphPolyNormal.MonicCriterion",
+          "name": "GraphPolyNormal.variance_of_factors"
+        }
+      ]
+    },
+    {
+      "id": "equation4",
+      "kind": "other",
+      "statement": "The divergence in Theorem A is unchanged on deleting the zero roots, and the remaining sum diverges under the two coefficient estimates.",
+      "assumptions": "The product of the strictly positive root magnitudes is bounded below and their sum is little-o of the square of their count.",
+      "review": "Each deleted factor has zero contribution to the sum. The finite coefficient identities and Lemma 2.1 prove the criterion.",
+      "location": "Equation (4), journal p. 4",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.Factors",
+          "name": "GraphPolyNormal.positiveFactors"
+        },
+        {
+          "module": "GraphPolyNormal.Factors",
+          "name": "GraphPolyNormal.factor_split"
+        },
+        {
+          "module": "GraphPolyNormal.MonicCriterion",
+          "name": "GraphPolyNormal.variance_of_factors"
+        },
+        {
+          "module": "GraphPolyNormal.MonicCriterion",
+          "name": "GraphPolyNormal.monic_variance"
+        }
+      ]
+    },
+    {
+      "id": "thm3-1",
+      "kind": "theorem",
+      "statement": "For a real-rooted row with nonnegative integral coefficients and constant coefficient one, the linear coefficient being little-o of the squared degree implies asymptotic normality.",
+      "assumptions": "The actual degrees tend to infinity. When rows are indexed by degree n as in the proof, this condition follows immediately.",
+      "review": "Reversal produces a monic row with nonzero constant term and the same degree. Its penultimate coefficient is the original linear coefficient, and its nonzero roots are the reciprocals of the original roots. Reciprocation preserves the contribution to the variance of each factor. If the row index merely bounds the degree, padding by zero coefficients can invalidate the conclusion.",
+      "location": "Theorem 3.1, journal p. 4",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": "Take the row index as its actual degree, tending to infinity. Padding constant polynomials produces a counterexample to the index-only reading.",
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.Criteria",
+          "name": "GraphPolyNormal.theorem3_1"
+        },
+        {
+          "module": "GraphPolyNormal.Reciprocals",
+          "name": "GraphPolyNormal.unit_reverse"
+        },
+        {
+          "module": "GraphPolyNormal.Reciprocals",
+          "name": "GraphPolyNormal.reverse_root"
+        },
+        {
+          "module": "GraphPolyNormal.Reciprocals",
+          "name": "GraphPolyNormal.reverse_recovers_row"
+        },
+        {
+          "module": "GraphPolyNormal.Reciprocals",
+          "name": "GraphPolyNormal.reverse_variance"
+        },
+        {
+          "module": "GraphPolyNormal.Factors",
+          "name": "GraphPolyNormal.reciprocal_variance"
+        },
+        {
+          "module": "GraphPolyNormal.CriterionBoundaries",
+          "name": "GraphPolyNormal.padded_degree_boundary"
+        }
+      ]
+    },
+    {
+      "id": "lem3-1",
+      "kind": "lemma",
+      "statement": "The matching generating polynomial of every finite simple graph splits over the reals.",
+      "assumptions": "All unordered matchings are counted, including the empty matching.",
+      "review": "A matching is an independent set in the line graph. A line graph is claw-free. The independent proof of real-rootedness groups pairs of independent sets by connected components of their symmetric difference and excludes every nonreal root. [Godsil, ref. 21](https://doi.org/10.1007/BF02579458) · [Chudnovsky–Seymour, ref. 8](https://doi.org/10.1016/j.jctb.2006.06.001) · [Bencs, component identity](https://arxiv.org/abs/1409.2527)",
+      "location": "Lemma 3.1, journal p. 5",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.GraphCounts",
+          "name": "GraphPolyNormal.matching_zero"
+        },
+        {
+          "module": "GraphPolyNormal.GraphCounts",
+          "name": "GraphPolyNormal.matching_one"
+        },
+        {
+          "module": "GraphPolyNormal.GraphCounts",
+          "name": "GraphPolyNormal.matching_degree"
+        },
+        {
+          "module": "GraphPolyNormal.ClawDegree",
+          "name": "GraphPolyNormal.lineGraph_clawFree"
+        },
+        {
+          "module": "GraphPolyNormal.ClawDegree",
+          "name": "GraphPolyNormal.Indep.shore_bound"
+        },
+        {
+          "module": "GraphPolyNormal.PairWeights",
+          "name": "GraphPolyNormal.Indep.exchange_identity"
+        },
+        {
+          "module": "GraphPolyNormal.ClawRoots",
+          "name": "GraphPolyNormal.Indep.nonzero_off_real"
+        },
+        {
+          "module": "GraphPolyNormal.ClawRoots",
+          "name": "GraphPolyNormal.independence_splits"
+        },
+        {
+          "module": "GraphPolyNormal.ClawRoots",
+          "name": "GraphPolyNormal.lemma3_1"
+        }
+      ],
+      "related_definitions": [
+        {
+          "module": "GraphPolyNormal.GraphCounts",
+          "name": "GraphPolyNormal.matchingPolynomial"
+        },
+        {
+          "module": "GraphPolyNormal.GraphCounts",
+          "name": "GraphPolyNormal.matchingNumber"
+        }
+      ]
+    },
+    {
+      "id": "thm3-2",
+      "kind": "theorem",
+      "statement": "Matching sizes are asymptotically normal when the number of edges is little-o of the square of the maximum matching size.",
+      "assumptions": "The matching size in the denominator is eventually positive, as required for the ratio formulation.",
+      "review": "The first coefficient counts edges and the degree equals the matching number. The edge condition forces that degree to diverge. Lemma 3.1 supplies real-rootedness for the coefficient criterion.",
+      "location": "Theorem 3.2, journal p. 5",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.CountApplications",
+          "name": "GraphPolyNormal.theorem3_2"
+        }
+      ]
+    },
+    {
+      "id": "conj3-1",
+      "kind": "counterexample",
+      "statement": "A matching number proportional to the number of vertices does not guarantee asymptotic normality.",
+      "assumptions": "The complete bipartite counterexample has shores of sizes n and floor(rn), for any fixed r > 1.",
+      "review": "The maximum matching size is n. Its probability is bounded below by a positive constant depending only on r. This violates the atom bound for convergence to a continuous Gaussian. [Godsil, ref. 21](https://doi.org/10.1007/BF02579458) · [Kahn, ref. 26](https://doi.org/10.1007/PL00009835)",
+      "location": "Conjecture 3.1 and the cited counterexample, journal p. 5",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.SplitGraphs",
+          "name": "GraphPolyNormal.Examples.split_top_count"
+        },
+        {
+          "module": "GraphPolyNormal.SplitGraphs",
+          "name": "GraphPolyNormal.Examples.split_matchingNumber"
+        },
+        {
+          "module": "GraphPolyNormal.SplitAtom",
+          "name": "GraphPolyNormal.Examples.no_split_normal"
+        },
+        {
+          "module": "GraphPolyNormal.MatchingSharpness",
+          "name": "GraphPolyNormal.Examples.kahn_example"
+        }
+      ]
+    },
+    {
+      "id": "conj3-2",
+      "kind": "counterexample",
+      "statement": "Quadratic edge growth does not guarantee asymptotic normality of matching sizes.",
+      "assumptions": "For the same complete bipartite graphs, edge count divided by order squared tends to r/(1+r)² > 0.",
+      "review": "Every edge meets an endpoint of a maximum matching. Thus quadratic edge growth forces a matching of linear size, explaining the relation between the conjectures. Kahn’s same example refutes both. [Godsil, ref. 21](https://doi.org/10.1007/BF02579458) · [Kahn, ref. 26](https://doi.org/10.1007/PL00009835)",
+      "location": "Conjecture 3.2 and the cited counterexample, journal p. 5",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.MatchingConjectures",
+          "name": "GraphPolyNormal.edge_count_le_order_mul_matching"
+        },
+        {
+          "module": "GraphPolyNormal.MatchingConjectures",
+          "name": "GraphPolyNormal.dense_implies_linear_matching"
+        },
+        {
+          "module": "GraphPolyNormal.MatchingSharpness",
+          "name": "GraphPolyNormal.Examples.matching_limits"
+        },
+        {
+          "module": "GraphPolyNormal.MatchingSharpness",
+          "name": "GraphPolyNormal.Examples.kahn_example"
+        }
+      ]
+    },
+    {
+      "id": "cor3-1",
+      "kind": "corollary",
+      "statement": "A matching number of linear size and a subquadratic number of edges imply asymptotically normal matching sizes.",
+      "assumptions": "The matching number is eventually positive. The vertex count is big-O of the matching number.",
+      "review": "The square of the vertex count is big-O of the squared matching number. Composing that comparison with the subquadratic edge count gives the hypothesis of Theorem 3.2. The proof continues on page 6.",
+      "location": "Corollary 3.1, journal p. 5",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.CountApplications",
+          "name": "GraphPolyNormal.corollary3_1"
+        }
+      ]
+    },
+    {
+      "id": "star-example",
+      "kind": "example",
+      "statement": "For the disjoint union of n stars with n leaves each, the matching-size distribution fails asymptotic normality even though the maximum degree is little-o of the order.",
+      "assumptions": "The sequence of actual simple graphs has n(n+1) vertices and maximum degree n.",
+      "review": "Deleting a center separates its unmatched and matched contributions, giving (1+nX)^n. The probability of size n is (n/(n+1))^n, bounded below by exp(−1) for n ≥ 1. The example also disproves the earlier unnumbered degree-only implication on this page. Theorem 3.2 gives a sufficient replacement in terms of edges and matching number. [Godsil, ref. 21](https://doi.org/10.1007/BF02579458)",
+      "location": "Star example and maximum-degree attribution, journal p. 5",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.StarMatchings",
+          "name": "GraphPolyNormal.Examples.stars"
+        },
+        {
+          "module": "GraphPolyNormal.StarMatchings",
+          "name": "GraphPolyNormal.Examples.stars_polynomial"
+        },
+        {
+          "module": "GraphPolyNormal.StarMatchings",
+          "name": "GraphPolyNormal.Examples.stars_maxDegree"
+        },
+        {
+          "module": "GraphPolyNormal.StarMatchings",
+          "name": "GraphPolyNormal.Examples.stars_vertex_count"
+        },
+        {
+          "module": "GraphPolyNormal.StarMatchings",
+          "name": "GraphPolyNormal.Examples.stars_degree_small"
+        },
+        {
+          "module": "GraphPolyNormal.StarMatchings",
+          "name": "GraphPolyNormal.Examples.stars_atom"
+        },
+        {
+          "module": "GraphPolyNormal.StarMatchings",
+          "name": "GraphPolyNormal.Examples.stars_not_normal"
+        },
+        {
+          "module": "GraphPolyNormal.StarMatchings",
+          "name": "GraphPolyNormal.Examples.not_printedDegreeCriterion"
+        }
+      ]
+    },
+    {
+      "id": "printed-degree",
+      "kind": "claim",
+      "status": "refuted",
+      "statement": "The paper attributes matching-size normality to the condition that the maximum degree is little-o of the vertex count.",
+      "assumptions": "The finite simple graphs have growing order.",
+      "review": "The union of n stars with n leaves each meets this degree condition, but the probability of a matching of maximum size stays bounded away from zero.",
+      "discrepancy": "The degree-only hypothesis admits a nonnormal sequence. Theorem 3.2 gives a sufficient condition using the edge count and maximum matching size.",
+      "dependencies": [],
+      "refutation": {
+        "proposition": {
+          "module": "GraphPolyNormal.StarMatchings",
+          "name": "GraphPolyNormal.Examples.PrintedDegreeCriterion"
+        },
+        "theorem": {
+          "module": "GraphPolyNormal.StarMatchings",
+          "name": "GraphPolyNormal.Examples.not_printedDegreeCriterion"
+        },
+        "corrected_claim": "thm3-2",
+        "erratum": "ERRATA.md"
+      },
+      "location": "Unnumbered maximum-degree implication, journal p. 5",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "declarations": []
+    },
+    {
+      "id": "rem3-1-i",
+      "kind": "other",
+      "statement": "A sequence with linear matching number and limiting edge density zero has asymptotically normal matching sizes.",
+      "assumptions": "Density means the number of edges divided by squared order. The matching number is eventually positive.",
+      "review": "Convergence of the density to zero is exactly the little-o condition in Corollary 3.1.",
+      "location": "Remark 3.1(i), journal p. 6",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.MatchingSharpness",
+          "name": "GraphPolyNormal.Examples.remark3_1_i"
+        }
+      ]
+    },
+    {
+      "id": "rem3-1-ii",
+      "kind": "other",
+      "statement": "Every limiting edge density c with 0 < c ≤ 1/4 occurs for a sequence with linear matching number whose matching sizes fail asymptotic normality.",
+      "assumptions": "The density is normalized by squared order.",
+      "review": "For c < 1/4, solve r/(1+r)² = c with r > 1, and use Kahn’s bipartite sequence. For c = 1/4, complete the short shore into a clique and take r = 1+√2. A deletion recurrence bounds the total matching count by a constant multiple of the number of maximum matchings in both constructions. The extra endpoint argument supplies the value missed by the fixed positive imbalance on page 6. [Kahn, ref. 26](https://doi.org/10.1007/PL00009835)",
+      "location": "Remark 3.1(ii), journal p. 6",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": "The fixed unbalanced bipartite construction attains densities strictly below 1/4. Completing its shorter shore to a clique supplies the stated endpoint.",
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.MatchingDelete",
+          "name": "GraphPolyNormal.Match.delete"
+        },
+        {
+          "module": "GraphPolyNormal.SplitPeak",
+          "name": "GraphPolyNormal.Match.peak"
+        },
+        {
+          "module": "GraphPolyNormal.SplitAtom",
+          "name": "GraphPolyNormal.Examples.split_atom"
+        },
+        {
+          "module": "GraphPolyNormal.MatchingSharpness",
+          "name": "GraphPolyNormal.Examples.remark3_1_ii"
+        }
+      ]
+    },
+    {
+      "id": "thm3-3",
+      "kind": "theorem",
+      "statement": "Independent-set sizes are asymptotically normal when the independence polynomial has real roots and the vertex count is little-o of the squared independence number.",
+      "assumptions": "The independence number is eventually positive.",
+      "review": "The coefficient of X counts vertices and the polynomial degree is the independence number. These facts, including actual counting by cardinality, instantiate the coefficient criterion.",
+      "location": "Theorem 3.3, journal p. 6",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.GraphCounts",
+          "name": "GraphPolyNormal.independence_coeff"
+        },
+        {
+          "module": "GraphPolyNormal.GraphCounts",
+          "name": "GraphPolyNormal.independence_degree"
+        },
+        {
+          "module": "GraphPolyNormal.CountApplications",
+          "name": "GraphPolyNormal.theorem3_3"
+        }
+      ]
+    },
+    {
+      "id": "rem3-2",
+      "kind": "other",
+      "statement": "The real-rootedness hypothesis of Theorem 3.3 holds for claw-free graphs.",
+      "assumptions": "The numerical growth hypothesis of Theorem 3.3 still applies.",
+      "review": "Three independent neighbors induce a claw. An independent proof of the claw-free root theorem supplies the polynomial hypothesis. [Chudnovsky–Seymour, ref. 8](https://doi.org/10.1016/j.jctb.2006.06.001) · [Bencs, component identity](https://arxiv.org/abs/1409.2527)",
+      "location": "Remark 3.2, journal p. 6",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.ForbiddenPatterns",
+          "name": "GraphPolyNormal.clawFree_iff_no_induced_star"
+        },
+        {
+          "module": "GraphPolyNormal.ClawRoots",
+          "name": "GraphPolyNormal.independence_splits"
+        },
+        {
+          "module": "GraphPolyNormal.CountApplications",
+          "name": "GraphPolyNormal.remark3_2"
+        }
+      ]
+    },
+    {
+      "id": "thm3-4",
+      "kind": "theorem",
+      "statement": "Clique sizes are asymptotically normal when the clique polynomial has real roots and the vertex count is little-o of the squared clique number.",
+      "assumptions": "The clique number is eventually positive.",
+      "review": "Cliques are independent sets in the complement. Apply the independence-polynomial theorem to the complement and identify each coefficient with the actual clique count.",
+      "location": "Theorem 3.4, journal p. 6",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.GraphCounts",
+          "name": "GraphPolyNormal.clique_coeff"
+        },
+        {
+          "module": "GraphPolyNormal.CountApplications",
+          "name": "GraphPolyNormal.theorem3_4"
+        }
+      ]
+    },
+    {
+      "id": "rem3-3",
+      "kind": "other",
+      "statement": "An induced triangle plus an isolated vertex is the complement of a claw. For graphs avoiding this pattern the clique polynomial has real roots.",
+      "assumptions": "The numerical growth hypothesis of Theorem 3.4 still applies to the normality assertion.",
+      "review": "The forbidden pattern is expressed on four distinct vertices. Taking complements turns the three triangle edges into a set of independent neighbors of the fourth vertex. [Chudnovsky–Seymour, ref. 8](https://doi.org/10.1016/j.jctb.2006.06.001)",
+      "location": "Remark 3.3, journal p. 6",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.ForbiddenPatterns",
+          "name": "GraphPolyNormal.no_triangle_and_isolate_iff"
+        },
+        {
+          "module": "GraphPolyNormal.CountApplications",
+          "name": "GraphPolyNormal.remark3_3"
+        }
+      ]
+    },
+    {
+      "id": "thm4-1",
+      "kind": "theorem",
+      "statement": "For a monic real-rooted row with alternating signs and nonnegative integral coefficient magnitudes, the penultimate magnitude being little-o of the squared nonzero-root count implies normality of the magnitudes.",
+      "assumptions": "The polynomial degree determines the signs. The nonzero-root count is eventually positive for the quotient reading of little-o.",
+      "review": "Substituting −x and correcting the global sign gives a monic real-rooted polynomial with precisely the coefficient magnitudes. Reflection preserves degree and the multiplicity at zero, so Theorem 1.1 applies directly.",
+      "location": "Theorem 4.1, journal p. 7",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": "The nonzero-root count must be eventually positive for the ratio test. Monomials meet the norm inequality with zero denominator.",
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.Criteria",
+          "name": "GraphPolyNormal.theorem4_1"
+        },
+        {
+          "module": "GraphPolyNormal.Signs",
+          "name": "GraphPolyNormal.unsignedRow_coeff_of_le"
+        },
+        {
+          "module": "GraphPolyNormal.Signs",
+          "name": "GraphPolyNormal.unsignedRow_root"
+        },
+        {
+          "module": "GraphPolyNormal.Signs",
+          "name": "GraphPolyNormal.unsignedRow_monic"
+        },
+        {
+          "module": "GraphPolyNormal.Signs",
+          "name": "GraphPolyNormal.unsignedRow_splits"
+        },
+        {
+          "module": "GraphPolyNormal.Signs",
+          "name": "GraphPolyNormal.unsignedRow_multiplicity"
+        },
+        {
+          "module": "GraphPolyNormal.CriterionBoundaries",
+          "name": "GraphPolyNormal.monomial_boundary"
+        }
+      ]
+    },
+    {
+      "id": "thm4-2",
+      "kind": "theorem",
+      "statement": "The unsigned Laplacian coefficients are asymptotically normal when the edge count is little-o of the squared Laplacian rank.",
+      "assumptions": "Finite simple graphs. The Laplacian rank is eventually positive in the ratio condition.",
+      "review": "The zero multiplicity equals the number of connected components. The two leading coefficients of the signed characteristic polynomial are 1 and minus twice the edge count. Its real nonnegative eigenvalues and integral coefficients meet Theorem 4.1.",
+      "location": "Theorem 4.2, journal p. 8",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.GraphApplications",
+          "name": "GraphPolyNormal.Graphs.theorem4_2"
+        },
+        {
+          "module": "GraphPolyNormal.GraphMatrices",
+          "name": "GraphPolyNormal.Graphs.lap_zero"
+        },
+        {
+          "module": "GraphPolyNormal.GraphMatrices",
+          "name": "GraphPolyNormal.Graphs.lap_trace"
+        },
+        {
+          "module": "GraphPolyNormal.GraphMatrices",
+          "name": "GraphPolyNormal.Graphs.lap_integral"
+        },
+        {
+          "module": "GraphPolyNormal.SpectralRows",
+          "name": "GraphPolyNormal.Graphs.natural_spectral"
+        }
+      ],
+      "related_definitions": [
+        {
+          "module": "GraphPolyNormal.GraphMatrices",
+          "name": "GraphPolyNormal.Graphs.lapComponentValues"
+        }
+      ]
+    },
+    {
+      "id": "cor4-1",
+      "kind": "corollary",
+      "statement": "Connected graphs with subquadratic edge counts have asymptotically normal Laplacian coefficients.",
+      "assumptions": "The graphs eventually have at least two vertices. This holds if their orders tend to infinity.",
+      "review": "For a connected graph, subtracting one from its vertex count gives the Laplacian rank. Once there are two vertices, the square of the order is at most four times the squared rank.",
+      "location": "Corollary 4.1, journal p. 8",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": "A repeated singleton is connected and has density zero but is not asymptotically normal. Require eventual order at least two.",
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.GraphApplications",
+          "name": "GraphPolyNormal.Graphs.corollary4_1"
+        },
+        {
+          "module": "GraphPolyNormal.GraphApplications",
+          "name": "GraphPolyNormal.Graphs.connected_rank"
+        },
+        {
+          "module": "GraphPolyNormal.ConnectedBoundary",
+          "name": "GraphPolyNormal.Graphs.corollary4_1_singleton"
+        }
+      ]
+    },
+    {
+      "id": "remark4-1",
+      "kind": "other",
+      "statement": "Deleting all edges internal to an A-vertex subset of a complete graph on N vertices gives the sharpness construction. Its Laplacian eigenvalues are 0 once, N−A with multiplicity A−1, and N with multiplicity N−A.",
+      "assumptions": "Both the independent side of size A and its complement are nonempty. Their sizes are a+1 and b+1 in Lean.",
+      "review": "The graph has a universal vertex. An explicit eigenbasis consists of the constant vector, within-side differences, and one balanced vector per vertex of the complement. The degree sum gives the exact edge count. Its coefficient variance then follows from the root formula.",
+      "location": "Remark 4.1, journal p. 8",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": "For the density classification assume a limiting density exists. Round the product N·sqrt(1−2r) when choosing the independent side.",
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.SplitLaplacian",
+          "name": "GraphPolyNormal.Split.graph"
+        },
+        {
+          "module": "GraphPolyNormal.SplitLaplacian",
+          "name": "GraphPolyNormal.Split.connected"
+        },
+        {
+          "module": "GraphPolyNormal.SplitLaplacian",
+          "name": "GraphPolyNormal.Split.edge_count"
+        },
+        {
+          "module": "GraphPolyNormal.SplitSpectrum",
+          "name": "GraphPolyNormal.Split.lap_mode"
+        },
+        {
+          "module": "GraphPolyNormal.SplitSpectrum",
+          "name": "GraphPolyNormal.Split.split_charpoly"
+        },
+        {
+          "module": "GraphPolyNormal.SplitCoefficients",
+          "name": "GraphPolyNormal.Split.row_explicit"
+        },
+        {
+          "module": "GraphPolyNormal.SplitCoefficients",
+          "name": "GraphPolyNormal.Split.variance_exact"
+        }
+      ]
+    },
+    {
+      "id": "complete-graph-poisson",
+      "kind": "example",
+      "statement": "For the complete graph, the probability at coefficient index k+1 tends to e⁻¹/k! for every fixed natural k.",
+      "assumptions": "Coefficient indices start at zero. The first nonzero mass has index one.",
+      "review": "The example is the construction with A=1. Its unsigned polynomial is x(x+N)^(N−1). The binomial coefficient formula and the elementary exponential limit give the shifted Poisson law used in [41, Remark 2.14].",
+      "source_url": "https://arxiv.org/abs/1709.03407",
+      "location": "Complete-graph example in Remark 4.1, journal p. 8",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.SplitCoefficients",
+          "name": "GraphPolyNormal.Split.complete"
+        },
+        {
+          "module": "GraphPolyNormal.SplitCoefficients",
+          "name": "GraphPolyNormal.Split.complete_row"
+        },
+        {
+          "module": "GraphPolyNormal.CompleteLimit",
+          "name": "GraphPolyNormal.Split.complete_poisson"
+        }
+      ]
+    },
+    {
+      "id": "sharpness-edges",
+      "kind": "other",
+      "statement": "A finite connected simple graph has between v−1 and choose(v,2) edges.",
+      "assumptions": "The graph is connected.",
+      "review": "The lower bound comes from a spanning tree and the upper bound counts unordered pairs of distinct vertices.",
+      "location": "Edge bounds in Remark 4.1, journal p. 8",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.Sharpness",
+          "name": "GraphPolyNormal.Graphs.connected_edge_bounds"
+        }
+      ]
+    },
+    {
+      "id": "remark4-2i",
+      "kind": "other",
+      "statement": "Connected graphs with edge density e/v² tending to zero have asymptotically normal Laplacian coefficients.",
+      "assumptions": "The graphs eventually have at least two vertices, in particular when their orders tend to infinity.",
+      "review": "Convergence of the density to zero gives exactly the little-o hypothesis of Corollary 4.1.",
+      "location": "Remark 4.2(i), journal p. 9",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": "A repeated singleton is a zero-density connected sequence with a deterministic coefficient. Eventual order at least two suffices.",
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.Sharpness",
+          "name": "GraphPolyNormal.Graphs.remark4_2_i"
+        },
+        {
+          "module": "GraphPolyNormal.GraphApplications",
+          "name": "GraphPolyNormal.Graphs.corollary4_1"
+        }
+      ]
+    },
+    {
+      "id": "remark4-2ii",
+      "kind": "other",
+      "statement": "For every r in (0,1/2], there is a sequence of connected graphs on increasing numbers of vertices such that e/v² tends to r and the Laplacian coefficients are not asymptotically normal.",
+      "assumptions": "The integer part sizes realize A/N tending to k=√(1−2r).",
+      "review": "The exact edge density tends to (1−k²)/2. The coefficient variance tends to (k²−k+1)/(1−k), a finite limit. Variance divergence is necessary for normality of these lattice laws. Taking k=0 gives complete graphs.",
+      "location": "Remark 4.2(ii), journal p. 9",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.SplitDensity",
+          "name": "GraphPolyNormal.Split.part_sizes"
+        },
+        {
+          "module": "GraphPolyNormal.SplitDensity",
+          "name": "GraphPolyNormal.Split.split_limits"
+        },
+        {
+          "module": "GraphPolyNormal.SplitDensity",
+          "name": "GraphPolyNormal.Split.remark4_2_ii"
+        },
+        {
+          "module": "GraphPolyNormal.LatticeVariance",
+          "name": "GraphPolyNormal.variance_diverges"
+        }
+      ]
+    },
+    {
+      "id": "cor4-2",
+      "kind": "corollary",
+      "statement": "The Laplacian coefficients of trees are asymptotically normal as their orders tend to infinity.",
+      "assumptions": "Finite trees with vertex counts tending to infinity.",
+      "review": "Each tree has one fewer edge than vertices. This makes the edge count subquadratic, so the connected-graph result applies.",
+      "location": "Corollary 4.2, journal p. 9",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": "The orders must tend to infinity. A repeated tree has the same finite-support coefficient law at every index.",
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.GraphApplications",
+          "name": "GraphPolyNormal.Graphs.corollary4_2"
+        },
+        {
+          "module": "GraphPolyNormal.ConnectedBoundary",
+          "name": "GraphPolyNormal.Graphs.constant_row_not_normal"
+        }
+      ]
+    },
+    {
+      "id": "cor4-3",
+      "kind": "corollary",
+      "statement": "The matching numbers of subdivision graphs of trees are asymptotically normal as the number of original vertices tends to infinity.",
+      "assumptions": "The original graphs are finite trees whose orders tend to infinity.",
+      "review": "The matching polynomial is the reversal of the unsigned Laplacian row. Reflecting coefficient indices preserves variance. The reversed polynomial is still real-rooted and has nonnegative coefficients. Harper’s criterion and Corollary 4.2 give the conclusion.",
+      "location": "Corollary 4.3, journal p. 9",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": "The orders of the trees must tend to infinity. The proof also uses the reversed coefficient identity, indexed separately.",
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.SubdivisionCorollary",
+          "name": "GraphPolyNormal.Subdivision.corollary4_3"
+        },
+        {
+          "module": "GraphPolyNormal.SubdivisionTransfer",
+          "name": "GraphPolyNormal.Subdivision.normal_of_reversal"
+        },
+        {
+          "module": "GraphPolyNormal.ReverseLaw",
+          "name": "GraphPolyNormal.normal_reverse"
+        },
+        {
+          "module": "GraphPolyNormal.ReverseLaw",
+          "name": "GraphPolyNormal.reverse_mean"
+        },
+        {
+          "module": "GraphPolyNormal.ReverseLaw",
+          "name": "GraphPolyNormal.reverse_variance_eq"
+        }
+      ]
+    },
+    {
+      "id": "thm4-3",
+      "kind": "theorem",
+      "statement": "Put s = (vertex count) − (bipartite component count). The unsigned signless Laplacian coefficients are asymptotically normal if the edge count is little-o of s².",
+      "assumptions": "Finite simple graphs. The signless Laplacian rank is eventually positive in the ratio condition.",
+      "review": "The unsigned incidence matrix factors the signless Laplacian. A kernel vector alternates across every edge and vanishes on each nonbipartite component. A normalized sign vector for each bipartite component gives a basis. The trace is twice the edge count.",
+      "location": "Theorem 4.3, journal p. 9",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.GraphApplications",
+          "name": "GraphPolyNormal.Graphs.theorem4_3"
+        },
+        {
+          "module": "GraphPolyNormal.GraphMatrices",
+          "name": "GraphPolyNormal.Graphs.signless_incidence"
+        },
+        {
+          "module": "GraphPolyNormal.GraphMatrices",
+          "name": "GraphPolyNormal.Graphs.signless_ker_iff"
+        },
+        {
+          "module": "GraphPolyNormal.SignlessKernel",
+          "name": "GraphPolyNormal.Graphs.signless_nullity"
+        },
+        {
+          "module": "GraphPolyNormal.SignlessKernel",
+          "name": "GraphPolyNormal.Graphs.signless_zero"
+        },
+        {
+          "module": "GraphPolyNormal.GraphMatrices",
+          "name": "GraphPolyNormal.Graphs.signless_trace"
+        }
+      ]
+    },
+    {
+      "id": "subdivision-schur",
+      "kind": "other",
+      "statement": "Giving old vertices diagonal weight t and inserted edge vertices weight one yields a subdivision matrix with determinant equal to the tree’s Laplacian characteristic polynomial evaluated at t.",
+      "assumptions": "The graph is a finite tree. The equality of signless and ordinary Laplacian characteristic polynomials holds more generally for a bipartite graph.",
+      "review": "The Schur complement of the identity block on edge vertices gives tI−BBᵀ, where B is the incidence matrix on actual edges. The product BBᵀ is the signless Laplacian. A sign change across the bipartition conjugates it to the ordinary Laplacian.",
+      "location": "Matrix identity for Corollary 4.3, journal p. 9",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.SubdivisionMatrix",
+          "name": "GraphPolyNormal.Subdivision.incidence_product"
+        },
+        {
+          "module": "GraphPolyNormal.SubdivisionMatrix",
+          "name": "GraphPolyNormal.Subdivision.signless_charpoly"
+        },
+        {
+          "module": "GraphPolyNormal.SubdivisionMatrix",
+          "name": "GraphPolyNormal.Subdivision.incidence_block_det"
+        },
+        {
+          "module": "GraphPolyNormal.SubdivisionSchur",
+          "name": "GraphPolyNormal.Subdivision.subdivision_blocks"
+        },
+        {
+          "module": "GraphPolyNormal.SubdivisionSchur",
+          "name": "GraphPolyNormal.Subdivision.subdivision_det"
+        }
+      ]
+    },
+    {
+      "id": "subdivision-index",
+      "kind": "other",
+      "statement": "For a tree on n vertices, its unsigned Laplacian coefficient at ascending degree k equals the number of matchings of size n−k in the subdivision, for 0 ≤ k ≤ n.",
+      "assumptions": "The same-index version printed with the ascending-power convention fails even for the single-vertex tree at k=1.",
+      "review": "The subdivision has one new vertex per edge. Combining the forest determinant expansion with the edge-block determinant identity gives a reciprocal evaluation identity. Equality on positive real arguments identifies the entire reversed polynomial and recovers the coefficients, including both endpoints.",
+      "source_url": "https://doi.org/10.1080/03081080601002254",
+      "location": "Tree-subdivision coefficient identity, journal p. 9",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": "With coefficients indexed by ascending powers, the matching index is v−k. The same-index equality fails on a singleton.",
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.SubdivisionCorollary",
+          "name": "GraphPolyNormal.Subdivision.tree_matching_coeff"
+        },
+        {
+          "module": "GraphPolyNormal.SubdivisionCorollary",
+          "name": "GraphPolyNormal.Subdivision.tree_matching_reverse"
+        },
+        {
+          "module": "GraphPolyNormal.SubdivisionReversal",
+          "name": "GraphPolyNormal.Subdivision.matching_reverse_of_eval"
+        },
+        {
+          "module": "GraphPolyNormal.SubdivisionMatching",
+          "name": "GraphPolyNormal.Subdivision.determinant_matching"
+        },
+        {
+          "module": "GraphPolyNormal.SubdivisionReversal",
+          "name": "GraphPolyNormal.Subdivision.not_same_index_singleton"
+        }
+      ]
+    },
+    {
+      "id": "edgeless-boundary",
+      "kind": "counterexample",
+      "statement": "An edgeless graph on n vertices has the monomial xⁿ in all three graph applications. The coefficient law is concentrated at n.",
+      "assumptions": "The norm-bound definition of little-o allows both sides to vanish.",
+      "review": "The Laplacian and signless Laplacian are zero matrices. Directly counting colorings of the graph gives its chromatic polynomial. The vanishing coefficient variance excludes a standard normal limit.",
+      "location": "Zero-rank boundary of the graph criteria, journal p. 9",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.GraphBoundaries",
+          "name": "GraphPolyNormal.Graphs.edgeless_rows"
+        },
+        {
+          "module": "GraphPolyNormal.GraphBoundaries",
+          "name": "GraphPolyNormal.Graphs.edgeless_boundary"
+        }
+      ]
+    },
+    {
+      "id": "thm4-4",
+      "kind": "theorem",
+      "statement": "Put s = (vertex count) − (component count). For real-rooted chromatic polynomials, the unsigned coefficients are asymptotically normal if the edge count is little-o of s².",
+      "assumptions": "Finite simple graphs. The order minus the component count is eventually positive in the ratio condition.",
+      "review": "Deletion and contraction separate proper colorings according to the endpoint colors of an edge. This proves the counting interpretation, coefficient signs and integrality, monicity, next coefficient and multiplicity at zero. The coefficient test then applies.",
+      "location": "Theorem 4.4, journal p. 10",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.GraphApplications",
+          "name": "GraphPolyNormal.Graphs.theorem4_4"
+        },
+        {
+          "module": "GraphPolyNormal.ChromaticPolynomial",
+          "name": "GraphPolyNormal.Chromatic.coloring_evaluation"
+        },
+        {
+          "module": "GraphPolyNormal.ChromaticPolynomial",
+          "name": "GraphPolyNormal.Chromatic.polynomial_data"
+        },
+        {
+          "module": "GraphPolyNormal.ChromaticPolynomial",
+          "name": "GraphPolyNormal.Chromatic.zero_multiplicity"
+        }
+      ],
+      "related_definitions": [
+        {
+          "module": "GraphPolyNormal.ChromaticContraction",
+          "name": "GraphPolyNormal.Chromatic.coloringEquiv"
+        }
+      ]
+    },
+    {
+      "id": "remark4-3",
+      "kind": "other",
+      "statement": "The chromatic coefficient criterion applies to chordal graphs.",
+      "assumptions": "The graphs satisfy Theorem 4.4’s edge and rank conditions. Every induced cycle of a chordal graph has length three.",
+      "review": "Shortest induced paths between two nonadjacent vertices certify a chordless cycle if their interiors are separated. This gives clique separators and a simplicial elimination ordering. Deleting a simplicial vertex factors off one real linear factor from the coloring polynomial.",
+      "location": "Remark 4.3, journal p. 10",
+      "journal_doi": "https://doi.org/10.1016/j.disc.2022.113303",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "dependencies": [],
+      "discrepancy": null,
+      "declarations": [
+        {
+          "module": "GraphPolyNormal.ChordalElimination",
+          "name": "GraphPolyNormal.Chromatic.remark4_3"
+        },
+        {
+          "module": "GraphPolyNormal.ChordalCycles",
+          "name": "GraphPolyNormal.Chromatic.Chordal"
+        },
+        {
+          "module": "GraphPolyNormal.ChordalElimination",
+          "name": "GraphPolyNormal.Chromatic.chordal_elimination"
+        },
+        {
+          "module": "GraphPolyNormal.ChordalFactors",
+          "name": "GraphPolyNormal.Chromatic.simplicial_factor"
+        },
+        {
+          "module": "GraphPolyNormal.ChordalElimination",
+          "name": "GraphPolyNormal.Chromatic.chordal_splits"
+        }
+      ]
+    }
+  ]
+}
