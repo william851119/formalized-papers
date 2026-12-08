@@ -36,7 +36,7 @@ For corrections to a paper and their effect on the proofs, check `ERRATA.md` in 
 | [A simple proof of the Gan-Loh-Sudakov conjecture](https://arxiv.org/abs/2201.05181v2) | [Lean package](papers/arxiv-2201-05181/) | — | Done |
 | [Sharp density bounds on the finite field Kakeya problem](https://arxiv.org/abs/2108.00074v2) | [Lean package](papers/arxiv-2108-00074/) | [kakeya-finite-lean](https://github.com/yooeonwoo/kakeya-finite-lean/tree/98c3dce17c900edea26a1c29c7747f7aad519b00)<br>[External audit of the finite-field Kakeya bound](papers/arxiv-2108-00074/EXTERNAL_AUDIT.md) | Done |
 | [1/k-Eulerian Polynomials and k-Inversion Sequences](https://doi.org/10.37236/8466) | [Lean package](papers/ejc-2019-k-inversion-sequences/) | — | Done · Theorem 14 uses the corrected ascent-plateau index range. [Errata](papers/ejc-2019-k-inversion-sequences/ERRATA.md) |
-| [Several improved asymptotic normality criteria and their applications to graph polynomials](https://doi.org/10.1016/j.disc.2022.113303) | — | — | Queued |
+| [Several improved asymptotic normality criteria and their applications to graph polynomials](https://doi.org/10.1016/j.disc.2022.113303) | [Lean package](papers/dm-2023-graph-polynomial-normality/) | — | Done · The maximum-degree criterion stated on p. 5 fails. Corollary 4.1 requires eventually at least two vertices, and the tree corollaries assume growing order. [Errata](papers/dm-2023-graph-polynomial-normality/ERRATA.md) |
 
 <!-- coverage:end -->
 
