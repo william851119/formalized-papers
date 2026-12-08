@@ -1,0 +1,26 @@
+name = "hypergraphjoints"
+version = "0.1.0"
+license = "CC-BY-NC-SA-4.0"
+licenseFiles = ["../LICENSE"]
+defaultTargets = ["HypergraphJoints"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f"
+
+[[require]]
+name = "kkentropy"
+git = "https://github.com/william851119/formalized-papers.git"
+rev = "1a3dc1ed2635ced691d2a78a68e02e460e6cddec"
+subDir = "papers/arxiv-2307-15379"
+
+[[require]]
+name = "tightjoints"
+git = "https://github.com/william851119/formalized-papers.git"
+rev = "6bbd9426c5882b04ec13c13d7c90433790ef33d3"
+subDir = "papers/arxiv-2307-15380"
+
+[[lean_lib]]
+name = "HypergraphJoints"
+globs = ["HypergraphJoints", "HypergraphJoints.+"]

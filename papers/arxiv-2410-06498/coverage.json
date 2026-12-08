@@ -1,0 +1,1297 @@
+{
+  "paper_id": "arxiv-2410-06498",
+  "source_version": "arXiv:2410.06498v1",
+  "source_url": "https://arxiv.org/pdf/2410.06498v1",
+  "retrieved": "2026-12-06",
+  "sha256": "46a6767e1eaabd5b1cba4781b1b844d422055023dfdda77672205ecbc0d6b017",
+  "source_license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "coverage_note": "Some boundary cases require correction. The main theorems hold as stated.",
+  "inventory_complete": true,
+  "inventory_note": "The 31 numbered items in arXiv v1 and the constructions, sharpness and tensor arguments used in Sections 1–6.",
+  "review_method": "The source statements and the hypotheses and conclusions of the Lean declarations were compared, including the examples, normalizations and boundary cases.",
+  "prebuild_modules": [
+    "HypergraphJoints.KeyTheorem",
+    "HypergraphJoints.Main",
+    "HypergraphJoints.ConeTheorems",
+    "HypergraphJoints.UntouchedFlat"
+  ],
+  "coverage_targets": {
+    "main_theorems": [
+      "theorem1-6",
+      "theorem1-12",
+      "theorem1-14",
+      "theorem1-15",
+      "theorem1-16",
+      "theorem1-17"
+    ],
+    "proof_strategy": [
+      "theorem1-1",
+      "fractional-cover",
+      "theorem1-2",
+      "definition1-3",
+      "partial-shadow-comparison",
+      "theorem1-4",
+      "definition1-5",
+      "generic-cones",
+      "definition1-7",
+      "definition1-8",
+      "example1-9",
+      "example1-10",
+      "example1-11",
+      "definition1-13",
+      "multiplicity-comparison",
+      "definition2-1",
+      "definition2-2",
+      "proposition2-3",
+      "lemma2-4",
+      "theorem2-5",
+      "axis-integral",
+      "axis-independent",
+      "axis-unit",
+      "theorem3-1",
+      "key-rank-limit",
+      "key-cleaning",
+      "flat-rank",
+      "lemma4-1",
+      "lemma4-2",
+      "lemma4-3",
+      "lemma4-4",
+      "definition4-5",
+      "lemma4-6",
+      "projected-indices",
+      "lemma4-7",
+      "lemma4-8"
+    ]
+  },
+  "claims": [
+    {
+      "id": "theorem1-1",
+      "kind": "theorem",
+      "statement": "For a $(d-1)$-uniform hypergraph with $\\binom{x}{d-1}$ edges, at most $\\binom{x}{d}$ different $d$-vertex sets span all their facets.",
+      "assumptions": "$d\\ge2$, real $x\\ge d$ and a finite simple host.",
+      "review": "Apply the independently proved partial-shadow bound with no added cone vertices.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.ConeShadow",
+          "name": "HypergraphJoints.Cone.theorem1_1"
+        }
+      ],
+      "location": "Theorem 1.1, p. 1, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "theorem1-4"
+      ]
+    },
+    {
+      "id": "fractional-cover",
+      "kind": "definition",
+      "statement": "The minimum total nonnegative edge weight covering each vertex is the fractional edge-covering number.",
+      "assumptions": "Finite simple pattern. Feasibility is equivalent to the absence of isolated vertices.",
+      "review": "Primal and dual optima are attained. These supply the exponents for the upper bound and the matching construction.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.ConeCover",
+          "name": "HypergraphJoints.Cone.Cover"
+        },
+        {
+          "module": "HypergraphJoints.ConeCover",
+          "name": "HypergraphJoints.Cone.Dual"
+        },
+        {
+          "module": "HypergraphJoints.ConeCover",
+          "name": "HypergraphJoints.Cone.rho"
+        },
+        {
+          "module": "HypergraphJoints.ConeCount",
+          "name": "HypergraphJoints.Cone.cover_exists_iff"
+        },
+        {
+          "module": "HypergraphJoints.CoverDuality",
+          "name": "HypergraphJoints.Cone.optimal_weights"
+        }
+      ],
+      "location": "§1.1, fractional edge-covering number, p. 2, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "theorem1-2",
+      "kind": "theorem",
+      "statement": "The largest number of copies of $H$ in a host with $n$ edges has order $n^{\\rho^*(H)}$. The constants depend only on $H$.",
+      "assumptions": "Finite simple pattern without isolated vertices. The positive lower constant applies to $n\\ge |E(H)|$.",
+      "review": "The upper bound holds even for labeled embeddings. The lower construction gives that order of distinct supporting vertex sets. There are at most $d!$ embeddings per supporting set. An empty vertex set is included.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.ConeTheorems",
+          "name": "HypergraphJoints.Cone.theorem1_2"
+        },
+        {
+          "module": "HypergraphJoints.ConeEmbeddings",
+          "name": "HypergraphJoints.Cone.embedding_counts"
+        },
+        {
+          "module": "HypergraphJoints.ConeEstimates",
+          "name": "HypergraphJoints.Cone.friedgut_kahn_lower"
+        },
+        {
+          "module": "HypergraphJoints.ConeZero",
+          "name": "HypergraphJoints.Cone.zero_copy_estimates"
+        }
+      ],
+      "location": "Theorem 1.2, p. 2, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "fractional-cover",
+        "generic-cones",
+        "theorem1-12"
+      ]
+    },
+    {
+      "id": "definition1-3",
+      "kind": "definition",
+      "statement": "$M(H,n)$ is the largest number of vertex sets carrying a copy of $H$ in a host with exactly $n$ edges.",
+      "assumptions": "The maximum is attained for each positive-dimensional pattern without isolated vertices and each cone considered in Theorem 1.6.",
+      "review": "Every supporting set is a union of host edges. This gives at most $2^n$ supports, and the maximum over all finite host vertex types exists.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.ConeCopies",
+          "name": "HypergraphJoints.Cone.Contains"
+        },
+        {
+          "module": "HypergraphJoints.ConeCopies",
+          "name": "HypergraphJoints.Cone.supports"
+        },
+        {
+          "module": "HypergraphJoints.ConeMaximum",
+          "name": "HypergraphJoints.Cone.attainable"
+        },
+        {
+          "module": "HypergraphJoints.ConeMaximum",
+          "name": "HypergraphJoints.Cone.maximum"
+        },
+        {
+          "module": "HypergraphJoints.ConeMaximum",
+          "name": "HypergraphJoints.Cone.maximum_spec"
+        },
+        {
+          "module": "HypergraphJoints.ConeMaximum",
+          "name": "HypergraphJoints.Cone.supports_card_le_powerset"
+        },
+        {
+          "module": "HypergraphJoints.ConeBoundary",
+          "name": "HypergraphJoints.Cone.isolated_singleton_unbounded"
+        }
+      ],
+      "location": "Definition 1.3, p. 2, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "partial-shadow-comparison",
+      "kind": "corollary",
+      "statement": "Adding the same cone vertices to every edge can increase the extremal function. The increase is strict at $(n,d,t)=(12,4,1)$.",
+      "assumptions": "Simple base without isolated vertices and positive base dimension for monotonicity.",
+      "review": "Adjoining fixed vertices lifts every original supporting set. In the strict case six projected sets are attainable with twelve edges. Six ordinary sets need at least thirteen edges.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.ConeExtension",
+          "name": "HypergraphJoints.Cone.maximum_zero_le"
+        },
+        {
+          "module": "HypergraphJoints.ConeExample",
+          "name": "HypergraphJoints.Cone.certificate_bound"
+        },
+        {
+          "module": "HypergraphJoints.ConeExample",
+          "name": "HypergraphJoints.Cone.strict_partial_shadow_example"
+        }
+      ],
+      "location": "§1.2, comparison and strict example, p. 2, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "definition1-3",
+        "definition1-5"
+      ]
+    },
+    {
+      "id": "theorem1-4",
+      "kind": "theorem",
+      "statement": "The upper bound $\\binom{x}{d}$ holds for vertex sets supporting the cone of the complete $(d-1)$-uniform hypergraph with a host budget of $\\binom{x}{d-1}$.",
+      "assumptions": "Integers $d\\ge2$, $t\\ge0$, real $x\\ge d$, and an integral edge budget.",
+      "review": "A support has at least $d$ available facets. Apply the authors’ earlier partial-shadow inequality and compare the real binomial parameters on their increasing branch.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.ConeShadow",
+          "name": "HypergraphJoints.Cone.theorem1_4"
+        },
+        {
+          "module": "HypergraphJoints.ConeShadow",
+          "name": "HypergraphJoints.Cone.partial_shadow_count"
+        },
+        {
+          "module": "HypergraphJoints.ConeFacets",
+          "name": "HypergraphJoints.Cone.facets_partialShadow"
+        },
+        {
+          "module": "HypergraphJoints.ConeFacets",
+          "name": "HypergraphJoints.Cone.supports_of_partialShadow"
+        }
+      ],
+      "location": "Theorem 1.4, p. 2, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "definition1-3",
+        "definition1-5"
+      ]
+    },
+    {
+      "id": "definition1-5",
+      "kind": "definition",
+      "statement": "Add the same $t$ new vertices to every edge to form the $t$-th cone.",
+      "assumptions": "Any finite simple base on $d$ vertices and integer $t\\ge0$.",
+      "review": "The vertex type separates the old and new coordinates. The cardinality increases by exactly $t$ on each edge.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.ConeCopies",
+          "name": "HypergraphJoints.Cone.coneEdge"
+        },
+        {
+          "module": "HypergraphJoints.ConeCopies",
+          "name": "HypergraphJoints.Cone.cone"
+        },
+        {
+          "module": "HypergraphJoints.ConeCopies",
+          "name": "HypergraphJoints.Cone.coneEdge_card"
+        }
+      ],
+      "location": "Definition 1.5, p. 3, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "theorem1-6",
+      "kind": "theorem",
+      "statement": "$M(C_t(H),n)\\le C_H n^{\\rho^*(H)}$ simultaneously for every $t$ and $n$.",
+      "assumptions": "Finite simple base without isolated vertices, on $d>0$ vertices.",
+      "review": "One projected configuration represents all supports for each given host and cone size. The constant uses only the base pattern and its optimal cover. A full edge is counted directly. An empty edge may be removed when proving an upper bound.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.ConeTheorems",
+          "name": "HypergraphJoints.Cone.theorem1_6"
+        },
+        {
+          "module": "HypergraphJoints.ConeUpper",
+          "name": "HypergraphJoints.Cone.upper_of_cover"
+        },
+        {
+          "module": "HypergraphJoints.ConeCopies",
+          "name": "HypergraphJoints.Cone.full_edge_bound"
+        }
+      ],
+      "location": "Theorem 1.6, p. 3, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "theorem1-12",
+        "generic-cones",
+        "fractional-cover"
+      ]
+    },
+    {
+      "id": "generic-cones",
+      "kind": "construction",
+      "statement": "An ordinary or coned copy induces a joint in real dimension $d$. The unprojected upper estimate has matching order of growth.",
+      "assumptions": "Finite hypergraph and host. The generic realization uses the real field; the combinatorial lower construction uses an optimal dual vector.",
+      "review": "A single affine chart at each support maps all coordinate flats to the flat labels of the host edges. For the lower bound give each vertex a class of size determined by the dual weight. Distinct transversals give different supports. Adding fresh singleton edges fills the budget exactly.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.ConeChart",
+          "name": "HypergraphJoints.Cone.chart_flat"
+        },
+        {
+          "module": "HypergraphJoints.ConeConfiguration",
+          "name": "HypergraphJoints.Cone.configuration"
+        },
+        {
+          "module": "HypergraphJoints.ConeUpper",
+          "name": "HypergraphJoints.Cone.proper_bound"
+        },
+        {
+          "module": "HypergraphJoints.ConeLower",
+          "name": "HypergraphJoints.Cone.rounded_sizes"
+        },
+        {
+          "module": "HypergraphJoints.ConeBlowup",
+          "name": "HypergraphJoints.Cone.blowEdges_supports"
+        },
+        {
+          "module": "HypergraphJoints.ConeLower",
+          "name": "HypergraphJoints.Cone.lower_of_dual"
+        },
+        {
+          "module": "HypergraphJoints.ConePadding",
+          "name": "HypergraphJoints.Cone.pad_host"
+        }
+      ],
+      "location": "§5, induced configurations and the matching lower bound, p. 18, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "definition1-5",
+        "fractional-cover"
+      ]
+    },
+    {
+      "id": "definition1-7",
+      "kind": "definition",
+      "statement": "A fractional edge cover assigns nonnegative weights with incident weight at least one at each vertex. Color subtotals and the total weight determine the exponents.",
+      "assumptions": "Finite colored multihypergraph, simple within each color. All members of one color have the same size.",
+      "review": "Equal vertex sets in different colors have separate labels.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.Basic",
+          "name": "HypergraphJoints.Pattern"
+        },
+        {
+          "module": "HypergraphJoints.Basic",
+          "name": "HypergraphJoints.Pattern.Covers"
+        },
+        {
+          "module": "HypergraphJoints.Basic",
+          "name": "HypergraphJoints.Pattern.subtotal"
+        },
+        {
+          "module": "HypergraphJoints.Basic",
+          "name": "HypergraphJoints.Pattern.total"
+        }
+      ],
+      "location": "Definition 1.7, p. 4, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "definition1-8",
+      "kind": "definition",
+      "statement": "A joint admits a single invertible affine map taking the coordinate flats of the pattern to the designated flat copies and the origin to the joint.",
+      "assumptions": "A field, finite flat families and a pattern with nonempty proper edges.",
+      "review": "A common affine chart enforces all incidences simultaneously. With a fractional cover, the set of all joints is finite.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.Geometry",
+          "name": "HypergraphJoints.Pattern.Forms"
+        },
+        {
+          "module": "HypergraphJoints.Geometry",
+          "name": "HypergraphJoints.Pattern.IsJoint"
+        },
+        {
+          "module": "HypergraphJoints.Geometry",
+          "name": "HypergraphJoints.Pattern.Configuration"
+        },
+        {
+          "module": "HypergraphJoints.JointSet",
+          "name": "HypergraphJoints.Pattern.jointPoints_iff"
+        },
+        {
+          "module": "HypergraphJoints.JointSet",
+          "name": "HypergraphJoints.Pattern.allJoints"
+        }
+      ],
+      "location": "Definition 1.8, p. 5, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "definition1-7"
+      ]
+    },
+    {
+      "id": "example1-9",
+      "kind": "example",
+      "statement": "The complete facet pattern gives ordinary line joints.",
+      "assumptions": "Lines in dimension d, with a common candidate point.",
+      "review": "A common affine chart is equivalent to linearly independent directions at that point.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.Frames",
+          "name": "HypergraphJoints.Frames.example1_9"
+        }
+      ],
+      "location": "Example 1.9, p. 5, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "definition1-8"
+      ]
+    },
+    {
+      "id": "example1-10",
+      "kind": "example",
+      "statement": "Three two-dimensional planes form the specified joint in dimension six exactly when they meet at the point and their directions span the space.",
+      "assumptions": "Three affine planes, each of dimension two.",
+      "review": "Choose a basis for each plane and concatenate the three bases to obtain a common chart.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.PartitionFlats",
+          "name": "HypergraphJoints.Frames.example1_10"
+        }
+      ],
+      "location": "Example 1.10, p. 5, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "definition1-8"
+      ]
+    },
+    {
+      "id": "example1-11",
+      "kind": "example",
+      "statement": "The five-cycle pattern describes five three-flats and their marked lines of intersection.",
+      "assumptions": "Five affine three-flats in dimension five.",
+      "review": "Each prescribed intersection is a line lying in the intervening flat. Their independent directions recover the common affine chart.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.CycleFlats",
+          "name": "HypergraphJoints.Frames.example1_11"
+        }
+      ],
+      "location": "Example 1.11, p. 5, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "definition1-8"
+      ]
+    },
+    {
+      "id": "theorem1-12",
+      "kind": "theorem",
+      "statement": "The number of joints is bounded by the hypergraph constant times the product of the flat-family sizes to their fractional-cover subtotals.",
+      "assumptions": "Any field, positive ambient dimension and a finite configuration with a fractional cover.",
+      "review": "A fixed witnessing tuple at each point gives multiplicity at least one. Theorem 1.14 then gives the simple bound.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.Main",
+          "name": "HypergraphJoints.Pattern.theorem1_12"
+        },
+        {
+          "module": "HypergraphJoints.SimpleMultiplicity",
+          "name": "HypergraphJoints.Pattern.Configuration.one_le_multiplicity"
+        }
+      ],
+      "location": "Theorem 1.12, p. 5, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "theorem1-14"
+      ],
+      "related_definitions": [
+        {
+          "module": "HypergraphJoints.Basic",
+          "name": "HypergraphJoints.Pattern.jointConstant"
+        }
+      ]
+    },
+    {
+      "id": "definition1-13",
+      "kind": "definition",
+      "statement": "The multiplicity is the maximum of the entropy objective over all probability laws on witnessing tuples at the point.",
+      "assumptions": "A joint, a fractional cover and finite flat families, allowing repeated flat copies.",
+      "review": "The maximum is attained. A color whose subtotal vanishes has zero contribution for every auxiliary choice of an edge-selection law.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.Multiplicity",
+          "name": "HypergraphJoints.Pattern.Configuration.multiplicity"
+        },
+        {
+          "module": "HypergraphJoints.Multiplicity",
+          "name": "HypergraphJoints.Pattern.Configuration.exists_optimalLaw"
+        },
+        {
+          "module": "HypergraphJoints.Weights",
+          "name": "HypergraphJoints.Pattern.edgeLaw"
+        }
+      ],
+      "location": "Definition 1.13, p. 6, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "definition1-8",
+        "definition2-1"
+      ]
+    },
+    {
+      "id": "multiplicity-comparison",
+      "kind": "claim",
+      "statement": "For ordinary transverse flats with constant edge weight, the multiplicity is the earlier entropy multiplicity raised to the power s/(s−1), where s is the number of selected flats.",
+      "assumptions": "The free coordinate blocks of the chosen flats partition the ambient coordinates. Use weight 1/(s−1).",
+      "review": "The realizable unordered tuples agree with the edges of the earlier joint hypergraph. Lifting a law and forgetting order give the two directions.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.MultiplicityComparisonFlats",
+          "name": "HypergraphJoints.Pattern.Configuration.ordinary_multiplicity_comparison"
+        }
+      ],
+      "location": "Remark following Definition 1.13, p. 6, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "definition1-13"
+      ]
+    },
+    {
+      "id": "theorem1-14",
+      "kind": "theorem",
+      "statement": "The sum of all optimized joint multiplicities satisfies the same upper bound as the simple joint count. For an exact cover the universal constant is sharp.",
+      "assumptions": "The inequality holds over every field. The arrangement limit for sharpness uses an infinite field and exact unit load at every vertex.",
+      "review": "Sample a point proportionally to its multiplicity and conditionally choose an optimizing witness. Complete hyperplane arrangements give the limiting lower bound on the constant.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.Main",
+          "name": "HypergraphJoints.Pattern.theorem1_14"
+        },
+        {
+          "module": "HypergraphJoints.Sharpness",
+          "name": "HypergraphJoints.Sharp.theorem1_14_sharp"
+        },
+        {
+          "module": "HypergraphJoints.Sharpness",
+          "name": "HypergraphJoints.Sharp.least_constant"
+        }
+      ],
+      "location": "Theorem 1.14, p. 6, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "theorem1-15",
+        "definition1-13"
+      ]
+    },
+    {
+      "id": "theorem1-15",
+      "kind": "theorem",
+      "statement": "Geometric Shearer bounds the entropy of a random joint and its conditional flat observations by their marginal entropies and the logarithm of the hypergraph constant.",
+      "assumptions": "A joint and witnessing tuple with arbitrary joint law on finite support.",
+      "review": "Apply the allocation inequality and conditional cross-entropy to each color, then use the chain rule. The public bound uses bits.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.Main",
+          "name": "HypergraphJoints.Pattern.theorem1_15"
+        },
+        {
+          "module": "HypergraphJoints.GeometricShearer",
+          "name": "HypergraphJoints.Pattern.geometricShearer_of_allocation"
+        }
+      ],
+      "location": "Theorem 1.15, p. 7, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "theorem3-1",
+        "lemma2-4"
+      ]
+    },
+    {
+      "id": "theorem1-16",
+      "kind": "theorem",
+      "statement": "The sum of the weighted product of coordinate functions is bounded by the product of their weighted sums.",
+      "assumptions": "Nonnegative functions on finite alphabets and positive weights on nonempty proper coordinate sets giving a fractional cover.",
+      "review": "Repeated flat copies realize integer functions. Tensor powers remove the constant. Scaling and a limit extend the estimate to real functions.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.Main",
+          "name": "HypergraphJoints.Axis.Axes.theorem1_16"
+        },
+        {
+          "module": "HypergraphJoints.FinnerTensor",
+          "name": "HypergraphJoints.Axis.Axes.integer_finner"
+        },
+        {
+          "module": "HypergraphJoints.FinnerReal",
+          "name": "HypergraphJoints.Axis.Axes.real_finner_of_integer"
+        }
+      ],
+      "location": "Theorem 1.16, p. 7, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "theorem1-14",
+        "axis-integral"
+      ]
+    },
+    {
+      "id": "theorem1-17",
+      "kind": "theorem",
+      "statement": "The entropy of a finite random vector is at most the sum of its coordinate-projection entropies weighted by a fractional cover.",
+      "assumptions": "Finite support and positive weights on nonempty proper coordinate sets.",
+      "review": "Apply geometric Shearer to axis-parallel flats, then take independent copies to remove the additive constant.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.Main",
+          "name": "HypergraphJoints.Axis.Axes.theorem1_17"
+        },
+        {
+          "module": "HypergraphJoints.AxisShearer",
+          "name": "HypergraphJoints.Axis.Axes.shearer_of_axis_keys"
+        }
+      ],
+      "location": "Theorem 1.17, p. 7, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "theorem1-15",
+        "axis-independent"
+      ]
+    },
+    {
+      "id": "definition2-1",
+      "kind": "definition",
+      "statement": "Shannon entropy in bits is the sum of the negative mass times its base-two logarithm.",
+      "assumptions": "Finite probability law, with zero contributions at mass zero.",
+      "review": "The finite sum and the base conversion are proved in the independently formalized entropy package.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.EntropyBasics",
+          "name": "HypergraphJoints.definition2_1"
+        }
+      ],
+      "location": "Definition 2.1, p. 8, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "definition2-2",
+      "kind": "definition",
+      "statement": "Conditional entropy averages the fiber entropies under the conditioning law.",
+      "assumptions": "Two finite random variables.",
+      "review": "The equivalent joint-mass sum includes zero-probability fibers.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.EntropyBasics",
+          "name": "HypergraphJoints.definition2_2"
+        },
+        {
+          "module": "HypergraphJoints.EntropyBasics",
+          "name": "HypergraphJoints.conditional_joint_sum"
+        }
+      ],
+      "location": "Definition 2.2, p. 8, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "proposition2-3",
+      "kind": "proposition",
+      "statement": "Entropy is at most the base-two logarithm of the size of the support, with equality exactly for the uniform distribution on that support.",
+      "assumptions": "Finite probability law.",
+      "review": "The independent support bound includes the equality characterization.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.EntropyBasics",
+          "name": "HypergraphJoints.proposition2_3"
+        }
+      ],
+      "location": "Proposition 2.3, p. 8, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "lemma2-4",
+      "kind": "lemma",
+      "statement": "For a nonnegative kernel with row sums at most $A$, the conditional entropy in bits minus $\\log_2 A$ is at most the expected negative logarithm of the kernel at the observed outcome.",
+      "assumptions": "The random variables have finite alphabets, $A>0$ and every row sum is at most $A$.",
+      "review": "The finite case follows by conditional relative entropy. A zero on the positive-probability support gives an infinite right-hand side.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.ConditionalExtended",
+          "name": "HypergraphJoints.lemma2_4_extended"
+        },
+        {
+          "module": "HypergraphJoints.Conditional",
+          "name": "HypergraphJoints.lemma2_4"
+        }
+      ],
+      "location": "Lemma 2.4, p. 8, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "definition2-2"
+      ]
+    },
+    {
+      "id": "theorem2-5",
+      "kind": "theorem",
+      "statement": "The cardinality of a finite set of coordinate tuples is bounded by the product of its projection cardinalities raised to fractional-cover weights.",
+      "assumptions": "Finite coordinate alphabets and nonnegative covering weights.",
+      "review": "Apply fractional Shearer to the uniform law, then apply the entropy support bound to each projection.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.LoomisWhitney",
+          "name": "HypergraphJoints.theorem2_5"
+        },
+        {
+          "module": "HypergraphJoints.Projections",
+          "name": "HypergraphJoints.weighted_projection_entropy"
+        }
+      ],
+      "location": "Theorem 2.5, p. 9, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "proposition2-3"
+      ]
+    },
+    {
+      "id": "axis-integral",
+      "kind": "other",
+      "statement": "Parallel copies of axis flats encode the values of integral functions in the multiplicity inequality.",
+      "assumptions": "Finite grid, nonnegative integer functions and a positive fractional cover.",
+      "review": "Count the labeled parallel copies in each color and choose the copy labels independently at a marked point.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.AxisCounting",
+          "name": "HypergraphJoints.Axis.Axes.equation6_1"
+        },
+        {
+          "module": "HypergraphJoints.AxisGrid",
+          "name": "HypergraphJoints.Axis.Axes.copies_card"
+        },
+        {
+          "module": "HypergraphJoints.AxisMultiplicity",
+          "name": "HypergraphJoints.Axis.Axes.product_le_multiplicity"
+        }
+      ],
+      "location": "§6.1, equation (6.1), p. 19, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "definition1-13"
+      ]
+    },
+    {
+      "id": "axis-independent",
+      "kind": "other",
+      "statement": "The weighted entropy estimate on the grid includes a fixed additive logarithmic constant before tensorization.",
+      "assumptions": "Any finite distribution on the grid and a positive fractional cover.",
+      "review": "A coordinate projection and its corresponding flat label contain the same information.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.AxisShearer",
+          "name": "HypergraphJoints.Axis.Axes.equation6_3"
+        }
+      ],
+      "location": "§6.2, equation (6.3), p. 20, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "theorem1-15"
+      ]
+    },
+    {
+      "id": "axis-unit",
+      "kind": "claim",
+      "statement": "In the axis case a probability distribution on the points has an allocation with unit flat capacities.",
+      "assumptions": "Finite grid with a fractional coordinate cover.",
+      "review": "Successive conditional masses give the strengthened allocation directly, including the zero-mass cases.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.AxisUnitAllocation",
+          "name": "HypergraphJoints.Axis.Axes.unit_allocation"
+        },
+        {
+          "module": "HypergraphJoints.AxisKernels",
+          "name": "HypergraphJoints.Axis.kernel_allocation"
+        }
+      ],
+      "location": "§6.3, direct removal of the extra factors, p. 20, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "theorem3-1",
+      "kind": "theorem",
+      "statement": "Every nonnegative normalized point weight admits an allocation that satisfies all witnessing tuples and all factorial flat capacities.",
+      "assumptions": "A finite colored hypergraph-joints configuration over a field, $d>0$, a nonnegative fractional cover and point weights summing to $1/d!$.",
+      "review": "The proof uses the same polynomial ranks, weighted coordinate projections, common limiting handicaps and minimizing tuples as Section 4. Used-flat components have independent budgets. A compactness argument extends the positive-weight result to zero weights.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.KeyTheorem",
+          "name": "HypergraphJoints.Pattern.Configuration.theorem3_1"
+        }
+      ],
+      "location": "Theorem 3.1, p. 9, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "key-rank-limit",
+        "key-cleaning"
+      ],
+      "related_definitions": [
+        {
+          "module": "HypergraphJoints.Allocation",
+          "name": "HypergraphJoints.Pattern.KeyInequality"
+        },
+        {
+          "module": "HypergraphJoints.Allocation",
+          "name": "HypergraphJoints.Pattern.Allocates"
+        }
+      ]
+    },
+    {
+      "id": "key-rank-limit",
+      "kind": "other",
+      "statement": "For each connected block the sum of the minimizing limiting products is at least $1/d!$. Thus the balancing multiplier is at least one.",
+      "assumptions": "Positive edge and point weights, a connected nonempty block, and total point mass at most $1/d!$.",
+      "review": "Choose a minimizing tuple at each joint. Combine the finite-rank lower bound with each local projection estimate, and pass to the common subsequence in Lemma 4.6. The lower bound on the normalized ambient polynomial dimension is retained in the limit.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.KeyRankLimit",
+          "name": "HypergraphJoints.Pattern.Configuration.rank_projection_bound"
+        },
+        {
+          "module": "HypergraphJoints.KeyRankLimit",
+          "name": "HypergraphJoints.Pattern.Configuration.rank_limit_lower"
+        },
+        {
+          "module": "HypergraphJoints.BalanceObjective",
+          "name": "HypergraphJoints.Pattern.Configuration.exists_minProduct"
+        },
+        {
+          "module": "HypergraphJoints.KeyRankLimit",
+          "name": "HypergraphJoints.Pattern.Configuration.connected_allocation"
+        }
+      ],
+      "location": "§4.3, proof of Theorem 3.1, p. 17, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "lemma4-6",
+        "lemma4-7",
+        "lemma4-8"
+      ]
+    },
+    {
+      "id": "key-cleaning",
+      "kind": "other",
+      "statement": "The connected positive-weight allocation implies the key inequality for arbitrary point weights and covers.",
+      "assumptions": "Nonnegative weights; different labeled copies of a flat may be present.",
+      "review": "Give an unused flat entry zero mass and combine the components sharing used flat labels. For zero weights the formalization takes a limit of positive inputs. A factor with zero limiting weight is bounded by one before the limit, including when its base also tends to zero.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.KeyComponents",
+          "name": "HypergraphJoints.Pattern.Configuration.key_of_connected"
+        },
+        {
+          "module": "HypergraphJoints.KeyClosure",
+          "name": "HypergraphJoints.Pattern.Configuration.allocation_limit"
+        },
+        {
+          "module": "HypergraphJoints.KeyClosure",
+          "name": "HypergraphJoints.Pattern.Configuration.key_of_positive"
+        }
+      ],
+      "location": "§4.3, connected components and zero weights, p. 17, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "definition4-5",
+        "key-rank-limit"
+      ]
+    },
+    {
+      "id": "flat-rank",
+      "kind": "definition",
+      "statement": "The local count is the total rank gained by Hasse derivative evaluations assigned to a point in handicap order.",
+      "assumptions": "A field, an affine flat of positive dimension, a degree bound, and a total order on the finite joint set.",
+      "review": "Coordinates identify each flat with its affine parameter space. Successive quotient ranks give a count independent of the affine chart, including in positive characteristic.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.FlatRanks",
+          "name": "HypergraphJoints.Pattern.Configuration.rankCount"
+        },
+        {
+          "module": "HypergraphJoints.FlatRanks",
+          "name": "HypergraphJoints.Pattern.Configuration.coordinates_injective"
+        },
+        {
+          "module": "HypergraphJoints.RankCoordinates",
+          "name": "HypergraphJoints.PolynomialMethod.assigned_invariant"
+        },
+        {
+          "module": "HypergraphJoints.JointFlatChart",
+          "name": "HypergraphJoints.Pattern.Configuration.local_rank"
+        }
+      ],
+      "location": "§4.1, polynomial jet ranks, p. 12, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "lemma4-1",
+      "kind": "lemma",
+      "statement": "On a flat meeting the joint set, the assigned ranks sum to the dimension of its polynomial space of total degree at most $n$.",
+      "assumptions": "A flat of dimension $k$ with at least one marked point, an injective tie order and integer handicaps.",
+      "review": "The total is $\\binom{n+k}{k}$. For an untouched flat the sum instead equals zero, strictly below the printed right-hand side.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.FlatRanks",
+          "name": "HypergraphJoints.Pattern.Configuration.lemma4_1"
+        },
+        {
+          "module": "HypergraphJoints.RankBoundary",
+          "name": "HypergraphJoints.Pattern.Configuration.empty_site_rank_sum"
+        },
+        {
+          "module": "HypergraphJoints.UntouchedFlat",
+          "name": "HypergraphJoints.Pattern.nonempty_untouched_flat"
+        }
+      ],
+      "location": "Lemma 4.1, p. 13, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "flat-rank"
+      ]
+    },
+    {
+      "id": "lemma4-2",
+      "kind": "lemma",
+      "statement": "A point more than $n$ handicap units behind another point on the same flat receives zero rank there.",
+      "assumptions": "Incident points on one flat, degree $n$, any integer handicaps.",
+      "review": "The proof provides the explicit cutoff $n$ in the paper’s bounded-domain assertion.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.FlatRanks",
+          "name": "HypergraphJoints.Pattern.Configuration.lemma4_2"
+        }
+      ],
+      "location": "Lemma 4.2, p. 13, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "flat-rank"
+      ]
+    },
+    {
+      "id": "lemma4-3",
+      "kind": "lemma",
+      "statement": "Improving a point’s priority relative to every point on its flat weakly increases its assigned rank.",
+      "assumptions": "Two integer handicaps on the same joint set and a fixed incident point.",
+      "review": "In the priority order at each derivative degree, the improved point faces a subset of the previous vanishing conditions.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.FlatRanks",
+          "name": "HypergraphJoints.Pattern.Configuration.lemma4_3"
+        }
+      ],
+      "location": "Lemma 4.3, p. 13, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "flat-rank"
+      ]
+    },
+    {
+      "id": "lemma4-4",
+      "kind": "lemma",
+      "statement": "The change of rank is bounded by the sum of the changes in relative handicaps times $\\binom{n}{k-1}+O_d(n^{k-2})$.",
+      "assumptions": "Positive degree $n$, flat dimension $k\\ge1$, two integer handicaps and an incident point.",
+      "review": "The exact binomial layer yields an explicit error coefficient $(k-1)k^{k-2}$ for $k\\ge2$. In dimension one the layer is exactly one. Lowering a subset by one consequently changes every normalized rank by a quantity tending uniformly to zero.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.RankLipschitz",
+          "name": "HypergraphJoints.Pattern.Configuration.lemma4_4"
+        },
+        {
+          "module": "HypergraphJoints.RankLayerEstimate",
+          "name": "HypergraphJoints.Pattern.Configuration.lemma4_4_binomial"
+        },
+        {
+          "module": "HypergraphJoints.RankContinuity",
+          "name": "HypergraphJoints.Pattern.Configuration.fraction_change"
+        }
+      ],
+      "location": "Lemma 4.4, p. 13, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "flat-rank"
+      ]
+    },
+    {
+      "id": "definition4-5",
+      "kind": "definition",
+      "statement": "A point uses a labeled flat when some witnessing tuple includes it. A configuration is connected when every nontrivial cut has a flat used on both sides.",
+      "assumptions": "Finite marked joints and labeled flats, retaining multiplicity.",
+      "review": "Use implies geometric incidence. The connected components have disjoint sets of used labels.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.BalanceObjective",
+          "name": "HypergraphJoints.Pattern.Configuration.Used"
+        },
+        {
+          "module": "HypergraphJoints.BalanceObjective",
+          "name": "HypergraphJoints.Pattern.Configuration.Used.incident"
+        },
+        {
+          "module": "HypergraphJoints.BalanceObjective",
+          "name": "HypergraphJoints.Pattern.Configuration.Connected"
+        }
+      ],
+      "location": "Definition 4.5, p. 13, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "lemma4-6",
+      "kind": "lemma",
+      "statement": "On a connected configuration the normalized ranks have simultaneous subsequential limits, each flat satisfies its capacity, and the minimum local product at every point is proportional to its point weight.",
+      "assumptions": "A connected joint family, strictly positive exponents and strictly positive point weights.",
+      "review": "For a nonempty joint family, choose the smallest descending list of scores in lexicographic order. The paper’s maximization instruction on p. 14 has the direction reversed. A positive secondary term detects strict changes when witnesses tie. A compact subsequence gives all limiting allocations and the common multiplier. On an empty joint family the zero allocation works.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.BalanceFinite",
+          "name": "HypergraphJoints.Pattern.Configuration.finite_balance"
+        },
+        {
+          "module": "HypergraphJoints.BalanceObjective",
+          "name": "HypergraphJoints.Pattern.Configuration.score_rigid"
+        },
+        {
+          "module": "HypergraphJoints.BalanceLimit",
+          "name": "HypergraphJoints.Pattern.Configuration.lemma4_6"
+        },
+        {
+          "module": "HypergraphJoints.BalanceEmpty",
+          "name": "HypergraphJoints.Pattern.Configuration.lemma4_6_all"
+        }
+      ],
+      "location": "Lemma 4.6, p. 13, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "lemma4-1",
+        "lemma4-2",
+        "lemma4-3",
+        "lemma4-4",
+        "definition4-5"
+      ]
+    },
+    {
+      "id": "projected-indices",
+      "kind": "construction",
+      "statement": "The accepted ambient exponents project into the selected local exponents for each required flat.",
+      "assumptions": "One witnessing tuple per point, a common priority order and the associated affine charts.",
+      "review": "An earliest nonzero jet has a greatest nonzero exponent in lexicographic order. Its restrictions lie in the local pivot families. Their cardinalities agree with the intrinsic ranks.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.LexLayers",
+          "name": "HypergraphJoints.PolynomialMethod.lexLayer_leading"
+        },
+        {
+          "module": "HypergraphJoints.LexVanishing",
+          "name": "HypergraphJoints.Pattern.Configuration.keptOnFlat"
+        },
+        {
+          "module": "HypergraphJoints.LexVanishing",
+          "name": "HypergraphJoints.Pattern.Configuration.keptOnFlat_card"
+        },
+        {
+          "module": "HypergraphJoints.LexVanishing",
+          "name": "HypergraphJoints.Pattern.Configuration.surviving"
+        },
+        {
+          "module": "HypergraphJoints.LeadingOnFlat",
+          "name": "HypergraphJoints.Pattern.Configuration.leading_on_flat"
+        },
+        {
+          "module": "HypergraphJoints.ProjectionRanks",
+          "name": "HypergraphJoints.Pattern.Configuration.projection_ranks"
+        }
+      ],
+      "location": "§4.3, retained derivative indices, p. 15, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "lemma4-7",
+      "kind": "lemma",
+      "statement": "The proportion of accepted grid exponents is bounded by the product of their complementary-coordinate projection proportions with exponent $w(e)/(|w|-1)$.",
+      "assumptions": "A positive ambient dimension, fractional edge cover and alphabet of $n+1$ degree values.",
+      "review": "The complementary subsets with the single-coordinate correction give an exact cover. Apply the finite weighted projection inequality, with the singleton projections bounded by the alphabet size.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.ComplementCover",
+          "name": "HypergraphJoints.Pattern.dual_exact"
+        },
+        {
+          "module": "HypergraphJoints.JetProjection",
+          "name": "HypergraphJoints.Pattern.lemma4_7"
+        }
+      ],
+      "location": "Lemma 4.7, p. 16, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "theorem2-5"
+      ]
+    },
+    {
+      "id": "lemma4-8",
+      "kind": "lemma",
+      "statement": "The summed sizes of the accepted ambient exponent families are at least $\\binom{n+d}{d}$.",
+      "assumptions": "A nonempty marked joint family, a witnessing tuple at each joint and degree $n$.",
+      "review": "A polynomial annihilated by the chosen evaluations would have an earliest nonzero jet, whose leading exponent is retained. This contradiction gives the dimension count. For an empty joint family the left side is zero, and a normalized point weighting as in Theorem 3.1 already ensures nonemptiness.",
+      "declarations": [
+        {
+          "module": "HypergraphJoints.LexVanishing",
+          "name": "HypergraphJoints.Pattern.Configuration.detects"
+        },
+        {
+          "module": "HypergraphJoints.LexVanishing",
+          "name": "HypergraphJoints.Pattern.Configuration.lemma4_8"
+        },
+        {
+          "module": "HypergraphJoints.RankBoundary",
+          "name": "HypergraphJoints.Pattern.Configuration.empty_joint_rank_sum"
+        }
+      ],
+      "location": "Lemma 4.8, p. 16, arXiv:2410.06498v1",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [
+        "projected-indices"
+      ]
+    },
+    {
+      "id": "definition1-3-printed",
+      "kind": "claim",
+      "statement": "Every finite hypergraph admits a finite maximum for the number of supporting sets at each host edge budget.",
+      "assumptions": "This reads the words “any hypergraph” literally, including patterns with isolated vertices.",
+      "review": "An edgeless one-vertex pattern has arbitrarily many qualifying singletons in a host consisting of one edge. The positive-dimensional no-isolates case has an attained maximum.",
+      "declarations": [],
+      "status": "refuted",
+      "discrepancy": "The extremal function can be infinite when isolated vertices are allowed.",
+      "refutation": {
+        "proposition": {
+          "module": "HypergraphJoints.MaximumStatement",
+          "name": "HypergraphJoints.Cone.PrintedFiniteMaximum"
+        },
+        "theorem": {
+          "module": "HypergraphJoints.MaximumStatement",
+          "name": "HypergraphJoints.Cone.not_printedFiniteMaximum"
+        },
+        "corrected_claim": "definition1-3",
+        "erratum": "ERRATA.md"
+      },
+      "location": "Definition 1.3, unrestricted maximum, p. 2, arXiv:2410.06498v1",
+      "conditional": false,
+      "dependencies": []
+    },
+    {
+      "id": "lemma4-1-printed",
+      "kind": "claim",
+      "statement": "Every flat receives total assigned rank equal to its full polynomial dimension.",
+      "assumptions": "All joints of the given colored flats are counted. No incidence hypothesis on the flat is imposed in the printed statement.",
+      "review": "An untouched flat receives zero rank. The counterexample with a joint at the origin and an additional parallel line also shows that assuming a nonempty joint set alone is insufficient.",
+      "declarations": [],
+      "status": "refuted",
+      "discrepancy": "The equality requires the particular flat to contain a joint.",
+      "refutation": {
+        "proposition": {
+          "module": "HypergraphJoints.RankStatements",
+          "name": "HypergraphJoints.Pattern.PrintedRankConservation"
+        },
+        "theorem": {
+          "module": "HypergraphJoints.RankStatements",
+          "name": "HypergraphJoints.Pattern.not_printedRankConservation"
+        },
+        "corrected_claim": "lemma4-1",
+        "erratum": "ERRATA.md"
+      },
+      "location": "Lemma 4.1, untouched flats, p. 13, arXiv:2410.06498v1",
+      "conditional": false,
+      "dependencies": []
+    },
+    {
+      "id": "lemma4-8-printed",
+      "kind": "claim",
+      "statement": "The ambient dimension bound continues to hold with no joints.",
+      "assumptions": "This is the unrestricted reading of the lemma. Theorem 3.1’s point-mass normalization excludes the case.",
+      "review": "With one line in one color and no lines in a required second color, the set of all joints is empty. Its sum of retained ranks is zero, below the ambient polynomial dimension.",
+      "declarations": [],
+      "status": "refuted",
+      "discrepancy": "An empty joint sum cannot bound a positive-dimensional space of polynomials from above. The intended application supplies a joint.",
+      "refutation": {
+        "proposition": {
+          "module": "HypergraphJoints.RankStatements",
+          "name": "HypergraphJoints.Pattern.PrintedAmbientDimension"
+        },
+        "theorem": {
+          "module": "HypergraphJoints.RankStatements",
+          "name": "HypergraphJoints.Pattern.not_printedAmbientDimension"
+        },
+        "corrected_claim": "lemma4-8",
+        "erratum": "ERRATA.md"
+      },
+      "location": "Lemma 4.8, empty configurations, p. 16, arXiv:2410.06498v1",
+      "conditional": false,
+      "dependencies": []
+    }
+  ]
+}

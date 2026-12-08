@@ -1,0 +1,92 @@
+# When Joints Meet Extremal Graph Theory: Hypergraph Joints
+
+Ting-Wei Chao and Hung-Hsun Hans Yu. The statement numbers and page links below follow the 21-page arXiv version of 9 October 2024. The journal article appeared in *Discrete & Computational Geometry* 76 (2026), 2496–2525. [arXiv](https://arxiv.org/abs/2410.06498v1) · [Journal article](https://doi.org/10.1007/s00454-026-00874-2)
+
+<!-- coverage:start -->
+
+**Coverage** — Done · Some boundary cases require correction. The main theorems hold as stated. [Errata](ERRATA.md)
+
+<!-- coverage:end -->
+
+**Our formalization**<br>
+Lean proves the hypergraph-joints bounds over arbitrary fields, the geometric entropy inequality and the uniform upper bound for coned copies. The proof assigns polynomial derivative ranks to points and flats, then applies the resulting allocation inequality to entropy and counting. The elementary entropy entries link to the proof bodies in the companion entropy package. [Lean package](HypergraphJoints.lean) · [Proof verification](AUDIT.md) · [Statement ledger](coverage.json) · [Companion entropy package](https://github.com/william851119/formalized-papers/tree/1a3dc1ed2635ced691d2a78a68e02e460e6cddec/papers/arxiv-2307-15379)
+
+**External formalizations**<br>
+The portfolio bibliography identifies no external Lean formalization of this paper.
+
+The errata give the hypotheses needed for the local rank counts, a correction to the choice of handicaps in Lemma 4.6 and the domain of the extremal function. [Corrections to arXiv v1](ERRATA.md)
+
+## Hypergraph counts, joints and entropy bounds
+
+| Paper | Statement | Lean |
+| --- | --- | --- |
+| [Theorem 1.1](https://arxiv.org/pdf/2410.06498v1#page=1) | For a $(d-1)$-uniform hypergraph with $\binom{x}{d-1}$ edges, at most $\binom{x}{d}$ different $d$-vertex sets span all their facets. | [theorem1_1](HypergraphJoints/ConeShadow.lean#L49) |
+| [Theorem 1.2](https://arxiv.org/pdf/2410.06498v1#page=2) | The largest number of copies of $H$ in a host with $n$ edges has order $n^{\rho^*(H)}$. The constants depend only on $H$. | [theorem1_2](HypergraphJoints/ConeTheorems.lean#L16) · [embedding_counts](HypergraphJoints/ConeEmbeddings.lean#L15) · [friedgut_kahn_lower](HypergraphJoints/ConeEstimates.lean#L24) · [zero_copy_estimates](HypergraphJoints/ConeZero.lean#L12) |
+| [Definition 1.3](https://arxiv.org/pdf/2410.06498v1#page=2) | $M(H,n)$ is the largest number of vertex sets carrying a copy of $H$ in a host with exactly $n$ edges. | [Contains](HypergraphJoints/ConeCopies.lean#L17) · [supports](HypergraphJoints/ConeCopies.lean#L22) · [attainable](HypergraphJoints/ConeMaximum.lean#L38) · [maximum](HypergraphJoints/ConeMaximum.lean#L43) · [maximum_spec](HypergraphJoints/ConeMaximum.lean#L45) · [supports_card_le_powerset](HypergraphJoints/ConeMaximum.lean#L13) · [isolated_singleton_unbounded](HypergraphJoints/ConeBoundary.lean#L11) |
+| [Definition 1.3, unrestricted maximum](https://arxiv.org/pdf/2410.06498v1#page=2) | The extremal function can be infinite when isolated vertices are allowed. | [PrintedFiniteMaximum](HypergraphJoints/MaximumStatement.lean#L6) · [not_printedFiniteMaximum](HypergraphJoints/MaximumStatement.lean#L9) |
+| [Theorem 1.4](https://arxiv.org/pdf/2410.06498v1#page=2) | The upper bound $\binom{x}{d}$ holds for vertex sets supporting the cone of the complete $(d-1)$-uniform hypergraph with a host budget of $\binom{x}{d-1}$. | [theorem1_4](HypergraphJoints/ConeShadow.lean#L40) · [partial_shadow_count](HypergraphJoints/ConeShadow.lean#L11) · [facets_partialShadow](HypergraphJoints/ConeFacets.lean#L29) · [supports_of_partialShadow](HypergraphJoints/ConeFacets.lean#L52) |
+| [§1.1, fractional edge-covering number](https://arxiv.org/pdf/2410.06498v1#page=2) | The minimum total nonnegative edge weight covering each vertex is the fractional edge-covering number. | [Cover](HypergraphJoints/ConeCover.lean#L14) · [Dual](HypergraphJoints/ConeCover.lean#L19) · [rho](HypergraphJoints/ConeCover.lean#L23) · [cover_exists_iff](HypergraphJoints/ConeCount.lean#L11) · [optimal_weights](HypergraphJoints/CoverDuality.lean#L80) |
+| [§1.2, comparison and strict example](https://arxiv.org/pdf/2410.06498v1#page=2) | Adding the same cone vertices to every edge can increase the extremal function. The increase is strict at $(n,d,t)=(12,4,1)$. | [maximum_zero_le](HypergraphJoints/ConeExtension.lean#L43) · [certificate_bound](HypergraphJoints/ConeExample.lean#L12) · [strict_partial_shadow_example](HypergraphJoints/ConeExample.lean#L40) |
+| [Definition 1.5](https://arxiv.org/pdf/2410.06498v1#page=3) | Add the same $t$ new vertices to every edge to form the $t$-th cone. | [coneEdge](HypergraphJoints/ConeCopies.lean#L11) · [cone](HypergraphJoints/ConeCopies.lean#L12) · [coneEdge_card](HypergraphJoints/ConeCopies.lean#L14) |
+| [Theorem 1.6](https://arxiv.org/pdf/2410.06498v1#page=3) | $M(C_t(H),n)\le C_H n^{\rho^*(H)}$ simultaneously for every $t$ and $n$. | [theorem1_6](HypergraphJoints/ConeTheorems.lean#L26) · [upper_of_cover](HypergraphJoints/ConeUpper.lean#L40) · [full_edge_bound](HypergraphJoints/ConeCopies.lean#L39) |
+| [Definition 1.7](https://arxiv.org/pdf/2410.06498v1#page=4) | A fractional edge cover assigns nonnegative weights with incident weight at least one at each vertex. Color subtotals and the total weight determine the exponents. | [Pattern](HypergraphJoints/Basic.lean#L12) · [Covers](HypergraphJoints/Basic.lean#L33) · [subtotal](HypergraphJoints/Basic.lean#L29) · [total](HypergraphJoints/Basic.lean#L28) |
+| [Definition 1.8](https://arxiv.org/pdf/2410.06498v1#page=5) | A joint admits a single invertible affine map taking the coordinate flats of the pattern to the designated flat copies and the origin to the joint. | [Forms](HypergraphJoints/Geometry.lean#L49) · [IsJoint](HypergraphJoints/Geometry.lean#L53) · [Configuration](HypergraphJoints/Geometry.lean#L75) · [jointPoints_iff](HypergraphJoints/JointSet.lean#L37) · [allJoints](HypergraphJoints/JointSet.lean#L53) |
+| [Example 1.9](https://arxiv.org/pdf/2410.06498v1#page=5) | The complete facet pattern gives ordinary line joints. | [example1_9](HypergraphJoints/Frames.lean#L63) |
+| [Example 1.10](https://arxiv.org/pdf/2410.06498v1#page=5) | Three two-dimensional planes form the specified joint in dimension six exactly when they meet at the point and their directions span the space. | [example1_10](HypergraphJoints/PartitionFlats.lean#L63) |
+| [Example 1.11](https://arxiv.org/pdf/2410.06498v1#page=5) | The five-cycle pattern describes five three-flats and their marked lines of intersection. | [example1_11](HypergraphJoints/CycleFlats.lean#L22) |
+| [Theorem 1.12](https://arxiv.org/pdf/2410.06498v1#page=5) | The number of joints is bounded by the hypergraph constant times the product of the flat-family sizes to their fractional-cover subtotals. | [theorem1_12](HypergraphJoints/Main.lean#L18) · [jointConstant](HypergraphJoints/Basic.lean#L96) · [one_le_multiplicity](HypergraphJoints/SimpleMultiplicity.lean#L36) |
+| [Definition 1.13](https://arxiv.org/pdf/2410.06498v1#page=6) | The multiplicity is the maximum of the entropy objective over all probability laws on witnessing tuples at the point. | [multiplicity](HypergraphJoints/Multiplicity.lean#L72) · [exists_optimalLaw](HypergraphJoints/Multiplicity.lean#L60) · [edgeLaw](HypergraphJoints/Weights.lean#L17) |
+| [Theorem 1.14](https://arxiv.org/pdf/2410.06498v1#page=6) | The sum of all optimized joint multiplicities satisfies the same upper bound as the simple joint count. For an exact cover the universal constant is sharp. | [theorem1_14](HypergraphJoints/Main.lean#L24) · [theorem1_14_sharp](HypergraphJoints/Sharpness.lean#L32) · [least_constant](HypergraphJoints/Sharpness.lean#L36) |
+| [Remark following Definition 1.13](https://arxiv.org/pdf/2410.06498v1#page=6) | For ordinary transverse flats with constant edge weight, the multiplicity is the earlier entropy multiplicity raised to the power s/(s−1), where s is the number of selected flats. | [ordinary_multiplicity_comparison](HypergraphJoints/MultiplicityComparisonFlats.lean#L201) |
+| [Theorem 1.15](https://arxiv.org/pdf/2410.06498v1#page=7) | Geometric Shearer bounds the entropy of a random joint and its conditional flat observations by their marginal entropies and the logarithm of the hypergraph constant. | [theorem1_15](HypergraphJoints/Main.lean#L30) · [geometricShearer_of_allocation](HypergraphJoints/GeometricShearer.lean#L52) |
+| [Theorem 1.16](https://arxiv.org/pdf/2410.06498v1#page=7) | The sum of the weighted product of coordinate functions is bounded by the product of their weighted sums. | [theorem1_16](HypergraphJoints/Main.lean#L44) · [integer_finner](HypergraphJoints/FinnerTensor.lean#L45) · [real_finner_of_integer](HypergraphJoints/FinnerReal.lean#L13) |
+| [Theorem 1.17](https://arxiv.org/pdf/2410.06498v1#page=7) | The entropy of a finite random vector is at most the sum of its coordinate-projection entropies weighted by a fractional cover. | [theorem1_17](HypergraphJoints/Main.lean#L51) · [shearer_of_axis_keys](HypergraphJoints/AxisShearer.lean#L94) |
+
+## Entropy and projections
+
+| Paper | Statement | Lean |
+| --- | --- | --- |
+| [Definition 2.1](https://arxiv.org/pdf/2410.06498v1#page=8) | Shannon entropy in bits is the sum of the negative mass times its base-two logarithm. | [definition2_1](https://github.com/william851119/formalized-papers/blob/1a3dc1ed2635ced691d2a78a68e02e460e6cddec/papers/arxiv-2307-15379/KKEntropy/EntropyFormulas.lean#L9) |
+| [Definition 2.2](https://arxiv.org/pdf/2410.06498v1#page=8) | Conditional entropy averages the fiber entropies under the conditioning law. | [definition2_6](https://github.com/william851119/formalized-papers/blob/1a3dc1ed2635ced691d2a78a68e02e460e6cddec/papers/arxiv-2307-15379/KKEntropy/Preliminaries.lean#L11) · [conditional_joint_sum](https://github.com/william851119/formalized-papers/blob/1a3dc1ed2635ced691d2a78a68e02e460e6cddec/papers/arxiv-2307-15379/KKEntropy/EntropyFormulas.lean#L23) |
+| [Proposition 2.3](https://arxiv.org/pdf/2410.06498v1#page=8) | Entropy is at most the base-two logarithm of the size of the support, with equality exactly for the uniform distribution on that support. | [proposition2_2](https://github.com/william851119/formalized-papers/blob/1a3dc1ed2635ced691d2a78a68e02e460e6cddec/papers/arxiv-2307-15379/KKEntropy/EntropyFormulas.lean#L15) |
+| [Lemma 2.4](https://arxiv.org/pdf/2410.06498v1#page=8) | For a nonnegative kernel with row sums at most $A$, the conditional entropy in bits minus $\log_2 A$ is at most the expected negative logarithm of the kernel at the observed outcome. | [lemma2_4_extended](HypergraphJoints/ConditionalExtended.lean#L14) · [lemma2_4](HypergraphJoints/Conditional.lean#L29) |
+| [Theorem 2.5](https://arxiv.org/pdf/2410.06498v1#page=9) | The cardinality of a finite set of coordinate tuples is bounded by the product of its projection cardinalities raised to fractional-cover weights. | [theorem2_5](HypergraphJoints/LoomisWhitney.lean#L44) · [weighted_projection_entropy](HypergraphJoints/Projections.lean#L23) |
+
+## The allocation inequality
+
+| Paper | Statement | Lean |
+| --- | --- | --- |
+| [Theorem 3.1](https://arxiv.org/pdf/2410.06498v1#page=9) | Every nonnegative normalized point weight admits an allocation that satisfies all witnessing tuples and all factorial flat capacities. | [theorem3_1](HypergraphJoints/KeyTheorem.lean#L15) · [KeyInequality](HypergraphJoints/Allocation.lean#L21) · [Allocates](HypergraphJoints/Allocation.lean#L14) |
+
+## Polynomial method
+
+| Paper | Statement | Lean |
+| --- | --- | --- |
+| [§4.1, polynomial jet ranks](https://arxiv.org/pdf/2410.06498v1#page=12) | The local count is the total rank gained by Hasse derivative evaluations assigned to a point in handicap order. | [rankCount](HypergraphJoints/FlatRanks.lean#L37) · [coordinates_injective](HypergraphJoints/FlatRanks.lean#L29) · [assigned_invariant](HypergraphJoints/RankCoordinates.lean#L37) · [local_rank](HypergraphJoints/JointFlatChart.lean#L97) |
+| [Lemma 4.1](https://arxiv.org/pdf/2410.06498v1#page=13) | On a flat meeting the joint set, the assigned ranks sum to the dimension of its polynomial space of total degree at most $n$. | [lemma4_1](HypergraphJoints/FlatRanks.lean#L51) · [empty_site_rank_sum](HypergraphJoints/RankBoundary.lean#L11) · [nonempty_untouched_flat](HypergraphJoints/UntouchedFlat.lean#L57) |
+| [Lemma 4.1, untouched flats](https://arxiv.org/pdf/2410.06498v1#page=13) | The equality requires the particular flat to contain a joint. | [PrintedRankConservation](HypergraphJoints/RankStatements.lean#L11) · [not_printedRankConservation](HypergraphJoints/RankStatements.lean#L45) |
+| [Lemma 4.2](https://arxiv.org/pdf/2410.06498v1#page=13) | A point more than $n$ handicap units behind another point on the same flat receives zero rank there. | [lemma4_2](HypergraphJoints/FlatRanks.lean#L63) |
+| [Lemma 4.3](https://arxiv.org/pdf/2410.06498v1#page=13) | Improving a point’s priority relative to every point on its flat weakly increases its assigned rank. | [lemma4_3](HypergraphJoints/FlatRanks.lean#L69) |
+| [Lemma 4.4](https://arxiv.org/pdf/2410.06498v1#page=13) | The change of rank is bounded by the sum of the changes in relative handicaps times $\binom{n}{k-1}+O_d(n^{k-2})$. | [lemma4_4](HypergraphJoints/RankLipschitz.lean#L71) · [lemma4_4_binomial](HypergraphJoints/RankLayerEstimate.lean#L49) · [fraction_change](HypergraphJoints/RankContinuity.lean#L25) |
+| [Definition 4.5](https://arxiv.org/pdf/2410.06498v1#page=13) | A point uses a labeled flat when some witnessing tuple includes it. A configuration is connected when every nontrivial cut has a flat used on both sides. | [Used](HypergraphJoints/BalanceObjective.lean#L12) · [incident](HypergraphJoints/BalanceObjective.lean#L19) · [Connected](HypergraphJoints/BalanceObjective.lean#L15) |
+| [Lemma 4.6](https://arxiv.org/pdf/2410.06498v1#page=13) | On a connected configuration the normalized ranks have simultaneous subsequential limits, each flat satisfies its capacity, and the minimum local product at every point is proportional to its point weight. | [finite_balance](HypergraphJoints/BalanceFinite.lean#L36) · [score_rigid](HypergraphJoints/BalanceObjective.lean#L87) · [lemma4_6](HypergraphJoints/BalanceLimit.lean#L13) · [lemma4_6_all](HypergraphJoints/BalanceEmpty.lean#L12) |
+| [§4.3, retained derivative indices](https://arxiv.org/pdf/2410.06498v1#page=15) | The accepted ambient exponents project into the selected local exponents for each required flat. | [lexLayer_leading](HypergraphJoints/LexLayers.lean#L38) · [keptOnFlat](HypergraphJoints/LexVanishing.lean#L16) · [keptOnFlat_card](HypergraphJoints/LexVanishing.lean#L20) · [surviving](HypergraphJoints/LexVanishing.lean#L24) · [leading_on_flat](HypergraphJoints/LeadingOnFlat.lean#L24) · [projection_ranks](HypergraphJoints/ProjectionRanks.lean#L26) |
+| [Lemma 4.7](https://arxiv.org/pdf/2410.06498v1#page=16) | The proportion of accepted grid exponents is bounded by the product of their complementary-coordinate projection proportions with exponent $w(e)/(\|w\|-1)$. | [dual_exact](HypergraphJoints/ComplementCover.lean#L25) · [lemma4_7](HypergraphJoints/JetProjection.lean#L14) |
+| [Lemma 4.8](https://arxiv.org/pdf/2410.06498v1#page=16) | The summed sizes of the accepted ambient exponent families are at least $\binom{n+d}{d}$. | [detects](HypergraphJoints/LexVanishing.lean#L27) · [lemma4_8](HypergraphJoints/LexVanishing.lean#L59) · [empty_joint_rank_sum](HypergraphJoints/RankBoundary.lean#L21) |
+| [Lemma 4.8, empty configurations](https://arxiv.org/pdf/2410.06498v1#page=16) | An empty joint sum cannot bound a positive-dimensional space of polynomials from above. The intended application supplies a joint. | [PrintedAmbientDimension](HypergraphJoints/RankStatements.lean#L18) · [not_printedAmbientDimension](HypergraphJoints/RankStatements.lean#L52) |
+| [§4.3, proof of Theorem 3.1](https://arxiv.org/pdf/2410.06498v1#page=17) | For each connected block the sum of the minimizing limiting products is at least $1/d!$. Thus the balancing multiplier is at least one. | [rank_projection_bound](HypergraphJoints/KeyRankLimit.lean#L17) · [rank_limit_lower](HypergraphJoints/KeyRankLimit.lean#L41) · [exists_minProduct](HypergraphJoints/BalanceObjective.lean#L31) · [connected_allocation](HypergraphJoints/KeyRankLimit.lean#L59) |
+| [§4.3, connected components and zero weights](https://arxiv.org/pdf/2410.06498v1#page=17) | The connected positive-weight allocation implies the key inequality for arbitrary point weights and covers. | [key_of_connected](HypergraphJoints/KeyComponents.lean#L24) · [allocation_limit](HypergraphJoints/KeyClosure.lean#L21) · [key_of_positive](HypergraphJoints/KeyClosure.lean#L70) |
+
+## Counting coned copies
+
+| Paper | Statement | Lean |
+| --- | --- | --- |
+| [§5, induced configurations and the matching lower bound](https://arxiv.org/pdf/2410.06498v1#page=18) | An ordinary or coned copy induces a joint in real dimension $d$. The unprojected upper estimate has matching order of growth. | [chart_flat](HypergraphJoints/ConeChart.lean#L42) · [configuration](HypergraphJoints/ConeConfiguration.lean#L13) · [proper_bound](HypergraphJoints/ConeUpper.lean#L15) · [rounded_sizes](HypergraphJoints/ConeLower.lean#L13) · [blowEdges_supports](HypergraphJoints/ConeBlowup.lean#L48) · [lower_of_dual](HypergraphJoints/ConeLower.lean#L43) · [pad_host](HypergraphJoints/ConePadding.lean#L26) |
+
+## Axis-parallel configurations
+
+| Paper | Statement | Lean |
+| --- | --- | --- |
+| [§6.1, equation (6.1)](https://arxiv.org/pdf/2410.06498v1#page=19) | Parallel copies of axis flats encode the values of integral functions in the multiplicity inequality. | [equation6_1](HypergraphJoints/AxisCounting.lean#L14) · [copies_card](HypergraphJoints/AxisGrid.lean#L59) · [product_le_multiplicity](HypergraphJoints/AxisMultiplicity.lean#L34) |
+| [§6.2, equation (6.3)](https://arxiv.org/pdf/2410.06498v1#page=20) | The weighted entropy estimate on the grid includes a fixed additive logarithmic constant before tensorization. | [equation6_3](HypergraphJoints/AxisShearer.lean#L15) |
+| [§6.3, direct removal of the extra factors](https://arxiv.org/pdf/2410.06498v1#page=20) | In the axis case a probability distribution on the points has an allocation with unit flat capacities. | [unit_allocation](HypergraphJoints/AxisUnitAllocation.lean#L20) · [kernel_allocation](HypergraphJoints/AxisKernels.lean#L20) |
