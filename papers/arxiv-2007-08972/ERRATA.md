@@ -4,7 +4,7 @@
 
 Both editions list $h(5)\le 988$. They attribute the four low-dimensional numbers to Proposition 4 and the displayed quality parameters from Niederreiter and Xing’s Table III. The dimension-five entry uses a binary $(1,4)$-sequence, giving a $(1,m,5)$-net. Substituting $d=5$ and $t=1$ into Proposition 4 gives $2^5(2^{1+5-1}-2^1+1)=992$. The same substitution gives the printed 32, 240 and 8000 in dimensions three, four and six. [Preprint, pp. 2–3](https://arxiv.org/pdf/2007.08972v2#page=2) · [Journal, pp. 102–103](https://holzman.technion.ac.il/files/2022/02/on-convex-holes-in-d-dimensional-point-sets.pdf#page=2)
 
-In the list of bounds obtained from Proposition 4, replace $h(5)\le 988$ with $h(5)\le 992$. A separate argument could still establish the stronger bound. [Printed substitution](ConvexHoles/DimensionFive.lean#L7) · [Exact substitution](ConvexHoles/DimensionFive.lean#L9) · [Check of the printed derivation](ConvexHoles/DimensionFive.lean#L12)
+To retain $h(5)\le 988$, add a counting step to the proof of Proposition 12. Each full bin has 32 points, eight in its first quarter. The two points with the prescribed tail prefixes cannot both belong to that quarter. This excludes the extremal arrangement with 31 selected points in each of two bins and gives a 61-good set. Theorem 11 now bounds hole size by $2^4\cdot61=976$, which suffices for the printed claim. [First-quarter count](ConvexHoles/QuarterCounts.lean#L90) · [Two-bin argument](ConvexHoles/QuarterSandwich.lean#L19) · [Geometric bound](ConvexHoles/DimensionFiveImproved.lean#L12)
 
 ## The summation in Lemma 7(b)
 

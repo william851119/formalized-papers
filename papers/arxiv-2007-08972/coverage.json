@@ -253,7 +253,7 @@
       "status": "refuted",
       "declarations": [],
       "review": "Agent source comparison. The stated substitution in Proposition 4 gives a bound at most 988.",
-      "discrepancy": "The stated substitution gives 992 in both editions. This arithmetic discrepancy leaves the geometric claim h(5)≤988 unresolved.",
+      "discrepancy": "The stated substitution gives 992 in both editions. The separate proof of the printed geometric bound is indexed under five-numerical.",
       "refutation": {
         "proposition": {
           "name": "ConvexHoles.printedFiveSubstitution",
@@ -294,20 +294,32 @@
       "kind": "claim",
       "location": "Dimension-five numerical assertion. arXiv pp. 2, journal PDF pp. 2.",
       "statement": "The paper separately asserts h(5)≤988. Its stated calculation yields 992.",
-      "assumptions": "The hypotheses are stated in the linked result and the source entry.",
+      "assumptions": "The extremal guarantee quantifies over all sufficiently large finite point sets in general position in real dimension five.",
       "dependencies": [
-        "five-correct"
+        "low-examples",
+        "add-coordinate",
+        "binary",
+        "eleven",
+        "perturb"
       ],
       "conditional": false,
-      "status": "statement-only",
+      "status": "fidelity-reviewed",
       "declarations": [
         {
-          "name": "ConvexHoles.printedDimensionFiveBound",
-          "module": "ConvexHoles.Questions"
+          "name": "ConvexHoles.printed_dimension_five_bound",
+          "module": "ConvexHoles.DimensionFiveImproved"
+        },
+        {
+          "name": "ConvexHoles.five_exact_good",
+          "module": "ConvexHoles.QuarterGood"
+        },
+        {
+          "name": "ConvexHoles.quarter_cell_le_one",
+          "module": "ConvexHoles.QuarterCounts"
         }
       ],
-      "review": "Reviewed against both editions. The printed substitution gives 992. The independent proposition that the dimension-five bound is at most 988 remains undecided.",
-      "discrepancy": "The two PDFs give the same stated derivation, with no independent proof of 988."
+      "review": "Codex checked the geometric assertion in both editions against the Lean definition of guaranteed size. The proof refines the counting in Proposition 12, constructs arbitrarily large general-position sets using the elliptic sequence and applies Theorem 11.",
+      "discrepancy": "Proposition 4 alone gives 992. The first-quarter count in the independent proof establishes the printed bound of 988."
     },
     {
       "id": "exact-net",
