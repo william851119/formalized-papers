@@ -1,0 +1,1934 @@
+{
+  "paper_id": "arxiv-2506-01021",
+  "source_version": "arXiv:2506.01021v2",
+  "source_url": "https://arxiv.org/pdf/2506.01021v2",
+  "retrieved": "2026-12-06",
+  "sha256": "302ba83f44277299d36f2bac8bd08b3f2b45f41957ec96d1332a266aa632825e",
+  "source_license": "https://creativecommons.org/licenses/by/4.0/",
+  "inventory_complete": true,
+  "inventory_note": "The 33-page v2 has 58 numbered items. Theorems 1.1 and 1.2 report earlier work of Janzer and Yip, cited in the package guide. The remaining 56 numbered items are mapped below, together with the supporting unnumbered arguments.",
+  "review_method": "Statements, quantifiers, intermediate claims and probability estimates were compared with v2. Each declaration in the guide is linked to its source line and each numbered item to its PDF page.",
+  "coverage_targets": {
+    "main_theorems": [
+      "thm1-3",
+      "thm2-3",
+      "thm6-3"
+    ],
+    "proof_strategy": [
+      "intro-order",
+      "intro-parity",
+      "intro-lower",
+      "def2-1",
+      "def2-2",
+      "def3-1",
+      "def3-2",
+      "def3-3",
+      "def3-4",
+      "def3-5",
+      "def3-6",
+      "lem3-7",
+      "def3-8",
+      "lem3-9",
+      "obs3-10",
+      "def3-11",
+      "cor3-12",
+      "lem3-13",
+      "lem3-14",
+      "def3-15",
+      "lem3-16",
+      "lem3-17",
+      "claim3-18",
+      "claim3-19",
+      "block-count",
+      "def4-1",
+      "remark4-2",
+      "prop4-3",
+      "lemma4-4",
+      "claim4-5",
+      "obs4-6",
+      "obs4-7",
+      "claim4-8",
+      "claim4-9",
+      "claim4-10",
+      "two-run-input",
+      "def5-1",
+      "def5-2",
+      "def5-3",
+      "remark5-4",
+      "prop5-5",
+      "obs5-6",
+      "lemma5-7",
+      "obs5-8",
+      "obs5-9",
+      "obs5-10",
+      "obs5-11",
+      "def5-12",
+      "def5-13",
+      "remark5-14",
+      "claim5-15",
+      "claim5-16",
+      "obs5-17",
+      "claim5-18",
+      "obs5-19",
+      "lemma6-1",
+      "lem6-2",
+      "claim6-4"
+    ]
+  },
+  "claims": [
+    {
+      "id": "intro-order",
+      "kind": "definition",
+      "statement": "A graph is even-degenerate if its vertices admit an order in which every vertex except the last two has even degree in the remaining graph.",
+      "assumptions": "A finite simple graph.",
+      "review": "The inductive relation deletes an even-degree vertex at each step. Its equivalence with the vertex-order definition covers empty graphs and graphs with one or two vertices.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Removal",
+          "name": "EvenDegeneracy.EvenDegenerate"
+        },
+        {
+          "module": "EvenDegeneracy.Removal",
+          "name": "EvenDegeneracy.EvenOrder"
+        },
+        {
+          "module": "EvenDegeneracy.Removal",
+          "name": "EvenDegeneracy.evenDegenerateOn_iff_order"
+        }
+      ],
+      "dependencies": [],
+      "location": "Section 1, even-degenerate graphs, p. 1, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "intro-parity",
+      "kind": "claim",
+      "statement": "Even-degree deletions preserve edge-count parity. An even-degenerate graph with an even number of edges can be completely removed and is even-decomposable. With an odd number of edges, its terminal graph has one edge.",
+      "assumptions": "A finite simple graph.",
+      "review": "The terminal graph on at most two vertices has at most one edge. At even edge count its independent vertex set can be removed. The decomposition records successive induced vertex sets with even edge counts and independent differences.",
+      "dependencies": [
+        "intro-order"
+      ],
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Decomposition",
+          "name": "EvenDegeneracy.Eliminates.preserves_parity"
+        },
+        {
+          "module": "EvenDegeneracy.Decomposition",
+          "name": "EvenDegeneracy.terminal_edges"
+        },
+        {
+          "module": "EvenDegeneracy.Decomposition",
+          "name": "EvenDegeneracy.EvenDecomposition"
+        },
+        {
+          "module": "EvenDegeneracy.Decomposition",
+          "name": "EvenDegeneracy.evenDecomposable_of_even"
+        }
+      ],
+      "location": "Section 1, edge parity and even-decomposability, p. 1, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm1-3",
+      "kind": "theorem",
+      "statement": "For every fixed edge probability $0<p<1$ and every $\\alpha>0$, the probability that $G(n,p)$ fails to be even-degenerate is at most $\\exp(-C n^{1/2-\\alpha})$ for all sufficiently large $n$, for some $C>0$.",
+      "assumptions": "The edge probability and α are fixed as n tends to infinity.",
+      "review": "The unconditioned graph law is bounded by the worst partially revealed law. For α≥1/2 the estimate at a smaller positive exponent parameter gives the conclusion.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Main",
+          "name": "EvenDegeneracy.theorem1_3"
+        },
+        {
+          "module": "EvenDegeneracy.Unconditioned",
+          "name": "EvenDegeneracy.unconditioned_le_failure"
+        },
+        {
+          "module": "EvenDegeneracy.Unconditioned",
+          "name": "EvenDegeneracy.unconditioned_of_quarter"
+        }
+      ],
+      "dependencies": [
+        "thm6-3",
+        "intro-order"
+      ],
+      "location": "Theorem 1.3, p. 2, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "intro-lower",
+      "kind": "claim",
+      "statement": "The failure probability is at least exp(−c n) for every sufficiently large n.",
+      "assumptions": "A fixed edge probability strictly between zero and one.",
+      "review": "The finite bound is p*^(2n) for n≥5. Prescribing the remaining incident edges gives odd degree throughout an even core. For odd n the extra vertex is isolated.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.LowerTheorem",
+          "name": "EvenDegeneracy.Random.Obstruction.lower_failure"
+        },
+        {
+          "module": "EvenDegeneracy.Random.LowerTheorem",
+          "name": "EvenDegeneracy.Random.Obstruction.exponential_lower"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Obstruction",
+          "name": "EvenDegeneracy.Random.Obstruction.odd_core"
+        },
+        {
+          "module": "EvenDegeneracy.Random.LowerProbability",
+          "name": "EvenDegeneracy.Random.lower_of_completions"
+        }
+      ],
+      "location": "Exponential lower bound following Theorem 1.3, p. 2, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "def2-1",
+      "kind": "definition",
+      "statement": "An α-partially revealed graph conditions the independent p-graph on the graph induced by A, all full degree parities on A, and the parity of the total edge count.",
+      "assumptions": "The revealed part has cardinality at most n^(1−2α), and the selected observation is feasible.",
+      "review": "The finite product draws one Bernoulli variable per unordered nonloop edge. The maximum in Definition 2.2 imposes the size constraint.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.GraphLaw",
+          "name": "EvenDegeneracy.Random.graphLaw"
+        },
+        {
+          "module": "EvenDegeneracy.Random.GraphLaw",
+          "name": "EvenDegeneracy.Random.graphLaw_mass"
+        },
+        {
+          "module": "EvenDegeneracy.Random.GraphLaw",
+          "name": "EvenDegeneracy.Random.revealed"
+        },
+        {
+          "module": "EvenDegeneracy.Random.GraphLaw",
+          "name": "EvenDegeneracy.Random.partiallyRevealed"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Failure",
+          "name": "EvenDegeneracy.Random.failureValues"
+        }
+      ],
+      "location": "Definition 2.1, p. 3, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "def2-2",
+      "kind": "definition",
+      "statement": "The extremal failure probability is the maximum over admissible partially revealed graphs.",
+      "assumptions": "Finite labeled vertex set of size n.",
+      "review": "Each feasible observation has a realizing graph. Conditioning at any such graph gives precisely the corresponding entry of the maximum.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.Failure",
+          "name": "EvenDegeneracy.Random.failure"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Failure",
+          "name": "EvenDegeneracy.Random.failureAt_eq"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Failure",
+          "name": "EvenDegeneracy.Random.failureAt_le"
+        }
+      ],
+      "location": "Definition 2.2, p. 4, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "thm2-3",
+      "kind": "theorem",
+      "statement": "The failure recurrence uses the largest squared failure probability in a sublinear window around $n/4$, with a multiplicative loss of at most $\\exp(-C n^{1/2-\\alpha})$ in the success probability.",
+      "assumptions": "Fixed 0<p<1 and 0<α<1/2, for all sufficiently large n.",
+      "review": "Both removals run on the same graph. After the joint record is fixed, the two surviving graphs are compared with independent partially revealed graphs. Averaging gives the recurrence on all admissible initial observations.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Main",
+          "name": "EvenDegeneracy.theorem2_3"
+        },
+        {
+          "module": "EvenDegeneracy.Main",
+          "name": "EvenDegeneracy.two_run_recurrence"
+        },
+        {
+          "module": "EvenDegeneracy.TerminalCell",
+          "name": "EvenDegeneracy.OrderedBlocks.Plan.terminal_cell"
+        }
+      ],
+      "dependencies": [
+        "def2-2",
+        "prop4-3",
+        "prop5-5"
+      ],
+      "location": "Theorem 2.3, p. 4, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "related_definitions": [
+        {
+          "module": "EvenDegeneracy.Predecessor",
+          "name": "EvenDegeneracy.Recurrence.WindowRecurrence"
+        }
+      ]
+    },
+    {
+      "id": "def3-1",
+      "kind": "definition",
+      "statement": "The support consists of values of positive probability. Conditioning uses the resulting finite law.",
+      "assumptions": "Conditioning events have positive mass.",
+      "review": "The entropy package supplies the finite-law support. Its membership lemma states positivity of the corresponding atom.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.Law",
+          "name": "EvenDegeneracy.Random.condition"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Law",
+          "name": "EvenDegeneracy.Random.prob_condition"
+        }
+      ],
+      "location": "Definition 3.1, p. 4, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [],
+      "external_declarations": [
+        {
+          "module": "CliquePowers.EntropyFinite",
+          "name": "CliquePowers.Entropy.mem_support"
+        }
+      ]
+    },
+    {
+      "id": "def3-2",
+      "kind": "definition",
+      "statement": "On their common support, the pointwise mass ratios lie between 1−ε and its reciprocal.",
+      "assumptions": "The multiplicative comparisons use ε<1.",
+      "review": "The interval is invariant under inversion of the positive ratio. Pushforward preserves the resulting comparison, including for individual events.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.Law",
+          "name": "EvenDegeneracy.Random.Close"
+        },
+        {
+          "module": "EvenDegeneracy.Random.IndependentBlocks",
+          "name": "EvenDegeneracy.Random.push_close"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Events",
+          "name": "EvenDegeneracy.Random.event_bounds"
+        }
+      ],
+      "location": "Definition 3.2, p. 4, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "def3-3",
+      "kind": "definition",
+      "statement": "An observation is ε-affected by an event when its conditional and original laws are ε-close.",
+      "assumptions": "An event of positive probability.",
+      "review": "The random-variable version uses this property at every realizable conditioning value.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.Law",
+          "name": "EvenDegeneracy.Random.Affected"
+        }
+      ],
+      "location": "Definition 3.3, p. 4, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "def3-4",
+      "kind": "definition",
+      "statement": "A binary vector is ε-uniform if its masses lie between (1−ε)2^(−r) and (1−ε)⁻¹2^(−r).",
+      "assumptions": "An r-dimensional binary vector on a finite probability space.",
+      "review": "The bound is pointwise on every binary string.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.Law",
+          "name": "EvenDegeneracy.Random.UniformBits"
+        }
+      ],
+      "location": "Definition 3.4, p. 4, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "def3-5",
+      "kind": "definition",
+      "statement": "The uniform law on one parity class assigns mass 2^(1−r) to each compatible vector and zero elsewhere.",
+      "assumptions": "The binary vector has positive length.",
+      "review": "A fair independent bit law conditioned on the chosen parity realizes this formula.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.Law",
+          "name": "EvenDegeneracy.Random.FixedParity"
+        },
+        {
+          "module": "EvenDegeneracy.Random.FairParity",
+          "name": "EvenDegeneracy.Random.fixedLaw"
+        },
+        {
+          "module": "EvenDegeneracy.Random.FairParity",
+          "name": "EvenDegeneracy.Random.fixedLaw_exact"
+        }
+      ],
+      "location": "Definition 3.5, p. 5, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "def3-6",
+      "kind": "definition",
+      "statement": "A fix-parity ε-uniform law is ε-close to a law uniform on a single parity class.",
+      "assumptions": "Finite binary vector.",
+      "review": "The witnessing class and its exact probabilities are explicit.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.Law",
+          "name": "EvenDegeneracy.Random.FixParityUniform"
+        }
+      ],
+      "location": "Definition 3.6, p. 5, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "lem3-7",
+      "kind": "lemma",
+      "statement": "The parity of η independent Bernoulli(p) variables is exp(−2ηp*)-uniform.",
+      "assumptions": "0<p<1 and η≥1 for the stated reciprocal bound.",
+      "review": "The character expectation factors as (1−2p)^η. The intermediate two-sided estimate also holds for an empty sum.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.ParityStatements",
+          "name": "EvenDegeneracy.Random.lemma3_7"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Bits",
+          "name": "EvenDegeneracy.Random.lemma3_7_bounds"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Bits",
+          "name": "EvenDegeneracy.Random.parity_bias"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Bits",
+          "name": "EvenDegeneracy.Random.parity_mass"
+        }
+      ],
+      "location": "Lemma 3.7, p. 5, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "def3-8",
+      "kind": "definition",
+      "statement": "Each set has at least η elements absent from every later set in the ordered sequence.",
+      "assumptions": "An ordered finite sequence of finite sets.",
+      "review": "The printed index range ends before the last row. Extending it by one supplies the base case that Lemma 3.9 uses.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.Layered",
+          "name": "EvenDegeneracy.Random.fresh"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Layered",
+          "name": "EvenDegeneracy.Random.Layered"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Transform",
+          "name": "EvenDegeneracy.Random.PrintedLayered"
+        }
+      ],
+      "location": "Definition 3.8, p. 5, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "lem3-9",
+      "kind": "lemma",
+      "statement": "The parity vector of a layered sequence has relative uniformity error r exp(−2ηp*).",
+      "assumptions": "The error is below one and the terminal row also has at least η elements.",
+      "review": "The induction integrates out the fresh coordinates in each row. A one-row counterexample certifies the missing printed hypothesis.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.Layered",
+          "name": "EvenDegeneracy.Random.lemma3_9"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Peeling",
+          "name": "EvenDegeneracy.Random.parity_step"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Transform",
+          "name": "EvenDegeneracy.Random.not_printedLayered_uniform"
+        }
+      ],
+      "location": "Lemma 3.9, p. 5, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "obs3-10",
+      "kind": "claim",
+      "statement": "An invertible binary linear map on membership columns carries the original parity event to exactly the transformed event.",
+      "assumptions": "Finite rows and columns. The indicator coordinates take values in F₂.",
+      "review": "Summing the weighted membership columns commutes with the change of basis.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.Transform",
+          "name": "EvenDegeneracy.Random.observation3_10"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Transform",
+          "name": "EvenDegeneracy.Random.parityVector_eq_sum"
+        }
+      ],
+      "location": "Observation 3.10, p. 6, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "def3-11",
+      "kind": "definition",
+      "statement": "A transformed row family arises from a layered one by an invertible binary change of basis.",
+      "assumptions": "The corrected layered condition is used.",
+      "review": "Both the corrected and printed versions are available for the source comparison.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.Transform",
+          "name": "EvenDegeneracy.Random.Transformed"
+        },
+        {
+          "module": "EvenDegeneracy.Random.ParityStatements",
+          "name": "EvenDegeneracy.Random.PrintedTransformed"
+        }
+      ],
+      "location": "Definition 3.11, p. 6, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "cor3-12",
+      "kind": "corollary",
+      "statement": "An η-transformed family satisfies the same parity uniformity bound as an η-layered family.",
+      "assumptions": "The corrected terminal condition in Definition 3.8 and error below one.",
+      "review": "The change of basis transports every point mass. Under the printed definition the identity map gives the same counterexample as in Lemma 3.9.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.Transform",
+          "name": "EvenDegeneracy.Random.corollary3_12"
+        },
+        {
+          "module": "EvenDegeneracy.Random.ParityStatements",
+          "name": "EvenDegeneracy.Random.not_printedTransformed_uniform"
+        }
+      ],
+      "location": "Corollary 3.12, p. 6, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "lem3-13",
+      "kind": "lemma",
+      "statement": "Adding a shift determined by the first block to independent ε-uniform noise gives an ε-uniform observation. Conditioning on its value affects the first block by at most 2ε.",
+      "assumptions": "The two blocks are independent. The perturbation estimate assumes ε<1/2.",
+      "review": "The proof conditions on each first-block value and bounds both the likelihood and the normalizing constant. The independent blocks may have arbitrary internal dependencies.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.Observation",
+          "name": "EvenDegeneracy.Random.lemma3_13_uniform"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Observation",
+          "name": "EvenDegeneracy.Random.lemma3_13_affected"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Observation",
+          "name": "EvenDegeneracy.Random.independent_map_right"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Mask",
+          "name": "EvenDegeneracy.Random.mask_affected"
+        }
+      ],
+      "location": "Lemma 3.13, p. 7, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "lem3-14",
+      "kind": "lemma",
+      "statement": "With fixed-parity ε-uniform independent noise, conditioning on the full vector gives a first-block law 2ε-close to conditioning on its total parity alone.",
+      "assumptions": "ε<1/2. The observations being conditioned on are feasible.",
+      "review": "The total observed parity is determined by the first block on the support. On each compatible fiber the independent likelihood has the paper’s pointwise bounds.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.ParityObservation",
+          "name": "EvenDegeneracy.Random.lemma3_14"
+        },
+        {
+          "module": "EvenDegeneracy.Random.ParityObservation",
+          "name": "EvenDegeneracy.Random.close_conditioned"
+        }
+      ],
+      "location": "Lemma 3.14, p. 8, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "def3-15",
+      "kind": "definition",
+      "statement": "Balanced sets have cardinalities differing pairwise by at most one.",
+      "assumptions": "Finite sets indexed by a finite sequence.",
+      "review": "The balanced column partition in Lemma 3.16 has widths floor(N/k) or ceil(N/k) summing to N.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.Bipartite",
+          "name": "EvenDegeneracy.Random.Bipartite.Balanced"
+        },
+        {
+          "module": "EvenDegeneracy.Random.BalancedScale",
+          "name": "EvenDegeneracy.Random.Bipartite.blockWidth"
+        },
+        {
+          "module": "EvenDegeneracy.Random.BalancedScale",
+          "name": "EvenDegeneracy.Random.Bipartite.sum_widths"
+        }
+      ],
+      "location": "Definition 3.15, p. 8, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "lem3-16",
+      "kind": "lemma",
+      "statement": "All degree parities of the independent bipartite p-graph are fix-parity exp(−η(p*)²/30)-uniform.",
+      "assumptions": "For fixed 0<p<1, all sufficiently large η, and both part sizes between η and exp(η(p*)²/10).",
+      "review": "The smaller part is split into floor(6/p*) balanced blocks. Independence multiplies the block laws. Summing their row strings gives exactly a fair parity class for the reference laws. The accumulated errors yield the printed exponent.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.BipartiteTheorem",
+          "name": "EvenDegeneracy.Random.Bipartite.lemma3_16"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Rectangle",
+          "name": "EvenDegeneracy.Random.Bipartite.rectangle_decomposed"
+        },
+        {
+          "module": "EvenDegeneracy.Random.BlockUniform",
+          "name": "EvenDegeneracy.Random.BlockParity.collapse_exact"
+        },
+        {
+          "module": "EvenDegeneracy.Random.BalancedScale",
+          "name": "EvenDegeneracy.Random.Bipartite.scale_3_16"
+        }
+      ],
+      "location": "Lemma 3.16, p. 8, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "lem3-17",
+      "kind": "lemma",
+      "statement": "In an unbalanced bipartite graph the joint degree-parity law is fix-parity exp(−η(p*)²/20)-uniform.",
+      "assumptions": "For fixed 0<p<1, all sufficiently large η, 5|B|/p*≤|A|≤exp(η(p*)²/10), and |B|≥ηp*/10.",
+      "review": "The row stars are disjoint. Claims 3.18 and 3.19 control the column parities conditionally on a row string. The finite estimate and the uniform large-η bounds give the stated error.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.UnbalancedTheorem",
+          "name": "EvenDegeneracy.Random.Bipartite.lemma3_17"
+        },
+        {
+          "module": "EvenDegeneracy.Random.UnbalancedLaw",
+          "name": "EvenDegeneracy.Random.Bipartite.unbalanced_finite"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Unbalanced",
+          "name": "EvenDegeneracy.Random.Bipartite.joint_sandwich"
+        },
+        {
+          "module": "EvenDegeneracy.Random.BipartiteScale",
+          "name": "EvenDegeneracy.Random.Bipartite.scale_3_17"
+        }
+      ],
+      "location": "Lemma 3.17, p. 8, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "claim3-18",
+      "kind": "claim",
+      "statement": "Given the row parities, the probability of any adjacent-pair witness failure is at most 2|B| exp(−|A|p*/3).",
+      "assumptions": "The unbalanced block regime of Lemma 3.17 at sufficiently large η.",
+      "review": "The raw indicators in the tested columns are almost unaffected by the row parities. Independent rows bound the unconditional coincidence event, followed by a union bound over adjacent pairs.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.BadGap",
+          "name": "EvenDegeneracy.Random.Bipartite.claim3_18"
+        },
+        {
+          "module": "EvenDegeneracy.Random.EqualColumns",
+          "name": "EvenDegeneracy.Random.Bipartite.remaining_layered"
+        },
+        {
+          "module": "EvenDegeneracy.Random.EqualColumns",
+          "name": "EvenDegeneracy.Random.Bipartite.prob_no_witness"
+        },
+        {
+          "module": "EvenDegeneracy.Random.BadGap",
+          "name": "EvenDegeneracy.Random.Bipartite.bad_gap_conditional"
+        }
+      ],
+      "location": "Claim 3.18, p. 9, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "claim3-19",
+      "kind": "claim",
+      "statement": "After fixing row parities and successful witnesses at all adjacent pairs, each compatible column-parity string has mass 2^(1−|B|).",
+      "assumptions": "The conditioning event has positive probability.",
+      "review": "Swapping the first differing row in the designated half preserves every test and the graph weight. Adjacent two-bit changes connect every parity class.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.Switching",
+          "name": "EvenDegeneracy.Random.Bipartite.claim3_19"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Bipartite",
+          "name": "EvenDegeneracy.Random.Bipartite.switch_involutive"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Switching",
+          "name": "EvenDegeneracy.Random.Bipartite.switch_mass"
+        },
+        {
+          "module": "EvenDegeneracy.Random.Toggles",
+          "name": "EvenDegeneracy.Random.adjacent_invariant"
+        }
+      ],
+      "location": "Claim 3.19, p. 9, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "block-count",
+      "kind": "claim",
+      "statement": "For a compatible target, the number of choices of all blockwise row profiles is 2^((|A|−1)(k−1)).",
+      "assumptions": "The row set and the set of blocks are nonempty.",
+      "review": "The proof identifies the common fiber size by equating the exact finite product masses with the uniform target mass. An explicit lift gives every compatible target a preimage.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Random.BlockCount",
+          "name": "EvenDegeneracy.Random.BlockParity.compatible_profiles"
+        },
+        {
+          "module": "EvenDegeneracy.Random.BlockParity",
+          "name": "EvenDegeneracy.Random.BlockParity.lift_even"
+        }
+      ],
+      "location": "Compatible row-string count in the proof of Lemma 3.16, p. 10, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "def4-1",
+      "kind": "definition",
+      "statement": "The (U,W)-removal procedure and its successful output.",
+      "assumptions": "A finite ordered vertex set, an ordered principal schedule and s positive helper blocks.",
+      "review": "The trace records every tested helper, including tests in the last failed round. A successful trace deletes each listed vertex at even degree.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.UWProcess",
+          "name": "EvenDegeneracy.UW.round"
+        },
+        {
+          "module": "EvenDegeneracy.UWProcess",
+          "name": "EvenDegeneracy.UW.trace"
+        },
+        {
+          "module": "EvenDegeneracy.UWProcess",
+          "name": "EvenDegeneracy.UW.Round.deleted"
+        },
+        {
+          "module": "EvenDegeneracy.UWHistory",
+          "name": "EvenDegeneracy.UW.trace_correct"
+        },
+        {
+          "module": "EvenDegeneracy.UWQueries",
+          "name": "EvenDegeneracy.UW.pivotRows"
+        },
+        {
+          "module": "EvenDegeneracy.UWQueries",
+          "name": "EvenDegeneracy.UW.helperRows"
+        },
+        {
+          "module": "EvenDegeneracy.UWQueries",
+          "name": "EvenDegeneracy.UW.exposed"
+        }
+      ],
+      "location": "Definition 4.1, p. 12, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "remark4-2",
+      "kind": "claim",
+      "statement": "The process deletes its principal vertices in the prescribed order and its auxiliary vertices in cyclic block order.",
+      "assumptions": "A successful prefix of a valid removal schedule.",
+      "review": "The j-th auxiliary vertex has zero-based block index j modulo s. Its recorded deletion precedes the corresponding principal vertex.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.UWPrefixes",
+          "name": "EvenDegeneracy.UW.prefix_state"
+        },
+        {
+          "module": "EvenDegeneracy.UWAuxiliary",
+          "name": "EvenDegeneracy.UW.auxiliary_block"
+        },
+        {
+          "module": "EvenDegeneracy.UWAuxiliary",
+          "name": "EvenDegeneracy.UW.helpers_nodup"
+        },
+        {
+          "module": "EvenDegeneracy.UWCounts",
+          "name": "EvenDegeneracy.UW.Prefix.current_card"
+        },
+        {
+          "module": "EvenDegeneracy.UWCounts",
+          "name": "EvenDegeneracy.UW.Prefix.left_card"
+        }
+      ],
+      "location": "Remark 4.2, p. 13, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "prop4-3",
+      "kind": "proposition",
+      "statement": "The removal process succeeds with probability at least 1 − exp(−K n^(1/2−α)). Its surviving subset of W has size n/4 ± o(n).",
+      "assumptions": "Fixed 0 < p < 1 and 0 < α < 1/2, an arbitrary feasible initial revelation, |U|/n and |W|/n tending to 1/2, arbitrary ordered targets, and s = Θ(n^(1/2+α)) with balanced helper blocks and reserve.",
+      "review": "The U-round parity deviations and the chance of a first failure are summed over the prefixes. Counting the initial A rounds deterministically gives the full-prefix tolerance n^(3/4) + |A|/2. The terminal window n^(3/4) + |A| + 2·||W|−n/2| is sublinear. The event includes the actual even-degree deletion sequence.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Proposition43",
+          "name": "EvenDegeneracy.UW.Input.proposition4_3"
+        },
+        {
+          "module": "EvenDegeneracy.GeneralRun",
+          "name": "EvenDegeneracy.UW.Input.within_probability"
+        },
+        {
+          "module": "EvenDegeneracy.GeneralRun",
+          "name": "EvenDegeneracy.UW.Input.within_output"
+        },
+        {
+          "module": "EvenDegeneracy.RemovalTailProbability",
+          "name": "EvenDegeneracy.UW.Schedule.single_run"
+        }
+      ],
+      "location": "Proposition 4.3, p. 13, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [],
+      "related_definitions": [
+        {
+          "module": "EvenDegeneracy.Proposition43",
+          "name": "EvenDegeneracy.UW.Input.tolerance"
+        },
+        {
+          "module": "EvenDegeneracy.GeneralRun",
+          "name": "EvenDegeneracy.UW.Input.Output"
+        }
+      ]
+    },
+    {
+      "id": "lemma4-4",
+      "kind": "lemma",
+      "statement": "The parity queries restricted to Σ are transformed with strength of order n^(1/2−α).",
+      "assumptions": "Balanced blocks, a reserve block and a successful prefix before the round under analysis.",
+      "review": "Successive auxiliary rows at each center are differenced by an invertible linear map. The global row has the internal reserve edges as a certificate, while each queried principal has its reserve star. A prospective final visit is allowed.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.UWLayering",
+          "name": "EvenDegeneracy.UW.Grid.lemma4_4"
+        },
+        {
+          "module": "EvenDegeneracy.UWTransform",
+          "name": "EvenDegeneracy.UW.transformed_of_differences"
+        },
+        {
+          "module": "EvenDegeneracy.UWRestrict",
+          "name": "EvenDegeneracy.UW.Grid.eta_eq"
+        },
+        {
+          "module": "EvenDegeneracy.UWFrozen",
+          "name": "EvenDegeneracy.UW.Prefix.transformed_rows"
+        },
+        {
+          "module": "EvenDegeneracy.UWAtom",
+          "name": "EvenDegeneracy.UW.observation_iff"
+        },
+        {
+          "module": "EvenDegeneracy.SectionFiveSizes",
+          "name": "EvenDegeneracy.UW.Prefix.row_count"
+        }
+      ],
+      "location": "Lemma 4.4, p. 13, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "claim4-5",
+      "kind": "claim",
+      "statement": "The differenced auxiliary stars are layered.",
+      "assumptions": "The removal visits of Lemma 4.4, possibly including the final block currently being queried.",
+      "review": "The finite certificate size is the minimum of s and the reserve size. Each nonterminal difference has exactly s distinct leaves, all removed before its center.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.UWGrid",
+          "name": "EvenDegeneracy.UW.Grid.slice_card"
+        },
+        {
+          "module": "EvenDegeneracy.UWCertificates",
+          "name": "EvenDegeneracy.UW.Grid.cert_card"
+        },
+        {
+          "module": "EvenDegeneracy.UWCertificates",
+          "name": "EvenDegeneracy.UW.Grid.cert_separate"
+        },
+        {
+          "module": "EvenDegeneracy.UWLayering",
+          "name": "EvenDegeneracy.UW.Grid.claim4_5"
+        }
+      ],
+      "location": "Claim 4.5, p. 14, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "obs4-6",
+      "kind": "claim",
+      "statement": "Earlier queries centered in the revealed set A are determined by the full degree parities on A and the exposed graph on Σ₁.",
+      "assumptions": "The earlier removals are disjoint from the current live set and the protected reserve.",
+      "review": "Partition each full star into the live degree query and its already removed neighbors. The second group belongs to the raw mask.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.UWObservations",
+          "name": "EvenDegeneracy.UW.Grid.obs4_6_edges"
+        },
+        {
+          "module": "EvenDegeneracy.UWObservations",
+          "name": "EvenDegeneracy.UW.Grid.observation4_6"
+        },
+        {
+          "module": "EvenDegeneracy.UWReplay",
+          "name": "EvenDegeneracy.UW.Prefix.replay"
+        }
+      ],
+      "location": "Observation 4.6, p. 15, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "obs4-7",
+      "kind": "claim",
+      "statement": "All individual edges queried in earlier removal rounds are determined by the graph on Σ₁.",
+      "assumptions": "The queried pivot has already been removed and the tested block is disjoint from the reserve.",
+      "review": "The inclusion of each entire exposed star in Σ₁ is proved on unordered potential edges.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.UWObservations",
+          "name": "EvenDegeneracy.UW.Grid.obs4_7_edges"
+        },
+        {
+          "module": "EvenDegeneracy.UWObservations",
+          "name": "EvenDegeneracy.UW.Grid.observation4_7"
+        },
+        {
+          "module": "EvenDegeneracy.UWReplay",
+          "name": "EvenDegeneracy.UW.Prefix.tested_off"
+        },
+        {
+          "module": "EvenDegeneracy.UWReplay",
+          "name": "EvenDegeneracy.UW.Prefix.pivot_gone"
+        }
+      ],
+      "location": "Observation 4.7, p. 15, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "claim4-8",
+      "kind": "claim",
+      "statement": "The next previously unqueried principal vertex has nearly uniform degree parity after conditioning on the successful history and raw observations.",
+      "assumptions": "The pivot follows the initially revealed vertices. The conditioning event has positive probability and the parity error is small.",
+      "review": "The transformed query rows give a uniform vector, and conditioning on the old rows bounds either value of the new bit.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.ConditionalRounds",
+          "name": "EvenDegeneracy.UW.Prefix.claim4_8"
+        },
+        {
+          "module": "EvenDegeneracy.NextRound",
+          "name": "EvenDegeneracy.UW.Prefix.next_pivot"
+        }
+      ],
+      "dependencies": [
+        "lemma4-4",
+        "obs4-7"
+      ],
+      "location": "Claim 4.8, p. 16, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim4-9",
+      "kind": "claim",
+      "statement": "After conditioning on the pivot and past observations, the candidate parities are nearly uniform. Fixing those parities changes the law of the tested pivot edges by an exponentially small multiplicative error.",
+      "assumptions": "A positive-probability observation during a removal round, with the fresh parity rows and individual pivot edges as in the paper.",
+      "review": "The first assertion is obtained by fixing old coordinates of the joint near-uniform vector. The comparison for the individual edges is a projection of the affected exterior law.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.RawQueries",
+          "name": "EvenDegeneracy.Random.raw_query_law"
+        },
+        {
+          "module": "EvenDegeneracy.NextRound",
+          "name": "EvenDegeneracy.UW.Prefix.row_law"
+        },
+        {
+          "module": "EvenDegeneracy.RawQueries",
+          "name": "EvenDegeneracy.Random.raw_helper_bound"
+        },
+        {
+          "module": "EvenDegeneracy.NextRound",
+          "name": "EvenDegeneracy.UW.Prefix.next_helper"
+        }
+      ],
+      "dependencies": [
+        "lemma4-4",
+        "lem3-13"
+      ],
+      "location": "Claim 4.9, p. 17, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim4-10",
+      "kind": "claim",
+      "statement": "For pivots in $U$ either parity has probability $1/2$ up to an exponentially small error. An odd pivot has exponentially small probability of finding no suitable helper in the active block.",
+      "assumptions": "A feasible successful prefix, with the pivot still present and the source block-size estimates.",
+      "review": "The proof combines the one-bit estimate with a bound on all candidate failures given the candidate parities. Its finite bound is a multiplicative error times (1−p/2) to the number of candidates.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.ConditionalRounds",
+          "name": "EvenDegeneracy.UW.Prefix.claim4_8"
+        },
+        {
+          "module": "EvenDegeneracy.ConditionalRounds",
+          "name": "EvenDegeneracy.UW.Prefix.claim4_10"
+        },
+        {
+          "module": "EvenDegeneracy.HelperProbability",
+          "name": "EvenDegeneracy.Random.helper_failure_bound"
+        }
+      ],
+      "dependencies": [
+        "claim4-8",
+        "claim4-9"
+      ],
+      "location": "Claim 4.10, p. 17, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "two-run-input",
+      "kind": "construction",
+      "statement": "Split the unrevealed vertices into balanced sides, then partition each side into balanced consecutive blocks in reverse order.",
+      "assumptions": "A finite ordered vertex set and s positive active blocks, in addition to the reserve.",
+      "review": "Exact floor and ceiling sizes give the finite active-block lower bound and the exposed-set upper bound used in the recursive application.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.RemovalInputs",
+          "name": "EvenDegeneracy.OrderedBlocks.partition_sides"
+        },
+        {
+          "module": "EvenDegeneracy.RemovalInputs",
+          "name": "EvenDegeneracy.OrderedBlocks.plans"
+        },
+        {
+          "module": "EvenDegeneracy.OrderedBlocks",
+          "name": "EvenDegeneracy.OrderedBlocks.label_reverse"
+        },
+        {
+          "module": "EvenDegeneracy.OrderedBlocks",
+          "name": "EvenDegeneracy.OrderedBlocks.vertex_card"
+        },
+        {
+          "module": "EvenDegeneracy.RemovalInputs",
+          "name": "EvenDegeneracy.OrderedBlocks.Plan.makePrefix"
+        },
+        {
+          "module": "EvenDegeneracy.RemovalInputs",
+          "name": "EvenDegeneracy.OrderedBlocks.Plan.sideRun"
+        },
+        {
+          "module": "EvenDegeneracy.RemovalInputs",
+          "name": "EvenDegeneracy.OrderedBlocks.Plan.current_lower"
+        },
+        {
+          "module": "EvenDegeneracy.SectionFiveSizes",
+          "name": "EvenDegeneracy.OrderedBlocks.Plan.exposed_upper"
+        }
+      ],
+      "location": "Balanced inputs for the two removals, p. 19, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "def5-1",
+      "kind": "definition",
+      "statement": "The principal, auxiliary and individual edge observations of the (B,C) and (C,B) removals.",
+      "assumptions": "The two ordered removal runs on the same graph.",
+      "review": "The round lists determine the three types of observations for each run. Freezing the recorded answers preserves the exact paired experiment.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.UWQueries",
+          "name": "EvenDegeneracy.UW.pivotRows"
+        },
+        {
+          "module": "EvenDegeneracy.UWQueries",
+          "name": "EvenDegeneracy.UW.helperRows"
+        },
+        {
+          "module": "EvenDegeneracy.UWQueries",
+          "name": "EvenDegeneracy.UW.exposed"
+        },
+        {
+          "module": "EvenDegeneracy.UWPairedAtom",
+          "name": "EvenDegeneracy.UW.parityQueries"
+        },
+        {
+          "module": "EvenDegeneracy.UWPairedAtom",
+          "name": "EvenDegeneracy.UW.pairedObservation_iff"
+        }
+      ],
+      "location": "Definition 5.1, p. 20, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "def5-2",
+      "kind": "definition",
+      "statement": "The early and late deleted sets and the two sets of outside vertices on each side.",
+      "assumptions": "The auxiliary deletion order is injective and visits the active blocks cyclically.",
+      "review": "The same definitions apply to B and C after relabeling the side. The formulas use the surviving vertices of that side.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Stars.Side",
+          "name": "EvenDegeneracy.Stars.Side.early"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Side",
+          "name": "EvenDegeneracy.Stars.Side.late"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Side",
+          "name": "EvenDegeneracy.Stars.Side.front"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Side",
+          "name": "EvenDegeneracy.Stars.Side.lastBlocks"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Side",
+          "name": "EvenDegeneracy.Stars.Side.exposed"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Side",
+          "name": "EvenDegeneracy.Stars.Side.leftOutside"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Side",
+          "name": "EvenDegeneracy.Stars.Side.rightOutside"
+        }
+      ],
+      "location": "Definition 5.2, p. 20, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "def5-3",
+      "kind": "definition",
+      "statement": "The record Γ consists of both removal histories and observations, the exterior edges, and each side’s internal partial revelation and additional exposed edges.",
+      "assumptions": "Two fixed sorted removal plans on opposite sides. The theorem uses successful histories of both plans.",
+      "review": "Γ is encoded as the finite set of graphs with the same readings. The adaptive historical reads are literal graph queries. The remaining readings on each side are recorded by their fiber. The exterior determines A’s graph and degrees, and the auxiliary queries determine total parity by Observation 5.6.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Stars.AdaptiveData",
+          "name": "EvenDegeneracy.OrderedBlocks.Plan.recordedSide"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.AdaptiveData",
+          "name": "EvenDegeneracy.OrderedBlocks.Plan.basePacket"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.AdaptiveData",
+          "name": "EvenDegeneracy.OrderedBlocks.Plan.pairedRecord"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.AdaptiveData",
+          "name": "EvenDegeneracy.OrderedBlocks.Plan.gamma"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.AdaptiveData",
+          "name": "EvenDegeneracy.OrderedBlocks.Plan.gamma_iff"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.AdaptiveAtom",
+          "name": "EvenDegeneracy.OrderedBlocks.Plan.historical_iff"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.AdaptiveAtom",
+          "name": "EvenDegeneracy.OrderedBlocks.Plan.gamma_fixed_iff"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.InitialRevelation",
+          "name": "EvenDegeneracy.Stars.initial_revelation_determined"
+        }
+      ],
+      "location": "Definition 5.3 and equations (5.1)–(5.4), p. 20, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "remark5-4",
+      "kind": "claim",
+      "statement": "The exterior observation leaves the two internal edge arrays independent. The internal graph, degrees and edge parity specify a partial revelation.",
+      "assumptions": "The ambient edge indicators are independent Bernoulli variables on unordered nonloops, and the vertex sides are disjoint.",
+      "review": "Exterior conditioning gives an exact product of two Bernoulli laws. The conclusion with all further observations uses the redundancy of the initial total parity.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Stars.PairedCoordinates",
+          "name": "EvenDegeneracy.Stars.after_exterior"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.PartialGraph",
+          "name": "EvenDegeneracy.Stars.Side.graph_revelation_iff"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.PartialGraph",
+          "name": "EvenDegeneracy.Stars.Side.partial_graph_law"
+        }
+      ],
+      "location": "Remark 5.4, p. 22, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "prop5-5",
+      "kind": "proposition",
+      "statement": "On each successful record, the two surviving induced graphs have a distribution exponentially close to two independent partially revealed graphs.",
+      "assumptions": "Both removal orders are successful, the side lengths are in the stated window, the width tends to infinity and 0<p<1.",
+      "review": "Fix the exterior edge array, then condition on the two side records independently. Each single-side estimate contributes 4 exp(−η p*²/30). The induced subgraph, exposed degree parities and total edge parity match the actual comparison laws.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Stars.PairedCoordinates",
+          "name": "EvenDegeneracy.Stars.after_exterior"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.PairedLaw",
+          "name": "EvenDegeneracy.Stars.paired_after_records"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.PairedLaw",
+          "name": "EvenDegeneracy.Stars.proposition5_5_fixed"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.PairedGraph",
+          "name": "EvenDegeneracy.Stars.remainingGraphs_decode"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.PairedGraph",
+          "name": "EvenDegeneracy.Stars.initial_to_fixed"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.PairedGraph",
+          "name": "EvenDegeneracy.Stars.comparison_failure_le"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.InitialRevelation",
+          "name": "EvenDegeneracy.Stars.initial_revelation_determined"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.InitialRevelation",
+          "name": "EvenDegeneracy.Stars.fixed_after_initial"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.PairedGraph",
+          "name": "EvenDegeneracy.Stars.proposition5_5_on_fiber"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.AdaptiveAtom",
+          "name": "EvenDegeneracy.OrderedBlocks.Plan.gamma_fixed_iff"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.PairedComparison",
+          "name": "EvenDegeneracy.OrderedBlocks.Plan.proposition5_5"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.RelabelFailure",
+          "name": "EvenDegeneracy.Random.failureAt_relabel"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.RelabelFailure",
+          "name": "EvenDegeneracy.Random.partiallyRevealed_failure_le"
+        }
+      ],
+      "location": "Proposition 5.5, p. 22, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "obs5-6",
+      "kind": "claim",
+      "statement": "The exterior edges, both surviving edge parities and both auxiliary parity records determine the parity of the full graph.",
+      "assumptions": "All deleted vertices, in chronological order, underwent an auxiliary query when selected.",
+      "review": "Removing one center partitions the previous internal edges into its incident edges and the next internal edges. Telescoping and adding the two sides to the exterior gives the total parity.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Stars.TotalObservation",
+          "name": "EvenDegeneracy.Stars.Side.observation5_6_side"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.InitialRevelation",
+          "name": "EvenDegeneracy.Stars.total_split"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.InitialRevelation",
+          "name": "EvenDegeneracy.Stars.observation5_6"
+        }
+      ],
+      "location": "Observation 5.6, p. 24, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "lemma5-7",
+      "kind": "lemma",
+      "statement": "The graph surviving on one side under its full record is exponentially close to the partially revealed graph specified by its revealed subgraph, degrees there and total edge parity.",
+      "assumptions": "0<p<1. Both bipartite rectangles satisfy η≤each side size≤exp(η p*²/10), with η sufficiently large. The early and late windows are disjoint and the process covers a full block cycle.",
+      "review": "The two reductions each cost at most 2 exp(−η p*²/30). The surviving edge assignment is transported to a simple graph, and the exterior edges still present in the base record are independent of its internal revelation.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Stars.SingleSide",
+          "name": "EvenDegeneracy.Stars.Side.lemma5_7"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Partial",
+          "name": "EvenDegeneracy.Stars.Side.base_law"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.GraphCoordinates",
+          "name": "EvenDegeneracy.Stars.decodeInside_eq"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.GraphCoordinates",
+          "name": "EvenDegeneracy.Stars.parity_internal_card"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.PartialGraph",
+          "name": "EvenDegeneracy.Stars.Side.graphOutput_law"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.PartialGraph",
+          "name": "EvenDegeneracy.Stars.Side.partial_graph_law"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.PartialGraph",
+          "name": "EvenDegeneracy.Stars.Side.lemma5_7_graph"
+        }
+      ],
+      "location": "Lemma 5.7, p. 24, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": [],
+      "related_definitions": [
+        {
+          "module": "EvenDegeneracy.Stars.GraphCoordinates",
+          "name": "EvenDegeneracy.Stars.internalEquiv"
+        }
+      ]
+    },
+    {
+      "id": "obs5-8",
+      "kind": "claim",
+      "statement": "Each principal star inside its side consists of edges from its pivot to later principal vertices in the prescribed order.",
+      "assumptions": "The pivot belongs to the principal side of a successful run.",
+      "review": "The transcript gives the suffix of principal vertices; for the increasing side order the parity is the forward-star query.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.PrincipalStars",
+          "name": "EvenDegeneracy.UW.Prefix.observation5_8"
+        },
+        {
+          "module": "EvenDegeneracy.SortedQueries",
+          "name": "EvenDegeneracy.OrderedBlocks.Plan.principal_parity"
+        }
+      ],
+      "location": "Observation 5.8, p. 24, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "obs5-9",
+      "kind": "claim",
+      "statement": "The auxiliary queries at a deleted center occur at its deletion time and at previous visits spaced one full cycle apart.",
+      "assumptions": "The center is the vertex removed at a specific position in the injective auxiliary deletion order.",
+      "review": "Lean indexes the list from zero. In the identity m=j+st the natural index j bounds the number of full cycles.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Stars.Cyclic",
+          "name": "EvenDegeneracy.Stars.Side.observation5_9"
+        }
+      ],
+      "location": "Observation 5.9, p. 25, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "obs5-10",
+      "kind": "claim",
+      "statement": "The auxiliary queries at a surviving active center occur at the last visit to its block and at earlier visits spaced one full cycle apart.",
+      "assumptions": "The center survives, belongs to an active block and at least one complete block cycle is available.",
+      "review": "The visit set has a last member, and the exact congruence characterizes all earlier visits.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Stars.Cyclic",
+          "name": "EvenDegeneracy.Stars.Side.visits_backwards"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Cyclic",
+          "name": "EvenDegeneracy.Stars.Side.observation5_10"
+        }
+      ],
+      "location": "Observation 5.10, p. 25, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "obs5-11",
+      "kind": "claim",
+      "statement": "Replacing the nested auxiliary star parities by the successive difference parities preserves the conditioning information.",
+      "assumptions": "The rows are indexed backwards from the final visit at a fixed center.",
+      "review": "Each difference is the difference of adjacent parity sums. Conversely, every original sum is recovered recursively, so the two systems have the same fibers.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Stars.Cyclic",
+          "name": "EvenDegeneracy.Stars.Side.backwards_mono"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Cyclic",
+          "name": "EvenDegeneracy.Stars.Side.differenceRow"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Cyclic",
+          "name": "EvenDegeneracy.Stars.Side.observation5_11"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Conditional",
+          "name": "EvenDegeneracy.Stars.atValue_congr"
+        }
+      ],
+      "location": "Observation 5.11, p. 25, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "def5-12",
+      "kind": "definition",
+      "statement": "The unrevealed pairs form the disjoint union of the internal unexposed region and two complete bipartite regions.",
+      "assumptions": "The early and late windows are disjoint.",
+      "review": "Both membership and pairwise disjointness are checked for potential unordered edges.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Stars.Regions",
+          "name": "EvenDegeneracy.Stars.Side.sigma0"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Regions",
+          "name": "EvenDegeneracy.Stars.Side.sigma1"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Regions",
+          "name": "EvenDegeneracy.Stars.Side.sigma2"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Regions",
+          "name": "EvenDegeneracy.Stars.Side.unobserved"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Rectangles",
+          "name": "EvenDegeneracy.Stars.Side.sigma_disjoint"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Partial",
+          "name": "EvenDegeneracy.Stars.Side.outside_eq"
+        }
+      ],
+      "location": "Definition 5.12, p. 25, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "def5-13",
+      "kind": "definition",
+      "statement": "Restriction to the unobserved edges gives the principal family and three auxiliary parity families.",
+      "assumptions": "Each auxiliary center belongs to the corresponding surviving, early or late set.",
+      "review": "The four families are stored with their centers. The three claimed equalities follow for every actual visit.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Stars.Classification",
+          "name": "EvenDegeneracy.Stars.Side.pRow"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Classification",
+          "name": "EvenDegeneracy.Stars.Side.q₀"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Classification",
+          "name": "EvenDegeneracy.Stars.Side.q₁"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Classification",
+          "name": "EvenDegeneracy.Stars.Side.q₂"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Classification",
+          "name": "EvenDegeneracy.Stars.Side.eq5_7"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Classification",
+          "name": "EvenDegeneracy.Stars.Side.eq5_8"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Classification",
+          "name": "EvenDegeneracy.Stars.Side.eq5_9"
+        }
+      ],
+      "location": "Definition 5.13 and equations (5.6)–(5.9), p. 26, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "remark5-14",
+      "kind": "claim",
+      "statement": "The three descriptions of restricted auxiliary stars in equations (5.7)–(5.9) hold.",
+      "assumptions": "The early and late windows are disjoint. Blocks follow the opposite order to the principal deletion order.",
+      "review": "For a late center outside the first blocks, every visit occurs after all early vertices have disappeared. This establishes (5.9) even when that center belongs to the second shore of the first rectangle.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Stars.Regions",
+          "name": "EvenDegeneracy.Stars.Side.query_unknown"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Side",
+          "name": "EvenDegeneracy.Stars.Side.query_after_early"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Side",
+          "name": "EvenDegeneracy.Stars.Side.early_absent"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Classification",
+          "name": "EvenDegeneracy.Stars.Side.eq5_7"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Classification",
+          "name": "EvenDegeneracy.Stars.Side.eq5_8"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Classification",
+          "name": "EvenDegeneracy.Stars.Side.eq5_9"
+        }
+      ],
+      "location": "Remark 5.14, p. 26, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "claim5-15",
+      "kind": "claim",
+      "statement": "The full principal and auxiliary records reduce to four parity families after all the prescribed edge bits and exposed degrees are held fixed.",
+      "assumptions": "The surviving set, both windows and the chronological queries are fixed. The process covers all active blocks.",
+      "review": "Unlisted centers give revealed rows or exposed degrees. Repeated queries at one center differ only on known edges, and every listed family has an actual query.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Stars.Classification",
+          "name": "EvenDegeneracy.Stars.Side.differences_exposed"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Classification",
+          "name": "EvenDegeneracy.Stars.Side.q_exposed_center"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Classification",
+          "name": "EvenDegeneracy.Stars.Side.q_unlisted"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Observations",
+          "name": "EvenDegeneracy.Stars.Side.claim5_15"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.SideObservation",
+          "name": "EvenDegeneracy.Stars.Side.raw_iff"
+        }
+      ],
+      "location": "Claim 5.15, p. 26, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "claim5-16",
+      "kind": "claim",
+      "statement": "Discarding the principal and early-center parity rows from the conditioning changes the surviving law by an exponentially small factor.",
+      "assumptions": "The early rectangle has independent Bernoulli entries on its two disjoint shores and satisfies the size bounds for Lemma 3.16.",
+      "review": "Restriction of the observed rows gives all degrees of the bipartite rectangle. Lemma 3.14 reduces the observation to the sum of the parities, which Observation 5.17 determines from retained data.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Stars.Rectangles",
+          "name": "EvenDegeneracy.Stars.Side.sigma1_rows"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.RectangleLaw",
+          "name": "EvenDegeneracy.Stars.rectangle_law"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Conditional",
+          "name": "EvenDegeneracy.Stars.remove_rectangle"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.DropRows",
+          "name": "EvenDegeneracy.Stars.Side.claim5_16"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.SingleSide",
+          "name": "EvenDegeneracy.Stars.Side.lemma5_7"
+        }
+      ],
+      "location": "Claim 5.16, p. 28, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "obs5-17",
+      "kind": "claim",
+      "statement": "The sum of the principal and early-center row parities equals the combined parity of the internal unexposed and late rectangles. The retained information determines this sum.",
+      "assumptions": "Parities are computed over the field with two elements.",
+      "review": "Each forward row owns its pair at the lower endpoint. The early-center rows count the first rectangle a second time, and the two contributions cancel.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Stars.ParityCount",
+          "name": "EvenDegeneracy.Stars.Side.sum_principal"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.ParityCount",
+          "name": "EvenDegeneracy.Stars.Side.sum_q₁"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.ParityCount",
+          "name": "EvenDegeneracy.Stars.Side.sum_q₂"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.Rectangles",
+          "name": "EvenDegeneracy.Stars.Side.observation5_17"
+        }
+      ],
+      "location": "Observation 5.17, p. 28, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "claim5-18",
+      "kind": "claim",
+      "statement": "Discarding both remaining families of auxiliary parity rows changes the surviving law by an exponentially small factor.",
+      "assumptions": "The late rectangle has independent Bernoulli entries on its two disjoint shores and satisfies the size bounds for Lemma 3.16.",
+      "review": "All restrictions give the degrees of the second rectangle. Its residual parity constraint is already known by Observation 5.19.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Stars.Rectangles",
+          "name": "EvenDegeneracy.Stars.Side.sigma2_rows"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.DropRows",
+          "name": "EvenDegeneracy.Stars.Side.claim5_18"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.SingleSide",
+          "name": "EvenDegeneracy.Stars.Side.lemma5_7"
+        }
+      ],
+      "location": "Claim 5.18, p. 29, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "obs5-19",
+      "kind": "claim",
+      "statement": "The sum of the remaining two families of row parities is the parity across the exposed and unexposed parts of the surviving vertices.",
+      "assumptions": "The exposed vertices form a subset of the surviving set.",
+      "review": "Internal edges of either part occur an even number of times. The crossing parity is the sum of the known degrees on exposed vertices.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Stars.ParityCount",
+          "name": "EvenDegeneracy.Stars.star_sum"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.ParityCount",
+          "name": "EvenDegeneracy.Stars.star_sum_kept"
+        },
+        {
+          "module": "EvenDegeneracy.Stars.ParityCount",
+          "name": "EvenDegeneracy.Stars.Side.observation5_19"
+        }
+      ],
+      "location": "Observation 5.19, p. 29, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "lemma6-1",
+      "kind": "lemma",
+      "statement": "Every sufficiently large ground set has failure probability strictly below one for every admissible partial revelation.",
+      "assumptions": "A fixed 0<p<1 and 0<α<1/2. The explicit construction requires 3|A|+4≤n.",
+      "review": "The auxiliary pair for each exposed vertex fixes its prescribed degree parity. A final edge sets the total parity. The deletion order removes each exposed vertex legally and leaves at most one edge.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.CompletionGraph",
+          "name": "EvenDegeneracy.Completion.degree_base"
+        },
+        {
+          "module": "EvenDegeneracy.CompletionGraph",
+          "name": "EvenDegeneracy.Completion.edge_flip"
+        },
+        {
+          "module": "EvenDegeneracy.CompletionGraph",
+          "name": "EvenDegeneracy.Completion.set_edge_parity"
+        },
+        {
+          "module": "EvenDegeneracy.CompletionRemoval",
+          "name": "EvenDegeneracy.Completion.graph_evenDegenerate"
+        },
+        {
+          "module": "EvenDegeneracy.Completion",
+          "name": "EvenDegeneracy.Completion.prescribed"
+        },
+        {
+          "module": "EvenDegeneracy.Completion",
+          "name": "EvenDegeneracy.Completion.lemma6_1"
+        }
+      ],
+      "location": "Lemma 6.1, p. 30, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null,
+      "dependencies": []
+    },
+    {
+      "id": "lem6-2",
+      "kind": "lemma",
+      "statement": "The extremal failure probability stays uniformly below one for all sufficiently large graph sizes.",
+      "assumptions": "Fixed 0<p<1 and 0<α<1/2. The scalar proof uses a failure probability in [0,1], eventually strictly below one, and the quarter-scale recurrence.",
+      "review": "A decreasing sequence of predecessor sizes reaches a finite interval on which success has a positive minimum. A telescoping product bounds the accumulated losses on its tail.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Recurrence",
+          "name": "EvenDegeneracy.Recurrence.lemma6_2"
+        },
+        {
+          "module": "EvenDegeneracy.Predecessor",
+          "name": "EvenDegeneracy.Recurrence.quarter_of_window"
+        },
+        {
+          "module": "EvenDegeneracy.Completion",
+          "name": "EvenDegeneracy.Completion.lemma6_1"
+        }
+      ],
+      "dependencies": [
+        "lemma6-1",
+        "thm2-3"
+      ],
+      "location": "Lemma 6.2, p. 31, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "thm6-3",
+      "kind": "theorem",
+      "statement": "The maximal failure probability of an admissible partially revealed graph is at most $\\exp(-C n^{1/2-\\alpha})$ for all sufficiently large $n$.",
+      "assumptions": "Fixed 0<p<1 and 0<α<1/2.",
+      "review": "The scalar recurrence gives convergence to zero and then a stretched exponential bound. The graph completion result supplies the strictly positive chance of success at the required finite sizes.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Main",
+          "name": "EvenDegeneracy.theorem6_3"
+        },
+        {
+          "module": "EvenDegeneracy.Unconditioned",
+          "name": "EvenDegeneracy.failure_of_quarter"
+        },
+        {
+          "module": "EvenDegeneracy.ExponentialBound",
+          "name": "EvenDegeneracy.Recurrence.exponential_of_recurrence"
+        }
+      ],
+      "dependencies": [
+        "claim6-4",
+        "thm2-3",
+        "lemma6-1"
+      ],
+      "location": "Theorem 6.3, p. 32, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    },
+    {
+      "id": "claim6-4",
+      "kind": "claim",
+      "statement": "The maximal failure probability tends to zero as $n$ tends to infinity.",
+      "assumptions": "The bounded failure sequence satisfies the quarter-scale recurrence and is eventually strictly below one.",
+      "review": "The uniform gap rules out a limit superior of one. Passing to a limit superior in the squared-predecessor estimate forces it to be zero.",
+      "declarations": [
+        {
+          "module": "EvenDegeneracy.Recurrence",
+          "name": "EvenDegeneracy.Recurrence.claim6_4"
+        }
+      ],
+      "dependencies": [
+        "lem6-2",
+        "thm2-3"
+      ],
+      "location": "Claim 6.4, p. 32, arXiv:2506.01021v2",
+      "conditional": false,
+      "status": "fidelity-reviewed",
+      "discrepancy": null
+    }
+  ]
+}

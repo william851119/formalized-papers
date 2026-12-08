@@ -1,0 +1,20 @@
+name = "evendegeneracy"
+version = "0.1.0"
+license = "CC-BY-NC-SA-4.0"
+licenseFiles = ["../LICENSE"]
+defaultTargets = ["EvenDegeneracy"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f"
+
+[[require]]
+name = "cliquepowers"
+git = "https://github.com/william851119/formalized-papers.git"
+rev = "914cf50228737c0732758645b6be02a85e19226a"
+subDir = "papers/arxiv-2410-04744"
+
+[[lean_lib]]
+name = "EvenDegeneracy"
+globs = ["EvenDegeneracy", "EvenDegeneracy.+"]
