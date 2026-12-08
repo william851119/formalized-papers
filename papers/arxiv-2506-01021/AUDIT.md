@@ -17,3 +17,5 @@ Section 5 runs both removals on the same graph. Given their joint record, the pr
 ## Reproducing the checks
 
 Run `lake build` from this package with Lean 4.31.0. The manifest pins Mathlib and the collection’s finite-law library, which supplies finite probability distributions and pushforwards. The repository verifier checks declaration names and types, inspects axioms, and replays every local module in the kernel. From the collection root, run `python scripts/verify.py arxiv-2506-01021 --inspect`. [Configuration](lakefile.toml) · [Manifest](lake-manifest.json) · [Finite-law library](https://github.com/william851119/formalized-papers/tree/914cf50228737c0732758645b6be02a85e19226a/papers/arxiv-2410-04744) · [Verification script](../../scripts/verify.py)
+
+Lean replayed all 140 modules from the archived source commit. All 61 entries in the statement ledger passed the declaration checks. The transitive axiom check passed for every local declaration. [Verified source revision](https://github.com/william851119/formalized-papers/commit/942b2518efd34c2499bba91b941b76bd085bb9aa)
