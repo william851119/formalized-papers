@@ -28,3 +28,5 @@ The package pins Lean 4.31.0. From the repository root, the command below builds
 ```sh
 python scripts/verify.py arxiv-2307-15380 --fetch-cache --inspect
 ```
+
+Lean replayed all 211 package modules from a clean checkout of the source revision. The declaration checks, refutation checks and transitive axiom audit also passed. [Verified source revision](https://github.com/william851119/formalized-papers/commit/6bbd9426c5882b04ec13c13d7c90433790ef33d3)
