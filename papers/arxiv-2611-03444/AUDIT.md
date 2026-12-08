@@ -17,3 +17,5 @@ The recursion leaves one block untouched in each scan and conditions on the coor
 ## Reproducing the checks
 
 With Lean 4.31.0, run `lake build` in the package directory. From the collection root, run `python scripts/verify.py arxiv-2611-03444 --inspect`. The verifier resolves the statement declarations, inspects their axioms and replays each local module in the Lean kernel. [Package configuration](lakefile.toml) · [Pinned dependencies](lake-manifest.json) · [Verifier](../../scripts/verify.py)
+
+Lean 4.31.0 replayed all 66 modules from the archived source commit. The verifier checked 14 ledger entries, including all 11 numbered items, and the transitive axioms of every local declaration. The statement index links to 77 distinct Lean declarations. [Verified source revision](https://github.com/william851119/formalized-papers/commit/bcce8a0cac8005e8a5a6826b4eb106679efb4815)
